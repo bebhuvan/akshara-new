@@ -9,14 +9,14 @@
 ---
 
 ## 2026-11-28 — Re-Ingest & Loop 1 Digitization of LoC 1853 *History of the Sikhs* (`historyofsikhsfr00cunn_1`, `$3.2718` Total)
-- **Question**: Does replacing the incomplete 1918 Garrett witness (`cunninghamshisto00cunnuoft`) with the complete 536-leaf LoC 1853 2nd ed. (`historyofsikhsfr00cunn_1`) recover the missing Title, Appendix XXII foldout, and 1853 orthography on `gemini-3.8-flash`?
-- **Setup & Run IDs**: `canary-loc1853-g38-v1` (10 stratified pp., cap `$0.25`), `g38-loc1853-batch-v1` (`536` pp. Gemini Batch, cap `$2.75`), `hotspot-loc1853-v1` (`verify-hotspots`, cap `$0.45`), followed by 300-DPI foldout audit and blind-first Plane-2 remediation (`41` corrections, `59` scan checks, `60`-section `chapter_map.json`).
+- **Question**: Does replacing the incomplete 1918 Garrett witness (`cunninghamshisto00cunnuoft`) with the complete 536-leaf LoC 1853 2nd ed. (`historyofsikhsfr00cunn_1`) recover Title, Appendix XXII foldout, and 1853 orthography on `gemini-3.8-flash`, and what silent defect rate remains?
+- **Setup & Run IDs**: `canary-loc1853-g38-v1` (10 pp., cap `$0.25`), `g38-loc1853-batch-v1` (`536` pp. Batch, cap `$2.75`), `hotspot-loc1853-v1` (`verify-hotspots`, cap `$0.45`), foldout audit, then a `$0.00` 4-scout + blind 300/600-DPI spot check (`116` targets adjudicated).
 - **Quantitative Result & Spend** (`cost_ledger.jsonl` sum = `$3.271758`):
   - `canary-loc1853-g38-v1`: `10/10` extracted, `$0.199805` (`0` dropped/invented diacritics, `0` missed table rows).
   - `g38-loc1853-batch-v1`: `525` extracted, `11` blank preflight, `0` failed (`6,592` blocks), `$2.628166`.
   - `hotspot-loc1853-v1`: `114` calls across `90` pp. (`35` reread pp., `2` proposals), `$0.443787`.
-  - Compiled `Rubric 57.2 (community) -> 100.0 (machine_checked, SHIP)`; all `5` plates/foldouts (including 1846 map + Appendix XXII) verified upright & unclipped; `0` critical/`0` review items (`70` informational).
-- **Decision**: Shipped LoC 1853 2nd ed. witness (`historyofsikhsfr00cunn_1`) at `machine_checked`; `english_prose` (`gemini-3.8-flash`) confirmed sufficient for Cunningham's 1853 phonetic orthography.
+  - **Broad Spot Check & Plane-2**: Pre-fix stratified silent-defect rate `7/24` (`29.2%`: `12.5%` substantive, `16.7%` diplomatic); landed `127` total corrections (`41` + `86`), `91` scan checks (`59` + `32`), `98` proof-ledger pages, `60` sections. Rubric `57.2 -> 100.0` (`machine_checked`, `SHIP`, `5/5` plates upright, `0` critical/`0` review items).
+- **Decision**: Shipped LoC 1853 witness at `machine_checked`; queued `8` systemic `LOOP_2_CANDIDATE` classes (`317*`–`320*` folio collision, `[Chap. N.` running-header leaks, per-block transposed bbox, 2-col footnote continuations, Tidy CSV/table headers).
 
 ---
 

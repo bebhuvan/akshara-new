@@ -1,0 +1,267 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "history-of-the-sikhs-cunningham-1853",
+  "check_id": "scan-check-2026-11-28-spotcheck",
+  "base_run_id": "g38-loc1853-batch-v1",
+  "reviewer": "swarm-verifier:gemini-4-hydrogen",
+  "checked_at": "2026-11-28T11:31:12.456818+00:00",
+  "method": "Blind-first 300/600-DPI scan crops verified against 1853 LoC ink across whole-book spotcheck.",
+  "checks": [
+    {
+      "page_number": 14,
+      "block_id": "p0014-b0004",
+      "category": "authentic_compositor_ink",
+      "token": "peoplec ollectively",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms literal spacing error 'peoplec ollectively,' in 1853 ink."
+    },
+    {
+      "page_number": 46,
+      "block_id": "p0046-b0013",
+      "category": "authentic_compositor_ink",
+      "token": "APPENDIX XVIII.]",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms stray closing bracket literally printed on TOC 'APPENDIX XVIII.]'."
+    },
+    {
+      "page_number": 78,
+      "block_id": "p0078-b0009",
+      "category": "authentic_compositor_ink",
+      "token": "arders",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms literal foul-case 'arders' for 'orders' in 1853 ink."
+    },
+    {
+      "page_number": 100,
+      "block_id": "p0100-b0003",
+      "category": "authentic_compositor_ink",
+      "token": "blishes himself at Amritsir.",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms cross-page margin-note continuation literally starting 'blishes'."
+    },
+    {
+      "page_number": 152,
+      "block_id": "p0152-b0013",
+      "category": "authentic_compositor_ink",
+      "token": "Moonshe",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms single-e 'Moon-\\nshe' printed in 1853 ink."
+    },
+    {
+      "page_number": 168,
+      "block_id": "p0168-b0011",
+      "category": "authentic_compositor_ink",
+      "token": "Nujebooddowla",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms 'Nujebood-\\ndowla' (differing from shoulder note 'Nunjeebooddowla') in 1853 ink."
+    },
+    {
+      "page_number": 208,
+      "block_id": "p0208-b0004",
+      "category": "authentic_compositor_ink",
+      "token": "his family from Lahore",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms cross-page margin-note split literally starting 'his family'."
+    },
+    {
+      "page_number": 228,
+      "block_id": "p0228-b0010",
+      "category": "authentic_compositor_ink",
+      "token": "service of Lahore",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms footnote ‡ ends without period in 1853 ink."
+    },
+    {
+      "page_number": 229,
+      "block_id": "p0229-b0003",
+      "category": "authentic_compositor_ink",
+      "token": "introduced into the Punjab",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms cross-page margin-note split literally starting 'introduced'."
+    },
+    {
+      "page_number": 265,
+      "block_id": "p0265-b0003",
+      "category": "authentic_compositor_ink",
+      "token": "zaees",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms cross-page margin-note split literally starting 'zaees'."
+    },
+    {
+      "page_number": 267,
+      "block_id": "p0267-b0005",
+      "category": "authentic_compositor_ink",
+      "token": "homed",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms cross-page margin-note split literally starting 'homed'."
+    },
+    {
+      "page_number": 268,
+      "block_id": "p0268-b0004",
+      "category": "authentic_compositor_ink",
+      "token": "dahar",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms cross-page margin-note split literally starting 'dahar'."
+    },
+    {
+      "page_number": 269,
+      "block_id": "p0269-b0003",
+      "category": "authentic_compositor_ink",
+      "token": "137.",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms misprinted margin date '137.' (for 1837) in 1853 ink."
+    },
+    {
+      "page_number": 293,
+      "block_id": "p0293-b0010",
+      "category": "authentic_compositor_ink",
+      "token": "30th May, 1841",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms footnote † ends without period in 1853 ink."
+    },
+    {
+      "page_number": 307,
+      "block_id": "p0307-b0006",
+      "category": "authentic_compositor_ink",
+      "token": "between 1839 and 1842,",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms footnote * ends with trailing comma in 1853 ink."
+    },
+    {
+      "page_number": 336,
+      "block_id": "p0336-b0004",
+      "category": "authentic_compositor_ink",
+      "token": "divison",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms missing second 'i' in 'small divison' in 1853 ink."
+    },
+    {
+      "page_number": 400,
+      "block_id": "p0400-b0006",
+      "category": "authentic_compositor_ink",
+      "token": "refcrence",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms foul-case 'c' literally printed in 'refcrence' in 1853 ink."
+    },
+    {
+      "page_number": 412,
+      "block_id": "p0412-b0006",
+      "category": "authentic_compositor_ink",
+      "token": "1",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms numeric footnote label '1' / callout '1' in Appendix IX."
+    },
+    {
+      "page_number": 418,
+      "block_id": "p0418-b0006",
+      "category": "authentic_compositor_ink",
+      "token": "color / favorite",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms '-or' spellings 'color' and 'favorite' literally printed in 1853 ink."
+    },
+    {
+      "page_number": 448,
+      "block_id": "p0448-b0005",
+      "category": "authentic_compositor_ink",
+      "token": "Nusseent",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms literal italic foul-case 'Nusseent' on Appendix XX subheading."
+    },
+    {
+      "page_number": 476,
+      "block_id": "p0476-b0005",
+      "category": "authentic_compositor_ink",
+      "token": "Khyber.",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan shows raised ink dot after 'Khyber'; preserved conservatively as printed_as_read."
+    },
+    {
+      "page_number": 480,
+      "block_id": "p0480-b0008",
+      "category": "authentic_compositor_ink",
+      "token": "Ferozpoor",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms single-e 'Ferozpoor' literally printed in Appendix XXXI."
+    },
+    {
+      "page_number": 498,
+      "block_id": "p0498-b0004",
+      "category": "authentic_compositor_ink",
+      "token": "Kher Singh / Rungrnungleea",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms 'Kher Singh' and 'Rungr-\\nnungleea' literally printed in Appendix XXXVII."
+    },
+    {
+      "page_number": 509,
+      "block_id": "p0509-b0008",
+      "category": "authentic_compositor_ink",
+      "token": "P'herooshuhur",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms 'P’herooshuhur' with apostrophe literally printed in Index."
+    },
+    {
+      "page_number": 511,
+      "block_id": "p0511-b0006",
+      "category": "authentic_compositor_ink",
+      "token": "Utter Singh",
+      "verdict": "printed_as_read",
+      "note": "500-DPI scan confirms 'Utter Singh' literally printed in Index."
+    },
+    {
+      "page_number": 514,
+      "block_id": "p0514-b0007",
+      "category": "authentic_compositor_ink",
+      "token": "929.",
+      "verdict": "printed_as_read",
+      "note": "500-DPI scan confirms transposed locator '929.' (for 299) literally printed in Index."
+    },
+    {
+      "page_number": 522,
+      "block_id": "p0522-b0025",
+      "category": "authentic_compositor_ink",
+      "token": "P'herooshuhur",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms 'P’herooshuhur' with apostrophe literally printed in Index."
+    },
+    {
+      "page_number": 525,
+      "block_id": "p0525-b0004",
+      "category": "authentic_compositor_ink",
+      "token": "resorted to to",
+      "verdict": "printed_as_read",
+      "note": "500-DPI scan confirms duplicated 'to to' literally printed across line break in Index."
+    },
+    {
+      "page_number": 528,
+      "block_id": "p0528-b0003",
+      "category": "authentic_compositor_ink",
+      "token": "Sir. W. Nott",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms stray period in 'Sir. W. Nott' literally printed in Index."
+    },
+    {
+      "page_number": 531,
+      "block_id": "p0531-b0006",
+      "category": "authentic_compositor_ink",
+      "token": "Ramancoj",
+      "verdict": "printed_as_read",
+      "note": "500-DPI scan confirms broken/foul-case 'c' in 'Ramancoj' literally printed in Index."
+    },
+    {
+      "page_number": 531,
+      "block_id": "p0531-b0010",
+      "category": "authentic_compositor_ink",
+      "token": "Wah Goroo!",
+      "verdict": "printed_as_read",
+      "note": "500-DPI scan confirms omitted second 'o' in 'Wah Goroo!' literally printed in Index."
+    },
+    {
+      "page_number": 531,
+      "block_id": "p0531-b0019",
+      "category": "authentic_compositor_ink",
+      "token": "Zabĭta",
+      "verdict": "printed_as_read",
+      "note": "500-DPI scan confirms concave breve/broken dot over 'i' in 'Zabĭta' in Index."
+    }
+  ]
+}

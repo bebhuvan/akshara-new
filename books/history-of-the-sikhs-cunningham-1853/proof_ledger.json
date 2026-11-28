@@ -1130,7 +1130,29 @@
             "orthographic_diacritic_drift"
           ]
         }
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-28-spotcheck",
+          "base_run_id": "g38-loc1853-batch-v1",
+          "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+          "reread_block_ids": [
+            "p0046-b0013"
+          ],
+          "confirmed_block_ids": [
+            "p0046-b0013"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0046-b0013": [
+              "authentic_compositor_ink"
+            ]
+          }
+        }
+      ]
     },
     "66": {
       "page_number": 66,
@@ -1715,7 +1737,29 @@
             "orthographic_diacritic_drift"
           ]
         }
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-28-spotcheck",
+          "base_run_id": "g38-loc1853-batch-v1",
+          "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+          "reread_block_ids": [
+            "p0412-b0006"
+          ],
+          "confirmed_block_ids": [
+            "p0412-b0006"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0412-b0006": [
+              "authentic_compositor_ink"
+            ]
+          }
+        }
+      ]
     },
     "437": {
       "page_number": 437,
@@ -1756,7 +1800,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "671bbe83e42d47e3d54ba02bafc0fdde19eb8d2f9fe826bd4743d5a9e5b2774d",
-      "page_text_sha256": "f47dcf341b72dc6ba37a2114352cc96ae4452630dbda13ecc682ac9716e92353",
+      "page_text_sha256": "10ebbe4e065adbf5f425137ae38cbe95ffb34d8745e4db7da5640082d9000bbc",
       "reviewer": "swarm-verifier:gemini-4-hydrogen",
       "verified_at": "2026-11-28T08:04:09.347687+00:00",
       "evidence": {
@@ -1963,7 +2007,29 @@
             "orthographic_diacritic_drift"
           ]
         }
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-28-spotcheck",
+          "base_run_id": "g38-loc1853-batch-v1",
+          "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+          "reread_block_ids": [
+            "p0509-b0008"
+          ],
+          "confirmed_block_ids": [
+            "p0509-b0008"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0509-b0008": [
+              "authentic_compositor_ink"
+            ]
+          }
+        }
+      ]
     },
     "512": {
       "page_number": 512,
@@ -2026,7 +2092,29 @@
             "orthographic_diacritic_drift"
           ]
         }
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-28-spotcheck",
+          "base_run_id": "g38-loc1853-batch-v1",
+          "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+          "reread_block_ids": [
+            "p0514-b0007"
+          ],
+          "confirmed_block_ids": [
+            "p0514-b0007"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0514-b0007": [
+              "authentic_compositor_ink"
+            ]
+          }
+        }
+      ]
     },
     "522": {
       "page_number": 522,
@@ -2060,7 +2148,29 @@
             "orthographic_diacritic_drift"
           ]
         }
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-28-spotcheck",
+          "base_run_id": "g38-loc1853-batch-v1",
+          "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+          "reread_block_ids": [
+            "p0522-b0025"
+          ],
+          "confirmed_block_ids": [
+            "p0522-b0025"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0522-b0025": [
+              "authentic_compositor_ink"
+            ]
+          }
+        }
+      ]
     },
     "523": {
       "page_number": 523,
@@ -2203,6 +2313,741 @@
         "confirmed_categories_by_block": {
           "p0247-b0004": [
             "orthographic_diacritic_drift"
+          ]
+        }
+      }
+    },
+    "14": {
+      "page_number": 14,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "31d58f03e21232d6aac5c7d9b2566bf8f5363bb50fde507e69522c1213e83705",
+      "page_text_sha256": "9b73f2509565bbf1f9474ead0b6d99fe91104beee521bd55249769818f7f6099",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0014-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0014-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0014-b0004": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "78": {
+      "page_number": 78,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "6af03e5033123c5866eefb233210c580b3c8d8f2c0022401cccfd6f997555300",
+      "page_text_sha256": "a618059e5d7e45aca278b666f75deb6729c9b28ae7927751654091c66905aa44",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0078-b0009"
+        ],
+        "confirmed_block_ids": [
+          "p0078-b0009"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0078-b0009": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "100": {
+      "page_number": 100,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "26d60993a4443bdf0902fe3a07fc7284b92ea4d87aad4da457cb935027a16f3f",
+      "page_text_sha256": "8c424f6b74d3a59c72d3d3985bf415d3f8d268d2f426b74ab937002067761a9e",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0100-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0100-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0100-b0003": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "152": {
+      "page_number": 152,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "617199ec2829d839bc0cb7aeefb843540ae6836768a3afb437afa4ec6ec55327",
+      "page_text_sha256": "54a9ca07d671df72c7fc2aef3178c278f0668ce9e0890ae8acb0160f6e9682ae",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0152-b0013"
+        ],
+        "confirmed_block_ids": [
+          "p0152-b0013"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0152-b0013": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "168": {
+      "page_number": 168,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "17166d018ebd581ca70be7138e99026269038b7bdedd5523b416c06ab8a73170",
+      "page_text_sha256": "a247538e555624644602ecca6b8d0795bbcaa03b9be25a1f1d0fa758cee74d20",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0168-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0168-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0168-b0011": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "208": {
+      "page_number": 208,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "b874a723ae497205a4876d189b24ee99433753b6b97344dfd22693bf3a3380da",
+      "page_text_sha256": "0d1e5f4c9aadb62169eabb67b88ac9de680ec411b5ea4335b11b8d325b15c336",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0208-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0208-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0208-b0004": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "228": {
+      "page_number": 228,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "6a267f617dbd0f863f51156ee2ae597a370064134f990eb724f67447baabbb8c",
+      "page_text_sha256": "86f1661fa7bcb67490ee410f45f038977c255eadb6df37efa244b1926e08a45d",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0228-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0228-b0010"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0228-b0010": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "229": {
+      "page_number": 229,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "1aa6f8eb90a79fa8b9b03109c1d78e8c935ca9d78e5dee89fc550481693e9e53",
+      "page_text_sha256": "bfacae4ebbd013601503281b6ab5bfc6962936420c60f6d1255e9ba5f88cb6a9",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0229-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0229-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0229-b0003": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "265": {
+      "page_number": 265,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "049eccb6f3a5134f8255ee77faf8d317038521e3156cc8f22219ae2354678596",
+      "page_text_sha256": "15774ea4076bcad751da0e1142483387be60d16332e621dae5cb5cdbc91c0d25",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0265-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0265-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0265-b0003": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "267": {
+      "page_number": 267,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d31734680e4ace197e7d4dbe988983ceecf61549318a461a330b1d3548d488ce",
+      "page_text_sha256": "740fb86bc77d0ebd4a34ecd2c35414e0ca9f00414799710c060df9f815b7da4d",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0267-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0267-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0267-b0005": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "268": {
+      "page_number": 268,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "dc3e5cc3626bab02034e48df6e15f752ecd01e994eb943617e91a45e0ea7f71f",
+      "page_text_sha256": "2b504bf880bfa1c2b89a6a4ae2b6ddfedb930910f41097baf06d4320fb32809b",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0268-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0268-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0268-b0004": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "269": {
+      "page_number": 269,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "8c43793f6d41c6464401481fb45371fc15db6632e75f0b145114aa1c68af16c3",
+      "page_text_sha256": "7d79f6bd45cb372c3c6c45ec01275235541f97cda7a7827b6107ddf2bd244834",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0269-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0269-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0269-b0003": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "293": {
+      "page_number": 293,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c924ea15a7c91a1292dad40a28441a9eb610e0c3cee11d0a2ba0e2e2d14ae631",
+      "page_text_sha256": "c2ab9170ce5a3c48eb3e9aea92df4016dca0d7a37474b3463b44006ab1f2be94",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0293-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0293-b0010"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0293-b0010": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "307": {
+      "page_number": 307,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "597d0b8f8d7ca87c6a4762ecbcc3fcc3c91a578f6c7a1498160a35297bbe7eb4",
+      "page_text_sha256": "1e52529b4f3dd23650f803b9d3ce7bbce69f1453af1327c4fe11495e6284d792",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0307-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0307-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0307-b0006": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "336": {
+      "page_number": 336,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f7556725eaeb77e7831485d21a7f26543a7605889d91ae09e36294f0f98952e1",
+      "page_text_sha256": "66effb8b08f07c2d5cb7fbb451dde3d76cd6108d0c26bc454b2c20a60b2346c7",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0336-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0336-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0336-b0004": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "400": {
+      "page_number": 400,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "39e12a25d1719c573b0c58a0b205c7c81c1b6ec9721d277632eb738a44037c0b",
+      "page_text_sha256": "3e2b5f4ce14631ee90962be4156fd98a5769d4229e93a843705b831d75cd8413",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0400-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0400-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0400-b0006": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "418": {
+      "page_number": 418,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a7eeb7f7f3cf0492dab54d84b77a6b2a9e6dfe66ddc4ccd4342debd9704191c8",
+      "page_text_sha256": "67bde3af8dd9ee506fec10d2feace5ce32b38713324ac8dec9e80d71d963741b",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0418-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0418-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0418-b0006": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "448": {
+      "page_number": 448,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c1d4748df3033b41b29f6c5fec926692410c88a6e2cc68c8fd26fb39001fec39",
+      "page_text_sha256": "4996bb12d42bc2e4f12ae9017b3a64436c270fe0dcd8c74da16a23a5bc5e70be",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0448-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0448-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0448-b0005": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "476": {
+      "page_number": 476,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "59a7375a8c10864cb35baf45d13ef72ed07acdeeecd523cd0a1006e4dc36f462",
+      "page_text_sha256": "39902d72b48dc0db9ac0c80656ddcf8568dce4a76a558169520939fafcafff09",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0476-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0476-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0476-b0005": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "480": {
+      "page_number": 480,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "0eb4da3fc9c4bcaa850e7a8a5c6c99abff0c8009b75bc78ac2f7602e21c93afd",
+      "page_text_sha256": "007c23791930daffe953def0fd47bea25b8f0e2946061478ce603f92bf86ddb1",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0480-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0480-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0480-b0008": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "498": {
+      "page_number": 498,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "312d499985e27c55209caf23e87e809742be618aabec5e558df4468a8033e4f0",
+      "page_text_sha256": "4cd41b554f5a4e197ad2614097838dd0d2203c2bcd7ce4a804210c6e2b52b1a0",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0498-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0498-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0498-b0004": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "511": {
+      "page_number": 511,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d8e9142dbc3a8666f05a8defb6711e44716824ae362b95ad71a4aefea02857bb",
+      "page_text_sha256": "d04396b165477041dcd85848ea4d1e10aa9d086ec12f4e31c1efc18bf9319800",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0511-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0511-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0511-b0006": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "525": {
+      "page_number": 525,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "3b1e9f42a95e8371718621671089bb30a8f69a15eedd415969f4efb812d4733c",
+      "page_text_sha256": "38168b561ee40dde0af771de4cc46556ddd477408296a90b17ed22ceb0667776",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0525-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0525-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0525-b0004": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "528": {
+      "page_number": 528,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "4440a9ce5b3545e3f456cc172d2374c3ddbeb45f22e03acb8aff6fe12e82f869",
+      "page_text_sha256": "d37fdfd86792abfeaead3939615f12cc39d29a557e3084333592ab94f1365b1c",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0528-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0528-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0528-b0003": [
+            "authentic_compositor_ink"
+          ]
+        }
+      }
+    },
+    "531": {
+      "page_number": 531,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c62195a6c56ec5623e8f6f97083d81c623b0e1805bb6b25d8363b35449d20476",
+      "page_text_sha256": "eb7493fd9e9daf5ff1f93003178d128da4ebd593e86207a3419a2684a66b34ef",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "verified_at": "2026-11-28T11:31:12.456818+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-spotcheck",
+        "base_run_id": "g38-loc1853-batch-v1",
+        "verifications_sha256": "d424357d52875177ce351607724732e6b85eb3556fd28e1da04aef82ff5f6362",
+        "reread_block_ids": [
+          "p0531-b0006",
+          "p0531-b0010",
+          "p0531-b0019"
+        ],
+        "confirmed_block_ids": [
+          "p0531-b0006",
+          "p0531-b0010",
+          "p0531-b0019"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0531-b0006": [
+            "authentic_compositor_ink"
+          ],
+          "p0531-b0010": [
+            "authentic_compositor_ink"
+          ],
+          "p0531-b0019": [
+            "authentic_compositor_ink"
           ]
         }
       }
