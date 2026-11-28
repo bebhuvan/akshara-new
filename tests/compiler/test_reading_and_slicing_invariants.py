@@ -4,18 +4,30 @@ Typst `<unclear>` editorial rendering, and word-boundary section-title clipping.
 
 from __future__ import annotations
 
+import shutil
 import zipfile
 from pathlib import Path
 
 import pymupdf as fitz
 import pytest
 
+from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.index_links import linkify_index_folios_html, linkify_index_folios_tagged
 from akshara.compiler.reading_edition import build_reading_edition, split_display_title
 from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_onepage import render_onepage_html
 from akshara.compiler.render_typst import render_typst_pdf
+from akshara.compiler.section_slicing import _clean_toc_display_title, _resolve_toc_anchored_specs
+from akshara.core.config import BookConfig
+from akshara.core.paths import RepoPaths
 from akshara.validation.compiled_edition import inspect_print_pdf_overlaps
+
+
+def _setup_mini_repo(tmp_path: Path) -> RepoPaths:
+    src_root = RepoPaths.from_root().root
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(src_root / sub, tmp_path / sub)
+    return RepoPaths.from_root(tmp_path)
 
 
 def test_unicode_midword_roman_never_links_while_legitimate_locators_link() -> None:
@@ -196,3 +208,111 @@ def test_typst_unclear_spans_render_visible_editorial_styling_without_overflow(t
         ep_css = zf.read("EPUB/styles/epub.css").decode("utf-8")
         ep_ch = zf.read("EPUB/text/02-glossary.xhtml").decode("utf-8")
     assert ".unclear" in ep_css and '<span class="unclear"' in ep_ch
+
+
+def test_clip_section_title_preserves_short_titles_and_trims_at_word_boundaries(tmp_path: Path) -> None:
+    from akshara.compiler.section_slicing import clip_section_title
+
+    # Negative leave-alone: titles <= 130 chars remain 100% byte-identical.
+    exact_130 = "CHAPTER IV: The washerman—The potter—The barber and his wife, the village midwife—The Pujari, or the priest of the village goddess"
+    assert len(exact_130) == 130
+    assert clip_section_title(exact_130) == exact_130
+    short = "CHAPTER I: Introduction."
+    assert clip_section_title(short) == short
+
+    # Positive real-shelf >130-char cases: never sever words, names, or hyphenated year spans mid-token.
+    mill_ch2 = (
+        "CHAPTER II: From the Change of the Company into a Joint-stock Company, in 1612, "
+        "till the Formation of the third Joint-stock in 1631–2"
+    )
+    clipped_mill = clip_section_title(mill_ch2)
+    assert len(clipped_mill) <= 130
+    assert not clipped_mill.endswith("163") and "1631" not in clipped_mill
+    assert clipped_mill.endswith("Joint-stock in")
+
+    cunningham_app20 = (
+        "APPENDIX XX: THE ADMONITORY LETTERS OF NANAK TO THE FABULOUS MONARCH KARUN; "
+        "AND THE PRESCRIPTIVE LETTERS OF GOBIND FOR THE GUIDANCE OF THE SIKHS"
+    )
+    clipped_cun = clip_section_title(cunningham_app20)
+    assert len(clipped_cun) <= 130
+    assert not clipped_cun.endswith("GUIDANC")
+    assert clipped_cun.endswith("FOR THE")
+
+    buchanan_ch1 = (
+        "CHAPTER I: From Madras to Conjeveram, Arcot, Vellore, Paligonda, Satgudam, "
+        "Pedda Naikena Durga, Vencataghery, Baydamungulum, Waluru, Catcolli, Tayculum"
+    )
+    clipped_buch = _clean_toc_display_title(buchanan_ch1)
+    assert len(clipped_buch) <= 130
+    assert not clipped_buch.endswith("Walur") and not clipped_buch.endswith(",")
+    assert clipped_buch.endswith("Baydamungulum")
+
+    # End-to-end TOC-anchored and heading-sliced BookAST section titles never sever mid-word:
+    toc_blocks = [
+        {"block_id": "p0005-b0001", "page_number": 5, "type": "heading", "plain_text": "CONTENTS"},
+        {
+            "block_id": "p0005-b0002",
+            "page_number": 5,
+            "type": "toc_entry",
+            "plain_text": f"{mill_ch2} . . . 30",
+        },
+        {
+            "block_id": "p0005-b0003",
+            "page_number": 5,
+            "type": "toc_entry",
+            "plain_text": "CHAPTER III: Later Trade . . . 60",
+        },
+        {"block_id": "p0030-b0001", "page_number": 30, "type": "heading", "plain_text": "CHAPTER II."},
+        {"block_id": "p0030-b0002", "page_number": 30, "type": "body", "plain_text": "Opening prose."},
+        {"block_id": "p0060-b0001", "page_number": 60, "type": "heading", "plain_text": "CHAPTER III."},
+        {"block_id": "p0060-b0002", "page_number": 60, "type": "body", "plain_text": "Next chapter prose."},
+    ]
+    specs = _resolve_toc_anchored_specs(toc_blocks, {30: "30", 60: "60"}, page_count=60)
+    assert specs is not None
+    ch2_spec = next(s for s in specs if s["start_page"] == 30)
+    assert not ch2_spec["title"].endswith("163") and len(ch2_spec["title"]) <= 130
+
+    repo = _setup_mini_repo(tmp_path)
+    cfg = BookConfig(book_id="heading-clip-demo", title="Clip Demo", authors=["Tester"])
+    cfg.save(paths=repo)
+    env = {
+        "book_id": cfg.book_id,
+        "pages": [{"page_number": 1, "status": "extracted", "printed_folio": "1", "page_orientation": "upright"}],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "heading",
+                "heading_level": 1,
+                "bbox": [100, 100, 900, 140],
+                "tagged_text": "APPENDIX XX.",
+                "plain_text": "APPENDIX XX.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "heading",
+                "heading_level": 2,
+                "bbox": [100, 150, 900, 220],
+                "tagged_text": cunningham_app20.split(": ", 1)[1],
+                "plain_text": cunningham_app20.split(": ", 1)[1],
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0003",
+                "page_number": 1,
+                "reading_order": 3,
+                "type": "body",
+                "bbox": [100, 250, 900, 500],
+                "tagged_text": "Body text.",
+                "plain_text": "Body text.",
+                "style_spans": [],
+            },
+        ],
+    }
+    ast_doc = build_book_ast(cfg, env, paths=repo)
+    assert ast_doc["sections"][0]["title"] == clipped_cun

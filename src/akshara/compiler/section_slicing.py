@@ -58,6 +58,19 @@ _SECTION_CODE_RE = re.compile(
 )
 
 
+def clip_section_title(text: str, limit: int = 130) -> str:
+    """Trim overlong section titles at a clean word boundary without altering titles `<= limit`."""
+    if len(text) <= limit:
+        return text
+    window = text[: limit + 1]
+    for cut in range(limit, 0, -1):
+        if window[cut].isspace() or window[cut] == "—":
+            trimmed = text[:cut].rstrip(" \t,;:—–-")
+            if trimmed:
+                return trimmed
+    return text[:limit]
+
+
 def _interpolate_missing_arabic_folio_page(
     target_fol: int,
     pages_for_folio: dict[str, list[int]],
@@ -386,7 +399,9 @@ def _resolve_toc_anchored_specs(
                 if kw not in seen_pre_toc_kinds:
                     seen_pre_toc_kinds.add(kw)
                     pre_p = int(pre_blk["page_number"])
-                    starts.append((pre_idx, pre_p, _infer_section_kind(pre_txt, pre_p), pre_txt.rstrip(".")[:130]))
+                    starts.append(
+                        (pre_idx, pre_p, _infer_section_kind(pre_txt, pre_p), clip_section_title(pre_txt.rstrip(".")))
+                    )
 
     starts.append((contents_start_idx, int(clean_blocks[contents_start_idx]["page_number"]), "frontmatter", "CONTENTS"))
 
@@ -406,7 +421,7 @@ def _resolve_toc_anchored_specs(
                 fm_txt,
                 re.IGNORECASE,
             ):
-                starts.append((fm_idx, fm_p, _infer_section_kind(fm_txt, fm_p), fm_txt.rstrip(".")[:130]))
+                starts.append((fm_idx, fm_p, _infer_section_kind(fm_txt, fm_p), clip_section_title(fm_txt.rstrip("."))))
                 cursor_idx = fm_idx + 1
                 break
 
@@ -579,7 +594,7 @@ def _resolve_toc_anchored_specs(
                     re.IGNORECASE,
                 )
                 clean_disp = m_dup_disp.group(1).strip() if m_dup_disp else display_title
-                display_title = f"{chosen_htxt.rstrip('.')}: {clean_disp}"[:130]
+                display_title = clip_section_title(f"{chosen_htxt.rstrip('.')}: {clean_disp}")
             chosen_idx = pull_back_preceding_part_divider(clean_blocks, chosen_idx, cursor_idx)
         if starts and actual_p == starts[-1][1] and not CHAPTER_HEAD_RE.match(display_title):
             continue
@@ -655,7 +670,7 @@ def _resolve_toc_anchored_specs(
                 seen_post_index = True
             elif seen_post_index and p_kind == "chapter":
                 p_kind = "backmatter"
-            starts.append((b_idx, bp, p_kind, htxt[:130]))
+            starts.append((b_idx, bp, p_kind, clip_section_title(htxt)))
             b_idx += 2 if consumed_sub else 1
             cursor_idx = b_idx
             continue
@@ -670,7 +685,7 @@ def _clean_toc_display_title(raw_toc_title: str) -> str:
     title = re.sub(r"(?:\s+[-–—.…·]+)+\s*$", "", title).strip()
     title = re.sub(r"\s+:\s+", ": ", title)
     title = re.sub(r"^(APPENDIX\s+[A-Z0-9]+)\.\s+", r"\1: ", title, flags=re.IGNORECASE)
-    return title[:130]
+    return clip_section_title(title)
 
 
 def _split_oversized_intro_slice(
@@ -713,7 +728,7 @@ def _split_oversized_intro_slice(
         sub_kind = _infer_section_kind(htxt, bp)
         if sub_kind == "frontmatter":
             sub_kind = "chapter"
-        split_points.append((sb_idx + off, bp, sub_kind, htxt.rstrip(".")[:130]))
+        split_points.append((sb_idx + off, bp, sub_kind, clip_section_title(htxt.rstrip("."))))
         last_p = bp
     return split_points
 

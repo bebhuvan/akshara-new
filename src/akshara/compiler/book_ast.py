@@ -63,6 +63,7 @@ from akshara.compiler.section_slicing import (
     _clean_toc_display_title as _clean_toc_display_title,
     _infer_section_kind,
     _resolve_toc_anchored_specs,
+    clip_section_title,
 )
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths
@@ -1226,14 +1227,8 @@ def _resolve_section_specs(
                     if (
                         m_cur_code
                         and m_prev_code
-                        and (
-                            m_cur_code.group(1).upper(),
-                            m_cur_code.group(2).upper(),
-                        )
-                        == (
-                            m_prev_code.group(1).upper(),
-                            m_prev_code.group(2).upper(),
-                        )
+                        and (m_cur_code.group(1).upper(), m_cur_code.group(2).upper())
+                        == (m_prev_code.group(1).upper(), m_prev_code.group(2).upper())
                     ):
                         idx += 1
                         continue
@@ -1253,7 +1248,7 @@ def _resolve_section_specs(
                 and re.match(r"^\s*(?:SEPARATE\s+CORRESPONDENCE|ADDENDUM|SUPPLEMENT)\b", title, re.IGNORECASE)
             ):
                 kind = "appendix"
-            starts.append((idx, pnum, kind, title[:130]))
+            starts.append((idx, pnum, kind, clip_section_title(title)))
             if consumed_next:
                 idx += 2
                 continue
