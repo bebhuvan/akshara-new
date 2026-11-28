@@ -8,15 +8,35 @@
 
 ---
 
-## 2026-11-28 — Re-Ingest & Loop 1 Digitization of LoC 1853 *History of the Sikhs* (`historyofsikhsfr00cunn_1`, `$3.2718` Total)
-- **Question**: Does replacing the incomplete 1918 Garrett witness (`cunninghamshisto00cunnuoft`) with the complete 536-leaf LoC 1853 2nd ed. (`historyofsikhsfr00cunn_1`) recover Title, Appendix XXII foldout, and 1853 orthography on `gemini-3.8-flash`, and what silent defect rate remains?
-- **Setup & Run IDs**: `canary-loc1853-g38-v1` (10 pp., cap `$0.25`), `g38-loc1853-batch-v1` (`536` pp. Batch, cap `$2.75`), `hotspot-loc1853-v1` (`verify-hotspots`, cap `$0.45`), foldout audit, then a `$0.00` 4-scout + blind 300/600-DPI spot check (`116` targets adjudicated).
-- **Quantitative Result & Spend** (`cost_ledger.jsonl` sum = `$3.271758`):
-  - `canary-loc1853-g38-v1`: `10/10` extracted, `$0.199805` (`0` dropped/invented diacritics, `0` missed table rows).
-  - `g38-loc1853-batch-v1`: `525` extracted, `11` blank preflight, `0` failed (`6,592` blocks), `$2.628166`.
-  - `hotspot-loc1853-v1`: `114` calls across `90` pp. (`35` reread pp., `2` proposals), `$0.443787`.
-  - **Broad Spot Check & Plane-2**: Pre-fix stratified silent-defect rate `7/24` (`29.2%`: `12.5%` substantive, `16.7%` diplomatic); landed `127` total corrections (`41` + `86`), `91` scan checks (`59` + `32`), `98` proof-ledger pages, `60` sections. Rubric `57.2 -> 100.0` (`machine_checked`, `SHIP`, `5/5` plates upright, `0` critical/`0` review items).
-- **Decision**: Shipped LoC 1853 witness at `machine_checked`; queued `8` systemic `LOOP_2_CANDIDATE` classes (`317*`–`320*` folio collision, `[Chap. N.` running-header leaks, per-block transposed bbox, 2-col footnote continuations, Tidy CSV/table headers).
+## 2026-11-28 — Full Remaining-Page `gemini-4-hydrogen` Batch Audit of *English Factories Vol. 2* (`efi02-hydrogen-sweep-v1`, `$2.1916`)
+- **Question**: What silent Flash errors remain across the `363` unswept content pages of `english-factories-india-1622-1623-vol-02` (outside the `65` pages already swept in `D81` `E3a`/`E3b-P1` and `2` blank leaves)?
+- **Setup & Run ID**: `workspace/experiments/english-factories-india-1622-1623-vol-02/efi02-hydrogen-sweep-v1` (`$2.50` cap, `gemini-4-hydrogen` Batch API, `363` pages, `220`-DPI JPEG, `MEDIA_RESOLUTION_HIGH`, `thinking_level=low`, `0` parse errors, `$2.191597` total = `$0.00604/page`).
+- **Quantitative Result (100% 350/600-DPI Visual Verification across 4 Parallel Shards)**:
+  - Flagged **`85/363` pages (`117` candidate findings)** -> visually verified all `117` on 350/600-DPI scans: **`97` net-new confirmed defects** across **`76` pages** (`20.9%` of unswept pages), `3` already covered in `auto_qa.json`, **`6` false alarms** (`5.1%` of findings: p. 175 printed `inks`, p. 318 single `utterly`, p. 425 plain `Suhār.`, p. 427 italic `Wezel`, plus `2` already in `auto_qa.json`), and **`11` skipped on physically damaged/washed-out TDL scan leaves** (`pp. 140, 207, 257, 329, 395`, preserved honestly per `D32`).
+  - Landed **`95` anchored `set_text` ops** in `books/english-factories-india-1622-1623-vol-02/corrections/canonical.json` (`172/172` total corrections replaying with `0` unmatched) + `scan_checks/2026-11-28-efi02-sweep.json` (`76` pages recorded in `proof_ledger.json`), recompiled (`0` errors, TEI RelaxNG + EPUBCheck PASS).
+- **Decision**: All `428/428` content pages of *English Factories Vol. 2* are now 100% swept by `gemini-4-hydrogen` and scan-verified (`65` in `D81` + `363` here); also reverted mistaken `the-indian-craftsman` p. 84 `as it is now is.` correction (`scan_checks/2026-11-28.json`, 100/100 `machine_checked`).
+
+---
+
+## 2026-11-28 — Greenfield VLM Verification Bake-Off: Blind `12`-Strip Mosaics, `3`-Page Packs & Paired Visual Diff (`$0.1775` Total)
+- **Question**: Which post-compile VLM verification passes survive real API testing on `gemini-4-hydrogen` (`service_tier="flex"`) within an affordable per-book budget?
+- **Setup & Run ID**: `workspace/experiments/english-factories-india-1655-1660-vol-10/verify-greenfield-bakeoff-v1` (`$0.40` hard `CostLedger` cap, `8` `Flex` calls, `$0.177528` total spent):
+  - **Test 1 — Blind `12`-Strip Zero-Downsampling Mosaics (`2230×1338` / `2230×1356`, `scale=1.000`, `2` calls, `$0.0352`)**: `12/12` (`100%`) target glyphs read accurately on `E3a` silent defects (`11/11` lexical/diacritic diffs flagged + `Śākya` read on 2-col `C02`), **`12/12` (`100%`) ABBYY false-alarm clean controls auto-cleared (`0` false alarms, `0` slot mix-ups)**, `~1,043–1,373` `thoughts_tokens`/12-strip sheet (`~100` thoughts/hotspot, `8.5x` lower than 1-call/item).
+  - **Test 2 — `3`-Pages-Per-Call Multi-Image Sweep (`4` calls × `3` pp. = `12` pp., `$0.0844`)**: Recall dropped from `100%` (`D80` 1-page) to **`66.7%` (`4/6` `$0`-invisible defect pp.)** with **zero thinking-token savings** (`1,450–3,227` thoughts/call); `0/5` clean-control false alarms + caught `1` real unfixed shelf bug on 6th control (`efi-03` p. 211 `dispeeded -> speeded`). **Verdict: Reject `3`-page packing.**
+  - **Test 3 — Paired `[Scan | Typst PDF]` Visual Layout Diff (`2` calls × `4` spreads = `8` spreads, `$0.0291`)**: **`8/8` (`100%` recall, `0%` FPR)** — caught `180°` inverted plate, `90°` sideways plate, right-clipped table, and wrong swapped plate image (`281–556` thoughts/4-spread call -> `~$0.0017`/spread without handbook padding).
+- **Caching & Architecture Law**: `service_tier="flex"` yielded `0` implicit cache hits (`cached_input_tokens=0` on all `8` calls despite `9,139`-tok static prefix). Use compact `~500`-tok prompts on `Flex`/`Batch` (`~$0.0096` per 12-strip mosaic = **`$0.0008`/hotspot**).
+
+---
+
+## 2026-11-28 — Re-Ingest, Loop 1 & Full `gemini-4-hydrogen` Audit of LoC 1853 *History of the Sikhs* (`historyofsikhsfr00cunn_1`, `$6.3611` Total)
+- **Question**: Does replacing the incomplete 1918 witness with the 536-leaf LoC 1853 2nd ed. (`historyofsikhsfr00cunn_1`) on `gemini-3.8-flash`, paired with 4-scout spot checks and a full remaining-page `gemini-4-hydrogen` Batch diff audit, reach 100% content-page coverage?
+- **Setup & Run IDs**: `canary-loc1853-g38-v1` (10 pp., `$0.25` cap), `g38-loc1853-batch-v1` (536 pp. Batch, `$2.75` cap), `hotspot-loc1853-v1` (`$0.45` cap), `$0.00` foldout + 4-scout spot check, and `e3-hydrogen-audit-v1` (495 post-correction pp. via `gemini-4-hydrogen` Batch, `$3.75` cap, `0` parse errors).
+- **Quantitative Result & Spend** (`cost_ledger.jsonl` sum = `$6.361094`):
+  - `canary-loc1853-g38-v1`: `10/10` extracted, `$0.199805` (`0` dropped diacritics/table rows). `g38-loc1853-batch-v1`: `525` extracted, `11` blank, `0` failed, `$2.628166`. `hotspot-loc1853-v1`: `114` calls (`35` reread pp.), `$0.443787`.
+  - **4-Scout Spot Check (`$0.00`)**: `7/24` (`29.2%`) pre-fix stratified silent-defect rate (`12.5%` substantive, `16.7%` diplomatic); landed `127` ops + `91` scan checks.
+  - **`e3-hydrogen-audit-v1` (`$3.089336`)**: Flagged `66` findings across `52/495` pp.; blind 300–1200-DPI adjudication confirmed **`63/66` (`95.5%`) defect precision** (`54` new `e3-*` ops -> `181` total corrections; `1` authentic ink; `2` prior scan checks; `98` total scan checks across `80` unique pp.; `104` proof-ledger pp.).
+  - Compiled `Rubric 57.2 -> 100.0` (`machine_checked`, `SHIP`, `5/5` plates upright, `60` sections, `0` critical/`0` review items).
+- **Decision**: All `519/519` content pages swept (`24` stratified + `495` Hydrogen Batch) and shipped at `machine_checked`; queued `8` `LOOP_2_CANDIDATE` classes (`317*`–`320*` folio collision, `[Chap. N.` header leaks, transposed bboxes, 2-col footnote seams, Tidy CSV/table headers).
 
 ---
 

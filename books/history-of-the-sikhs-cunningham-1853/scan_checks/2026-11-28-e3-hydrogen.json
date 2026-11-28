@@ -1,0 +1,67 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "history-of-the-sikhs-cunningham-1853",
+  "check_id": "scan-check-2026-11-28-e3-hydrogen",
+  "base_run_id": "g38-loc1853-batch-v1",
+  "reviewer": "swarm-verifier:gemini-4-hydrogen",
+  "checked_at": "2026-11-28T13:29:20.599453+00:00",
+  "method": "blind-first 450/600/900-DPI PyMuPDF crop verification of e3-hydrogen-audit-v1 findings",
+  "checks": [
+    {
+      "page_number": 215,
+      "block_id": "p0215-b0009",
+      "category": "authentic_compositor_ink",
+      "token": "Whudnee",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan crop confirms second mention in footnote * literally prints 'with regard to Whudnee' (unlike first mention 'Whudhee') in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 304,
+      "block_id": "p0304-b0004",
+      "category": "authentic_compositor_ink",
+      "token": "841.",
+      "verdict": "printed_as_read",
+      "note": "600-DPI full-margin scan crop confirms dropped leading '1' in shoulder date '841.' above curly brace in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 313,
+      "block_id": "p0313-b0007",
+      "category": "authentic_compositor_ink",
+      "token": "theJummoo",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan crop confirms missing word space 'theJummoo' literally printed in 1853 shoulder note (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 337,
+      "block_id": "p0337-b0008",
+      "category": "authentic_compositor_ink",
+      "token": "Pulteeala",
+      "verdict": "printed_as_read",
+      "note": "900-DPI scan crop confirms compositor foul-case 'l' in 'Pulteeala' literally printed in 1853 ink (Hydrogen false alarm normalized to 'Puteeala'; preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 341,
+      "block_id": "p0341-b0008",
+      "category": "authentic_compositor_ink",
+      "token": "Rungeet",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan crop confirms compositor 'g' in 'against Rungeet' literally printed at foot of p.341 footnote † in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 131,
+      "block_id": "p0131-b0007",
+      "category": "orthographic_diacritic_drift",
+      "token": "Nuderh",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan crop confirms bare 'Nuderh' printed without circumflex in 1853 footnote * (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 450,
+      "block_id": "p0450-b0006",
+      "category": "orthographic_diacritic_drift",
+      "token": "Nuderh",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan crop confirms bare 'Nuderh' printed without circumflex in 1853 ink (preserved per AGENTS.md §D4)."
+    }
+  ]
+}
