@@ -1,6 +1,6 @@
 # Hard-Won Empirical Lessons (`akshara_rebuild` -> `akshara_new`)
 
-Origin lessons 1–17 stem from **444 runs, 39 books, and `$181.11` API spend** in `akshara_rebuild` (live `akshara_new` counts live in `CATALOG_STATUS.md`). Lessons 18–28 and §§5–8 reflect `akshara_new` audits (`D4`–`D85`). Read before changing prompts, validators, or routing.
+Origin lessons 1–17 stem from **444 runs, 39 books, and `$181.11` API spend** in `akshara_rebuild` (live `akshara_new` counts live in `CATALOG_STATUS.md`). Lessons 18–28 and §§5–8 reflect `akshara_new` audits (`D4`–`D87`). Read before changing prompts, validators, or routing.
 
 ---
 
@@ -118,3 +118,4 @@ From `reviews/2026-11-23-assembly-quality-diagnosis.md`:
 5. **Measure rules across the whole shelf:** A spy revealed a running-head regex deleted 29 title-page titles and 0 running heads. Log every block changed across all books before keeping a rule.
 6. **Separators are not floats:** Holding back figures fixed 160 split paragraphs, while holding back ornaments merged two letters. Ornaments/rules/headings close open paragraphs; only content floats wait.
 7. **Fresh-eyes reviewers catch blind spots:** Every review round found defects in the prior fix. Require an independent model/fresh-context review (`AGENTS.md` §B8).
+8. **Unicode boundaries, non-empty delimiters, visible `<unclear>`, & whole-shelf veto of tempting prefixes (`D87`):** (a) ASCII `[A-Za-z0-9.]` lookbehinds turn transliterated headwords (`Hánḍi.`, `Anjidīv.`, `Kūārī Sarāi.`, `Pitṛi.`) and cross-tag `<i>Háṇḍ</i>i.` into `#page-N` links — guard Roman locators with Unicode Letter/Mark/Number checks (`\w` + combining ranges + `unicodedata.category`); (b) optional `[.,:—–\s]*` delimiters let `[IVXLCDM]+` backtrack inside bare `"CHAPTER II"`..`"CHAPTER IX"` (`"CHAPTER I"` + `"I"`), and `I..XXXIX` Roman regexes mis-case `"APPENDIX XL"` -> `"Appendix Xl"` — require `[.,:—–\s]+` and full `1..3999` Roman matching; (c) silent `#let unclear(body) = body` hides margin-cropped text in Print PDF while Web marks it — keep `<unclear>` visibly styled across Web, One-Page, EPUB, and Typst; (d) raw `[:130]` slices sever words/years mid-token — clip fallback headings on word boundaries (`clip_section_title`); (e) never strip leading `'1 '` when `fn["label"] == "1"` (corrupts `'1 Kings iii. 25'`) or lowercase `<sc>UPPER</sc>` (breaks `<sc>A.D.</sc>`).
