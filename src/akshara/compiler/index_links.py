@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import re
+import unicodedata
 from collections.abc import Callable
 from typing import Any
 
@@ -11,7 +12,7 @@ _ANY_FOLIO_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 _STRIP_HTML_TAGS_RE = re.compile(r"<[^>]+>")
 _INDEX_LOCATOR_NUM_RE = re.compile(
     r"(?:(?<=,\s)|(?<=;\s)|(?<=:\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)(?!\w)|\s*$))"
-    r"|(?-i:(?<![A-Za-z0-9.])([ivx]{1,5})(?=\.(?:\s+\d|\s*$)))",
+    r"|(?-i:(?<![\w.\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f])([ivx]{1,5})(?=\.(?:\s+\d|\s*$)))",
     re.IGNORECASE,
 )
 _INDEX_VOL_MARKER_END_RE = re.compile(r"(?:^|[\s(,;:])([ivx]{1,5})\.$")
@@ -19,7 +20,7 @@ _INDEX_LEADING_LOCATOR_RE = re.compile(
     r"^(\s*)(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)(?!\w)|\s*$))",
     re.IGNORECASE,
 )
-_MIDWORD_ROMAN_HYPHEN_RE = re.compile(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]-$")
+_MIDWORD_ROMAN_HYPHEN_RE = re.compile(r"[^\W\d_][\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]*-$")
 _THOUSANDS_ZERO_TAIL_RE = re.compile(r"^,\s*0\d{2}(?!\d)")
 _MULTI_GROUP_NUM_TAIL_RE = re.compile(r"^,\d{2,3},\d{3}(?!\d)")
 _CURRENCY_BEFORE_RE = re.compile(r"(?:£|Rs\.?|₹|\$|rupees?|pounds?|dollars?)\s*$", re.IGNORECASE)
@@ -213,7 +214,10 @@ def linkify_index_folios_html(
 
             if _INDEX_ERA_BEFORE_RE.search(before_txt) or _INDEX_ERA_AFTER_RE.search(era_after):
                 return tok
-            if not tok.isdigit() and _MIDWORD_ROMAN_HYPHEN_RE.search(before_txt):
+            if not tok.isdigit() and (
+                (before_txt and unicodedata.category(before_txt[-1])[0] in {"L", "M", "N"})
+                or _MIDWORD_ROMAN_HYPHEN_RE.search(before_txt)
+            ):
                 return tok
             if tok.isdigit():
                 if (
