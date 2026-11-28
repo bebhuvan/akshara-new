@@ -1,0 +1,76 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 10,
+      "start_block_id": "p0007-b0001",
+      "end_block_id": "p0010-b0003"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface",
+      "start_page": 11,
+      "end_page": 12,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0011-b0008"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 13,
+      "end_page": 14,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0013-b0007"
+    },
+    {
+      "kind": "introduction",
+      "title": "Editors' Introduction",
+      "start_page": 15,
+      "end_page": 28,
+      "start_block_id": "p0015-b0001",
+      "end_block_id": "p0028-b0008"
+    },
+    {
+      "kind": "introduction",
+      "title": "Author's Introduction",
+      "start_page": 29,
+      "end_page": 33,
+      "start_block_id": "p0029-b0001",
+      "end_block_id": "p0033-b0004"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Abbreviations",
+      "start_page": 34,
+      "end_page": 36,
+      "start_block_id": "p0034-b0001",
+      "end_block_id": "p0035-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Text of Commentary",
+      "start_page": 37,
+      "end_page": 256,
+      "start_block_id": "p0037-b0001",
+      "end_block_id": "p0256-b0009"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix (Father Monserrate's account of Jenghiz Khan, Timur, etc.)",
+      "start_page": 257,
+      "end_page": 298,
+      "start_block_id": "p0257-b0001",
+      "end_block_id": "p0298-b0003"
+    },
+    {
+      "kind": "index",
+      "title": "Index",
+      "start_page": 299,
+      "end_page": 308,
+      "start_block_id": "p0299-b0001",
+      "end_block_id": "p0303-b0025"
+    }
+  ]
+}

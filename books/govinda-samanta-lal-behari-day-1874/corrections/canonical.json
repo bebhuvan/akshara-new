@@ -1,0 +1,258 @@
+{
+  "version": "correction-v2",
+  "book_id": "govinda-samanta-lal-behari-day-1874",
+  "corrections": [
+    {
+      "correction_id": "ver-gov-p0100-b0004-glyph",
+      "page_number": 100,
+      "block_id_hint": "p0100-b0004",
+      "anchor_text": "parations to take Kánchanpur by storm, the reader must accompany me for a few minutes to the house of the bride, and see for himself what her friends are about. Since the dawning of that bright and happy day, there was infinite bustle in Badan's house. The noise of gladness was heard everywhere. Friends of every degree of amity were there; relations even to the \"fortieth remove\" were there; the sounds of ulu! ulu! ulu! were ever and anon heard; there were also the family guru, or father-confessor, the family purohita or priest, the family barber and his partner in life—the indispensable nápitni (she-barber) —besides a heterogeneous mass of men and women, old, young, and middle-aged, who were neither friends nor relations, but simple spectators. All these men and women were sitting in the open yard of the house, now covered below with a satranja (coarse carpet), and above by a canvas canopy, both borrowed from the zamíndár of the village. But the chief object of attraction was the bride herself. The daughters and the young wives of neighbouring husbandmen had come, with one accord, and busied themselves from early dawn with adorning the person of Málati, and making her look as handsome as they could. They made a mixture of turmeric and curds, and rubbed her body well with it. She was then bathed. The girls and young women then attacked her hair, which they wove into many a fantastic braid. They then put on her person the several ornaments of which I have already spoken. The skill of the barber's wife was also had in requisition. She washed the little feet of Málati, and neatly painted them all round with alakta or lac. Last of all, she put on a sáḍi of red silk. Thus attired, she waited",
+      "op": "set_text",
+      "replacement_tagged_text": "parations to take Kánchanpur by storm, the reader must accompany me for a few minutes to the house of the bride, and see for himself what <i>her</i> friends are about. Since the dawning of that bright and happy day, there was infinite bustle in Badan's house. The noise of gladness was heard everywhere. Friends of every degree of amity were there; relations even to the \"fortieth remove\" were there; the sounds of <i>ulu! ulu! ulu!</i> were ever and anon heard; there were also the family <i>guru</i>, or father-confessor, the family <i>purohita</i> or priest, the family barber and his partner in life—the indispensable <i>nápitni</i> (she-barber) —besides a heterogeneous mass of men and women, old, young, and middle-aged, who were neither friends nor relations, but simple spectators. All these men and women were sitting in the open yard of the house, now covered below with a <i>satranja</i> (coarse carpet), and above by a canvas canopy, both borrowed from the zamindár of the village. But the chief object of attraction was the bride herself. The daughters and the young wives of neighbouring husbandmen had come, with one accord, and busied themselves from early dawn with adorning the person of Málati, and making her look as handsome as they could. They made a mixture of turmeric and curds, and rubbed her body well with it. She was then bathed. The girls and young women then attacked her hair, which they wove into many a fantastic braid. They then put on her person the several ornaments of which I have already spoken. The skill of the barber's wife was also had in requisition. She washed the little feet of Málati, and neatly painted them all round with <i>alakta</i> or lac. Last of all, she put on a <i>sáḍi</i> of red silk. Thus attired, she waited",
+      "note": "Scan confirms 'zamindár' (no acute on i)"
+    },
+    {
+      "correction_id": "ver-gov-p0207-b0006-glyph",
+      "page_number": 207,
+      "block_id_hint": "p0207-b0006",
+      "anchor_text": "Meanwhile in due time Málati presented Mádhava with a fine little boy. As Mádhava had become a staunch Vaishnava, he did not allow his wife to be confined for a month, as is customary with the bulk of the Hindū population, but adopted the system of what is called Harir-luṭ, or Hari’s, that is, Krishna’s",
+      "op": "set_text",
+      "replacement_tagged_text": "Meanwhile in due time Málati presented Mádhava with a fine little boy. As Mádhava had become a staunch Vaishnava, he did not allow his wife to be confined for a month, as is customary with the bulk of the Hindu population, but adopted the system of what is called <i>Harir-luṭ</i>, or Hari’s, that is, Krishna’s",
+      "note": "Scan confirms plain 'Hindu' (ink speck above u)"
+    },
+    {
+      "correction_id": "ver-gov-p0305-b0009-glyph",
+      "page_number": 305,
+      "block_id_hint": "p0305-b0009",
+      "anchor_text": "Leaving Jaya Chánd and his ministers to their confabulations, with the reader's permission, we will accompany the Sardár and see how he and his friends enjoy themselves. He, along with about a dozen of his companions, went to a grocer's shop and bought some quantities of muḅi, muḅki, bátás, phuṭ-kalái, and páṭáli, and went towards the tank Krishna Ságara, below the high embankment of which lay the only grog-shop in the village.",
+      "op": "set_text",
+      "replacement_tagged_text": "Leaving Jaya Chánd and his ministers to their confabulations, with the reader's permission, we will accompany the Sardár and see how he and his friends enjoy themselves. He, along with about a dozen of his companions, went to a grocer's shop and bought some quantities of <i>muḍi</i>, <i>muḍki</i>, <i>bátás</i>, <i>phuṭ-kalái</i>, and <i>páṭáli</i>, and went towards the tank Krishna Ságara, below the high embankment of which lay the only grog-shop in the village.",
+      "note": "Scan confirms crisp 'muḍi, muḍki' (not ḅ)"
+    },
+    {
+      "correction_id": "ver-gov-p0365-b0002-case",
+      "page_number": 365,
+      "block_id_hint": "p0365-b0002",
+      "anchor_text": "KálAmánik.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Kálamánik</sc>.",
+      "note": "Normalize stray internal capital inside small-caps heading"
+    },
+    {
+      "correction_id": "ver-gov-p0374-b0002-case",
+      "page_number": 374,
+      "block_id_hint": "p0374-b0002",
+      "anchor_text": "the ráiYats’ magna charta.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>The Ráiyats’ Magna Charta.</sc>",
+      "note": "Normalize stray internal capital inside small-caps heading"
+    },
+    {
+      "correction_id": "ver-gov-p0119-b0005-unclear",
+      "page_number": 119,
+      "block_id_hint": "p0119-b0005",
+      "anchor_text": "Rising from his seat and approaching Áduri, the doctor said—\"Who are you? Where do you live?\"",
+      "op": "set_text",
+      "replacement_tagged_text": "Rising from his seat and approaching Áduri, the doctor said—\"Who are you? Where do you live?\"",
+      "note": "Blind scan confirms crisp 'doctor'"
+    },
+    {
+      "correction_id": "ver-gov-p0119-b0006-unclear",
+      "page_number": 119,
+      "block_id_hint": "p0119-b0006",
+      "anchor_text": "Áduri, with a strong nasal accent, said—\"What have you to do with me or my place of abode?\"",
+      "op": "set_text",
+      "replacement_tagged_text": "Áduri, with a strong nasal accent, said—\"What have you to do with me or my place of abode?\"",
+      "note": "Blind scan confirms crisp 'have'"
+    },
+    {
+      "correction_id": "ver-gov-p0119-b0007-unclear",
+      "page_number": 119,
+      "block_id_hint": "p0119-b0007",
+      "anchor_text": "Ojhá. \"But you must tell me who you are, or you will feel the consequence.\"",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Ojhá.</i> \"But you must tell me who you are, or you will feel the consequence.\"",
+      "note": "Blind scan confirms crisp 'you'"
+    },
+    {
+      "correction_id": "ver-gov-p0119-b0009-unclear",
+      "page_number": 119,
+      "block_id_hint": "p0119-b0009",
+      "anchor_text": "Ojhá. \"By Mahádeva! if you do not reply to my questions, I'll pound your bones in a mortar.\"",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Ojhá.</i> \"By Mahádeva! if you do not reply to my questions, I'll pound your bones in a mortar.\"",
+      "note": "Blind scan confirms crisp 'my'"
+    },
+    {
+      "correction_id": "ver-gov-p0007-b0003-toc",
+      "page_number": 7,
+      "block_id_hint": "p0007-b0003",
+      "anchor_text": "Chap.",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "TOC column header 'Chap.'"
+    },
+    {
+      "correction_id": "ver-gov-p0007-b0004-toc",
+      "page_number": 7,
+      "block_id_hint": "p0007-b0004",
+      "anchor_text": "Page",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "TOC column header 'Page'"
+    },
+    {
+      "correction_id": "ver-gov-p0009-b0003-toc",
+      "page_number": 9,
+      "block_id_hint": "p0009-b0003",
+      "anchor_text": "chap.",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "TOC column header 'chap.'"
+    },
+    {
+      "correction_id": "ver-gov-p0009-b0004-toc",
+      "page_number": 9,
+      "block_id_hint": "p0009-b0004",
+      "anchor_text": "page",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "TOC column header 'page'"
+    },
+    {
+      "correction_id": "ver-gov-p0008-b0004-toc",
+      "page_number": 8,
+      "block_id_hint": "p0008-b0004",
+      "anchor_text": "Chap. XIII.—The Match-maker ... ... ... ... Page 79",
+      "op": "set_text",
+      "replacement_tagged_text": "XIII.—<sc>The Match-maker</sc> ... ... ... ... 79",
+      "note": "Strip fused TOC column headers Chap./Page"
+    },
+    {
+      "correction_id": "ver-gov-p0010-b0004-toc",
+      "page_number": 10,
+      "block_id_hint": "p0010-b0004",
+      "anchor_text": "Chap. PAGE\nLI.—The Affray ... 328",
+      "op": "set_text",
+      "replacement_tagged_text": "LI.—<sc>The Affray</sc> ... 328",
+      "note": "Strip fused TOC column header Chap. PAGE"
+    },
+    {
+      "correction_id": "ver-gov-p0013-b0001-hdr",
+      "page_number": 13,
+      "block_id_hint": "p0013-b0001",
+      "anchor_text": "1.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator '1.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0017-b0001-hdr",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0001",
+      "anchor_text": "ii.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'ii.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0025-b0001-hdr",
+      "page_number": 25,
+      "block_id_hint": "p0025-b0001",
+      "anchor_text": "iii.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'iii.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0031-b0001-hdr",
+      "page_number": 31,
+      "block_id_hint": "p0031-b0001",
+      "anchor_text": "iv.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'iv.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0051-b0001-hdr",
+      "page_number": 51,
+      "block_id_hint": "p0051-b0001",
+      "anchor_text": "vi.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'vi.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0085-b0001-hdr",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0001",
+      "anchor_text": "xii.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'xii.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0087-b0001-hdr",
+      "page_number": 87,
+      "block_id_hint": "p0087-b0001",
+      "anchor_text": "xii.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'xii.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0091-b0001-hdr",
+      "page_number": 91,
+      "block_id_hint": "p0091-b0001",
+      "anchor_text": "xiii.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'xiii.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0109-b0001-hdr",
+      "page_number": 109,
+      "block_id_hint": "p0109-b0001",
+      "anchor_text": "xv.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'xv.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0129-b0001-hdr",
+      "page_number": 129,
+      "block_id_hint": "p0129-b0001",
+      "anchor_text": "chap. xviii.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'chap. xviii.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0153-b0001-hdr",
+      "page_number": 153,
+      "block_id_hint": "p0153-b0001",
+      "anchor_text": "Chap. xxii.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'Chap. xxii.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0215-b0001-hdr",
+      "page_number": 215,
+      "block_id_hint": "p0215-b0001",
+      "anchor_text": "chap. xxx.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'chap. xxx.]' is running header furniture"
+    },
+    {
+      "correction_id": "ver-gov-p0329-b0001-hdr",
+      "page_number": 329,
+      "block_id_hint": "p0329-b0001",
+      "anchor_text": "XLIX.]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "note": "Corner chapter locator 'XLIX.]' is running header furniture"
+    }
+  ]
+}

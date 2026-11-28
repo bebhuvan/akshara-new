@@ -1,0 +1,164 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 8,
+      "start_block_id": "p0005-b0001",
+      "end_block_id": "p0008-b0003"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 9,
+      "end_page": 10,
+      "start_block_id": "p0009-b0001",
+      "end_block_id": "p0010-b0021"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface of the Editor",
+      "start_page": 11,
+      "end_page": 20,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0020-b0003"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface of the Author",
+      "start_page": 21,
+      "end_page": 48,
+      "start_block_id": "p0021-b0001",
+      "end_block_id": "p0048-b0003"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Glossary",
+      "start_page": 49,
+      "end_page": 55,
+      "start_block_id": "p0049-b0001",
+      "end_block_id": "p0053-b0014"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Map of Hindoostan (A. Arrowsmith, 1840)",
+      "start_page": 56,
+      "end_page": 56,
+      "start_block_id": "p0056-b0001",
+      "end_block_id": "p0056-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "BOOK I: Commencement of the British Intercourse with India; and the Circumstances of its progress, till the Establishment of the Company on a durable Basis by the Act of the Sixth of Queen Anne",
+      "start_page": 57,
+      "end_page": 59,
+      "start_block_id": "p0057-b0001",
+      "end_block_id": "p0059-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER I: From the Commencement of the Efforts to begin a Trade with India, till the Change of the Company from a regulated to a Joint-stock Company",
+      "start_page": 59,
+      "end_page": 86,
+      "start_block_id": "p0059-b0005",
+      "end_block_id": "p0086-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER II: From the Change of the Company into a Joint-stock Company, in 1612, till the Formation of the third Joint-stock in 1631–2",
+      "start_page": 86,
+      "end_page": 121,
+      "start_block_id": "p0086-b0005",
+      "end_block_id": "p0121-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER III: From the Formation of the third Joint-stock, in 1632, till the Coalition of the Company with the Merchant Adventurers in 1657",
+      "start_page": 121,
+      "end_page": 145,
+      "start_block_id": "p0121-b0005",
+      "end_block_id": "p0145-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER IV: From the Coalition between the Company and the Merchant Adventurers, till the Project for a new and rival East India Company",
+      "start_page": 145,
+      "end_page": 172,
+      "start_block_id": "p0145-b0006",
+      "end_block_id": "p0172-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER V: From the Project of forming a new and rival Company, till the Union of the two Companies by the Award of Godolphin, in the year 1711",
+      "start_page": 172,
+      "end_page": 209,
+      "start_block_id": "p0172-b0006",
+      "end_block_id": "p0209-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "BOOK II: OF THE HINDUS — CHAPTER I: Chronology and Ancient History of the Hindus",
+      "start_page": 210,
+      "end_page": 233,
+      "start_block_id": "p0210-b0003",
+      "end_block_id": "p0233-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER II: Classification and Distribution of the People",
+      "start_page": 233,
+      "end_page": 258,
+      "start_block_id": "p0233-b0006",
+      "end_block_id": "p0258-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER III: The Form of Government",
+      "start_page": 258,
+      "end_page": 278,
+      "start_block_id": "p0258-b0007",
+      "end_block_id": "p0278-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER IV: The Laws",
+      "start_page": 278,
+      "end_page": 345,
+      "start_block_id": "p0278-b0005",
+      "end_block_id": "p0345-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER V: The Taxes",
+      "start_page": 345,
+      "end_page": 384,
+      "start_block_id": "p0345-b0005",
+      "end_block_id": "p0384-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER VI: Religion",
+      "start_page": 385,
+      "end_page": 493,
+      "start_block_id": "p0385-b0003",
+      "end_block_id": "p0493-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER VII: Manners",
+      "start_page": 493,
+      "end_page": 548,
+      "start_block_id": "p0493-b0004",
+      "end_block_id": "p0548-b0007"
+    },
+    {
+      "kind": "appendix",
+      "title": "Notes (Notes A–D)",
+      "start_page": 549,
+      "end_page": 592,
+      "start_block_id": "p0549-b0001",
+      "end_block_id": "p0588-b0007"
+    }
+  ]
+}

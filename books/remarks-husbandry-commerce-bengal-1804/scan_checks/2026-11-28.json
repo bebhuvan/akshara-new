@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "remarks-husbandry-commerce-bengal-1804",
+  "check_id": "scan-check-2026-11-28",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "swarm-verifier:gemini-4-neon",
+  "checked_at": "2026-11-28T01:55:00+00:00",
+  "method": "Blind-first 300/600-DPI camera-scan crops verified against printed ink.",
+  "checks": [
+    {
+      "page_number": 39,
+      "block_id": "p0039-b0014",
+      "category": "table_total_mismatch",
+      "token": "1,49,217 / 2,75,59,000",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan confirms authentic 1804 printed figures: Raj-ſhahi '24,000,000' (compositor extra zero), Bihar proper '12129', Totals '1,49,217' and '2,75,59,000'."
+    }
+  ]
+}

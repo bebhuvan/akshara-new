@@ -1,0 +1,24 @@
+[book]
+book_id = "govinda-samanta-lal-behari-day-1874"
+title = "Govinda S\u00e1manta, or The History of a Bengal R\u00e1iyat"
+subtitle = ""
+authors = ["Rev. L\u00e1l Beh\u00e1ri Day"]
+publication_year = 1874
+imprint = "London: Macmillan and Co. (Charles Dickens and Evans, Crystal Palace Press)"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "govindasmantao00lluoft"
+source_pdf = "sources/govinda-samanta-lal-behari-day-1874.originals.pdf"
+source_pdf_sha256 = "385a3052cd9f6499314b89326975744f67eac08607c07cdd0b6efffaee374125"
+
+[taxonomy]
+period_covered = "19th century"
+regions = ["Bengal", "Burdwan"]
+subjects = ["rural_life", "peasantry", "zamindari", "folklore", "colonial_bengal"]
+
+[extraction]
+reader_profile = "english_prose"

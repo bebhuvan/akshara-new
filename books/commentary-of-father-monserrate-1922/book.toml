@@ -1,0 +1,24 @@
+[book]
+book_id = "commentary-of-father-monserrate-1922"
+title = "The Commentary of Father Monserrate, S.J., on his Journey to the Court of Akbar"
+subtitle = "On his Journey to the Court of Akbar"
+authors = ["Antonio Monserrate", "John S. Hoyland", "S. N. Banerjee"]
+publication_year = 1922
+imprint = "London, Bombay, Madras, Calcutta: Humphrey Milford, Oxford University Press (Printed at the Orissa Mission Press, Cuttack)"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "commentaryoffath00monsuoft"
+source_pdf = "sources/commentary-of-father-monserrate-1922.originals.pdf"
+source_pdf_sha256 = "5d07157d71241eae1f6880dc9f758071a24e6c11769c4fc32540aeada78e452b"
+
+[taxonomy]
+period_covered = "1580\u20131582 (Mughal Empire, Akbar)"
+regions = ["India", "Mughal Empire", "Gujarat", "Malwa", "Delhi", "Punjab", "Kabul"]
+subjects = ["Mughal history", "Jesuit missions", "Akbar", "Travelogue"]
+
+[extraction]
+reader_profile = "english_prose"

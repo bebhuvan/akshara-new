@@ -1,0 +1,51 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "commentary-of-father-monserrate-1922",
+  "check_id": "scan-check-2026-11-28",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "swarm-verifier:gemini-4-neon",
+  "checked_at": "2026-11-28T01:55:00+00:00",
+  "method": "Blind-first 300/600-DPI camera-scan crops verified against printed ink.",
+  "checks": [
+    {
+      "page_number": 128,
+      "block_id": "p0128-b0004",
+      "category": "footnote_marker_mismatch",
+      "token": "14",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1922 OUP dropped digit '4': printed '14 Brahmans.' for callout 144."
+    },
+    {
+      "page_number": 130,
+      "block_id": "p0130-b0008",
+      "category": "footnote_marker_mismatch",
+      "token": "645/145",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1922 OUP foul-case callout '645' vs printed footnote '145 Hanuman.'."
+    },
+    {
+      "page_number": 134,
+      "block_id": "p0134-b0012",
+      "category": "footnote_marker_mismatch",
+      "token": "57",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1922 OUP dropped digit '1': printed '57' for callout 157."
+    },
+    {
+      "page_number": 246,
+      "block_id": "p0246-b0006",
+      "category": "footnote_marker_mismatch",
+      "token": "93",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1922 OUP dropped digit '2': printed '93' for callout 293."
+    },
+    {
+      "page_number": 290,
+      "block_id": "p0290-b0004",
+      "category": "footnote_marker_mismatch",
+      "token": "Farsistan",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1922 OUP omitted footnote numeral '2' before 'Farsistan'."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "retrieved_at": "2026-11-27T18:12:40Z",
+  "retrieved_from": "https://archive.org/metadata/cunninghamshisto00cunnuoft/metadata",
+  "metadata": {
+    "title": "Cunningham's history of the Sikhs",
+    "creator": [
+      "Cunningham, Joseph Davey, 1812-1851",
+      "Garrett, H. L. O. (Herbert Leonard Offley), 1881-1941"
+    ],
+    "subject": [
+      "Sikhs",
+      "Punjab (India) -- History"
+    ],
+    "description": [
+      "Includes bibliographical references",
+      "26"
+    ],
+    "publisher": "[s.l. : s.n.",
+    "date": "1853a]",
+    "language": "eng",
+    "copyright-evidence-operator": "John McArdle",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by John McArdle for item cunninghamshisto00cunnuoft on March 6, 2008: no visible notice of copyright; exact publication date unknown.",
+    "copyright-evidence-date": "20080306162636",
+    "sponsor": "MSN",
+    "contributor": "Robarts - University of Toronto",
+    "scanningcenter": "uoft",
+    "mediatype": "texts",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "call_number": "BBA-7781",
+    "updatedate": "2008-03-06 16:26:52",
+    "updater": "John McArdle",
+    "identifier": "cunninghamshisto00cunnuoft",
+    "uploader": "jean@archive.org",
+    "addeddate": "2008-03-06 16:27:06",
+    "publicdate": "2008-03-06 16:30:01",
+    "imagecount": "462",
+    "ppi": "400",
+    "camera": "Canon 5D",
+    "operator": "xenia@archive.org",
+    "scanner": "scribe18",
+    "scandate": "20080306170341",
+    "identifier-access": "http://www.archive.org/details/cunninghamshisto00cunnuoft",
+    "identifier-ark": "ark:/13960/t7vm48790",
+    "bookplateleaf": "0005",
+    "curation": "[curator]julie@archive.org[/curator][date]20080518040611[/date][state]approved[/state]",
+    "sponsordate": "20080331",
+    "filesxml": [
+      "Tue Aug 18 16:28:08 UTC 2009",
+      "Wed Dec 23 22:28:25 UTC 2020"
+    ],
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "backup_location": "ia903601_26",
+    "openlibrary_edition": "OL23292090M",
+    "openlibrary_work": "OL342022W",
+    "external-identifier": "urn:oclc:record:697709288",
+    "associated-names": "Garrett, H. L. O. (Herbert Leonard Offley), 1881-1941",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "93",
+    "page_number_module_version": "1.0.3"
+  }
+}

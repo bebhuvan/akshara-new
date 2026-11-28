@@ -1,0 +1,436 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 5,
+      "end_page": 24,
+      "start_block_id": "p0005-b0001",
+      "end_block_id": "p0024-b0004"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "PREFACE TO THE FIRST EDITION",
+      "start_page": 25,
+      "end_page": 28,
+      "start_block_id": "p0025-b0001",
+      "end_block_id": "p0028-b0002"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "CONTENTS",
+      "start_page": 29,
+      "end_page": 52,
+      "start_block_id": "p0029-b0001",
+      "end_block_id": "p0051-b0013"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER I",
+      "start_page": 53,
+      "end_page": 68,
+      "start_block_id": "p0053-b0001",
+      "end_block_id": "p0068-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER II",
+      "start_page": 69,
+      "end_page": 95,
+      "start_block_id": "p0069-b0001",
+      "end_block_id": "p0095-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER III",
+      "start_page": 96,
+      "end_page": 133,
+      "start_block_id": "p0096-b0001",
+      "end_block_id": "p0133-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER IV",
+      "start_page": 134,
+      "end_page": 152,
+      "start_block_id": "p0134-b0001",
+      "end_block_id": "p0152-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER V",
+      "start_page": 153,
+      "end_page": 182,
+      "start_block_id": "p0153-b0001",
+      "end_block_id": "p0182-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER VI",
+      "start_page": 183,
+      "end_page": 214,
+      "start_block_id": "p0183-b0001",
+      "end_block_id": "p0214-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER VII",
+      "start_page": 215,
+      "end_page": 253,
+      "start_block_id": "p0215-b0001",
+      "end_block_id": "p0253-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER VIII: FROM THE DEATH OF MAHARAJA RANJIT SINGH TO THE DEATH OF WAZIR JAWAHIR SINGH (1839–45)",
+      "start_page": 254,
+      "end_page": 298,
+      "start_block_id": "p0254-b0001",
+      "end_block_id": "p0298-b0010"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER IX",
+      "start_page": 299,
+      "end_page": 350,
+      "start_block_id": "p0299-b0001",
+      "end_block_id": "p0349-b0005"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX I: THE JATS AND JATS OF UPPER INDIA",
+      "start_page": 351,
+      "end_page": 352,
+      "start_block_id": "p0351-b0001",
+      "end_block_id": "p0352-b0005"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX II: PROPORTIONS OF RACES AND FAITHS: POPULATION OF INDIA",
+      "start_page": 352,
+      "end_page": 354,
+      "start_block_id": "p0352-b0006",
+      "end_block_id": "p0354-b0007"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX III: THE KSHATTRIYAS AND ARORAS OF THE PUNJAB",
+      "start_page": 354,
+      "end_page": 355,
+      "start_block_id": "p0354-b0008",
+      "end_block_id": "p0355-b0005"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX IV: CASTE IN INDIA",
+      "start_page": 356,
+      "end_page": 357,
+      "start_block_id": "p0356-b0004",
+      "end_block_id": "p0357-b0005"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX V: THE PHILOSOPHICAL SYSTEMS OF THE INDIANS",
+      "start_page": 357,
+      "end_page": 359,
+      "start_block_id": "p0357-b0006",
+      "end_block_id": "p0359-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX VI: ON THE MAYA OF THE INDIANS",
+      "start_page": 360,
+      "end_page": 361,
+      "start_block_id": "p0360-b0004",
+      "end_block_id": "p0361-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX VII: THE METAPHYSICS OF INDIAN REFORMERS",
+      "start_page": 361,
+      "end_page": 362,
+      "start_block_id": "p0361-b0005",
+      "end_block_id": "p0362-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX VIII: NANAK'S PHILOSOPHICAL ALLUSIONS POPULAR OR MORAL RATHER THAN SCIENTIFIC",
+      "start_page": 362,
+      "end_page": 364,
+      "start_block_id": "p0362-b0005",
+      "end_block_id": "p0364-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX IX: THE TERMS RAJ AND JOG, DEG AND TEGH",
+      "start_page": 364,
+      "end_page": 365,
+      "start_block_id": "p0364-b0005",
+      "end_block_id": "p0365-b0005"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX X: CASTE AMONG THE SIKHS",
+      "start_page": 365,
+      "end_page": 366,
+      "start_block_id": "p0365-b0006",
+      "end_block_id": "p0366-b0011"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XI: RITES OF INITIATION INTO SIKHISM",
+      "start_page": 366,
+      "end_page": 367,
+      "start_block_id": "p0366-b0012",
+      "end_block_id": "p0367-b0005"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XII: THE EXCLAMATION WAH GURU AND THE EXPRESSION DEG, TEGH, FATH",
+      "start_page": 367,
+      "end_page": 368,
+      "start_block_id": "p0367-b0006",
+      "end_block_id": "p0368-b0007"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XIII: THE SIKH DEVOTION TO STEEL, AND THE TERM ‘SACHCHA PADSHAH’",
+      "start_page": 368,
+      "end_page": 369,
+      "start_block_id": "p0368-b0008",
+      "end_block_id": "p0369-b0005"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XIV: DISTINCTIVE USAGES OF THE SIKHS",
+      "start_page": 369,
+      "end_page": 370,
+      "start_block_id": "p0369-b0006",
+      "end_block_id": "p0370-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XV: ON THE USE OF ARABIC AND SANSKRIT FOR THE PURPOSES OF EDUCATION IN INDIA",
+      "start_page": 370,
+      "end_page": 372,
+      "start_block_id": "p0370-b0007",
+      "end_block_id": "p0372-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XVI: ON THE LAND-TAX IN INDIA",
+      "start_page": 372,
+      "end_page": 373,
+      "start_block_id": "p0372-b0005",
+      "end_block_id": "p0373-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XVII: THE ADI GRANTH, OR FIRST BOOK; OR, THE BOOK OF NANAK, THE FIRST GURU, OR TEACHER OF THE SIKHS",
+      "start_page": 373,
+      "end_page": 377,
+      "start_block_id": "p0373-b0007",
+      "end_block_id": "p0377-b0014"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XVIII: THE DASWIN PADSHAH KA GRANTH, OR, BOOK OF THE TENTH KING, OR SOVEREIGN PONTIFF, THAT IS, OF GURU GOBIND SINGH",
+      "start_page": 377,
+      "end_page": 381,
+      "start_block_id": "p0377-b0015",
+      "end_block_id": "p0381-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XIX: SOME PRINCIPLES OF BELIEF AND PRACTICE, AS EXEMPLIFIED IN THE OPINIONS OF THE SIKH GURUS OR TEACHERS",
+      "start_page": 381,
+      "end_page": 386,
+      "start_block_id": "p0381-b0007",
+      "end_block_id": "p0386-b0008"
+    },
+    {
+      "kind": "appendix",
+      "title": "Addendum: Bhai Gurdas Bhalla's mode of representing the Mission of Nanak",
+      "start_page": 386,
+      "end_page": 390,
+      "start_block_id": "p0386-b0009",
+      "end_block_id": "p0390-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XX: THE ADMONITORY LETTERS OF NANAK TO THE FABULOUS MONARCH KARUN; AND THE PRESCRIPTIVE LETTERS OF GOBIND FOR THE GUIDANCE OF THE SIKHS",
+      "start_page": 390,
+      "end_page": 397,
+      "start_block_id": "p0390-b0007",
+      "end_block_id": "p0397-b0007"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXI: A LIST OF SOME SIKH SECTS OR DENOMINATIONS",
+      "start_page": 397,
+      "end_page": 401,
+      "start_block_id": "p0397-b0008",
+      "end_block_id": "p0401-b0005"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXIII: THE TREATY WITH LAHORE OF 1806",
+      "start_page": 401,
+      "end_page": 402,
+      "start_block_id": "p0401-b0006",
+      "end_block_id": "p0402-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXIV: Sir David Ochterlony's Proclamation of 1809",
+      "start_page": 402,
+      "end_page": 403,
+      "start_block_id": "p0402-b0007",
+      "end_block_id": "p0403-b0010"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXV: THE TREATY WITH LAHORE OF 1809",
+      "start_page": 404,
+      "end_page": 404,
+      "start_block_id": "p0404-b0004",
+      "end_block_id": "p0404-b0011"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXVI: PROCLAMATION OF PROTECTION TO CIS-SUTLEJ STATES AGAINST LAHORE. (Dated 1809)",
+      "start_page": 405,
+      "end_page": 406,
+      "start_block_id": "p0405-b0004",
+      "end_block_id": "p0406-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXVII: PROCLAMATION OF PROTECTION TO CIS-SUTLEJ STATES AGAINST ONE ANOTHER. (Dated 1811)",
+      "start_page": 406,
+      "end_page": 408,
+      "start_block_id": "p0406-b0007",
+      "end_block_id": "p0408-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXVIII: INDUS NAVIGATION TREATY OF 1832",
+      "start_page": 408,
+      "end_page": 411,
+      "start_block_id": "p0408-b0005",
+      "end_block_id": "p0411-b0005"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXIX: SUPPLEMENTARY INDUS NAVIGATION TREATY OF 1834",
+      "start_page": 411,
+      "end_page": 412,
+      "start_block_id": "p0411-b0006",
+      "end_block_id": "p0412-b0008"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXX: THE TRIPARTITE TREATY WITH RANJIT SINGH AND SHAH SHUJA OF 1838",
+      "start_page": 413,
+      "end_page": 417,
+      "start_block_id": "p0413-b0004",
+      "end_block_id": "p0417-b0009"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXXI: INDUS AND SUTLEJ TOLL AGREEMENT OF 1839",
+      "start_page": 417,
+      "end_page": 418,
+      "start_block_id": "p0417-b0010",
+      "end_block_id": "p0418-b0016"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXXII: INDUS AND SUTLEJ TOLL AGREEMENT OF 1840",
+      "start_page": 418,
+      "end_page": 420,
+      "start_block_id": "p0418-b0017",
+      "end_block_id": "p0420-b0016"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXXIII: DECLARATION OF WAR OF 1845",
+      "start_page": 420,
+      "end_page": 422,
+      "start_block_id": "p0420-b0017",
+      "end_block_id": "p0422-b0012"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXXIV: FIRST TREATY WITH LAHORE OF 1846",
+      "start_page": 423,
+      "end_page": 426,
+      "start_block_id": "p0423-b0004",
+      "end_block_id": "p0426-b0010"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXXV: SUPPLEMENTARY ARTICLES TO FIRST TREATY WITH LAHORE OF 1846",
+      "start_page": 427,
+      "end_page": 428,
+      "start_block_id": "p0427-b0003",
+      "end_block_id": "p0428-b0009"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXXVI: TREATY WITH GULAB SINGH OF 1846",
+      "start_page": 429,
+      "end_page": 430,
+      "start_block_id": "p0429-b0004",
+      "end_block_id": "p0430-b0011"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXXVII: SECOND TREATY WITH LAHORE OF 1846",
+      "start_page": 430,
+      "end_page": 434,
+      "start_block_id": "p0430-b0012",
+      "end_block_id": "p0434-b0007"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXXVIII: REVENUES OF THE PUNJAB, AS ESTIMATED IN 1844",
+      "start_page": 435,
+      "end_page": 439,
+      "start_block_id": "p0435-b0003",
+      "end_block_id": "p0439-b0011"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XXXIX: THE ARMY OF LAHORE, AS RECORDED IN 1844",
+      "start_page": 439,
+      "end_page": 442,
+      "start_block_id": "p0439-b0012",
+      "end_block_id": "p0442-b0033"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XL: THE LAHORE FAMILY",
+      "start_page": 443,
+      "end_page": 443,
+      "start_block_id": "p0443-b0001",
+      "end_block_id": "p0443-b0003"
+    },
+    {
+      "kind": "appendix",
+      "title": "APPENDIX XLI: THE JAMMU FAMILY",
+      "start_page": 444,
+      "end_page": 444,
+      "start_block_id": "p0444-b0001",
+      "end_block_id": "p0444-b0003"
+    },
+    {
+      "kind": "index",
+      "title": "INDEX",
+      "start_page": 445,
+      "end_page": 458,
+      "start_block_id": "p0445-b0001",
+      "end_block_id": "p0454-b0053"
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "version": "correction-v2",
+  "book_id": "history-of-british-india-mill-vol-1",
+  "corrections": [
+    {
+      "correction_id": "ver-mill-p0056-b0004-map",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0004",
+      "anchor_text": "Map of Hindoostan showing regional boundaries, rivers, and cities with hand-coloured borders representing British possessions, allied protected powers, and independent states.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "note": "Expand Arrowsmith map crop to include bottom 1840 publisher imprint",
+      "replacement_bbox": [
+        12,
+        12,
+        987,
+        990
+      ]
+    },
+    {
+      "correction_id": "ver-mill-p0056-b0005-imprint",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0005",
+      "anchor_text": "Published for the Proprietors by J. Madden & Co. Feb! 1. 1840.",
+      "op": "set_text",
+      "replacement_tagged_text": "Published for the Proprietors by J. Madden & Co. Feb<sup>y</sup>. 1. 1840.",
+      "note": "Scan confirms 'Feby. 1. 1840.' imprint"
+    },
+    {
+      "correction_id": "ver-mill-p0087-b0007-tbl",
+      "page_number": 87,
+      "block_id_hint": "p0087-b0007",
+      "anchor_text": "Investment.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Investment.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "note": "Align 'Investment.' colspan=2 over Bullion/Goods columns"
+    },
+    {
+      "correction_id": "ver-mill-p0385-b0003-locus",
+      "page_number": 385,
+      "block_id_hint": "p0385-b0003",
+      "anchor_text": "BOOK II. Chap. 6.",
+      "op": "set_type",
+      "replacement_type": "margin_note",
+      "note": "Outer-margin locus 'BOOK II. CHAP. 6.' is margin_note, not heading"
+    },
+    {
+      "correction_id": "ver-mill-p0317-b0006-merge",
+      "page_number": 317,
+      "block_id_hint": "p0317-b0006",
+      "anchor_text": "2 Code of Gentoo Laws, ch. xv. sect. 2.",
+      "op": "merge_with_next",
+      "note": "Join second line 'Vide supra, p. 256.' onto Note 2"
+    },
+    {
+      "correction_id": "ver-mill-p0039-b0005-glyph",
+      "page_number": 39,
+      "block_id_hint": "p0039-b0005",
+      "anchor_text": "1 The following words are not inapplicable, originally applied to a much more limited subject. De quibus partibus singulis, quidam separatim scribere maluerunt, velut onus totius corporis veriti, et sic quoque complures de unaquaque earum libros ediderunt: quas ego omnes ausus contexere, prope infinitum mihi laborem prospicio, ęt ipsa cogitatione suscepti muneris fatigor. Sed durandum est quia cœpimus, et si viribus deficiemur, animo tamen perseverandum. Quinct. Inst. Or. lib. 4. Procœm.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> The following words are not inapplicable, originally applied to a much more limited subject. De quibus partibus singulis, quidam separatim scribere maluerunt, velut onus totius corporis veriti, et sic quoque complures de unaquaque earum libros ediderunt: quas ego omnes ausus contexere, prope infinitum mihi laborem prospicio, et ipsa cogitatione suscepti muneris fatigor. Sed durandum est quia cœpimus, et si viribus deficiemur, animo tamen perseverandum. Quinct. Inst. Or. lib. 4. Procœm.",
+      "note": "Ink speck under e in Latin 'et'"
+    },
+    {
+      "correction_id": "ver-mill-p0214-b0004-glyph",
+      "page_number": 214,
+      "block_id_hint": "p0214-b0004",
+      "anchor_text": "also the seventh Menu. He had escaped with his family from an universal deluge, which had destroyed the rest of the human species.1 Of his descendants were two royal branches: the one denominated the children of the sun; the other the children of the moon. The first reigned at Ayodhya or Owde; the second at Pratisht'hana or Vltora. These families, or dynasties, subsisted till the thousandth year of the present or Cali yug, at which time they both became extinct; and a list of the names of the successive princes is presented in the Sanscrit books.2",
+      "op": "set_text",
+      "replacement_tagged_text": "also the seventh Menu. He had escaped with his family from an universal deluge, which had destroyed the rest of the human species.<sup>1</sup> Of his descendants were two royal branches: the one denominated the children of the sun; the other the children of the moon. The first reigned at Ayodhya or Owde; the second at Pratisht'hana or Vitora. These families, or dynasties, subsisted till the thousandth year of the present or Cali yug, at which time they both became extinct; and a list of the names of the successive princes is presented in the Sanscrit books.<sup>2</sup>",
+      "note": "Blind scan confirms 'Vitora.'"
+    },
+    {
+      "correction_id": "ver-mill-p0300-b0006-glyph",
+      "page_number": 300,
+      "block_id_hint": "p0300-b0006",
+      "anchor_text": "1 The whole too of that Title of law, \"Concerns among partners,\" refers not so much to a joint-stock property, contributed by certain individuals for carrying on any particular business, as to the property of a number of persons, most commonly brothers or other near relations, who agree to live together, and to have all their effects in common. The multitude of the laws proves the frequency of the transactions. The old law of inheritance among the Romans was altogether founded upon the same ideas. Fundamentum successionis veteris erat conservatio familiarum. Familia enim universitas quædam videbatur, cujus princeps est paterfamilias.—Quum ergo proximi in familia essent liberi vel sui heredes, tanquam vivo patre, quodammodo domini et αυτοκληρονομοι, legibus xii. tabularum cautum fuerat; si intestato moritur cui suus heres nec escit, agnatus proximus familiam habeto. Heinec. in Inst. lib. iii. tit. i. sect. 690.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> The whole too of that Title of law, \"Concerns among partners,\" refers not so much to a joint-stock property, contributed by certain individuals for carrying on any particular business, as to the property of a number of persons, most commonly brothers or other near relations, who agree to live together, and to have all their effects in common. The multitude of the laws proves the frequency of the transactions. The old law of inheritance among the Romans was altogether founded upon the same ideas. Fundamentum successionis veteris erat conservatio familiarum. Familia enim universitas quædam videbatur, cujus princeps est paterfamilias.—Quum ergo proximi in familia essent liberi vel sui heredes, tanquam vivo patre, quodammodo domini et <i>αυτοκληρονομοι</i>, legibus xii. tabularum cautum fuerat; <sc>si intestato moritur cui suus heres nec escit, agnatus proximus familiam habeto.</sc> Heinec. in Inst. lib. iii. tit. i. sect. 690.",
+      "note": "Blind scan confirms crisp italic Greek 'αυτοκληρονομοι'"
+    },
+    {
+      "correction_id": "ver-mill-p0396-b0006-glyph",
+      "page_number": 396,
+      "block_id_hint": "p0396-b0006",
+      "anchor_text": "2 Orphic. Fragm. vi. 366. Numerous passages might be produced: Ζευς εστιν αιθηρ, Ζευς δε γη, Ζευς δʽ ουρανος· Ζευς τοι τα παντα. Euphorion. Ἐις Θεος εν παντεσσι Orphic. Frag. iv. 363. Jane pater, Jane tuens, Dive biceps, biformis, O! cate rerum sator; O! principium Deorum. Verses from an ancient Choriambic poem, which are quoted by Terentianus Maurus de Metris. Ζευς ὁ προ τριων Κρονιδων. Ἑυτος εστι των ὁλων δημιουργος. Procl. in Platon. Tim. p. 95. It is almost needless to quote Homer's Ζηνα τε μητιοεντα, Θεων πατερʽ ηδε και ανδρων. \"The Araucanians [the native Indians of Chili] acknowledge a Supreme Being, the Author of all things, whom they call Pillan, a word derived from pulli or pilli, the soul, and signifies the supreme essence; they also call him Guenu-pillan, the Spirit of heaven; Buta-gen, the Great Being: Thalcove, the Thunderer; Vilvemvöe, the Creator of all; Vilpepilvoe, the",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>2</sup> Orphic. Fragm. vi. 366. Numerous passages might be produced: <i>Ζευς εστιν αιθηρ, Ζευς δε γη, Ζευς δ’ ουρανος· Ζευς τοι τα παντα.</i> Euphorion. Ἑις Θεος εν παντεσσι Orphic. Frag. iv. 363. Jane pater, Jane tuens, Dive biceps, biformis, O! cate rerum sator; O! principium Deorum. Verses from an ancient Choriambic poem, which are quoted by Terentianus Maurus de Metris. <i>Ζευς ὁ προ τριων Κρονιδων. Ἑυτος εστι των ὁλων δημιουργος.</i> Procl. in Platon. Tim. p. 95. It is almost needless to quote Homer's <i>Ζηνα τε μητιοεντα, Θεων πατερ’ ηδε και ανδρων.</i> \"The Araucanians [the native Indians of Chili] acknowledge a Supreme Being, the Author of all things, whom they call <sc>Pillan</sc>, a word derived from <i>pulli</i> or <i>pilli</i>, the soul, and signifies the supreme essence; they also call him Guenu-pillan, the Spirit of heaven; Buta-gen, the Great Being: Thalcove, the Thunderer; Vilvemvoe, the Creator of all; Vilpepilvoe, the",
+      "note": "Replace U+02BD Latin modifier apostrophe in Greek with right apostrophe and clean stray diaeresis"
+    },
+    {
+      "correction_id": "ver-mill-p0426-b0006-glyph",
+      "page_number": 426,
+      "block_id_hint": "p0426-b0006",
+      "anchor_text": "Valerius Soranus calls Jupiter “the father and mother of the gods.” Jupiter omnipotens, regum Rex ipse, De%%mque Progenitor, Genetrixque De%%m; Deus unus et idem. Apud Augustin. de Civitat. Dei, lib. iv. cap. xi. et lib. vii. cap. ix. Synesius uses similar language: Συ πατηρ, συ δ’εσσι μητηρ, Συ δ’ αρσην, συ δε θηλυς.—Synes. Hymn. iii. Even Martial, in a sort of a Hymn, or eulogy upon Mercury, beginning Hermes Martia seculi voluptas, Hermes omnibus eruditus armis; &c. &c., ends thus, Hermes omnia solus, et ter unus—Mart. Ep. lib. iv. ep. 25. “De Deo, ejusque cultu, ita Chaldæos tradidisse referunt; 1. Esse Deum omnium regem, parentemque, cujus providentia universorum ordo atque ornatus factus est.—Bruckeri Hist. Crit. Philosophiæ, lib. ii. cap. ii. sect. 18.",
+      "op": "set_text",
+      "replacement_tagged_text": "Valerius Soranus calls Jupiter “the father and mother of the gods.” Jupiter omnipotens, regum Rex ipse, Deûmque Progenitor, Genetrixque Deûm; Deus unus et idem. Apud Augustin. de Civitat. Dei, lib. iv. cap. xi. et lib. vii. cap. ix. Synesius uses similar language: Συ πατηρ, συ δ’εσσι μητηρ, Συ δ’ αρσην, συ δε θηλυς.—Synes. Hymn. iii. Even Martial, in a sort of a Hymn, or eulogy upon Mercury, beginning Hermes Martia seculi voluptas, Hermes omnibus eruditus armis; &c. &c., ends thus, <i>Hermes omnia solus, et ter unus</i>—Mart. Ep. lib. iv. ep. 25. “<i>De Deo, ejusque cultu, ita Chaldæos tradidisse referunt;</i> 1. <i>Esse Deum omnium regem, parentemque, cujus providentia universorum ordo atque ornatus factus est.</i>—Bruckeri Hist. Crit. Philosophiæ, lib. ii. cap. ii. sect. 18.",
+      "note": "Repair VLM %%-escape -> û in Deûmque/Deûm"
+    },
+    {
+      "correction_id": "ver-mill-p0515-b0005-glyph",
+      "page_number": 515,
+      "block_id_hint": "p0515-b0005",
+      "anchor_text": "On the coast of Malabar, where the manners differ considerably from those of the rest of the Hindus, and where the people have not reached a state of society altogether so perfect as that in some other parts of Hindustun, it would appear that the institution of marriage has never been regularly introduced. The peculiar mode in which the intercourse of the sexes is here carried on has not yet been satisfactorily explained to us, and from the differences which appear in the accounts of different authors it probably exhibits considerable variety; but in its general character it is pretty evidently a relic of the period in which there is no law for the association",
+      "op": "set_text",
+      "replacement_tagged_text": "On the coast of Malabar, where the manners differ considerably from those of the rest of the Hindus, and where the people have not reached a state of society altogether so perfect as that in some other parts of Hindustan, it would appear that the institution of marriage has never been regularly introduced. The peculiar mode in which the intercourse of the sexes is here carried on has not yet been satisfactorily explained to us, and from the differences which appear in the accounts of different authors it probably exhibits considerable variety; but in its general character it is pretty evidently a relic of the period in which there is no law for the association",
+      "note": "Blind scan confirms 'Hindustan,'"
+    },
+    {
+      "correction_id": "ver-mill-p0532-b0006-glyph",
+      "page_number": 532,
+      "block_id_hint": "p0532-b0006",
+      "anchor_text": "1 Tennant’s Indian Recreations, i. 123. The following character drawn by a missionary, a man who knew them well, unites most of the particulars which I have hitherto described of the character of this remarkable people. Les Indous sont agiles, adroits, d’un caractère doux, d’un esprit pénétrant; ils aiment les phrases et les locutions pittoresques; ils parlent avec élégance, font de longs discours, se décident, dans leurs affaires, avec une lenteur extrême, examinent attentivement, et conçoivent avec facilité; ils sont modestes dans leurs discours, inconstans dans leurs paroles, faciles à promettre et difficiles à tenir leurs promesses, importuns dans leurs démandeṣ, et ingrats après qu’ils les ont obtenu; humble et soumis quand ils craignent, orgueilleux et hautains quand ils sont les plus forts; paisibles et dissimulés quand ils ne peuvent se venger, implacables et vindicatifs dès que l’occasion s’en présente. J’ai vu beaucoup de familles se ruiner par des procès devant les tribunaux, seulement par esprit de vengeance.” (Voyage aux Indes Orientales, par le P. Paolino, i. 293.) “Their utmost feuds,” says Fryer, “are determined by the dint of the tongue: to scold lustily, and to pull one another’s puckeries or turbats off, being pro-",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> Tennant’s Indian Recreations, i. 123. The following character drawn by a missionary, a man who knew them well, unites most of the particulars which I have hitherto described of the character of this remarkable people. Les Indous sont agiles, adroits, d’un caractère doux, d’un esprit pénétrant; ils aiment les phrases et les locutions pittoresques; ils parlent avec élégance, font de longs discours, se décident, dans leurs affaires, avec une lenteur extrême, examinent attentivement, et conçoivent avec facilité; ils sont modestes dans leurs discours, inconstans dans leurs paroles, faciles à promettre et difficiles à tenir leurs promesses, importuns dans leurs démandes, et ingrats après qu’ils les ont obtenu; humble et soumis quand ils craignent, orgueilleux et hautains quand ils sont les plus forts; paisibles et dissimulés quand ils ne peuvent se venger, implacables et vindicatifs dès que l’occasion s’en présente. J’ai vu beaucoup de familles se ruiner par des procès devant les tribunaux, seulement par esprit de vengeance.” (Voyage aux Indes Orientales, par le P. Paolino, i. 293.) “Their utmost feuds,” says Fryer, “are determined by the dint of the tongue: to scold lustily, and to pull one another’s puckeries or turbats off, being pro-",
+      "note": "Repair stray speck underdot s -> s in French 'démandes,'"
+    },
+    {
+      "correction_id": "ver-mill-p0544-b0005-glyph",
+      "page_number": 544,
+      "block_id_hint": "p0544-b0005",
+      "anchor_text": "muſketoes, torment them every minute, dare not presume to scratch when it itches, lest some relation should be untenanted from its miserable abode.\" Fryer's Travels, let. iii. chap. i.",
+      "op": "set_text",
+      "replacement_tagged_text": "musketoes, torment them every minute, dare not presume to scratch when it itches, lest some relation should be untenanted from its miserable abode.\" Fryer's Travels, let. iii. chap. i.",
+      "note": "1840 print uses modern 's' in 'musketoes,'"
+    },
+    {
+      "correction_id": "ver-mill-p0092-b0007-fn",
+      "page_number": 92,
+      "block_id_hint": "p0092-b0007",
+      "anchor_text": "I spent in giving the king and prince advice that a Dutch ship lay before Surat, and would not declare upon what design it came, till a fleet arrived; which was expected with the first fit season. This I improved to fill their heads with jealousies of the designs of the Dutch, and the dangers that might ensue from them; which was well taken: and, being demanded, I gave my advice to prevent coming to a rupture with them, and yet exclude them the trade of India.\"   Ib. 774.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0111-b0006-fn",
+      "page_number": 111,
+      "block_id_hint": "p0111-b0006",
+      "anchor_text": "It is not impossible that there was on foot amongst the English on Amboyna some wild scheme for the seizure of the island. The Japanese were soldiers of the garrison, and their position rendered their co-operation of an importance more than equivalent to the smallness of their numbers. At the same time, the conspirators were punished with a severity wholly unjustifiable. It is no extenuation of the cruelty of the Dutch, to argue that the English in India, in those days, were guilty of similar atrocities; the fact is not proved, and the probability may be questioned: no instance of such savage barbarity can be quoted against any of the English factories or governments, and particular acts of severity towards deserters and pirates are not to be confounded with the deliberate cruelties of a public",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0154-b0007-fn",
+      "page_number": 154,
+      "block_id_hint": "p0154-b0007",
+      "anchor_text": "The emperor in the first instance remitted the customs at Surat for one year in favour of all merchants, and subsequently granted a perpetual remission of a portion of the duties to the English in particular. The despatch from Surat states the proportion to be one half, but the translation of the Husb-ul-hookum, in the Records, says a half per cent.; and in",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0163-b0006-fn",
+      "page_number": 163,
+      "block_id_hint": "p0163-b0006",
+      "anchor_text": "these resources the Dutch succeeded in expelling the English from the Archipelago, and it is very little probable that they would have suffered a single English adventurer to carry on a trade with any part of India from whence they could so easily exclude him. Principles of individual adventure and free competition would have availed but little against the power and jealousy of our rivals, and it was necessary to meet them on equal terms, or to abandon the attempt. But it was not only against European violence that it was necessary to be armed, the political state of India rendered the same precautions indispensable. What would have become of \"individual adventure\" at Surat when it was pillaged by the Mahrattas, and what would have been the fate of the English commerce with Madras and Bengal, on the repeated occasions on which it was menaced with extinction by the rapacity and vindictiveness of the native princes. Had, therefore, the anti-monopoly doctrines been more popular in those days than they were, it is very certain that the attempt to carry them into effect would have deprived England of all share in the trade with India, and cut off for ever one main source of her commercial prosperity. It is equally certain, that without the existence of such factories as were \"the natural offspring of a joint-stock,\" without the ample resources of a numerous and wealthy association, and without the continuous and vigorous efforts of a corporate body, animated by the enjoyment of valuable privileges, and the hope of perpetuating their possession by services rendered to the state, we should never have acquired political power in India, or reared a mighty empire upon the foundations of trade.—W.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0228-b0005-fn",
+      "page_number": 228,
+      "block_id_hint": "p0228-b0005",
+      "anchor_text": "presque imaginer de quelle humeur fut un peuple, lorsqu’il lit ses anciens statuts et ordonnances; et d’un mème jugement peut tirer en conjecture quelles furent ses loix voyant sa manière de vivre. Etienne Pasquier, Recherches de la France. liv. iv. ch. 1. The sage President de Goguet, on a subject remarkably similar, thus expresses himself:—“The dates and duration of the reigns of the ancient kings of Egypt are subject to a thousand difficulties, which I shall not attempt to resolve. In effect, it is of little importance to know the number of their dynasties, and the names of their sovereigns. It is far more essential to understand the laws, arts, sciences, and customs of a nation, which all antiquity has regarded as a model of wisdom and virtue. These are the objects I propose to examine, with all the care and exactness I am capable of.” Origin of laws, Part I. Book I. ch. i. art. 4.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0239-b0005-fn",
+      "page_number": 239,
+      "block_id_hint": "p0239-b0005",
+      "anchor_text": "who exercised the honourable profession of arms, and the clergy. He adds, “ From the natural course of things it should seem that, in every country where religion has had so much influence as to introduce a great body of ecclesiastics, the people, upon the first advance made in agriculture and in manufactures, are usually distributed into the same number of classes or orders. This distribution is accordingly to be found not only in all the European nations, formed upon the ruins of the Roman empire; but in other ages, and in very distant parts of the globe. The ancient inhabitants of Egypt are said to have been divided into the clergy, the military people, the husbandmen, and the artificers. The establishment of the four great castes, in the country of Indostan, is precisely of the same nature.” (Millar’s Historical View of the English Government, book I. ch. xi.) In Egypt the people were divided by law in the same hereditary manner as in Hindostan. It is highly worthy of observation that, notwithstanding all the revolutions and changes to which Egypt has been subject, some remains of the division into castes are yet visible. “ La distinction par familles se retrouve encore dans les villes; l’exercice des arts et métiers est héréditaire, le fils imite les procédés de son père, et ne les perfectionne pas.” (Le Général Reynier, De l’Egypte, p. 59.) It is worthy of observation that the Colchians and Iberians were also divided into four castes, whose rank and office were hereditary and unchangeable. (Herodot. lib. ii. cap. civ. cv. Strabo, lib. ii. 765. See also Bryant’s Ancient Mythology, v. 102, 107.) In some situations this step in civilization, natural and simple as it may appear, is not easily made. How long have the wandering Arabs remained without it? What an improvement would the bare institution of the Hindu classes be upon their condition? and what merit would the legislator have, who should introduce it? The same observation is applicable to the Tartars.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0239-b0006-fn",
+      "page_number": 239,
+      "block_id_hint": "p0239-b0006",
+      "anchor_text": "There is a passage in Herodotus which leads us to conclude, that the distinction of castes existed among the Medes, at the commencement of the monarchy. He says (lib. i. cap. ci.) Εστι Μηδων τοσαδε γενεα, Βουσαι, Παρητακηνοι, Στρουχατες, Αριζαντοι, Βουδιοι, Μαγοι. He says nothing to fix the meaning of the word γενεα. But we know that the Μαγοι were the priests, and hence there is matter of proof to make us suppose, that the other names, in like manner, express separate castes, or hereditary classes and professions.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0239-b0007-fn",
+      "page_number": 239,
+      "block_id_hint": "p0239-b0007",
+      "anchor_text": "The Persian Monarch Jemsheed is said to have divided the Persians into four classes. Malcolm’s Hist. of Persia, i. 205.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0239-b0008-fn",
+      "page_number": 239,
+      "block_id_hint": "p0239-b0008",
+      "anchor_text": "In like manner among the Peruvians, “ Les citoyens,” to use the",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0245-b0006-fn",
+      "page_number": 245,
+      "block_id_hint": "p0245-b0006",
+      "anchor_text": "The Brahmens are occasionally exhorted to observe some decorum and measure in their pursuit of gifts. Laws of Menu, iv. 186. \"Should the king be near his end through some incurable disease, he must bestow on the priests all his riches accumulated from legal fines; and, having duly committed his kingdom to his son, let him seek death in battle; or, if there be no war, by abstaining from food.\"",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0245-b0007-fn",
+      "page_number": 245,
+      "block_id_hint": "p0245-b0007",
+      "anchor_text": "\"The influence of priestcraft over superstition is no where so visible as in India. All the commerces of life have a strict analogy with the ceremonies of religion; and the Brachman has inculcated such a variety of strange persuasions, that the Gentoo finds himself every hour under the necessity of consulting his spiritual guide. The building of a pagoda, and maintaining within it a set of priests, is believed the best action which human virtue is capable of. Every offence is capable of being expiated by largesses to the Brachmans, prescribed by themselves according to their own measures of avarice and sensuality.\" Orme, On the Government and People of Indostan, 432.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0245-b0008-fn",
+      "page_number": 245,
+      "block_id_hint": "p0245-b0008",
+      "anchor_text": "\"Since the Brahmen sprang from the most excellent part, since he was the first born, and since he possesses the Veda, he is by right the chief of this whole creation.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0245-b0009-fn",
+      "page_number": 245,
+      "block_id_hint": "p0245-b0009",
+      "anchor_text": "\"Him, the Being, who exists of himself, produced in the beginning from his own mouth, that having performed holy rites, he might present clarified butter to the Gods, and cakes of rice to the progenitors of mankind, for the preservation of this world :",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0245-b0010-fn",
+      "page_number": 245,
+      "block_id_hint": "p0245-b0010",
+      "anchor_text": "\"What created being then can surpass him, with whose mouth the",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0246-b0005-fn",
+      "page_number": 246,
+      "block_id_hint": "p0246-b0005",
+      "anchor_text": "Gods of the firmament continually feast on clarified butter, and the manes of ancestors, on hallowed cakes ? “ Of created things, the most excellent are those which are animated; of the animated, those which subsist by intelligence; of the intelligent, mankind; and of men, the sacerdotal class; “ Of priests, those eminent in learning: of the learned, those who know their duty; of those who know it, such as perform it virtuously; and of the virtuous, those who seek beatitude from a perfect acquaintance with scriptural doctrine. “ The very birth of Brahmens is a constant incarnation of Dherma, God of Justice; for the Brahmen is born to promote justice, and to procure ultimate happiness. “ When a Brahmen springs to light, he is born above the world, the chief of all creatures, assigned to guard the treasury of duties, religious and civil. “ Whatever exists in the universe is all in effect, though not in form, the wealth of the Brahmen: since the Brahmen is entitled to it all by his primogeniture and eminence of birth.” Laws of Menu, i. 93—100.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0258-b0004-fn",
+      "page_number": 258,
+      "block_id_hint": "p0258-b0004",
+      "anchor_text": "among the Persians. In the Zendavesta, translated by Anquetil Duperron, is the following passage: “Ormusd said, There are three measures [literally weights, that is, tests, rules] of conduct, four states, and five places of dignity.—The states are: that of the priest; that of the soldier; that of the husbandman, the source of riches; and that of the artisan or labourer.” Zendavesta, i. 141. There are sufficient vestiges to prove an ancient establishment of the same sort among the Buddhists of Ceylon, and by consequence to infer it among the other Buddhists over so large a portion of Asia. See a Discourse of Mr. Joinville on the Religion and Manners of the People of Ceylon, Asiat. Research. vii. 430, et seq.—M.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0258-b0005-fn",
+      "page_number": 258,
+      "block_id_hint": "p0258-b0005",
+      "anchor_text": "There is no distinction of caste amongst the Buddhists, although in some places an attempt may have been made to introduce some such distinction, after the Hindu model. The multiplication of castes in India, is not the enactment of any code, though it may be remotely the effect; it is the work of the people, amongst the most degraded of whom, prevails, not the shame, but the “pride” of caste. The lowest native is no outcaste, he has an acknowledged place in society; he is the member of a class; and he is invariably more retentive of the distinction than those above him. In depicturing the horrors of the system, European writers lose sight of the compensations. The veriest Chandala, who is one of a community, is less miserable, less unhappy, than many of the paupers of the civilized communities of Europe, with whom no man owns companionship or kindred; they are the true outcastes—not the Pariah or Chandala.—W.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0339-b0007-fn",
+      "page_number": 339,
+      "block_id_hint": "p0339-b0007",
+      "anchor_text": "There can be no doubt that the work ascribed to Manu is a very early attempt at codification, and it is the height of injustice to expect, that under such circumstances, it should be perfect. Had it been really perfect, our author's prejudiced ingenuity would, no doubt, still have detected flaws; but its imperfections may be granted, without impairing the claim of the major part of its enactments to respect and admiration.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0363-b0005-fn",
+      "page_number": 363,
+      "block_id_hint": "p0363-b0005",
+      "anchor_text": "their banks and verdure; all its rents, all its tolls and fines for crimes, and rewards for catching thieves. In it there shall be no molestation, no passage for troops,” &c. It is here remarkable that the sovereign, as well as the proprietary, rights are given away; so indissolubly were these united in the minds and institutions of the Hindus. In the same manner in another grant of land found at Tanna, and bearing date An. Christi, 1018, the land is given away “with its herbage, wood, and water, and with power of punishing for the ten crimes.” Asiat. Researches, i. 364.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0363-b0007-fn",
+      "page_number": 363,
+      "block_id_hint": "p0363-b0007",
+      "anchor_text": "The Digest of Hindu law, translated by Colebrooke (i. 460), declares, “By conquest, the earth became the property of the holy Parasu Rama, by gift, the property of the sage Casyapa; and, committed by him to Cshatriyas for the sake of protection, became their protective property successively held by powerful conquerors, and not by subjects, cultivating the soil.” It further appears, from the same passage, that by agreement with the sovereign, and not otherwise, a tenure of more than one year might be required; but without such agreement, the cultivator might be turned away at the end of every year, if a larger rent was offered by any other. It was highly necessary to quote this passage, though it is affirmed by Col. Wilks, to be a law manufactured by the complaisant Brahmens who made the Digest, on purpose to suit the opinions of the ruling power, at that time in love with the Zemindarry system. Col. Wilks affirms, that there is nothing whatsoever which the Brahmens cannot make to be law, on a similar occasion. And it is at least certain, that part of what they give as law has been proved to be at variance with all that appears either of their present or ancient institutions.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0363-b0008-fn",
+      "page_number": 363,
+      "block_id_hint": "p0363-b0008",
+      "anchor_text": "“That there were no hereditary estates in India; for that all the land belonged to the king, which he disposed of at pleasure.” Persian authority, quoted by Stewart, Hist. of Bengal, p. 132.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0380-b0005-fn",
+      "page_number": 380,
+      "block_id_hint": "p0380-b0005",
+      "anchor_text": "profit, after paying what is due to the sovereign.\" (Ibid. p. 718.) Mr. Harris, in his report on Tanjore, informs us, \" A meerassadar (ryot) disposes of his station in any manner he pleases. He disposes of it, too, and quits, without being bound to give, to any one, notice of his transfer and departure. Like him, his successor superintends its cultivation, and pays its revenue. Government know nothing of his relinquishment ; and if they knew of it, they would not care about it here, as in Europe. The proprietorship of the land belongs to government or the landlord ; and he who is intrusted with the duty of making it productive, lives upon it and cultivates it, so long as he pays its revenue, and no longer, But this occupation of it, while the superior is satisfied, has been converted by the meerassadar into a right. They have made the right a property ; and they retain, sell, lend, give, or mortgage, according to their inclination, the whole or any part of it.\" (Ibid. 829.) Even Mr. Hodgson, who is an advocate for raising the revenue through the instrumentality of Zemindars, affirms the rights of the cultivators to be incontestable. \" I make,\" says he, \" the following inductions : 1st. that the cultivators have a right, every where, to pay a fixed tax for the land they occupy ; 2ndly that they have the right, universally, to occupy this land, so long as they pay the standard rent ; 3rdly. that they have the right to sell or transfer, by deed, gift, or otherwise, the land they occupy, subject always to the condition of paying the standard rent ; 4thly. that they exercise the right, stated in the third position, wherever the standard rent has not been increased, so as to absorb all the profit on cultivation, or arable land is sufficiently scarce to be of value in the acquisition.\" (Ib. 979.)",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0380-b0006-fn",
+      "page_number": 380,
+      "block_id_hint": "p0380-b0006",
+      "anchor_text": "If the writer means, by saying that the cultivator had a right to pay no more than a fixed rent, that it would have been right or good to pay only in that manner, I maintain the same doctrine ; but if he means that the cultivator ever enjoyed this right, the proposition is far from true. In every other respect I assent to the propositions of Mr. Hodgson. I also agree with him, when he says; \" Provided the property in private estates, that is, the standard rent, and no more, be paid by these owners of private estates, I hold it to be a matter of very secondary importance to them, whether the rent is demanded of them by the ancient rajahs or polygars, the officers of Byjnuggur or Bednore government, the rajah coorg, the tehsildars of the Company, or the (to be created) zemindars of the Company.\" (Ib. 980.) The collector of Tanjore also thinks it not worth",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0423-b0006-fn",
+      "page_number": 423,
+      "block_id_hint": "p0423-b0006",
+      "anchor_text": "are, properly speaking, pieces of controversial theology. The Brahmens, who composed them, disputing to which of their three gods the supremacy belongs, support the pretensions of each by an enormous mass of mythological legends, and mystical opinions, in favour of the God whom the author adopts. All are equally supported by the authority of the Vedas.\"",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0423-b0007-fn",
+      "page_number": 423,
+      "block_id_hint": "p0423-b0007",
+      "anchor_text": "Mr. Colebrooke, describing the different sects of the Hindus, informs us that \"Sancara Acharya, the celebrated commentator on the Veda, contended for the attributes of Siva, and founded or confirmed the sect of Saivas, who worship Mahadeva as the Supreme Being, and deny the independent existence of Vishnu and other Deities. Madhava Acharya and Vallabha Acharya have in like manner established the sect of Vaishnavas who adore Vishnu as God. The Suras (less numerous than the two sects above mentioned) worship the sun, and acknowledge no other divinity. The Ganapatyas adore Ganesa, as uniting in his person all the attributes of the Deity.\" Note A. on the Religious Ceremonies of the Hindus. Asiat. Research. vii.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0432-b0005-fn",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0005",
+      "anchor_text": "great one, that am I.” Asiat. Research. viii. 402, 403. Mr. Colebrooke says that Vach signifies speech, and that she is personified as the active power of Brahma, proceeding from him. Ibid. There is a curious passage, descriptive of the universal soul, translated from the Vedas by Mr. Colebrooke. Several persons “deeply conversant with holy writ, and possessed of great dwellings, meeting together, engaged in this disquisition; What is our soul? and who is Brahme?” Going together for information to a profound sage, they addressed him thus; “Thou well knowest the universal soul, communicate that knowledge unto us.” The sage asked each of them, “whom he worshipped as the soul.” The first answered, “the heaven.” But the sage replied, that this was only the head of the soul. The second declared that he worshipped “the sun as the soul.” But the sage told him, this was only the eye of the soul. The third said that he worshipped “air as the soul;” and the sage answered, that this was only the breath of the soul. The fourth declared that he worshipped “the ethereal element as the soul.” But the sage replied that this was only the trunk of the soul. The fifth answered, that he worshipped “water as the soul.” But the sage rejoined that this was only the abdomen of the soul. The sixth informed him that he worshipped “earth as the soul.” But the sage declared that this was only the feet of the soul. The sage next proceeds to deliver his own explanation; and utters a jargon, which has not even a semblance of meaning. “He thus addressed them collectively: You consider this universal soul, as it were an individual being; and you partake of distinct enjoyments. But he who worships as the universal soul, that which is known by its manifested portions, and is inferred from consciousness, enjoys nourishment in all worlds, in all beings, in all souls: his head is splendid like that of this universal soul; his eye is similarly varied; his breath is equally diffused; his trunk is no less abundant; his abdomen is alike full; and his feet are the earth; his breast is the altar; his hair is the sacred grass; his heart the household fire; his mind the consecrated flame; and his mouth the oblation.”",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0442-b0006-fn",
+      "page_number": 442,
+      "block_id_hint": "p0442-b0006",
+      "anchor_text": "shape, formed with abundant arms, and bellies, and mouths, and eyes; but I can neither discover thy beginning, thy middle, nor again thy end, O universal lord, form of the universe! I see thee with a crown, and armed with club and chacra [the martial weapon of Crishna, a sort of discus or quoit], a mass of glory, darting refulgent beams around. I see thee, difficult to be seen, shining on all sides with light immeasurable, like the ardent fire or glorious sun. Thou art the supreme being, incorruptible, worthy to be known! Thou art prime supporter of the universal orb! Thou art the never-failing and eternal guardian of religion! Thou art from all beginning, and I esteem the Pooroosh [literally man, but here meant to express the vital soul]. I see thee without beginning, without middle, and without end; of valour infinite; of arms innumerable; the sun and moon thy eyes, thy mouth a flaming fire, and the whole world shining with thy reflected glory! The space between the heavens and the earth is possessed by thee alone, and every point around: the three regions of the universe, O mighty spirit! behold the wonders of thy awful countenance with troubled minds. Of the celestial bands some I see fly to thee for refuge; whilst some, afraid, with joined hands sing forth thy praise. The Maharshees, holy bands, hail thee, and glorify thy name with adorating praises. The Roodras, the Adityas, the Vasoos, and all those beings the world esteemeth good; Asween and Koomar, the Maroots and Ooshmapas; the Gandhars and the Yakshas, with the holy tribes of Soors, all stand gazing on thee, and all alike amazed. The winds, alike with me, are terrified to behold thy wondrous form gigantic; with many mouths and eyes; with many arms, and legs, and breasts; with many bellies, and with rows of dreadful teeth! Thus, as I see thee, touching the heavens, and shining with such glory, of such various hues, with widely opened mouths and bright expanded eyes, I am disturbed within me; my resolution faileth me, O Vishnu! and I find no rest! Having beholden thy dreadful teeth, aud gazed on the countenance, emblem of time's last fire, I know not which way I turn! I find no peace! Have mercy, then, O god of gods! thou mansion of the universe! The sons of Dhreetarashtra, now, with all those rulers of the land, Bheeshma, Drona the son of Soot, and even the fronts of our army, seem to be precipitating themselves hastily into thy mouth, discovering such frightful rows of teeth! whilst some appear to stick between thy teeth with their bodies sorely mangled. As the rapid streams of full-flowing rivers roll on to meet the ocean's bed;",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0443-b0006-fn",
+      "page_number": 443,
+      "block_id_hint": "p0443-b0006",
+      "anchor_text": "even so these heroes of the human race rush on towards thy flaming mouths. As troops of insects, with increasing speed, seek their own destruction in the flaming fire; even so these people, with swelling fury, seek their own destruction. Thou involvest and swallowest them altogether, even unto the last, with thy flaming mouths; whilst the whole world is filled with thy glory, as thy awful beams, O Vishnu, shine forth on all sides!” Bhagvat-Geeta, p. 90, &c. Such is “the Display of the Divine Nature in the form of the universe!”",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0452-b0006-fn",
+      "page_number": 452,
+      "block_id_hint": "p0452-b0006",
+      "anchor_text": "l'Hindoustan. D'où l'on verra qu'il n'y a opinions si ridicules et si extravagantes dont l'esprit de l'homme ne soit capable.\" (Bernier, Suite des Mémoires sur l'Empire du Grand Mogol, i. 119.) He appears to have seen more completely through the vague language of the Brahmens respecting the divinity, (a language so figurative, and loose, that if a man is heartily inclined, he may give it any interpretation,) than more recent and more credulous visitors. After giving a very distinct account of the more common notions entertained of the three deities, Brahma, Vishnu, and Siva, he says, Touchant ces trois Estres j'ai vu des Missionaires Européens qui prétendent que les Gentils ont quelque idée du mystère de la Trinité, et qui disent qu'il est expressement porté dans leurs livres que ce sont trois Personnes un seul Dieu; pour moy j'ai fait assez discourir les Pendets sur cette matière, mais ils s'expliquent si pauvrement que je n'ai jamais pu comprendre nettement leur sentiment; j'en ai même vu quelques-uns qui disent que ce sont trois véritables créatures très parfaites qu'ils appellent Deutas; comme nos anciens idolatres n'ont à mon avis jamais bien expliqué ce qu'ils entendoient par ces mots de Genius, et de Numina, qui est, je pense, le même que Deuta chez les Indiens; il est vrai que j'en ai vu d'autres, et des plus sçavans, qui disoient que ces trois Etres n'estoient effectivement qu'un même consideré en trois façons, à sçavoir, en tant qu'il est Producteur, Conservateur, et Déstructeur des choses, mails ils ne disoient rien des trois personnes distinctes en un seul Dieu. Ibid. p. 173.—\"The history of these gods,\" (says Mr. Orme, Hist. of the Milit. Trans. &c. in Indostan, i. 3,) \"is a heap of the greatest absurdities. It is Eswara twisting off the neck of Brahma; it is the Sun who gets his teeth knocked out, and the Moon who has her face beat black and blue at a feast, at which the gods quarrel and fight with the spirit of a mob.\" In the Zendavesta, as translated by Anquetil Duperron, many passages are as expressive to the full of just ideas of the Divine Nature as any in the Vedas. The absurdities too, with which they are mixed, are certainly not greater, they are many degrees less, than those with which the sublime phrases in the Vedas are mingled. The ancient magi, we are told, had a most sublime theology.—Nunquam adorabant solem: et mox addiderunt, se non adhibere aliquam adorationem soli, aut lunæ, aut planetis, sed tantum erga solem se convertere inter orandum. Hyde, p. 5. Je vois, ma sœur, says the Guebre in Montesquieu, (Lettres Persannes, Let. lxvii.) que vous avez appris parmi les Musulmans à calomnier notre sainte religion. Nous n'adorons ni les astres ni les élemens; et nos pères ne les ont jamais adorés. . . . . . . Ils leurs ont seulement rendu un culte religieux, mais inférieur, comme à des ouvrages et des manifestations de la divinité. Beausobre, with his usual critical sagacity, said, in regard to the pictures",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0481-b0005-fn",
+      "page_number": 481,
+      "block_id_hint": "p0481-b0005",
+      "anchor_text": "stition is more to our purpose : “ It is probable,” says he, “ that the idea of obscenity was not originally attached to these symbols; and, it is likely, that the inventors themselves might not have foreseen the disorders which this worship would occasion amongst mankind. Profligacy eagerly embraces what flatters its propensities, and ignorance follows blindly wherever example excites : it is therefore no wonder that a general corruption of manners should ensue, increasing in proportion as the distance of time involved the original meaning of the symbol in darkness and oblivion. Obscene mirth became the principal feature of the popular superstition, and was, even in after-times, extended to, and intermingled with, gloomy rites and bloody sacrifices. An heterogeneous mixture which appears totally irreconcileable, unless by tracing the steps which led to it. It will appear that the ingrafting of a new symbol upon the old superstition, occasioned this strange medley. The sect of Vishnu was not wholly free from the propensity of the times to obscene rites; it had been united in interest with that of Siva, in their league against the sect of Brahma, as was expressed by an image, called Har-Heri, half Siva, and half Vishnu. This union seems to have continued till the time when an emblem of an abstract idea, having been erected into an object of worship, introduced a revolution in religion, which had a violent and extended effect upon the manners and opinions of mankind. It was then that a gloomy superstition arose, which spread its baneful influence with rapidity amongst mankind; which degraded the Deity into an implacable tyrant; which filled its votaries with imaginary terrors; which prescribed dreadful rites; and exacted penances, mortifications, and expiatory sacrifices.” (Ibid. p. 55.) See also a picture of these religious immoralities by Bernier, Lettre sur les Gentils, pp. 129, 130. But the writer who, above all others, has furnished superabundant evidence of the immoral influence of the Hindu religion, and the deep depravity which it is calculated to produce, is Mr. Ward, in his “ View of the History, Literature, and Religion of the Hindoos.” From the facts which he records in great detail, the following are the results : “ The characters of the gods, and the licentiousness which prevails at their festivals, and abounds in their popular works, with the enervating nature of the climate, have made the Hindoos the most effeminate and corrupt people on earth. I have, in the course of this work, exhibited so many proofs of this fact, that I will not again disgust the reader by going into the subject. Suffice it to say, that fidelity to marriage vows is almost unknown among the Hindoos; the intercourse of the sexes approaches very near to that of the irrational animals . . . . But to know the Hindoo idolatry, as it is, a person must wade through the filth of the thirty-six pooranus, and other popular books—he must read and hear the modern popular poems and songs—he must follow the Bramhun through his midnight",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0482-b0006-fn",
+      "page_number": 482,
+      "block_id_hint": "p0482-b0006",
+      "anchor_text": "orgies, before the image of Kalee, and other goddesses; or he must accompany him to the nightly revels, the jatras, and listen to the filthy dialogues which are rehearsed respecting Krishnu and the daughters of the milkmen; or he must watch him, at midnight, choking with the mud and waters of the Ganges a wealthy relation, while in the delirium of a fever; or, at the same hour, while murdering an unfaithful wife, or a supposed domestic enemy; or he must look at the Bramhun hurrying the trembling half-dead widow round the funeral pile, and throwing her like a log of wood by the side of the dead body of her husband, tying her, and then holding her down with bamboo levers, till the fire has deprived her of the power of rising and running away ...... This system of heathenism communicates no purifying knowledge of the divine perfections, supplies no one motive to holiness while living, no comfort to the afflicted, no hope to the dying; but, on the contrary, excites to every vice, and hardens its followers in the most flagrant crimes.\" (Introductory Remarks, pp. 94, 95.)",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mill-p0497-b0005-fn",
+      "page_number": 497,
+      "block_id_hint": "p0497-b0005",
+      "anchor_text": "stands aloof; nor must he attend him in a passion, nor when a woman is near; from a carriage or raised seat he must descend to salute his heavenly director. Let him not sit with his preceptor to the leeward, or to the windward of him; nor let him say any thing which the venerable man cannot hear.” Institutes of Menu, ch. ii. 70, 71 to 199, and 201 to 203. Even to the sons and wives of the preceptor must numerous tokens of profound respect be shown, Ibid. 207 to 218. For his general conduct “these following rules,” says Menu, “must a Brahmachari, or student in theology, observe, while he dwells with his preceptor; keeping all his members under control, for the sake of increasing his habitual devotion. Day by day, having bathed and being purified, let him offer fresh water to the gods, the sages, and the manes; let him show respect to the images of the deities, and bring wood for the oblation to fire. Let him abstain from honey, from flesh-meat, from perfumes, from chaplets of flowers, from sweet vegetable juices, from women, from all sweet substances turned acid, and from injury to animated beings; from unguents for his limbs, and from black powder for his eyes, from wearing sandals and carrying an umbrella, from sensual desire, from wrath, from covetousness, from dancing, and from vocal and instrumental music; from gaming, from disputes, from detraction, and from falsehood; from embracing, or wantonly looking at women, and from disservice to other men. Let him sleep constantly alone.” Next are forbidden several acts of sensual impurity which are too gross to be described; and the holy text thus again proceeds; “Let him carry water-pots, flowers, cow-dung, and cusa grass, as much as may be useful to his preceptor. Having brought logs of wood from a distance; let him place them in the open air; and with them let him make an oblation to fire, without remissness, both evening and morning. Let the scholar, when commanded by his preceptor, and even when he has received no command, always exert himself in reading. Let not the sun ever rise or set while he lies asleep in the village.” Institutes of Menu, ch. ii. 175 to 183, 186, 191, 219.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Blind-verified small-type footnote continuation",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    }
+  ]
+}

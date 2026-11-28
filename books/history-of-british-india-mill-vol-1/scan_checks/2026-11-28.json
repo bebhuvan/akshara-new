@@ -1,0 +1,67 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "history-of-british-india-mill-vol-1",
+  "check_id": "scan-check-2026-11-28",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "swarm-verifier:gemini-4-neon",
+  "checked_at": "2026-11-28T01:55:00+00:00",
+  "method": "Blind-first 300/600-DPI camera-scan crops verified against printed ink.",
+  "checks": [
+    {
+      "page_number": 134,
+      "block_id": "p0134-b0007",
+      "category": "footnote_marker_mismatch",
+      "token": "0",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1840 foul-case superscript '0' instead of '1' ('0 Bruce, 437, 438.')."
+    },
+    {
+      "page_number": 201,
+      "block_id": "p0201-b0009",
+      "category": "footnote_marker_mismatch",
+      "token": "2",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms unlinked printed footnote '2 Bruce, 264, 268, 300.' (no body callout '2')."
+    },
+    {
+      "page_number": 206,
+      "block_id": "p0206-b0008",
+      "category": "footnote_marker_mismatch",
+      "token": "2",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1840 mismatch: body callout '1', sole printed footnote '2'."
+    },
+    {
+      "page_number": 222,
+      "block_id": "p0222-b0007",
+      "category": "orthographic_diacritic_drift",
+      "token": "Mahabharata",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms unaccented 'Mahabharata' (alongside authentic typo 'hsve')."
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0006",
+      "category": "footnote_marker_mismatch",
+      "token": "4",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1840 mismatch: body callout '1', sole printed footnote '4'."
+    },
+    {
+      "page_number": 276,
+      "block_id": "p0276-b0005",
+      "category": "footnote_marker_mismatch",
+      "token": "3",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1840 mismatch: body callout '1', sole printed footnote '3'."
+    },
+    {
+      "page_number": 395,
+      "block_id": "p0395-b0006",
+      "category": "footnote_marker_mismatch",
+      "token": "3",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms 1840 mismatch: body callout '1', sole printed footnote '3'."
+    }
+  ]
+}

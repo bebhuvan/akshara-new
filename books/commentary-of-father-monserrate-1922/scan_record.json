@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-11-27T17:55:51Z",
+  "retrieved_from": "https://archive.org/metadata/commentaryoffath00monsuoft/metadata",
+  "metadata": {
+    "title": "The commentary of Father Monserrate, S.J., on his journey to the court of Akbar",
+    "creator": [
+      "Monserrate, Antonio, 1536-1600",
+      "Hoyland, John Somervell"
+    ],
+    "subject": [
+      "Akbar, Emperor of Hindustan, 1542-1605",
+      "Jesuits"
+    ],
+    "description": "26",
+    "publisher": "London : Milford",
+    "date": "1922",
+    "language": [
+      "eng",
+      "lat"
+    ],
+    "page-progression": "lr",
+    "sponsor": "University of Toronto",
+    "contributor": "Robarts - University of Toronto",
+    "scanningcenter": "uoft",
+    "mediatype": "texts",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "call_number": "AEU-5966",
+    "updatedate": "2009-08-27 13:54:43",
+    "updater": "Marlete Kurten",
+    "identifier": "commentaryoffath00monsuoft",
+    "uploader": "marlete@archive.org",
+    "addeddate": "2009-08-27 13:54:45",
+    "publicdate": "2009-08-27 13:55:24",
+    "ppi": "400",
+    "camera": "Canon 5D",
+    "operator": "scanner-aaron-campbell@archive.org",
+    "scanner": "scribe14.toronto.archive.org",
+    "scandate": "20090828153518",
+    "imagecount": "312",
+    "foldoutcount": "0",
+    "identifier-access": "http://www.archive.org/details/commentaryoffath00monsuoft",
+    "identifier-ark": "ark:/13960/t44q8d72g",
+    "repub_state": "4",
+    "curation": "[curator]sharda@archive.org[/curator][date]20091103170006[/date][state]approved[/state]",
+    "sponsordate": "20090930",
+    "backup_location": "ia903603_28",
+    "openlibrary_edition": "OL24434465M",
+    "openlibrary_work": "OL15469171W",
+    "external-identifier": "urn:oclc:record:1042538144",
+    "filesxml": "Wed Dec 23 20:03:12 UTC 2020",
+    "associated-names": "Hoyland, John Somervell",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "100",
+    "page_number_module_version": "1.0.3",
+    "pdf_module_version": "0.0.23"
+  }
+}

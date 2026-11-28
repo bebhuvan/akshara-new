@@ -4,15 +4,16 @@ title = "Remarks on the Husbandry and Internal Commerce of Bengal"
 subtitle = ""
 authors = ["Henry Thomas Colebrooke"]
 publication_year = 1804
-imprint = "Calcutta (Reprinted London: Blacks and Parry, 1806)"
+imprint = "Calcutta"
 collection = "indian-economic-history"
 language = "en"
 declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
 
 [source]
 archive_id = "remarksonhusband00cole"
-source_pdf = ""
-source_pdf_sha256 = ""
+source_pdf = "sources/remarks-husbandry-commerce-bengal-1804.originals.pdf"
+source_pdf_sha256 = "b3167d539cf8affc7e19f6157540ce27ba8d8bee95abc300a3c3ecb174e3e93b"
 
 [taxonomy]
 period_covered = "1790-1804"

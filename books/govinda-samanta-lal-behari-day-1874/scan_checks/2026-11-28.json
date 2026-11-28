@@ -1,0 +1,35 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "govinda-samanta-lal-behari-day-1874",
+  "check_id": "scan-check-2026-11-28",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "swarm-verifier:gemini-4-neon",
+  "checked_at": "2026-11-28T01:55:00+00:00",
+  "method": "Blind-first 300/600-DPI camera-scan crops verified against printed ink.",
+  "checks": [
+    {
+      "page_number": 82,
+      "block_id": "p0082-b0004",
+      "category": "script_anomaly",
+      "token": "Saṉkshipta-Sára",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan confirms Macmillan 1874 printed horizontal underbar 'ṉ' (U+1E49) in italic 'Saṉkshipta-Sára'."
+    },
+    {
+      "page_number": 85,
+      "block_id": "p0085-b0005",
+      "category": "script_anomaly",
+      "token": "Víjagaṉita",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan confirms Macmillan 1874 printed horizontal underbar 'ṉ' (U+1E49) in 'Víjagaṉita'."
+    },
+    {
+      "page_number": 94,
+      "block_id": "p0094-b0003",
+      "category": "script_anomaly",
+      "token": "háṉḍi",
+      "verdict": "printed_as_read",
+      "note": "300/600-DPI scan confirms Macmillan 1874 printed horizontal underbar 'ṉ' (U+1E49) alongside round underdot 'ḍ' in 'háṉḍi'."
+    }
+  ]
+}

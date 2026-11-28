@@ -1,0 +1,43 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "history-of-the-sikhs-cunningham-1853",
+  "check_id": "scan-check-2026-11-28",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "swarm-verifier:gemini-4-neon",
+  "checked_at": "2026-11-28T01:55:00+00:00",
+  "method": "Blind-first 300/600-DPI camera-scan crops verified against printed ink.",
+  "checks": [
+    {
+      "page_number": 130,
+      "block_id": "p0130-b0010",
+      "category": "footnote_marker_mismatch",
+      "token": "1",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms unlinked footnote '1' in 1918 OUP print."
+    },
+    {
+      "page_number": 173,
+      "block_id": "p0173-b0011",
+      "category": "footnote_marker_mismatch",
+      "token": "2",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms printed body callout '1' paired with printed footnote '2'."
+    },
+    {
+      "page_number": 438,
+      "block_id": "p0438-b0035",
+      "category": "table_total_mismatch",
+      "token": "3,24,75,000",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms authentic 1853/1918 printed grand total '3,24,75,000' (per D22)."
+    },
+    {
+      "page_number": 442,
+      "block_id": "p0442-b0032",
+      "category": "table_total_mismatch",
+      "token": "1,00,94,076 7 9",
+      "verdict": "printed_as_read",
+      "note": "600-DPI scan confirms printed '15.22,627 9 9' and '1,00,94,076 7 9' (authentic compositor arithmetic/sub-table layout)."
+    }
+  ]
+}

@@ -1,0 +1,516 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 3,
+      "end_page": 6,
+      "start_block_id": "p0003-b0001",
+      "end_block_id": "p0006-b0001"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "CONTENTS",
+      "start_page": 7,
+      "end_page": 10,
+      "start_block_id": "p0007-b0001",
+      "end_block_id": "p0010-b0015"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER I: Premises what the Reader is to Expect, and what he is not to Expect, in this Authentic History",
+      "start_page": 11,
+      "end_page": 14,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0014-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER II: Introduces an Old Woman to the Reader",
+      "start_page": 15,
+      "end_page": 19,
+      "start_block_id": "p0015-b0001",
+      "end_block_id": "p0019-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER III: Sketches a Village in Bengal",
+      "start_page": 20,
+      "end_page": 26,
+      "start_block_id": "p0020-b0001",
+      "end_block_id": "p0026-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER IV: Describes a Rural Scene, and ushers our Hero into the World",
+      "start_page": 27,
+      "end_page": 36,
+      "start_block_id": "p0027-b0001",
+      "end_block_id": "p0036-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER V: Photographs a Ráyat's Cottage, and those who live in it",
+      "start_page": 37,
+      "end_page": 46,
+      "start_block_id": "p0037-b0001",
+      "end_block_id": "p0046-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER VI: Fixes the Fate and Name of our Hero",
+      "start_page": 47,
+      "end_page": 52,
+      "start_block_id": "p0047-b0001",
+      "end_block_id": "p0052-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER VII: The Protectress of Children",
+      "start_page": 53,
+      "end_page": 57,
+      "start_block_id": "p0053-b0001",
+      "end_block_id": "p0057-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER VIII: The Village Astrologer",
+      "start_page": 58,
+      "end_page": 64,
+      "start_block_id": "p0058-b0001",
+      "end_block_id": "p0064-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER IX: An Important Discussion",
+      "start_page": 65,
+      "end_page": 71,
+      "start_block_id": "p0065-b0001",
+      "end_block_id": "p0071-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER X: The Five-faced",
+      "start_page": 72,
+      "end_page": 75,
+      "start_block_id": "p0072-b0001",
+      "end_block_id": "p0075-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XI: Household Matters",
+      "start_page": 76,
+      "end_page": 80,
+      "start_block_id": "p0076-b0001",
+      "end_block_id": "p0080-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XII: The Village Schoolmaster",
+      "start_page": 81,
+      "end_page": 88,
+      "start_block_id": "p0081-b0001",
+      "end_block_id": "p0088-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XIII: The Match-maker",
+      "start_page": 89,
+      "end_page": 94,
+      "start_block_id": "p0089-b0001",
+      "end_block_id": "p0094-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XIV: Málati's Marriage",
+      "start_page": 95,
+      "end_page": 104,
+      "start_block_id": "p0095-b0001",
+      "end_block_id": "p0104-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XV: The Vásarghar",
+      "start_page": 105,
+      "end_page": 109,
+      "start_block_id": "p0105-b0001",
+      "end_block_id": "p0109-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XVI: The Village Ghost",
+      "start_page": 110,
+      "end_page": 121,
+      "start_block_id": "p0110-b0001",
+      "end_block_id": "p0121-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XVII: Govinda at School",
+      "start_page": 122,
+      "end_page": 127,
+      "start_block_id": "p0122-b0001",
+      "end_block_id": "p0127-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XVIII: The Sati",
+      "start_page": 128,
+      "end_page": 132,
+      "start_block_id": "p0128-b0001",
+      "end_block_id": "p0132-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XIX: Evenings at Home",
+      "start_page": 133,
+      "end_page": 137,
+      "start_block_id": "p0133-b0001",
+      "end_block_id": "p0137-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XX: The Hindu Widow",
+      "start_page": 138,
+      "end_page": 145,
+      "start_block_id": "p0138-b0001",
+      "end_block_id": "p0145-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXI: Odds and Ends",
+      "start_page": 146,
+      "end_page": 151,
+      "start_block_id": "p0146-b0001",
+      "end_block_id": "p0151-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXII: Pastoral Scenes",
+      "start_page": 152,
+      "end_page": 158,
+      "start_block_id": "p0152-b0001",
+      "end_block_id": "p0158-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXIII: Govinda's Friends",
+      "start_page": 159,
+      "end_page": 167,
+      "start_block_id": "p0159-b0001",
+      "end_block_id": "p0167-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXIV: Great Sensation in the Village",
+      "start_page": 168,
+      "end_page": 174,
+      "start_block_id": "p0168-b0001",
+      "end_block_id": "p0174-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXV: The Village Market",
+      "start_page": 175,
+      "end_page": 183,
+      "start_block_id": "p0175-b0001",
+      "end_block_id": "p0183-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXVI: Ladies' Parliament",
+      "start_page": 184,
+      "end_page": 192,
+      "start_block_id": "p0184-b0001",
+      "end_block_id": "p0192-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXVII: The Nectar-mouthed Mother-in-law",
+      "start_page": 193,
+      "end_page": 202,
+      "start_block_id": "p0193-b0001",
+      "end_block_id": "p0202-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXVIII: Events at Durgánagar",
+      "start_page": 203,
+      "end_page": 208,
+      "start_block_id": "p0203-b0001",
+      "end_block_id": "p0208-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXIX: All about Paddy",
+      "start_page": 209,
+      "end_page": 213,
+      "start_block_id": "p0209-b0001",
+      "end_block_id": "p0213-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXX: The Navanna",
+      "start_page": 214,
+      "end_page": 219,
+      "start_block_id": "p0214-b0001",
+      "end_block_id": "p0219-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXXI: The Harvest",
+      "start_page": 220,
+      "end_page": 224,
+      "start_block_id": "p0220-b0001",
+      "end_block_id": "p0224-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXXII: Matters Hymeneal",
+      "start_page": 225,
+      "end_page": 230,
+      "start_block_id": "p0225-b0001",
+      "end_block_id": "p0230-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXXIII: The Sugar-cane",
+      "start_page": 231,
+      "end_page": 237,
+      "start_block_id": "p0231-b0001",
+      "end_block_id": "p0237-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXXIV: Áduri becomes a Vaishnavi",
+      "start_page": 238,
+      "end_page": 244,
+      "start_block_id": "p0238-b0001",
+      "end_block_id": "p0244-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXXV: Alanga goes on Pilgrimage",
+      "start_page": 245,
+      "end_page": 250,
+      "start_block_id": "p0245-b0001",
+      "end_block_id": "p0250-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXXVI: The Car Festival",
+      "start_page": 251,
+      "end_page": 256,
+      "start_block_id": "p0251-b0001",
+      "end_block_id": "p0256-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXXVII: Bengal Fever and the Village Leech",
+      "start_page": 257,
+      "end_page": 261,
+      "start_block_id": "p0257-b0001",
+      "end_block_id": "p0261-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXXVIII: The Situation",
+      "start_page": 262,
+      "end_page": 265,
+      "start_block_id": "p0262-b0001",
+      "end_block_id": "p0265-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XXXIX: The Zamindár of Kánchanpur",
+      "start_page": 266,
+      "end_page": 272,
+      "start_block_id": "p0266-b0001",
+      "end_block_id": "p0272-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XL: Politics at the Smithy",
+      "start_page": 273,
+      "end_page": 281,
+      "start_block_id": "p0273-b0001",
+      "end_block_id": "p0281-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XLI: Before the Zamindár",
+      "start_page": 282,
+      "end_page": 287,
+      "start_block_id": "p0282-b0001",
+      "end_block_id": "p0287-b0013"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XLII: The Indignation Meeting",
+      "start_page": 288,
+      "end_page": 292,
+      "start_block_id": "p0288-b0001",
+      "end_block_id": "p0292-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XLIII: Fire! Fire!",
+      "start_page": 293,
+      "end_page": 297,
+      "start_block_id": "p0293-b0001",
+      "end_block_id": "p0297-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XLIV: The Mahájan",
+      "start_page": 298,
+      "end_page": 303,
+      "start_block_id": "p0298-b0001",
+      "end_block_id": "p0303-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XLV: The Village Grog-shop",
+      "start_page": 304,
+      "end_page": 308,
+      "start_block_id": "p0304-b0001",
+      "end_block_id": "p0308-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XLVI: The Indigo Planter of Durgánagar",
+      "start_page": 309,
+      "end_page": 315,
+      "start_block_id": "p0309-b0001",
+      "end_block_id": "p0315-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XLVII: The Advances",
+      "start_page": 316,
+      "end_page": 320,
+      "start_block_id": "p0316-b0001",
+      "end_block_id": "p0320-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XLVIII: The Zamindár of Durgánagar",
+      "start_page": 321,
+      "end_page": 326,
+      "start_block_id": "p0321-b0001",
+      "end_block_id": "p0326-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER XLIX: All about Indigo",
+      "start_page": 327,
+      "end_page": 331,
+      "start_block_id": "p0327-b0001",
+      "end_block_id": "p0331-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER L: Bengali Heroism",
+      "start_page": 332,
+      "end_page": 336,
+      "start_block_id": "p0332-b0001",
+      "end_block_id": "p0336-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LI: The Affray",
+      "start_page": 337,
+      "end_page": 340,
+      "start_block_id": "p0337-b0001",
+      "end_block_id": "p0340-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LII: What happened in Father-in-law's House",
+      "start_page": 341,
+      "end_page": 345,
+      "start_block_id": "p0341-b0001",
+      "end_block_id": "p0345-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LIII: The Police Investigation",
+      "start_page": 346,
+      "end_page": 351,
+      "start_block_id": "p0346-b0001",
+      "end_block_id": "p0351-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LIV: Mádhava's End",
+      "start_page": 352,
+      "end_page": 356,
+      "start_block_id": "p0352-b0001",
+      "end_block_id": "p0356-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LV: The Lares and the Penates",
+      "start_page": 357,
+      "end_page": 360,
+      "start_block_id": "p0357-b0001",
+      "end_block_id": "p0360-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LVI: A Gala Day",
+      "start_page": 361,
+      "end_page": 364,
+      "start_block_id": "p0361-b0001",
+      "end_block_id": "p0364-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LVII: Kálamánik",
+      "start_page": 365,
+      "end_page": 369,
+      "start_block_id": "p0365-b0001",
+      "end_block_id": "p0369-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LVIII: The Pancham",
+      "start_page": 370,
+      "end_page": 373,
+      "start_block_id": "p0370-b0001",
+      "end_block_id": "p0373-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LIX: The Ráiyat's Magna Charta",
+      "start_page": 374,
+      "end_page": 378,
+      "start_block_id": "p0374-b0001",
+      "end_block_id": "p0378-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LX: The Epidemic",
+      "start_page": 379,
+      "end_page": 383,
+      "start_block_id": "p0379-b0001",
+      "end_block_id": "p0383-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "CHAPTER LXI: The End",
+      "start_page": 384,
+      "end_page": 386,
+      "start_block_id": "p0384-b0001",
+      "end_block_id": "p0386-b0004"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Glossary of Indian Terms",
+      "start_page": 387,
+      "end_page": 398,
+      "start_block_id": "p0387-b0001",
+      "end_block_id": "p0394-b0001"
+    }
+  ]
+}

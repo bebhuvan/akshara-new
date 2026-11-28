@@ -1,0 +1,84 @@
+{
+  "version": "correction-v2",
+  "book_id": "commentary-of-father-monserrate-1922",
+  "corrections": [
+    {
+      "correction_id": "ver-mons-p0069-b0003-fn",
+      "page_number": 69,
+      "block_id_hint": "p0069-b0003",
+      "anchor_text": "some judicious and intelligent persons to explore the banks of the river and to report upon any locality they might consider to be the most eligible. They arrived at and selected the spot where Agra now stands and communicated their selection to the Sultan. Whereupon he left Delhi and as he approached the site indicated, he observed two elevated spots which seemed suitable for building and enquired of Mihter Mulla Khan, who was called Naik and commanded the royal barge, which of these mounds appeared to him the most suitable. He replied \"That which is Agré or in advance is the preferable one.\" The Sultan smiled and said \"The name of this city then shall be Agra.\" Agra thus established, gradually grew in size and beauty. But \"the old Agra of the Lodhi dynasty lay on the left bank of the river Jumna where traces of its foundation still exist. The modern city is on the right bank and is the work of Akbar. The fort was built in 1566 A.D.\" (Ain.: Jarret II. p. 180 n. 3). Father Monserrate is substantially right in ascribing the removal of the seat of royal residence to Sikri by Akbar to the death of his sons; but for the first time we read that the death of the sons was due to the cruel spite of the evil spirits that haunted the buildings at Agra (not the fort, for he had left the place before the red sandstone fort was completed). So the reason lay in the point of contrast between Agra and Sikri, the one had killed his sons and the other blessed him with sons. Sikri was a lucky place for the Emperor in as much as—to quote Abul Fazl—\"his exalted sons (Selim and Murad) had taken their birth in Sikri and the God-knowing spirit of Shaikh Selim had taken possession thereof and hence his (Akbar's) holy heart desired to give outward splendour to this spot which possessed spiritual grandeur.\" How the 'fairy city,' which has been truly called the offspring of faith, grew up may be gathered from some passages of the Tabkat-i-Akbari. \"The Emperor having visited Shaikh Selim Chisti several times, commenced a fine building there on the top of a hill, near the Shaikh's monastery. The Shaikh also commenced a new monastery and a fine mosque which at the present day has no equal in the world, near the royal mansion. The Amirs also built houses and mansions for themselves. Then was born Selim, and the Emperor made Sikri a royal abode, raised a stone fortification round it, and built some splendid edifices, so that it became a great city.\"",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Full-page 8pt footnote continuation on pdf 69 (p. 33)",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mons-p0102-b0003-fn",
+      "page_number": 102,
+      "block_id_hint": "p0102-b0003",
+      "anchor_text": "If he had had a little piety to God, a little loyalty to the lord of the Universe (Akbar), some kindness to the people and a little absence of cupidity and injuriousness, he never would have come to this end from the wrath of the Shahim Shah, nor have been caught in this illustration of Divine Anger.\" The historiographer also quotes the political maxims of renowned kings to show that the execution of Shah Mansur was an illustration of them: \"Whoever with the idea of flattering us (kings) leaves the highway of truth and lets drop the reins of right consideration and promotes our prosperity by harsh dealings with the soldiers and subjects, and seeks by improper means and incorrect statements to increase the treasures of dominion will assuredly cause the stewards of destiny to turn our hearts from him and will receive condign punishment. The case of the Khwaja is a fresh instance of this.\" Other Mahommedan historians, notably, Abdul Kader and Nizamuddin Ahmad, write that letters were forged to prove the Khwaja's persistent treason ; but it may be noted that the latter historian is of opinion that only the last batch of letters, on the strength of which the Vizier was hanged, was forged. The Maasir states that Akbar was unwilling to put the Vizier to death but he was induced by Birbal and others. Clearly then there was a plot against his life. Some historians state that Todar Mal engineered the plot, as he envied the Vizier's capacity and the royal favour that the latter enjoyed, or probably he had personal interests in his removal from office. However, the statements of so many historians coupled with the fact that his accomplices got off scot-free, show that, besides treason, there were other contributory causes that brought about his tragic end.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Full-page 8pt footnote continuation para 1 on pdf 102 (p. 66)",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mons-p0102-b0004-fn",
+      "page_number": 102,
+      "block_id_hint": "p0102-b0004",
+      "anchor_text": "Let us now follow the whole story as told by Mahommedan historians. About 22 Dec. 1580, Shadman, the general of Hakim, had been defeated by Man Singh and in his portfolio three letters were discovered and sent to Akbar at Fatehpur. These were replies of Hakim to the favourable letters of Shah Mansur, Muhammad Qasim and Hakim-ul-Mulk. When the Emperor started against his brother he took the Vizier with him. On the way, either at Sonpat, 28 miles north-west of Delhi, or at Panipat, 25 miles further on, Malik Sani, formerly Diwan of Hakim, arrived and put up with Mausur and made him the channel of offer ing his services to Akbar. This heightened the suspicion of the Emperor. At Shahabad, in the Umballa District, the Kotwal of the camp, Malik Ali, produced letters which he had obtained from a courier of Sharaf Beg, Mansur's agent in his fief of Ferozepore. One of these letters contained a reference to the favourable disposition of Hakim towards the Beg. This sealed the fate of the Vizier and he was hanged next morning at Kot Kachwaha (28th February 1581). On reaching Kabul and making enquiries there (according to Nizamuddin and Badaoni) Akbar was convinced of the innocence of Shah Mansur.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Full-page 8pt footnote continuation para 2 on pdf 102 (p. 66)",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-mons-p0079-b0009-glyph",
+      "page_number": 79,
+      "block_id_hint": "p0079-b0009",
+      "anchor_text": "77 This might refer to Shaikh Kutubuddin of Jaleswar who is described by Badaoni as wicked yet pretending to be attracted by God (Al-Badaoni II. p. 308), a description that tallies with what Akbar is reported here to have said. (See also Blochmann l̄. p. 91.)",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>77</sup> This might refer to Shaikh Kutubuddin of Jaleswar who is described by Badaoni as wicked yet pretending to be attracted by God (Al-Badaoni II. p. 308), a description that tallies with what Akbar is reported here to have said. (See also Blochmann I. p. 91.)",
+      "note": "Stray speck over Roman numeral I in Blochmann I. p. 91."
+    },
+    {
+      "correction_id": "ver-mons-p0158-b0004-glyph",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0004",
+      "anchor_text": "Whilst the army was encamped by the Indus, Zelandinus regarded it as very important to conciliate the Delazacques, in order that they might supply him with ferry-boats and light craft suited to the carrying over of the army, and also with timber for building a bridge. It happened—fortunately for the King's designs —that two chiefs of the Delazacques, who had become involved in a bitter feud, came to visit him from the other side of the Indus, in order to advance their respective interests. He effected a reconciliation between these chiefs, and quickly secured by their diligence a great amount of timber, with which he built more than forty small boats. He obtained as many more by the friendly help of the Delazacques.",
+      "op": "set_text",
+      "replacement_tagged_text": "Whilst the army was encamped by the Indus, Zelaldinus regarded it as very important to conciliate the Delazacques, in order that they might supply him with ferry-boats and light craft suited to the carrying over of the army, and also with timber for building a bridge. It happened—fortunately for the King's designs —that two chiefs of the Delazacques, who had become involved in a bitter feud, came to visit him from the other side of the Indus, in order to advance their respective interests. He effected a reconciliation between these chiefs, and quickly secured by their diligence a great amount of timber, with which he built more than forty small boats. He obtained as many more by the friendly help of the Delazacques.",
+      "note": "Blind scan confirms printed 'Zelaldinus'"
+    },
+    {
+      "correction_id": "ver-mons-p0225-b0003-callout",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0003",
+      "anchor_text": "his household with a small escort of cavalry to summon and conduct the Priest to his presence. The Priest came with this escort, and perceiving the governor from a distance dismounted from his horse, and saluted him and those who were sitting with him. He then took his seat, whereupon a salute was fired first from the big guns of the citadel, then from the smaller guns, and finally from the muskets of the garrison. Lastly the whole army shouted 'Allah' thrice over. The governor then rose, and the Priest followed his example. The company mounted and proceeded to the governor's palace, where the Priest was entertained to a most sumptuous banquet. He was totally unaware of the motive for all this honour and hospitality : and was indeed overcome by grief at the time. For on the day after reaching Surat he had heard that two young men had been murdered on the day of his arrival. They had been betrayed by two renegades and apostates from the faith, and on being asked whether they were spies, had openly confessed that they were. They were given the choice of death or of abjuring Christianity and becoming Musalmans. However, they bravely replied that they would a thousand times rather be murdered than desert the Christian faith, the religion of God. Though a ransom of a thousand pieces of gold was offered for them by the Vanianes,272 and actually counted out on the spot, they were by the governor's orders immediately put to death. These Vanianes are Hindus, but resemble the Pythagoreans. They eat no living creature,* and ransom from death, if they can, everything that breathes, even fleas, bugs, worms, and small birds. I believe they were formerly called Germanes,273",
+      "op": "set_text",
+      "replacement_tagged_text": "his household with a small escort of cavalry to summon and conduct the Priest to his presence. The Priest came with this escort, and perceiving the governor from a distance dismounted from his horse, and saluted him and those who were sitting with him. He then took his seat, whereupon a salute was fired first from the big guns of the citadel, then from the smaller guns, and finally from the muskets of the garrison. Lastly the whole army shouted 'Allah' thrice over. The governor then rose, and the Priest followed his example. The company mounted and proceeded to the governor's palace, where the Priest was entertained to a most sumptuous banquet. He was totally unaware of the motive for all this honour and hospitality : and was indeed overcome by grief at the time. For on the day after reaching Surat he had heard that two young men had been murdered on the day of his arrival. They had been betrayed by two renegades and apostates from the faith, and on being asked whether they were spies, had openly confessed that they were. They were given the choice of death or of abjuring Christianity and becoming Musalmans. However, they bravely replied that they would a thousand times rather be murdered than desert the Christian faith, the religion of God. Though a ransom of a thousand pieces of gold was offered for them by the Vanianes,<sup>272</sup> and actually counted out on the spot, they were by the governor's orders immediately put to death. These Vanianes are Hindus, but resemble the Pythagoreans. They eat no living creature, and ransom from death, if they can, everything that breathes, even fleas, bugs, worms, and small birds. I believe they were formerly called Germanes,<sup>273</sup>",
+      "note": "Remove hallucinated superscript asterisk not in 1922 print"
+    },
+    {
+      "correction_id": "ver-mons-p0290-b0003-glyph",
+      "page_number": 290,
+      "block_id_hint": "p0290-b0003",
+      "anchor_text": "and grandson of Temurus), who was an intimate friend of Ommaris,1 the son of Miramxas, (this Ommarıs had been governing Persia under the suzerainty of his grandfather Temurus), taking advantage of his position as confidential adviser of Ommaris, stirred up an insurrection in the army, and killed a certain chief who was a favourite with Ommaris. He then hastened to occupy the arsenal, but was driven away by the guard. Finally, hurrying to Ommaris' tent in order to assassinate him, he was in like manner repulsed by the bodyguard, and forced to take refuge in his tent. There was a panic in the army ; for the rumour spread that Ediguius, tyrant of Tartary, had made a sudden attack on the camp. Ommaris, to whose tent the whole army flocked together, was at a loss whither to go or what course to pursue. He was afraid of the authority and power of Jansa, whom he had treated as his foster father. Whilst he was in this state of uncertainty, one of his friends ran up and cried \"Give me leave to kill Jansa, and this disorder and panic will cease at once.\" Ommaris replied, \"Why then do you delay ? Make haste.\" Forthwith the man, catching Jansa unawares, killed him, cut off his head, and brought it to Ommaris. His death, and the quelling of the wide-spread rumour about Ediguius, soon put a stop to the insurrection and rioting.",
+      "op": "set_text",
+      "replacement_tagged_text": "and grandson of Temurus), who was an intimate friend of Ommaris,<sup>1</sup> the son of Miramxas, (this Ommaris had been governing Persia under the suzerainty of his grandfather Temurus), taking advantage of his position as confidential adviser of Ommaris, stirred up an insurrection in the army, and killed a certain chief who was a favourite with Ommaris. He then hastened to occupy the arsenal, but was driven away by the guard. Finally, hurrying to Ommaris' tent in order to assassinate him, he was in like manner repulsed by the bodyguard, and forced to take refuge in his tent. There was a panic in the army ; for the rumour spread that Ediguius, tyrant of Tartary, had made a sudden attack on the camp. Ommaris, to whose tent the whole army flocked together, was at a loss whither to go or what course to pursue. He was afraid of the authority and power of Jansa, whom he had treated as his foster father. Whilst he was in this state of uncertainty, one of his friends ran up and cried \"Give me leave to kill Jansa, and this disorder and panic will cease at once.\" Ommaris replied, \"Why then do you delay ? Make haste.\" Forthwith the man, catching Jansa unawares, killed him, cut off his head, and brought it to Ommaris. His death, and the quelling of the wide-spread rumour about Ediguius, soon put a stop to the insurrection and rioting.",
+      "note": "Repair dotless i U+0131 -> i in Ommaris"
+    },
+    {
+      "correction_id": "ver-mons-p0303-b0005-glyph",
+      "page_number": 303,
+      "block_id_hint": "p0303-b0005",
+      "anchor_text": "Vanianes, 189, ń. 272.",
+      "op": "set_text",
+      "replacement_tagged_text": "Vanianes, 189, n. 272.",
+      "note": "Repair stray speck acute n U+0144 -> n in 'n. 272.'"
+    }
+  ]
+}

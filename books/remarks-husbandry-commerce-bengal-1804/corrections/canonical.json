@@ -1,0 +1,1208 @@
+{
+  "version": "correction-v2",
+  "book_id": "remarks-husbandry-commerce-bengal-1804",
+  "corrections": [
+    {
+      "correction_id": "ver-cole-p0210-b0003-orn",
+      "page_number": 210,
+      "block_id_hint": "p0210-b0003",
+      "anchor_text": "Woodcut tailpiece featuring Father Time or a winged figure with a scythe holding a banner inscribed 'FINIS.'",
+      "op": "set_type",
+      "replacement_type": "ornament",
+      "note": "FINIS. woodcut tailpiece is printer ornament, not archival plate"
+    },
+    {
+      "correction_id": "ver-cole-p0015-b0003-fn",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0003",
+      "anchor_text": "Bhágirat’hí, were Utter-rárí and Dacſhin-rárí. The Eaſt of the ſame river was Bhágre. Other diſtricts are alſo included in Bengal, as Anga, Saubira, Chaura, Halàvarta, Mála, Gaura; and, in Bihar, are found Magadha, Naipura, Mit’hila, or Tirabhucti, Betrapa, and many others. Theſe names are yet unforgotten, and are even more familiar to the Bengaleſe, than the ſubdiviſions of the Súba into Sircars, as formed under the Moghul Government, and as ſtill preſerved in official documents. The preſent Geography attends to the limits of juriſdictions according to the different ſyſtems which have been adopted for the adminiſtration of Bengal. They have undergone frequent alterations from the Chaclas of Jaafer Khan to the preſent Zilas.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Unlabelled footnote continuation below horizontal rule on p. [3]",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-cole-p0172-b0003-lbl",
+      "page_number": 172,
+      "block_id_hint": "p0172-b0003",
+      "anchor_text": "(3) No perſon need be told, that the uſe of this nut, with lime, the leaves of the betle vine, and the inſpiſſated juice of a ſpecies of Mimoſa, is univerſal throughout India. Another variety of the betle-nut, which is much ſofter than the common ſort, is chewed ſingly; or elſe with cardamoms, ſpices, or tobacco; or with the ſame things which were firſt mentioned, but looſe inſtead of being wrapped up in the betle leaves. The common Areca-nut is the produce of Bengal; plantations of that beautiful palm tree are common throughout the lower parts of this province, and the nut is no inconſiderable object of inland commerce. The Mimoſa C'hadir (or Catechu, if this barbarous name muſt be retained,) grows wild in almoſt every foreſt throughout India. Its inſpiſſated juice (abſurdly called Terra Japonica) is an import from ill cultivated diſtricts into thoſe which are better inhabited, and need not therefore be noticed in this place. The betle vine (a ſpecies of pepper) is cultivated throughout India; and its leaves are ſeldom tranſported to any conſiderable diſtance from the place of their growth: covered vineyards containing this plant or artifical mounds on which they have formerly ſtood, are to be ſeen in the precincts of almoſt every town or populous village. The culture is laborious, and is moſtly the ſeparate occupation of a particular tribe; and, for this reaſon, it has been left unnoticed by us, in a former chapter.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "note": "Restore printed note_label '3' on '(3) No perſon need be told...'",
+      "replacement_note_label": "3"
+    },
+    {
+      "correction_id": "ver-cole-p0029-b0005-glyph",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0005",
+      "anchor_text": "(8) For ſpecimens of theſe ſurveys, take the following abſtracts from ſeveral Perganas in Sircars Sherifabad, Madarin, &c. meaſured in 1786, and in Sircar Tajp%r ſurveyed in 1788:",
+      "op": "set_text",
+      "replacement_tagged_text": "(8) For ſpecimens of theſe ſurveys, take the following abſtracts from ſeveral Perganas in Sircars Sherifabad, Madarin, &c. meaſured in 1786, and in Sircar Tajpúr ſurveyed in 1788:",
+      "note": "Repair VLM %-escape -> Tajpúr"
+    },
+    {
+      "correction_id": "ver-cole-p0029-b0006-glyph",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0006",
+      "anchor_text": "Waſte but reclaimable, as well as foreſt and ſteril lands, - - - - 449,986 Ponds, - - - - 41,805 Free lands, - - - - 298,275 Productive, (including ſite of buildings) - 524,909 B%ghas of 80 cubits ſquare = 1,314,975",
+      "op": "set_text",
+      "replacement_tagged_text": "Waſte but reclaimable, as well as foreſt and ſteril lands, - - - - 449,986 Ponds, - - - - 41,805 Free lands, - - - - 298,275 Productive, (including ſite of buildings) - 524,909 Bíghas of 80 cubits ſquare = 1,314,975",
+      "note": "Repair VLM %-escape -> Bíghas"
+    },
+    {
+      "correction_id": "ver-cole-p0031-b0003-glyph",
+      "page_number": 31,
+      "block_id_hint": "p0031-b0003",
+      "anchor_text": "In fſome diſtrićts, an inquiry, undertaken in 1790, aſcertained the quantity of land tenanted by near ſeventy thouſand cultivators; and it gave an average of leſſ than eighteen bíghas each in aćtual tillage: for the aſcertainment comprehends no lays nor fallows, becauſe the huſbandman pays rent for no more than he really tills and ſows. At this proportion, the whole quantity of 94,790,100 bíghas muſt be uſed by 5,266,118 tenants; and adding artificers and manufaćturers, at the proportion ſuggeſted by the aſcertainment of 80,914 huſbandmen, and 22,324 artificers in the diſtrićts abovementioned, we have 6,719,035 perſons paying land-rent and ground-rent. If each of theſe be deemed the head of a family, the population might be eſtimated at 33,595,175. But ſeveral rehts are not unfrequently paid by the ſame family; for this reaſon the number of huſbandmen may be thought over-rated, becauſe, in the rent-rolls which were abſtraćted, tenants holding land from more than one owner, or paying two rents to the ſame proprietor, muſt unavoidably have ſtood for two perſons. The exceſſ in the eſtimate, ariſing",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>In</sc> ſome diſtricts, an inquiry, undertaken in 1790, aſcertained the quantity of land tenanted by near ſeventy thouſand cultivators; and it gave an average of leſs than eighteen bíghas each in actual tillage: for the aſcertainment comprehends no lays nor fallows, becauſe the huſbandman pays rent for no more than he really tills and ſows. At this proportion, the whole quantity of 94,790,100 bíghas muſt be uſed by 5,266,118 tenants; and adding artificers and manufacturers, at the proportion ſuggeſted by the aſcertainment of 80,914 huſbandmen, and 22,324 artificers in the diſtricts abovementioned, we have 6,719,035 perſons paying land-rent and ground-rent. If each of theſe be deemed the head of a family, the population might be eſtimated at 33,595,175. But ſeveral rehts are not unfrequently paid by the ſame family; for this reaſon the number of huſbandmen may be thought over-rated, becauſe, in the rent-rolls which were abſtracted, tenants holding land from more than one owner, or paying two rents to the ſame proprietor, muſt unavoidably have ſtood for two perſons. The exceſs in the eſtimate, ariſing",
+      "note": "Repair CSX ć -> c and fſ/ſſ slips on p. 31"
+    },
+    {
+      "correction_id": "ver-cole-p0039-b0015-glyph",
+      "page_number": 39,
+      "block_id_hint": "p0039-b0015",
+      "anchor_text": "The cultivated lands in the traąts, which are here confidered as nearly wafte, are fully equalled by the wafte lands in diftriąts ftated by us as well cultivated: hence the argument, on which a fourth of the area has been excluded as defolate. The average of revenue on the whole area is in current rupiyas 184 per fquare mile; on three-fourths, which are well cultivated, it is 246 per fquare mile. The revenue of moft diftriąts, compared with their area, falls between thofe limits. No afcertainments have been admitted in the preceding computations, but thofe obtained within the diftriąts marked *, where the revenue was in 1784 nearly 200 current rupiyas per fquare mile: this",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>The</sc> cultivated lands in the tracts, which are here conſidered as nearly waſte, are fully equalled by the waſte lands in diſtricts ſtated by us as well cultivated: hence the argument, on which a fourth of the area has been excluded as deſolate. The average of revenue on the whole area is in current rupiyas 184 per ſquare mile; on three-fourths, which are well cultivated, it is 246 per ſquare mile. The revenue of moſt diſtricts, compared with their area, falls between thoſe limits. No aſcertainments have been admitted in the preceding computations, but thoſe obtained within the diſtricts marked <sup>*</sup>, where the revenue was in 1784 nearly 200 current rupiyas per ſquare mile: this",
+      "note": "Repair CSX ą -> c and f-for-ſ slips on p. 39"
+    },
+    {
+      "correction_id": "ver-cole-p0056-b0002-glyph",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0002",
+      "anchor_text": "value of money, and the cheapneŵ of labour, would render it abŵurd to propoŵe coŵtly machinery: but there can be no objection to ŵimple improvements, which add little to the price of the implements, and fit them to perform, more effectually, and with leŵs labour, the object undertaken. The plough is among the implements, which ŵtand moŵt in need of ŵuch improvements (10).",
+      "op": "set_text",
+      "replacement_tagged_text": "value of money, and the cheapneſs of labour, would render it abſurd to propoſe coſtly machinery: but there can be no objection to ſimple improvements, which add little to the price of the implements, and fit them to perform, more effectually, and with leſs labour, the object undertaken. The plough is among the implements, which ſtand moſt in need of ſuch improvements (10).",
+      "note": "Repair VLM ŵ-for-ſ mojibake on p. 56"
+    },
+    {
+      "correction_id": "ver-cole-p0056-b0003-glyph",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0003",
+      "anchor_text": "The readineŵs, with which he can turn from his uŵual occupation, to another branch of the ŵame art, or to a new profeŵŵion, is characteriŵtick of the Indian. The ŵucceŵs of his earlieŵt efforts, in a novel employment, is daily remarked with ŵurpriŵe. It is not ŵo much a proof of ingenuity and ready conception, as the effect of patient imitation, aŵŵiŵting a verŵatile habit which is neceŵŵarily acquired where the diviŵion of labour is imperfect; and though its performance may ŵurpaŵs expectation, it muŵt ever fall ŵhort",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>The</sc> readineſs, with which he can turn from his uſual occupation, to another branch of the ſame art, or to a new profeſſion, is characteriſtick of the Indian. The ſucceſs of his earlieſt efforts, in a novel employment, is daily remarked with ſurpriſe. It is not ſo much a proof of ingenuity and ready conception, as the effect of patient imitation, aſſiſting a verſatile habit which is neceſſarily acquired where the diviſion of labour is imperfect; and though its performance may ſurpaſs expectation, it muſt ever fall ſhort",
+      "note": "Repair VLM ŵ-for-ſ mojibake on p. 56"
+    },
+    {
+      "correction_id": "ver-cole-p0056-b0004-glyph",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0004",
+      "anchor_text": "(10) The drill huŵbandry is not unknown in India. The very ŵimple contrivances here uŵed for ŵowing the drill, for covering the ŵeed, and for hoeing the intervals with a plough drawn by oxen, are worthy of remark. Being practiŵed in remote countries almoŵt unviŵited by Europeans, the Indian method of drill huŵbandry is probably an original invention of the country, and not borrowed from the European practice, which has never yet been introduced into any part of India.",
+      "op": "set_text",
+      "replacement_tagged_text": "(10) The drill huſbandry is not unknown in India. The very ſimple contrivances here uſed for ſowing the drill, for covering the ſeed, and for hoeing the intervals with a plough drawn by oxen, are worthy of remark. Being practiſed in remote countries almoſt unviſited by Europeans, the Indian method of drill huſbandry is probably an original invention of the country, and not borrowed from the European practice, which has never yet been introduced into any part of India.",
+      "note": "Repair VLM ŵ-for-ſ mojibake on p. 56"
+    },
+    {
+      "correction_id": "ver-cole-p0095-b0002-glyph",
+      "page_number": 95,
+      "block_id_hint": "p0095-b0002",
+      "anchor_text": "not led to the ſame violent, or to the ſame indireƈt, methods of oppreſſion; nor did ſimilar abuſes ariſe from the ſucceſsful reſiſtance of cunning againſt power. The rents of the tenants continued leſs intricate and leſs unequal. The average aſſeſſment might perhaps differ little; but it was not ſo unequally diſtributed; and conſequently the peaſantry at large was not ſo much depreſſed.",
+      "op": "set_text",
+      "replacement_tagged_text": "not led to the ſame violent, or to the ſame indirect, methods of oppreſſion; nor did ſimilar abuſes ariſe from the ſucceſsful reſiſtance of cunning againſt power. The rents of the tenants continued leſs intricate and leſs unequal. The average aſſeſſment might perhaps differ little; but it was not ſo unequally diſtributed; and conſequently the peaſantry at large was not ſo much depreſſed.",
+      "note": "Repair CSX ƈ -> c on p. 95"
+    },
+    {
+      "correction_id": "ver-cole-p0095-b0003-glyph",
+      "page_number": 95,
+      "block_id_hint": "p0095-b0003",
+      "anchor_text": "This is confirmed by a compariſon with traƈts of land, for which renters had obtained perpetual leaſes, whether they were themſelves zemindars of the diſtriƈt, or farmers only of the land which they held. Though not originally aſſeſſed lower than other eſtates, yet, having become a permanent poſſeſſion before the long continuance of the farming ſyſtem had introduced all the abuſes which have been deſcribed, they retained the advantage of an equal and uniform aſſeſſment.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>This</sc> is confirmed by a compariſon with tracts of land, for which renters had obtained perpetual leaſes, whether they were themſelves zemindars of the diſtrict, or farmers only of the land which they held. Though not originally aſſeſſed lower than other eſtates, yet, having become a permanent poſſeſſion before the long continuance of the farming ſyſtem had introduced all the abuſes which have been deſcribed, they retained the advantage of an equal and uniform aſſeſſment.",
+      "note": "Repair CSX ƈ -> c on p. 95"
+    },
+    {
+      "correction_id": "ver-cole-p0113-b0010-fn-glyph",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0010",
+      "anchor_text": "weighing thirty dams. The bigha, for which our estimate is formed, contains 1600 square yards, and the măn consists of forty sers, containing eighty Sica Weight: 3600 Ilahi Guz are equal to 3025 square yards; and thirty dams to forty-three Sica Weight.",
+      "op": "set_text",
+      "replacement_tagged_text": "weighing thirty dams. The bigha, for which our eſtimate is formed, contains 1600 ſquare yards, and the măn conſiſts of forty ſers, containing eighty Sica Weight: 3600 Ilahi Guz are equal to 3025 ſquare yards; and thirty dams to forty-three Sica Weight.",
+      "note": "Retype footnote continuation below horizontal rule and restore 1804 long-ſ on p. 113",
+      "replacement_type": "footnote",
+      "replacement_continues_from_prev": true,
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "ver-cole-p0133-b0004-glyph",
+      "page_number": 133,
+      "block_id_hint": "p0133-b0004",
+      "anchor_text": "From Benares to Rengp%;00FA%;0301%;0072, from the borders of Af%;00E1%;0301%;006D to thofe of Catac, there is fcarcely a diftrict in Bengal or its dependent provinces, wherein the fugarcane does not flourifh. It thrives moft efpecially in the provinces of Benares, Bihar, Rengp%;00FA%;0301%;0072, Birbh%;00FA%;0301%;006D, Berdwan, and M%;00E9%;0301%;0064nip%;00FA%;0301%;0072; it is fuccefsfully cultivated in all :",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>From</sc> Benares to Rengpúr, from the borders of Aſám to thoſe of Catac, there is ſcarcely a diſtrict in Bengal or its dependent provinces, wherein the ſugarcane does not flouriſh. It thrives moſt eſpecially in the provinces of Benares, Bihar, Rengpúr, Birbhúm, Berdwan, and Médnipúr; it is ſucceſsfully cultivated in all :",
+      "note": "Repair VLM %;XXXX hex escapes and f-for-ſ on p. 133"
+    },
+    {
+      "correction_id": "ver-cole-p0137-b0003-glyph",
+      "page_number": 137,
+      "block_id_hint": "p0137-b0003",
+      "anchor_text": "Though we admit the fact, that slaves may be found in Bengal among the labourers in husbandry, yet in most provinces none but freemen are occupied in the business of agriculture. The price of their daily labour, when paid in money, may be justly estimated at little more than one ana sica, but less than two pence sterling. In cities and large towns the hire of a day labourer is indeed greater; because provisions are there dearer, and the separation of the man from his family renders larger earnings neceſſary to their support: but, even in the neighbourhood of Calcutta, men may be hired for field labour at the rate of two rupiyas and a half per mensem, which is equivalent to two pence halfpenny per diem. Compare this with the price of labour in the West Indies; or compare with it the still cheaper hire of labour by a payment in kind, a mode which is customary throughout Bengal. The allowance of grain usually made to strong labourers cannot be valued at more than one ana, and does in reality cost the husbandman much less. The average would scarcely exceed a penny halfpenny. In short, viewed in every way, labour is six times, perhaps ten times, dearer in the West Indies than in Bengal.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Though</sc> we admit the fact, that ſlaves may be found in Bengal among the labourers in huſbandry, yet in moſt provinces none but freemen are occupied in the buſineſs of agriculture. The price of their daily labour, when paid in money, may be juſtly eſtimated at little more than one ana ſica, but leſs than two pence ſterling. In cities and large towns the hire of a day labourer is indeed greater; because provisions are there dearer, and the ſeparation of the man from his family renders larger earnings neceſſary to their ſupport: but, even in the neighbourhood of Calcutta, men may be hired for field labour at the rate of two rupiyas and a half per menſem, which is equivalent to two pence halfpenny per diem. Compare this with the price of labour in the Weſt Indies; or compare with it the ſtill cheaper hire of labour by a payment in kind, a mode which is cuſtomary throughout Bengal. The allowance of grain uſually made to ſtrong labourers cannot be valued at more than one ana, and does in reality coſt the huſbandman much leſs. The average would ſcarcely exceed a penny halfpenny. In ſhort, viewed in every way, labour is ſix times, perhaps ten times, dearer in the Weſt Indies than in Bengal.",
+      "note": "Restore 1804 diplomatic long-ſ on p. 137"
+    },
+    {
+      "correction_id": "ver-cole-p0146-b0002-glyph",
+      "page_number": 146,
+      "block_id_hint": "p0146-b0002",
+      "anchor_text": "This, it is true, includes duties levied on the road: we ſhall therefore, inſtead of inferring the prime coſt from theſe grounds of computation, ſtate the uſual price at Nagp%úr, upon the reſult of dire%ɩt inquiries, at an average price, which, reduced to Engliſh weight and money, is equivalent to two pence halfpenny for one avoirdupois pound.",
+      "op": "set_text",
+      "replacement_tagged_text": "This, it is true, includes duties levied on the road: we ſhall therefore, inſtead of inferring the prime coſt from theſe grounds of computation, ſtate the uſual price at Nagpúr, upon the reſult of direct inquiries, at an average price, which, reduced to Engliſh weight and money, is equivalent to two pence halfpenny for one avoirdupois pound.",
+      "note": "Repair VLM %-escape & ɩ on p. 146"
+    },
+    {
+      "correction_id": "ver-cole-p0146-b0003-glyph",
+      "page_number": 146,
+      "block_id_hint": "p0146-b0003",
+      "anchor_text": "The next ſort of cotton is imported at the ſame mart from Jalwen, a town ſituated to the weſtward of the Jamuna river, and not very diſtant from the city of Calpi. It is tranſported by land from that town to Cąnhp%úr, on the Ganges; a diſtance little exceeding ſeventy miles. From Canhp%úr it is brought to Mirzap%úr by water, and there ſells on a medium for two pounds ſterling a cwt. nearly. The market, it ſhould be remarked, is very fluctuating; and has been known to vary within few months from eleven to twenty-two rupiyas the m%án; but the average here aſſumed will not be found, upon the minuteſt inquiry, to deviate much from the moſt ſtrict accuracy.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>The</sc> next ſort of cotton is imported at the ſame mart from Jalwen, a town ſituated to the weſtward of the Jamuna river, and not very diſtant from the city of Calpi. It is tranſported by land from that town to Canhpúr, on the Ganges; a diſtance little exceeding ſeventy miles. From Canhpúr it is brought to Mirzapúr by water, and there ſells on a medium for two pounds ſterling a cwt. nearly. The market, it ſhould be remarked, is very fluctuating; and has been known to vary within few months from eleven to twenty-two rupiyas the mán; but the average here aſſumed will not be found, upon the minuteſt inquiry, to deviate much from the moſt ſtrict accuracy.",
+      "note": "Repair VLM %-escape & ą on p. 146"
+    },
+    {
+      "correction_id": "ver-cole-p0146-b0005-glyph",
+      "page_number": 146,
+      "block_id_hint": "p0146-b0005",
+      "anchor_text": "of eight or ten miles a day, may be hired for the tranſport of merchandiŷe between Mirzap%úr and Nagp%úr, at the rate of twenty rupiyas, excluſive of duties.",
+      "op": "set_text",
+      "replacement_tagged_text": "of eight or ten miles a day, may be hired for the tranſport of merchandiſe between Mirzapúr aud Nagpúr, at the rate of twenty rupiyas, excluſive of duties.",
+      "note": "Repair ŷ->ſ and %-escapes while preserving 600-DPI confirmed authentic turned-n typo 'aud'"
+    },
+    {
+      "correction_id": "ver-cole-p0147-b0002-glyph",
+      "page_number": 147,
+      "block_id_hint": "p0147-b0002",
+      "anchor_text": "length and fineneſs of its ſtaple, is brought by a land carriage, of more than five hundred miles from Ameraweti, a well known mart in the Dekhin, ſituated about thirty miles ſouth of the city of Elichp%%%%r. The prime coſt, reduced to Engliſh money, is leſs than two pence for an avoirdupois pound; and it ſells at Mirzap%%%%r for the ſame price with that which is brought from Jalwen, or at moſt five per centum dearer.",
+      "op": "set_text",
+      "replacement_tagged_text": "length and fineneſs of its ſtaple, is brought by a land carriage, of more than five hundred miles from Ameraweti, a well known mart in the Dekhin, ſituated about thirty miles ſouth of the city of Elichpúr. The prime coſt, reduced to Engliſh money, is leſs than two pence for an avoirdupois pound; and it ſells at Mirzapúr for the ſame price with that which is brought from Jalwen, or at moſt five per centum dearer.",
+      "note": "Repair VLM %%%%-escapes on p. 147"
+    },
+    {
+      "correction_id": "ver-cole-p0147-b0003-glyph",
+      "page_number": 147,
+      "block_id_hint": "p0147-b0003",
+      "anchor_text": "It would be tedious to enumerate all the places whence cotton is imported. The chief mart for that, which is produced in the province of Agra, is Hat'hras, near the Jamuna river. It is thence conveyed by an eaſy land carriage for a hundred miles to Ferrukhabad on the Ganges, and from that city by water to Mirzap%%%%r, where it uſually ſells for %%%%. 1 13 per cwt. A better ſort from Cuch'hora fetches a ſuperiour price, and may be eſtimated at the average rate of %%%%. 1 16 per cwt.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>It</sc> would be tedious to enumerate all the places whence cotton is imported. The chief mart for that, which is produced in the province of Agra, is Hat'hras, near the Jamuna river. It is thence conveyed by an eaſy land carriage for a hundred miles to Ferrukhabad on the Ganges, and from that city by water to Mirzapúr, where it uſually ſells for £. 1 13 per cwt. A better ſort from Cuch'hora fetches a ſuperiour price, and may be eſtimated at the average rate of £. 1 16 per cwt.",
+      "note": "Repair VLM %%%%-escapes on p. 147"
+    },
+    {
+      "correction_id": "ver-cole-p0158-b0002-glyph",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0002",
+      "anchor_text": "herefrom for ſuch balls of ſilk as are of inferiour quality. We have not materials for eſtimating the expenſe and produce of filatures. With the handreel, two ſérs (or four pounds avoirdupois) of ſilk are obtained from a mán of cones. This reel is tedious in its operation; but labour with it is paid no better than that of ſpinning cotton yarn, namely, about one rupiya and a half for a ſér of yarn. However, the charges of filatures cannot be much greater; and, making an allowance for the proportion of inferiour ſilk reſerved for Indian conſumption, and ſimilar to what is known in Europe by the name of floretta, the prime coſt of filature ſilk ſhipped for Europe need not exceed ten current rupíyas for a ſér; if it fell on a medium at twenty-five ſhillings for the great pound, it might afford a confiderable profit (15)*.",
+      "op": "set_text",
+      "replacement_tagged_text": "herefrom for ſuch balls of ſilk as are of inferiour quality. We have not materials for eſtimating the expenſe and produce of filatures. With the handreel, two ſérs (or four pounds avoirdupois) of ſilk are obtained from a mán of cones. This reel is tedious in its operation; but labour with it is paid no better than that of ſpinning cotton yarn, namely, about one rupiya and a half for a ſér of yarn. However, the charges of filatures cannot be much greater; and, making an allowance for the proportion of inferiour ſilk reſerved for Indian conſumption, and ſimilar to what is known in Europe by the name of floretta, the prime coſt of filature ſilk ſhipped for Europe need not exceed ten current rupiyas for a ſér; if it ſell on a medium at twenty-five ſhillings for the great pound, it might afford a conſiderable profit (15).",
+      "note": "Repair stray acute, f-for-ſ, and spurious asterisk on p. 158"
+    },
+    {
+      "correction_id": "ver-cole-p0158-b0003-glyph",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0003",
+      "anchor_text": "(15) The production of raw ſilk, in Bengal, might be increaſed to ſupply much more than 150 or 200 tons, which is ſaid to be the quantity now exported. Perhaps the diſtricts, to which it is limited, cannot raiſe a much greater quantity, than they do at preſent; but the ſilk-worm has been tried in South Bíhar, and in the northern provinces of Bengal; and, upon the reſult of experiment, we are warranted to preſume, that the production might be more generally diffuſed. It is at preſent almoſt confined to a part of the province of Burdwan, and to the vicinity of the Bhágirathí river and great Ganges, from the fork of thoſe rivers for a hundred miles down their ſtream.",
+      "op": "set_text",
+      "replacement_tagged_text": "(15) The production of raw ſilk, in Bengal, might be increaſed to ſupply much more than 150 or 200 tons, which is ſaid to be the quantity now exported. Perhaps the diſtricts, to which it is limited, cannot raiſe a much greater quantity, than they do at preſent; but the ſilk-worm has been tried in South Bíhar, and in the northern provinces of Bengal; and, upon the reſult of experiment, we are warranted to preſume, that the production might be more generally diffuſed. It is at preſent almoſt confined to a part of the province of Berdwan, and to the vicinity of the Bhágirathí river and great Ganges, from the fork of thoſe rivers for a hundred miles down their ſtream.",
+      "note": "Blind scan confirms printed 'Berdwan,'"
+    },
+    {
+      "correction_id": "ver-cole-p0167-b0002-glyph",
+      "page_number": 167,
+      "block_id_hint": "p0167-b0002",
+      "anchor_text": "It is eųtimated, that the owners of veųųels, and thoųe, who conduct in perųon the principal part of the internal commerce, tranųport their own merchandiųe for a much ųmaller expenųe than the freight which they uųually charge to others. The rates of this, from mart to mart, are in general regular and uniform. From the average of hire for different voyages, a medium may be aųųumed between three and four rupiyas, on a hundred máns, for a hundred miles.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>It</sc> is eſtimated, that the owners of veſſels, and thoſe, who conduct in perſon the principal part of the internal commerce, tranſport their own merchandiſe for a much ſmaller expenſe than the freight which they uſually charge to others. The rates of this, from mart to mart, are in general regular and uniform. From the average of hire for different voyages, a medium may be aſſumed between three and four rupiyas, on a hundred máns, for a hundred miles.",
+      "note": "Repair VLM ų-for-ſ mojibake on p. 167"
+    },
+    {
+      "correction_id": "ver-cole-p0167-b0003-glyph",
+      "page_number": 167,
+      "block_id_hint": "p0167-b0003",
+      "anchor_text": "In the land carriage, the owners of the cattle are alųo the principal traffickers, oftener purchaųing at one market to ųell at another, than letting their cattle to reųident merchants. They tranųport the merchandiųe upon oxen trained to burden, and ųometimes on horųes (of that ųmall breed of poneys which is common in Bengal); more rarely, on buffaloes. Theųe, though more docile, even than oxen, are ųeldom employed for burden, within the limits of Bengal proper: they require more ųubųtantial paųture than can be gleaned on a journey from the road ųide; and, fond of lying in water, they would damage their load in the rivers, which they have frequent occaųion to ford. Yet in the eaųtern parts of Bengal, and ųtill more ųo in the provinces, which border on its weųtern frontier, buffaloes are employed both for draft and",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>In</sc> the land carriage, the owners of the cattle are alſo the principal traffickers, oftener purchaſing at one market to ſell at another, than letting their cattle to reſident merchants. They tranſport the merchandiſe upon oxen trained to burden, and ſometimes on horſes (of that ſmall breed of poneys which is common in Bengal); more rarely, on buffaloes. Theſe, though more docile, even than oxen, are ſeldom employed for burden, within the limits of Bengal proper: they require more ſubſtantial paſture than can be gleaned on a journey from the road ſide; and, fond of lying in water, they would damage their load in the rivers, which they have frequent occaſion to ford. Yet in the eaſtern parts of Bengal, and ſtill more ſo in the provinces, which border on its weſtern frontier, buffaloes are employed both for draft and",
+      "note": "Repair VLM ų-for-ſ mojibake on p. 167"
+    },
+    {
+      "correction_id": "ver-cole-p0194-b0004-glyph",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0004",
+      "anchor_text": "(8) A bull's hide is sold by the currier for about eight anas; but a buffalo's hide is a few anas dearer; if a better tanning be requisite, it could not raise the first cost higher than one rupiya; and the skins might be shipped, and every previous charge be defrayed, for less than two current rupiyas each. One hundred buffalo hides, or two hundred and twenty-five bullock hides, may be reckoned, on the result of actual trials, equal to a ton in weight; this suggests the following calculation :",
+      "op": "set_text",
+      "replacement_tagged_text": "(8) A bull's hide is ſold by the currier for about eight anas; but a buffalo's hide is a few anas dearer; if a better tanning be requiſite, it could not raise the firſt coſt higher than one rupiya; and the ſkins might be ſhipped, and every previous charge be defrayed, for leſs than two current rupiyas each. One hundred buffalo hides, or two hundred and twenty-five bullock hides, may be reckoned, on the reſult of actual trials, equal to a ton in weight; this ſuggeſts the following calculation :",
+      "note": "Restore 1804 diplomatic long-ſ on p. 194"
+    },
+    {
+      "correction_id": "ver-cole-p0194-b0013-glyph",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0013",
+      "anchor_text": "Until an actual trial be made of several thousand hides, the accuracy of this estimate cannot be confirmed; nor can it be stated with probable correctness, what the hides might fetch in the English market: but, certainly, they cannot be valued at less than ten shillings for a buffalo hide, and half that sum for a bullock hide.",
+      "op": "set_text",
+      "replacement_tagged_text": "Until an actual trial be made of ſeveral thouſand hides, the accuracy of this eſtimate cannot be confirmed; nor can it be ſtated with probable correctneſs, what the hides might fetch in the Engliſh market: but, certainly, they cannot be valued at leſs than ten ſhillings for a buffalo hide, and half that ſum for a bullock hide.",
+      "note": "Restore 1804 diplomatic long-ſ on p. 194"
+    },
+    {
+      "correction_id": "ver-cole-p0038-b0005-tbl",
+      "page_number": 38,
+      "block_id_hint": "p0038-b0005",
+      "anchor_text": "DISTRICTS. | Deduct for\nlands near-\nly waſte. | | Square miles\naccording to\nRennel. | Revenue of\n1784.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>districts</sc>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Deduct for\nlands near-\nly waſte.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Square miles\naccording to\nRennel.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Revenue of\n1784.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Align col 2 blank / col 3 Deduct header to match 5-column data rows"
+    },
+    {
+      "correction_id": "ver-cole-p0113-b0002-tbl",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0002",
+      "anchor_text": "Seven mans, equal to four mans and fifteen sers of clean rice, at 12 anas, - - - Rs. | 3 | 4 1/7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Seven mans, equal to four mans and fifteen ſers of clean rice, at 12 anas, - - - Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 ½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "600-DPI scan confirms inverted ½ lead sort (3 4½ + 2 3 = 5 7½; not 4 1/7)"
+    },
+    {
+      "correction_id": "ver-cole-p0149-b0003-tbl",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0003",
+      "anchor_text": "1140 bales of cotton containing 4000 | cwt. nearly, provided at £. 2 15 | per cwt. | - - - | £. 11,000 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1140 bales of cotton containing 4000 cwt. nearly, provided at £. 2 15 per cwt.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Normalize p. 149 cotton table to uniform 4-column grid [Item, Currency, £, s.]"
+    },
+    {
+      "correction_id": "ver-cole-p0149-b0004-tbl",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0004",
+      "anchor_text": "Freight for 570 tons by meaſure- | ment, at 15 £. per ton, | - | 8,550 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Freight for 570 tons by meaſurement, at 15 £. per ton,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,550",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Normalize p. 149 cotton table to uniform 4-column grid"
+    },
+    {
+      "correction_id": "ver-cole-p0149-b0005-tbl",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0005",
+      "anchor_text": "Duties on the export from Calcutta | Sa. Rs. 1762, | - - - | 204 8",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Duties on the export from Calcutta Sa. Rs. 1762,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "204",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Normalize p. 149 cotton table to uniform 4-column grid"
+    },
+    {
+      "correction_id": "ver-cole-p0149-b0006-tbl",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0006",
+      "anchor_text": "Screwing, packing, porterage, boat- | hire, &c. Sa. Rs. 5021, | - - | 590 10",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Screwing, packing, porterage, boat-hire, &c. Sa. Rs. 5021,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "590",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Normalize p. 149 cotton table to uniform 4-column grid"
+    },
+    {
+      "correction_id": "ver-cole-p0149-b0007-tbl",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0007",
+      "anchor_text": "Inſurance on £. 20,000, at 10 £. | - | 2,000 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Inſurance on £. 20,000, at 10 £.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Normalize p. 149 cotton table to uniform 4-column grid"
+    },
+    {
+      "correction_id": "ver-cole-p0149-b0008-tbl",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0008",
+      "anchor_text": "Commiſſion on 11,000, at five per | centum, | = = = - | 550 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Commiſſion on 11,000, at five per centum,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "550",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Normalize p. 149 cotton table to uniform 4-column grid"
+    },
+    {
+      "correction_id": "ver-cole-p0149-b0009-tbl",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0009",
+      "anchor_text": "£. 22,895 2",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22,895",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Normalize p. 149 cotton total row to uniform 4-column grid"
+    },
+    {
+      "correction_id": "ver-cole-p0190-b0006-tbl",
+      "page_number": 190,
+      "block_id_hint": "p0190-b0006",
+      "anchor_text": "£. 6 | 14 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£. 6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Align prime-cost row with 4-column saltpetre table grid"
+    },
+    {
+      "correction_id": "ver-cole-p0194-b0005-tbl",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0005",
+      "anchor_text": "100 Buffalo hides, at 2½ Ct. Rs. | 250 | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100 Buffalo hides, at 2½ Ct. Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "250",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Align hides table to 4-col grid"
+    },
+    {
+      "correction_id": "ver-cole-p0194-b0006-tbl",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0006",
+      "anchor_text": "225 Bullock ditto, at 1½ - | 337 | 8",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "225 Bullock ditto, at 1½ -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "337",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Align hides table to 4-col grid"
+    },
+    {
+      "correction_id": "ver-cole-p0194-b0007-tbl",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0007",
+      "anchor_text": " | 587 | 8 or £. | 58 | 15",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "587 8 or £.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "58",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Align conversion subtotal row to 4-col grid"
+    },
+    {
+      "correction_id": "ver-cole-p0194-b0009-tbl",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0009",
+      "anchor_text": " | 70 | 15",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Align subtotal row to 4-col grid"
+    },
+    {
+      "correction_id": "ver-cole-p0194-b0012-tbl",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0012",
+      "anchor_text": "£. | 88 | 10",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "note": "Align total row to 4-col grid"
+    },
+    {
+      "correction_id": "ver-cole-p0141-b0002-split",
+      "page_number": 141,
+      "block_id_hint": "p0141-b0002",
+      "anchor_text": "Deduct from the quantity originally shipped 5 per centum for waſtage and uncovered riſks, the remaining 475 tons will produce, at 70 ſhillings the cwt. - 33,250 0 Profit, - - - 8,423 19",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "cells": [
+            "Deduct from the quantity originally ſhipped 5 per centum for waſtage and uncovered riſks, the remaining 475 tons will produce, at 70 ſhillings the cwt.",
+            "33,250",
+            "0"
+          ]
+        },
+        {
+          "type": "table_row",
+          "cells": [
+            "Profit,",
+            "8,423",
+            "19"
+          ]
+        }
+      ],
+      "note": "Split fused table rows on p. 141 into structured table_row blocks"
+    },
+    {
+      "correction_id": "ver-cole-p0011-b0005-cw",
+      "page_number": 11,
+      "block_id_hint": "p0011-b0005",
+      "anchor_text": "ten",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'ten' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0029-b0008-cw",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0008",
+      "anchor_text": "Perganas",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'Perganas' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0030-b0020-cw",
+      "page_number": 30,
+      "block_id_hint": "p0030-b0020",
+      "anchor_text": "tilled",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'tilled' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0031-b0005-cw",
+      "page_number": 31,
+      "block_id_hint": "p0031-b0005",
+      "anchor_text": "from",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'from' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0033-b0003-cw",
+      "page_number": 33,
+      "block_id_hint": "p0033-b0003",
+      "anchor_text": "conſumption",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'conſumption' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0037-b0004-cw",
+      "page_number": 37,
+      "block_id_hint": "p0037-b0004",
+      "anchor_text": "ruption",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'ruption' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0043-b0005-cw",
+      "page_number": 43,
+      "block_id_hint": "p0043-b0005",
+      "anchor_text": "has",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'has' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0048-b0006-cw",
+      "page_number": 48,
+      "block_id_hint": "p0048-b0006",
+      "anchor_text": "defence",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'defence' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0052-b0004-cw",
+      "page_number": 52,
+      "block_id_hint": "p0052-b0004",
+      "anchor_text": "The",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'The' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0054-b0005-cw",
+      "page_number": 54,
+      "block_id_hint": "p0054-b0005",
+      "anchor_text": "the",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'the' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0055-b0005-cw",
+      "page_number": 55,
+      "block_id_hint": "p0055-b0005",
+      "anchor_text": "value",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'value' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0061-b0005-cw",
+      "page_number": 61,
+      "block_id_hint": "p0061-b0005",
+      "anchor_text": "or",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'or' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0063-b0006-cw",
+      "page_number": 63,
+      "block_id_hint": "p0063-b0006",
+      "anchor_text": "however,",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'however,' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0064-b0003-cw",
+      "page_number": 64,
+      "block_id_hint": "p0064-b0003",
+      "anchor_text": "The",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'The' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0070-b0004-cw",
+      "page_number": 70,
+      "block_id_hint": "p0070-b0004",
+      "anchor_text": "ceipt",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'ceipt' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0081-b0004-cw",
+      "page_number": 81,
+      "block_id_hint": "p0081-b0004",
+      "anchor_text": "on",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'on' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0085-b0007-cw",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0007",
+      "anchor_text": "and",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'and' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0086-b0004-cw",
+      "page_number": 86,
+      "block_id_hint": "p0086-b0004",
+      "anchor_text": "power",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'power' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0095-b0007-cw",
+      "page_number": 95,
+      "block_id_hint": "p0095-b0007",
+      "anchor_text": "ly",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'ly' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0099-b0005-cw",
+      "page_number": 99,
+      "block_id_hint": "p0099-b0005",
+      "anchor_text": "to",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'to' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0100-b0004-cw",
+      "page_number": 100,
+      "block_id_hint": "p0100-b0004",
+      "anchor_text": "own",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'own' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0102-b0004-cw",
+      "page_number": 102,
+      "block_id_hint": "p0102-b0004",
+      "anchor_text": "of",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'of' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0103-b0008-cw",
+      "page_number": 103,
+      "block_id_hint": "p0103-b0008",
+      "anchor_text": "held",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'held' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0107-b0004-cw",
+      "page_number": 107,
+      "block_id_hint": "p0107-b0004",
+      "anchor_text": "long",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'long' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0120-b0004-cw",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0004",
+      "anchor_text": "from",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'from' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0124-b0004-cw",
+      "page_number": 124,
+      "block_id_hint": "p0124-b0004",
+      "anchor_text": "Many",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'Many' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0125-b0005-cw",
+      "page_number": 125,
+      "block_id_hint": "p0125-b0005",
+      "anchor_text": "mate",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'mate' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0131-b0011-cw",
+      "page_number": 131,
+      "block_id_hint": "p0131-b0011",
+      "anchor_text": "IF",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'IF' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0133-b0006-cw",
+      "page_number": 133,
+      "block_id_hint": "p0133-b0006",
+      "anchor_text": "and",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'and' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0141-b0017-cw",
+      "page_number": 141,
+      "block_id_hint": "p0141-b0017",
+      "anchor_text": "reſort",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'reſort' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0143-b0006-cw",
+      "page_number": 143,
+      "block_id_hint": "p0143-b0006",
+      "anchor_text": "rope.",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'rope.' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0144-b0004-cw",
+      "page_number": 144,
+      "block_id_hint": "p0144-b0004",
+      "anchor_text": "gal",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'gal' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0145-b0006-cw",
+      "page_number": 145,
+      "block_id_hint": "p0145-b0006",
+      "anchor_text": "of",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'of' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0146-b0006-cw",
+      "page_number": 146,
+      "block_id_hint": "p0146-b0006",
+      "anchor_text": "length,",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'length,' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0153-b0003-cw",
+      "page_number": 153,
+      "block_id_hint": "p0153-b0003",
+      "anchor_text": "beſt",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'beſt' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0156-b0004-cw",
+      "page_number": 156,
+      "block_id_hint": "p0156-b0004",
+      "anchor_text": "The",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'The' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0156-b0013-cw",
+      "page_number": 156,
+      "block_id_hint": "p0156-b0013",
+      "anchor_text": "Annual",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'Annual' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0157-b0021-cw",
+      "page_number": 157,
+      "block_id_hint": "p0157-b0021",
+      "anchor_text": "herefrom",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'herefrom' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0158-b0004-cw",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0004",
+      "anchor_text": "THE",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'THE' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0161-b0004-cw",
+      "page_number": 161,
+      "block_id_hint": "p0161-b0004",
+      "anchor_text": "own",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'own' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0163-b0005-cw",
+      "page_number": 163,
+      "block_id_hint": "p0163-b0005",
+      "anchor_text": "CHAPTER",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'CHAPTER' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0164-b0005-cw",
+      "page_number": 164,
+      "block_id_hint": "p0164-b0005",
+      "anchor_text": "number",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'number' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0167-b0005-cw",
+      "page_number": 167,
+      "block_id_hint": "p0167-b0005",
+      "anchor_text": "carriage,",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'carriage,' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0170-b0005-cw",
+      "page_number": 170,
+      "block_id_hint": "p0170-b0005",
+      "anchor_text": "general.",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'general.' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0181-b0005-cw",
+      "page_number": 181,
+      "block_id_hint": "p0181-b0005",
+      "anchor_text": "manufactures",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'manufactures' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0185-b0004-cw",
+      "page_number": 185,
+      "block_id_hint": "p0185-b0004",
+      "anchor_text": "obtained,",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'obtained,' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0188-b0005-cw",
+      "page_number": 188,
+      "block_id_hint": "p0188-b0005",
+      "anchor_text": "Britiſh",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'Britiſh' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0189-b0004-cw",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0004",
+      "anchor_text": "and,",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'and,' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0190-b0012-cw",
+      "page_number": 190,
+      "block_id_hint": "p0190-b0012",
+      "anchor_text": "—————— Price",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword '—————— Price' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0194-b0003-cw",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0003",
+      "anchor_text": "Hides",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'Hides' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0194-b0019-cw",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0019",
+      "anchor_text": "325 Hides",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword '325 Hides' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0195-b0013-cw",
+      "page_number": 195,
+      "block_id_hint": "p0195-b0013",
+      "anchor_text": "is",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'is' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0206-b0005-cw",
+      "page_number": 206,
+      "block_id_hint": "p0206-b0005",
+      "anchor_text": "own",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'own' is page furniture"
+    },
+    {
+      "correction_id": "ver-cole-p0208-b0004-cw",
+      "page_number": 208,
+      "block_id_hint": "p0208-b0004",
+      "anchor_text": "of",
+      "op": "set_type",
+      "replacement_type": "noise",
+      "note": "1804 page-turn catchword 'of' is page furniture"
+    }
+  ]
+}

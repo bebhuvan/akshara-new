@@ -1,0 +1,24 @@
+[book]
+book_id = "history-of-british-india-mill-vol-1"
+title = "The History of British India"
+subtitle = "Fourth Edition, with Notes and Continuation, by Horace Hayman Wilson, Volume I"
+authors = ["James Mill", "Horace Hayman Wilson"]
+publication_year = 1840
+imprint = "London: James Madden and Co., 8, Leadenhall Street; L. A. Lewis, Fleet Street (Printed by E. Varty, 27, Camomile Street, Bishopsgate)"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "historyofbritis01mill"
+source_pdf = "sources/history-of-british-india-mill-vol-1.originals.pdf"
+source_pdf_sha256 = "73167ed95ccab8eded9218c015a219387da32dd53144920828ab29def55a9733"
+
+[taxonomy]
+period_covered = "1527-1707 (Book I) and Hindu civilization / institutions (Book II)"
+regions = ["India", "South Asia", "Bengal", "Hindustan"]
+subjects = ["British East India Company", "Colonial History", "Hindu Law and Institutions", "Historiography"]
+
+[extraction]
+reader_profile = "english_prose"
