@@ -39,10 +39,12 @@ from akshara.compiler.prose_seams import (
     allows_uppercase_margin_seam_join,
     can_join_open_paragraph,
     ends_incomplete_prose,
-    intervening_leaves_prose_free,
+    intervening_clean_for_open,
+    is_deferred_open_leaf,
     is_index_entry_continuation,
     is_plate_apparatus_block,
     is_syntactic_prose_continuation,
+    next_prose_after_table,
     select_page_lead_block,
     should_defer_mid_sentence_table,
 )
@@ -457,7 +459,7 @@ def build_book_ast(
                 open_table = None
 
         prev_sec_page: int | None = None
-        for pnum in sec_pages:
+        for cur_sec_idx, pnum in enumerate(sec_pages):
             p_meta = pages_by_num[pnum]
             folio_label = folio_by_page.get(pnum, str(pnum))
 
@@ -488,16 +490,17 @@ def build_book_ast(
                 active_p_blocks, pages_by_num=pages_by_num, pnum=pnum, page_count=page_count
             )
             plate_only_open_leaf = False
+            next_tbl_prose: dict[str, Any] | None = None
             page_lead_id: str | None = None
             if active_p_blocks:
+                if any(b.get("type") in {"table_row", "table_caption"} for b in active_p_blocks):
+                    next_tbl_prose = next_prose_after_table(sec_pages, cur_sec_idx, blocks_by_page, pages_by_num)
                 open_end = int(open_paragraph["end_page"]) if open_paragraph is not None else pnum - 1
                 pair_dec = cont_map.get(f"{open_end:04d}_{pnum:04d}", {})
                 pjoin_top = pair_dec.get("prose_join") or {}
                 first_blk = select_page_lead_block(active_p_blocks, open_paragraph)
                 page_lead_id = first_blk["block_id"]
-                intervening_clean = open_paragraph is not None and intervening_leaves_prose_free(
-                    open_end, pnum, blocks_by_page, pages_by_num
-                )
+                intervening_clean = intervening_clean_for_open(open_paragraph, pnum, blocks_by_page, pages_by_num)
                 logical_adj = bool(
                     open_paragraph is not None
                     and prev_sec_page is not None
@@ -520,11 +523,8 @@ def build_book_ast(
                     and first_blk.get("type") == "index_entry"
                     and is_index_entry_continuation(nodes[-1], str(first_blk.get("plain_text") or ""))
                 )
-                plate_only_open_leaf = (
-                    open_paragraph is not None
-                    and open_paragraph.get("kind") in {"paragraph", "blockquote", "list_item"}
-                    and is_plate_leaf
-                    and ends_incomplete_prose(open_paragraph["tagged_text"])
+                plate_only_open_leaf = is_deferred_open_leaf(
+                    open_paragraph, active_p_blocks, is_plate_leaf=is_plate_leaf, next_page_prose=next_tbl_prose
                 )
                 if continues_open_table or joins_prev_index:
                     pass  # Inline folio milestone attaches to the first continuation row or stitched index_entry
@@ -581,7 +581,7 @@ def build_book_ast(
                         )
 
                 if btype == "table_caption":
-                    if not should_defer_mid_sentence_table(open_paragraph, p_blocks, b_idx):
+                    if not should_defer_mid_sentence_table(open_paragraph, p_blocks, b_idx, next_tbl_prose):
                         _flush_paragraph()
                     _flush_table()
                     if is_bare_column_head(str(blk.get("plain_text") or "")):
@@ -603,7 +603,8 @@ def build_book_ast(
 
                 if btype == "table_row":
                     defer_tbl = bool(open_table and open_table.get("_defer_after_paragraph")) or (
-                        open_table is None and should_defer_mid_sentence_table(open_paragraph, p_blocks, b_idx)
+                        open_table is None
+                        and should_defer_mid_sentence_table(open_paragraph, p_blocks, b_idx, next_tbl_prose)
                     )
                     if not defer_tbl:
                         _flush_paragraph()
@@ -880,9 +881,7 @@ def build_book_ast(
                     pair_dec = cont_map.get(f"{open_end_p:04d}_{pnum:04d}", {})
                     pjoin = pair_dec.get("prose_join") or {}
                     is_first_active = page_lead_id == bid
-                    intervening_clean = open_paragraph is not None and intervening_leaves_prose_free(
-                        open_end_p, pnum, blocks_by_page, pages_by_num
-                    )
+                    intervening_clean = intervening_clean_for_open(open_paragraph, pnum, blocks_by_page, pages_by_num)
                     logical_adj = bool(
                         open_paragraph is not None
                         and prev_sec_page is not None

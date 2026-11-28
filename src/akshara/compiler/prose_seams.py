@@ -144,13 +144,79 @@ def select_page_lead_block(
     return lead
 
 
+_FURNITURE_TYPES = frozenset({"header", "footer", "page_number", "running_header", "folio", "scanner_residue", "noise"})
+_TABLE_LEAF_TYPES = frozenset({"table_row", "table_caption", "illustration", "caption"})
+
+
+def is_table_only_leaf(p_blocks: list[dict[str, Any]]) -> bool:
+    """Return True when a page holds table rows (and optional captions/figures) with no prose or headings."""
+    return (
+        bool(p_blocks)
+        and any(b.get("type") == "table_row" for b in p_blocks)
+        and all(b.get("type") in _TABLE_LEAF_TYPES for b in p_blocks)
+    )
+
+
+def next_prose_after_table(
+    sec_pages: list[int],
+    cur_page_idx: int,
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+    pages_by_num: dict[int, dict[str, Any]],
+    *,
+    max_lookahead: int = 4,
+) -> dict[str, Any] | None:
+    """Return the first prose block on the next non-blank, non-plate, non-table leaf (if no heading intervenes)."""
+    for q in sec_pages[cur_page_idx + 1 : cur_page_idx + 1 + max_lookahead]:
+        if pages_by_num.get(q, {}).get("status") == "fail_closed":
+            return None
+        q_blocks = [b for b in blocks_by_page.get(q, []) if b.get("type") not in _FURNITURE_TYPES]
+        if not q_blocks or is_plate_only_leaf(q_blocks) or is_table_only_leaf(q_blocks):
+            continue
+        lead = next((b for b in q_blocks if b.get("type") not in {"illustration", "caption"}), None)
+        return lead if (lead is not None and lead.get("type") in {"body", "blockquote"}) else None
+    return None
+
+
+def is_deferred_table_open_leaf(
+    open_paragraph: dict[str, Any] | None,
+    active_p_blocks: list[dict[str, Any]],
+    next_page_prose: dict[str, Any] | None,
+) -> bool:
+    """Return True when an entire table-only leaf interrupts an open mid-sentence paragraph that resumes after it."""
+    if open_paragraph is None or open_paragraph.get("kind") not in {"paragraph", "blockquote"}:
+        return False
+    if not is_table_only_leaf(active_p_blocks) or next_page_prose is None:
+        return False
+    prev_tagged = str(open_paragraph.get("tagged_text") or "")
+    if not ends_mid_sentence_for_table_deferral(prev_tagged):
+        return False
+    return is_syntactic_prose_continuation(prev_tagged, str(next_page_prose.get("plain_text") or ""))
+
+
+def is_deferred_open_leaf(
+    open_paragraph: dict[str, Any] | None,
+    active_p_blocks: list[dict[str, Any]],
+    *,
+    is_plate_leaf: bool,
+    next_page_prose: dict[str, Any] | None,
+) -> bool:
+    """Return True when a whole plate-only or table-only leaf interrupts an unfinished open paragraph."""
+    if open_paragraph is None:
+        return False
+    if is_plate_leaf and open_paragraph.get("kind") in {"paragraph", "blockquote", "list_item"}:
+        if ends_incomplete_prose(open_paragraph["tagged_text"]):
+            return True
+    return is_deferred_table_open_leaf(open_paragraph, active_p_blocks, next_page_prose)
+
+
 def should_defer_mid_sentence_table(
     open_paragraph: dict[str, Any] | None,
     p_blocks: list[dict[str, Any]],
     b_idx: int,
+    next_page_prose: dict[str, Any] | None = None,
 ) -> bool:
     """Return True when a floating table starting at `p_blocks[b_idx]` splits `open_paragraph` mid-sentence
-    and resuming prose follows the table on the same page (`B9`).
+    and resuming prose follows the table on the same page or after intervening table leaves (`B9`).
     """
     if open_paragraph is None or open_paragraph.get("kind") not in {"paragraph", "blockquote"}:
         return False
@@ -161,9 +227,10 @@ def should_defer_mid_sentence_table(
         (nb for nb in p_blocks[b_idx + 1 :] if nb.get("type") not in {"table_row", "table_caption"}),
         None,
     )
-    if after_tbl is None or after_tbl.get("type") not in {"body", "blockquote"}:
+    cand = after_tbl if after_tbl is not None else next_page_prose
+    if cand is None or cand.get("type") not in {"body", "blockquote"}:
         return False
-    return is_syntactic_prose_continuation(prev_tagged, str(after_tbl.get("plain_text") or ""))
+    return is_syntactic_prose_continuation(prev_tagged, str(cand.get("plain_text") or ""))
 
 
 def intervening_leaves_prose_free(
@@ -171,6 +238,8 @@ def intervening_leaves_prose_free(
     pnum: int,
     blocks_by_page: dict[int, list[dict[str, Any]]],
     pages_by_num: dict[int, dict[str, Any]],
+    *,
+    allow_table_leaves: bool = False,
 ) -> bool:
     if open_end + 1 == pnum:
         return True
@@ -179,19 +248,35 @@ def intervening_leaves_prose_free(
     for q in range(open_end + 1, pnum):
         if pages_by_num.get(q, {}).get("status") == "fail_closed":
             return False
-        q_blocks = [
-            b
-            for b in blocks_by_page.get(q, [])
-            if b.get("type")
-            not in {"header", "footer", "page_number", "running_header", "folio", "scanner_residue", "noise"}
-        ]
+        q_blocks = [b for b in blocks_by_page.get(q, []) if b.get("type") not in _FURNITURE_TYPES]
         if not q_blocks:
             continue
         if is_plate_only_leaf(q_blocks):
             continue
+        if allow_table_leaves and is_table_only_leaf(q_blocks):
+            continue
         if any(b.get("type") not in {"illustration", "caption"} for b in q_blocks):
             return False
     return True
+
+
+def intervening_clean_for_open(
+    open_paragraph: dict[str, Any] | None,
+    pnum: int,
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+    pages_by_num: dict[int, dict[str, Any]],
+) -> bool:
+    """Return True when all leaves between `open_paragraph` and `pnum` lack interrupting prose."""
+    if open_paragraph is None:
+        return False
+    allow_tbl = ends_mid_sentence_for_table_deferral(open_paragraph["tagged_text"])
+    return intervening_leaves_prose_free(
+        int(open_paragraph["end_page"]),
+        pnum,
+        blocks_by_page,
+        pages_by_num,
+        allow_table_leaves=allow_tbl,
+    )
 
 
 def is_index_entry_continuation(prev_node: dict[str, Any], next_plain: str) -> bool:
