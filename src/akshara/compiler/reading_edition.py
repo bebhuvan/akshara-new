@@ -426,12 +426,13 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int], *, parent_kind:
 
 
 _TITLE_LABEL_RES = (
-    re.compile(r"^((?:PART|Part)\s+[IVXLC]+\.?|[IVXLC]+\.(?:\d+\.)?)[.,:—–\s]*(.+)$"),
-    re.compile(r"^((?:CHAPTER|Chapter|LECTURE|Lecture|BOOK|Book)\s+[IVXLC\d]+)[.,:—–\s]*(.+)$"),
+    re.compile(r"^((?:PART|Part)\s+[IVXLC]+)[.,:—–\s]+(.+)$"),
+    re.compile(r"^([IVXLC]+\.(?:\d+(?:\.\d+)*\.?)?)[,:—–\s]+(.+)$"),
+    re.compile(r"^((?:CHAPTER|Chapter|LECTURE|Lecture|BOOK|Book)\s+[IVXLC\d]+)[.,:—–\s]+(.+)$"),
     re.compile(r"^(\d{4}[–-]\d{2,4})[.:—–\s]+(.+)$"),
 )
 _SMALL_WORDS = frozenset({"of", "the", "and", "or", "in", "to", "a", "an", "on", "at", "by", "for", "from", "with"})
-_ROMAN_PART_RE = re.compile(r"^(?:X{1,3}(?:IX|IV|V?I{0,3})|IX|IV|V?I{1,3}|V|VI{1,3})$")
+_ROMAN_PART_RE = re.compile(r"^(?!$)M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$")
 _ABBREV_DOT_RE = re.compile(r"^(?:[A-Za-z]{1,3}\.?-)*[A-Za-z]{1,3}\.$")
 _EXPLICIT_STRUCTURAL_HEADING_RE = re.compile(
     r"^(?:CHAPTER|CHAP|BOOK|PART|LECTURE|LETTER|APPENDIX|SECTION)\s+[IVXLC\dA-Z]+$",
