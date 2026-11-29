@@ -1,0 +1,92 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1622-1623-vol-02",
+  "check_id": "scan-check-english-factories-india-1622-1623-vol-02",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "akshara-corrections:promoter",
+  "checked_at": "2026-11-29T06:17:36.555949+00:00",
+  "method": "Cross-family / >=300-DPI scan-verified promotion gate",
+  "checks": [
+    {
+      "page_number": 122,
+      "block_id": "p0122-b0003",
+      "token": "meanes suffitient for",
+      "verdict": "corrected_from_scan",
+      "note": "Checked 350-DPI crop p0122_92_98_906_922_350dpi.png: print reads 'suffitient', OCR had 'sufftient'.",
+      "crop_dpi": 350,
+      "crop_sha256": "140ddfcfebae0f1eaa802b162bb952ee82a45a9a819dc2b3579a2c1ae3f80fd2"
+    },
+    {
+      "page_number": 166,
+      "block_id": "p0166-b0005",
+      "token": "began",
+      "verdict": "corrected_from_scan",
+      "note": "The scan reads 'hee begann to bee noysome', but the current OCR has 'begarn'. The proposer's reason is correct that the OCR is wrong, though the correct reading is 'begann' (with 'nn'), not 'begarn'. The observed reading is 'begann'.",
+      "crop_dpi": 350,
+      "crop_sha256": "58aa48849082ded050858c3fb2fa84e6c0ee5a693bb1bc429b103be601a3c4a9"
+    },
+    {
+      "page_number": 348,
+      "block_id": "p0348-b0003",
+      "token": "[<i>see</i> p. 273 <i>note</i>] and [<i>see</i> p. 280]",
+      "verdict": "corrected_from_scan",
+      "note": "In the scan, 'see' is italic in both bracketed references (p. 273 note and p. 280), alongside the italic 'note'. The current OCR marks 'see' as italic in neither place, so italic tags are missing. The proposal is correct.",
+      "crop_dpi": 350,
+      "crop_sha256": "6faaa202fd26ebfbe89dc7f50e06e79879075ccd400979b8b69945d618e32343"
+    },
+    {
+      "page_number": 348,
+      "block_id": "p0348-b0003",
+      "token": "[<i>see</i> p. 273 <i>note</i>] and [<i>see</i> p. 280]",
+      "verdict": "corrected_from_scan",
+      "note": "In the scan, 'see' is italic in both bracketed references ('see p. 273 note' and 'see p. 280'). The current OCR marks 'see' as italic in neither, while 'note' is already italic in the first. The proposal is correct.",
+      "crop_dpi": 350,
+      "crop_sha256": "6faaa202fd26ebfbe89dc7f50e06e79879075ccd400979b8b69945d618e32343"
+    },
+    {
+      "page_number": 352,
+      "block_id": "p0352-b0003",
+      "token": "execute. justice",
+      "verdict": "corrected_from_scan",
+      "note": "The scan shows a small period after 'execute' (\"execute. justice\") in line 1, with a wider space before 'justice'. The current OCR reads 'execute justice' with no period, so the proposal is correct.",
+      "crop_dpi": 350,
+      "crop_sha256": "3c50e6e994f3929f874263d79da763c1117660ae6fe5486072fd4b4a0884e4ca"
+    },
+    {
+      "page_number": 402,
+      "block_id": "p0402-b0012",
+      "token": "Fleet of Defence, <i>and</i> Manilla Fleet.",
+      "verdict": "corrected_from_scan",
+      "note": "Checked 350-DPI crop p0402_530_96_903_337_350dpi.png: 'and' is italicized in print.",
+      "crop_dpi": 350,
+      "crop_sha256": "649496d1edb2d6616b519481a19df6a39482e527733a50636f2ebec2ecbf0714"
+    },
+    {
+      "page_number": 405,
+      "block_id": "p0405-b0003",
+      "token": "<i>Gadiānun.</i> (italic; the scan shows 'Gadiānun.' in italics, with the final letters reading 'mn' like 'Gadiānun')",
+      "verdict": "corrected_from_scan",
+      "note": "The scan shows 'Gadiānun.' set in italics after the italic 'See', but the current OCR has it as roman text. The italic markup is missing. Separately, the OCR 'dutties' for 'dutties, 30' appears in the scan as 'dutties'; this was not checked beyond the proposal. The proposer's point about italics is supported.",
+      "crop_dpi": 350,
+      "crop_sha256": "4acb2ef17df118e94dcc0f39e48c15576f263202223676c95186acdad627fa83"
+    },
+    {
+      "page_number": 405,
+      "block_id": "p0405-b0003",
+      "token": "<i>Gunagār</i>, 263;",
+      "verdict": "corrected_from_scan",
+      "note": "Checked 350-DPI crop p0405_92_97_490_929_350dpi.png: 'Gunagār' is italicized in print.",
+      "crop_dpi": 350,
+      "crop_sha256": "4acb2ef17df118e94dcc0f39e48c15576f263202223676c95186acdad627fa83"
+    },
+    {
+      "page_number": 405,
+      "block_id": "p0405-b0003",
+      "token": "‘Gyllboate.’ <i>See</i> <i>Jalba</i>.",
+      "verdict": "corrected_from_scan",
+      "note": "Checked 350-DPI crop p0405_92_97_490_929_350dpi.png: 'Jalba' is italicized in print.",
+      "crop_dpi": 350,
+      "crop_sha256": "4acb2ef17df118e94dcc0f39e48c15576f263202223676c95186acdad627fa83"
+    }
+  ]
+}

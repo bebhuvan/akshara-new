@@ -1,35 +1,28 @@
 {
-  "retrieved_at": "2026-11-23T18:27:48Z",
-  "retrieved_from": "https://archive.org/metadata/tdl.46404-the-english-factories-in-india-1622-1623-a-calendar-of-documents-in-th/metadata",
+  "retrieved_at": "2026-11-29T02:08:29Z",
+  "retrieved_from": "https://archive.org/metadata/in.ernet.dli.2015.210931/metadata",
   "metadata": {
-    "identifier": "tdl.46404-the-english-factories-in-india-1622-1623-a-calendar-of-documents-in-th",
-    "collection": [
-      "TamilVirtualAcademy",
-      "JaiGyan"
-    ],
-    "language": "tam",
+    "identifier": "in.ernet.dli.2015.210931",
+    "creator": "Foster William",
+    "date": "1923",
+    "description": "<p><b>Book Source:</b> <a href=\"http://www.new.dli.ernet.in/handle/2015/210931\" rel=\"nofollow\">Digital Library of India Item 2015.210931</a></p><p>dc.contributor.author: Foster William<br />dc.date.accessioned: 2015-07-09T17:08:50Z<br />dc.date.available: 2015-07-09T17:08:50Z<br />dc.date.digitalpublicationdate: 2004-06-29<br />dc.date.citation: 1923<br />dc.identifier: librarian, rashtrapati bhavan<br />dc.identifier.barcode: 6010010079688<br />dc.identifier.origpath: /data_copy/upload/0079/693<br />dc.identifier.copyno: 1<br />dc.identifier.uri: http://www.new.dli.ernet.in/handle/2015/210931<br />dc.description.scanningcentre: Rashtrapati Bhavan Library<br />dc.description.main: 1<br />dc.description.tagged: 0<br />dc.description.totalpages: 434<br />dc.format.mimetype: application/pdf<br />dc.language.iso: English<br />dc.publisher.digitalrepublisher: Rashtrapati Bhavan<br />dc.publisher: Oxford At The Clarendon Press<br />dc.rights: Out_of_copyright<br />dc.source.library: Rashtrapati Bhavan Library<br />dc.subject.classification: Economics<br />dc.title: The English Factories In India 1622-1623<br />dc.rights.holder: Foster William<br /></p>",
+    "language": "eng",
     "mediatype": "texts",
-    "original_url": "https://tamildigitallibrary.in/Articles/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D-46404-The%20English%20factories%20in%20India%201622-1623-a%20calendar%20of%20documents%20in%20the%20India%20office%20and%20British%20museum",
-    "scanner": "Internet Archive Python library 5.4.0",
-    "subject": "Book",
-    "title": "நூல் - The English factories in India 1622-1623  : a calendar of documents in the India office and British museum",
-    "uploader": "omshivaprakash@gmail.com",
-    "collection_added": "JaiGyan",
-    "publicdate": "2026-05-27 10:56:38",
-    "addeddate": "2026-05-27 10:56:38",
-    "identifier-access": "http://archive.org/details/tdl.46404-the-english-factories-in-india-1622-1623-a-calendar-of-documents-in-th",
-    "identifier-ark": "ark:/13960/s2g6sk49f04",
-    "ppi": "533",
-    "ocr": "tesseract 5.3.0-6-g76ae",
-    "ocr_parameters": "-l tam",
-    "ocr_module_version": "0.0.21",
-    "ocr_detected_script": "Latin",
-    "ocr_detected_script_conf": "0.9834",
-    "ocr_detected_lang": "ta",
-    "ocr_detected_lang_conf": "1.0000",
-    "page_number_confidence": "91",
-    "page_number_module_version": "1.0.5",
-    "pdf_degraded": "invalid-jp2-headers",
-    "pdf_module_version": "0.0.25"
+    "scanner": "Internet Archive Python library 1.2.0.dev4",
+    "subject": "Rashtrapati",
+    "title": "The English Factories In India 1622-1623",
+    "publicdate": "2017-01-18 17:37:07",
+    "uploader": "carl@media.org",
+    "addeddate": "2017-01-18 17:37:07",
+    "identifier-access": "http://archive.org/details/in.ernet.dli.2015.210931",
+    "identifier-ark": "ark:/13960/t4xh4vz96",
+    "ppi": "600",
+    "ocr": "ABBYY FineReader 11.0",
+    "repub_state": "4",
+    "backup_location": "ia906305_1",
+    "collection": [
+      "digitallibraryindia",
+      "JaiGyan"
+    ]
   }
 }

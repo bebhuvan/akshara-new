@@ -6,7 +6,7 @@ and add a dated line to the change log at the bottom. Short per-run entries with
 in `docs/LAB_NOTEBOOK.md`; decisions (with reasons and rejected options) go in `DECISIONS.md`; durable
 laws go in `docs/HARD_WON_LESSONS.md`. This file ties them together.
 
-Last updated: 2026-11-13 (Claude).
+Last updated: 2026-11-29.
 
 ---
 
@@ -140,6 +140,7 @@ uv run python benchmarks/exam/levers/reread.py LEVER --set tuning --cap-usd N
 | E8 | 11-13 | Prompt rules: numbered inscription lines; section headings in tables | $0.93 | Inscription block types 28->0; table rule not proven beyond noise | D20 |
 | E9 | 11-14 | Do Claude models (Haiku/Sonnet/Opus 5.5) read the exam better? | $11.49 | No: all behind Hydrogen and Flash on letters and accents; they omit text rather than modernise; native strips hurt | D27 |
 | E10 | 11-19 | Do Gemini 4 Neon and Gemini Decision 1 help on Akshara vision tasks? | $5.26 | Neon halves char (0.58->0.38%) & markup (17.6->10.1%) errors at 2.2x Hydrogen cost, ties on diacritics/tables; Decision 1 aces tables (100%) but fails orientation (67.5%) & micro-glyphs (54.8%) | D36 |
+| E11 | 11-29 | Flash low/medium/prompt vs Hydrogen vs Flash+H Audit vs NVIDIA OCR/VL (32 pp.) | $2.44 | Hydrogen cuts S0+S1 84% (25->4, ZWEP 90.6%); Flash+H Audit wins quirky prose at 96.3% prec ($0.0086/p prod); Flash med (0% held-out gain) & prompt addendum rejected | D89 |
 
 ---
 
@@ -239,6 +240,21 @@ Neon cut character errors 0.49% -> 0.27% and markup 9.84% -> 5.18%. Adopted as d
 bulk defaults stay Flash/Hydrogen. `gemini-decision-1` ($0.015, 125 calls): 100% table detection (54/54), 96% diacritic
 recall, but failed orientation (67.5%), single-page continuations (72–74%), and micro-glyph choice (54.8%); not adopted.
 
+### 6.9 Flash vs. Hydrogen 32-Page Stress Bake-Off & NVIDIA Contrast (E11; 2026-11-29)
+
+Isolated 32-page stress panel (`16` tuning / `16` held-out; `12,413` gold words across 17th-c. prose, IAST/epigraphy, 1792/1804 long-`ſ`, colonial tables, multi-script Indic/Arabic, D5 Persian dict, and 2-col glossaries; `$2.4358` across 184 Gemini Batch calls + 64 free NVIDIA calls; `100%` crop-adjudicated under `D84` settings `max_output_tokens=65536`, `MEDIA_RESOLUTION_ULTRA_HIGH`, `BLOCK_NONE`; full report in `workspace/experiments/_bakeoff_g38_vs_g4h_20261129/REPORT.md`):
+
+| Arm (32 stress pages) | S0+S1 | S0+S1+S2 | ZWEP% | WER / CER | Order-Free Tok Err | Long-`ſ` Ratio | Non-Latin Ratio | Stress `$/p` | Verdict (`D89`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `gemini-3.8-flash` (`low`, Batch+Cache) | 25 | 71 | 59.4% | 14.66% / 10.48% | 6.95% | 0.639 | 0.993 | $0.00601 | Clean post-1890 prose (`english_prose`, $0.0031/p prod) |
+| `gemini-3.8-flash` (`medium`, Batch+Cache) | 19 | 57 | 68.8% | 8.57% / 4.09% | 5.36% | 1.027 | 0.988 | $0.01954 | **Reject**: `3.25x` cost, `0%` held-out `S0+S1` gain (`13` vs `13`), adds diacritic hallucinations |
+| `gemini-4-hydrogen` (`low`, Batch) | **4** | **29** | **90.6%** | **0.31% / 0.19%** | **0.31%** | **1.007** | **1.004** | $0.02674 | **Default** for pre-1830 long-`ſ`, tables, 2-col glossaries, heavy diacritics/Indic (`$0.0168/p` prod) |
+| `Flash low + Hydrogen Batch Diff-Audit` | 19 | 52 | 68.8% | 14.19% / 10.39% | 6.44% | 0.667 | 0.993 | $0.01647 | **`96.3%` precision (`79/82`, `2.4%` FPR)**; wins quirky pre-1890/17c prose (`english_prose_audited`, `$0.0086/p` prod) |
+| `nvidia/nemotron-ocr-v1` | — | — | — | 51.18% / 41.53% | 18.09% | 0.000 | 0.192 | $0.00000 | **Reject**: unusable on tables, Indic/Arabic, 2-col order, and long-`ſ` |
+| `nvidia/nemotron-3.5-super-vl-120b` | — | — | — | 16.82% / 6.74% | 14.45% | 0.000 | 0.831 | $0.00000 | **Reject as reader**: modernizes prose, drops Persian headwords, strips markup |
+
+Also rejected on the `16`-page `tuning` split (`$0.0928`, `$0.00580/p`): `Flash low` + 4-rule precision prompt addendum, which over-inserted long-`ſ` (`1.566x` gold), hallucinated `h̄`, broke table alignment, and still modernized `dispeeded -> speeded`.
+
 ---
 
 ## 7. Open questions and next experiments
@@ -278,3 +294,4 @@ recall, but failed orientation (67.5%), single-page continuations (72–74%), an
 - 2026-11-14: D26: Claude reader added as a bake-off candidate; bake-off prepared (§7.9), not run.
 - 2026-11-14: E9 Claude bake-off run ($11.49) and recorded (§6.7); D27.
 - 2026-11-19: E10 Gemini 4 Neon full 54-page exam ($5.24) and Gemini Decision 1 probe ($0.015) recorded (§6.8); D36.
+- 2026-11-29: E11 32-page Flash (`low`/`medium`/prompt) vs Hydrogen vs Flash+Hydrogen Diff-Audit vs NVIDIA OCR/VL stress bake-off ($2.44) recorded (§6.9); 3-bucket `reader_profile` routing (`english_prose`, `english_prose_audited`, `historic_print`) codified in D89.

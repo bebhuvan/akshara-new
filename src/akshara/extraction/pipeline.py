@@ -28,6 +28,11 @@ from akshara.extraction.hotspot_verifier import compute_witness_proper_noun_diff
 from akshara.extraction.hyphen_policy import decide_boundary_hyphen_action
 from akshara.extraction.line_wraps import resolve_book_line_wraps
 from akshara.extraction.live_runner import _run_concurrent_live_primary
+from akshara.extraction.rescue_policy import (
+    build_gemini_fallback_chain,
+    resolve_batch_rescue_service_tier,
+    should_skip_recitation_stage,
+)
 from akshara.extraction.spelling_note import pages_read_as_tables, plan_spelling_note
 from akshara.extraction.wire_vetoes import (
     _CSX_MOJIBAKE_CHARS as _CSX_MOJIBAKE_CHARS,
@@ -1332,7 +1337,7 @@ def _run_gemini_batch_primary(
     run_root: Path,
     logger: RunLogger | None = None,
 ) -> None:
-    service_tier = settings.get("service_tier")
+    service_tier = resolve_batch_rescue_service_tier(settings)
     primary_max_tokens = int(settings.get("max_output_tokens") or 65536)
     items: list[BatchItemRequest] = []
     req_by_key: dict[str, ProviderRequest] = {}
@@ -1763,8 +1768,9 @@ def _rescue_failed_page(
 ) -> tuple[int, dict[str, Any], list[dict[str, Any]]]:
     baseline_text = primary_baseline_text or pf.witness_text
     active_cache = cache_name
-    # Step A1: If RECITATION, try scanline-indexed `[L01]` retry on primary first (never pass cached `page_extract`)
-    if err.kind == ProviderErrorKind.RECITATION:
+    primary_model = getattr(primary_provider, "model", None)
+    # Step A1: If RECITATION, try scanline-indexed `[L01]` retry on primary first unless Gemini 4 (D90)
+    if err.kind == ProviderErrorKind.RECITATION and not should_skip_recitation_stage(primary_model, err.kind):
         with ledger.slot() as reserved:
             rec_settings: dict[str, Any] = {
                 "system_instruction": system_prompt,
@@ -1978,11 +1984,11 @@ def _rescue_failed_page(
     can_primary_split = isinstance(primary_provider, GeminiProvider) or (
         "gemini" in str(getattr(primary_provider, "name", "")).lower() and hasattr(primary_provider, "generate")
     )
-    if can_primary_split and err.kind in {
-        ProviderErrorKind.RECITATION,
-        ProviderErrorKind.MAX_TOKENS,
-        ProviderErrorKind.SCHEMA_INVALID,
-    }:
+    if (
+        can_primary_split
+        and not should_skip_recitation_stage(primary_model, err.kind)
+        and err.kind in {ProviderErrorKind.RECITATION, ProviderErrorKind.MAX_TOKENS, ProviderErrorKind.SCHEMA_INVALID}
+    ):
         is_recitation = err.kind == ProviderErrorKind.RECITATION
         band_hit = _rescue_recitation_split_bands(
             pnum=pnum,
@@ -2011,20 +2017,7 @@ def _rescue_failed_page(
         ProviderErrorKind.RATE_LIMITED,
         ProviderErrorKind.TIMEOUT,
     }
-    seen_models: set[str] = {str(getattr(primary_provider, "model", "") or "")}
-    fallback_chain: list[tuple[str, Any]] = []
-    for stage_name, fb in (
-        ("secondary_gemini_rescue", secondary_fallback),
-        ("tertiary_gemini_rescue", tertiary_fallback),
-    ):
-        if fb is None:
-            continue
-        fb_model = str(getattr(fb, "model", "") or "")
-        if fb_model and fb_model in seen_models:
-            continue
-        if fb_model:
-            seen_models.add(fb_model)
-        fallback_chain.append((stage_name, fb))
+    fallback_chain = build_gemini_fallback_chain(primary_provider, secondary_fallback, tertiary_fallback, err.kind)
 
     for stage_name, fb in fallback_chain:
         with ledger.slot() as reserved:

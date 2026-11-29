@@ -1,0 +1,99 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1622-1623-vol-02",
+  "check_id": "scan-check-2026-11-29-rubric-audit",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:owner-audit",
+  "checked_at": "2026-11-29T07:40:00+00:00",
+  "method": "Full-page 300-DPI camera-JP2 source renders (evidence/renders/page_NNNN.png) visually inspected against compiled text.",
+  "checks": [
+    {
+      "page_number": 30,
+      "block_id": "p0030-b0004",
+      "category": "orthographic_diacritic_drift",
+      "token": "Pasha",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0030.png prints bare 'Pasha' in 'from the Pasha of Sana'; authentic 1908 print."
+    },
+    {
+      "page_number": 50,
+      "block_id": "p0050-b0006",
+      "category": "orthographic_diacritic_drift",
+      "token": "Samana",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0050.png prints bare 'Samana' in 1622 quote 'arrived in Samana'; authentic 1908 print."
+    },
+    {
+      "page_number": 114,
+      "block_id": "p0114-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Gurdas",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0114.png prints bare 'Gurdas' immediately before editorial '[Gurdās]'; authentic 1908 print."
+    },
+    {
+      "page_number": 137,
+      "block_id": "p0137-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Handia",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0137.png prints bare 'Handia¹' in 1622 quote (footnote prints 'Handiā'); authentic 1908 print."
+    },
+    {
+      "page_number": 143,
+      "block_id": "p0143-b0004",
+      "category": "orthographic_diacritic_drift",
+      "token": "Thome",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0143.png prints bare 'St. Thome' in 1622 quote; authentic 1908 print."
+    },
+    {
+      "page_number": 152,
+      "block_id": "p0152-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0152.png prints bare 'Mahmud' in 'Mahmud Tucke [Mahmūd Taqī]'; authentic 1908 print."
+    },
+    {
+      "page_number": 166,
+      "block_id": "p0166-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Gurdas",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0166.png prints bare 'Gurdas' in 'asendinge Gurdas [see p. 73]'; authentic 1908 print."
+    },
+    {
+      "page_number": 222,
+      "block_id": "p0222-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Shiraz",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0222.png prints bare 'Shiraz' in 'the Chann of Shiraz'; authentic 1908 print."
+    },
+    {
+      "page_number": 318,
+      "block_id": "p0318-b0010",
+      "category": "footnote_marker_mismatch",
+      "token": "1",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0318.png prints footnote '¹ See p. 272.' at bottom with blank gap after '‘BOTTAW ’' (no inline superscript '1' in 1908 print)."
+    },
+    {
+      "page_number": 325,
+      "block_id": "p0325-b0010",
+      "category": "orthographic_diacritic_drift",
+      "token": "Biana",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0325.png prints bare 'Biana' in '14 churles of Biana indigo'; authentic 1908 print."
+    },
+    {
+      "page_number": 405,
+      "block_id": "p0405-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Mukim",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan page_0405.png prints bare 'Mīrzā Mukim;' in Gujarat index entry; authentic 1908 print."
+    }
+  ]
+}

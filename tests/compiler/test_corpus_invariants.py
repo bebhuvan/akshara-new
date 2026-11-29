@@ -661,8 +661,8 @@ def test_h6_edition_taxonomy_and_provenance_tags(tmp_path: Path) -> None:
     assert vol12_cfg.archive_id == "b29352678_0002"
 
     vol02_cfg = BookConfig.load("english-factories-india-1622-1623-vol-02", paths=real_repo)
-    assert vol02_cfg.active_run_id == "g38-batch-v1"
-    assert vol02_cfg.archive_id == "tdl.46404-the-english-factories-in-india-1622-1623-a-calendar-of-documents-in-th"
+    assert vol02_cfg.active_run_id == "g4-hydrogen-batch-v1"
+    assert vol02_cfg.archive_id == "in.ernet.dli.2015.210931"
 
     mughal_cfg = BookConfig.load("mughal-administration", paths=real_repo)
     assert mughal_cfg.active_run_id == "g4-hydrogen-batch-v1"

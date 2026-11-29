@@ -56,6 +56,25 @@ def test_profiles_pick_the_reader_and_book_settings_override(tmp_path: Path):
     s = book.resolved_extraction_settings(paths=repo)
     assert s["primary_model"] == "gemini-3.8-flash" and s["spelling_note"] is True
 
+    book.extraction_overrides = {"reader_profile": "english_prose_audited"}
+    s = book.resolved_extraction_settings(paths=repo)
+    assert (
+        s["primary_provider"] == "gemini"
+        and s["primary_model"] == "gemini-3.8-flash"
+        and s["thinking_level"] == "low"
+        and s["spelling_note"] is True
+        and s["post_audit_model"] == "gemini-4-hydrogen"
+    )
+
+    book.extraction_overrides = {"reader_profile": "historic_print"}
+    s = book.resolved_extraction_settings(paths=repo)
+    assert (
+        s["primary_provider"] == "gemini"
+        and s["primary_model"] == "gemini-4-hydrogen"
+        and s["thinking_level"] == "low"
+        and s["spelling_note"] is False
+    )
+
     book.extraction_overrides = {"reader_profile": "transliteration", "primary_model": "gemini-3.8-flash"}
     assert book.resolved_extraction_settings(paths=repo)["primary_model"] == "gemini-3.8-flash"
 
@@ -66,7 +85,8 @@ def test_profiles_pick_the_reader_and_book_settings_override(tmp_path: Path):
 
 def test_the_note_is_never_allowed_with_gemini_4_or_for_tables():
     assert spelling_note_allowed(profile_settings("english_prose"))
-    for name in ("transliteration", "indic_script", "tables"):
+    assert spelling_note_allowed(profile_settings("english_prose_audited"))
+    for name in ("transliteration", "indic_script", "tables", "historic_print"):
         assert not spelling_note_allowed(profile_settings(name))
     assert not spelling_note_allowed({"spelling_note": True, "primary_model": "gemini-4-hydrogen"})
 
@@ -214,6 +234,20 @@ def test_reader_statement_says_who_read_and_what_is_declared():
     text = describe_reader(pages, profile_settings("transliteration") | {"reader_profile": "transliteration"})
     assert "gemini-3.8-flash on 3 of 3 pages" in text
     assert "transliteration" in text and "has not been re-read with gemini-4-hydrogen" in text
+
+    plain_text = describe_reader(pages, profile_settings("english_prose") | {"reader_profile": "english_prose"})
+    assert plain_text == (
+        "Read by gemini-3.8-flash on 3 of 3 pages. Declared reader profile: english_prose "
+        "(new readings use gemini-3.8-flash, with the book spelling note on prose pages)."
+    )
+
+    audited_text = describe_reader(
+        pages, profile_settings("english_prose_audited") | {"reader_profile": "english_prose_audited"}
+    )
+    assert "english_prose_audited" in audited_text
+    assert "gemini-3.8-flash" in audited_text
+    assert "book spelling note on prose pages" in audited_text
+    assert "gemini-4-hydrogen diff-audit" in audited_text
 
 
 def test_resumed_table_pages_are_not_reread_without_the_note():

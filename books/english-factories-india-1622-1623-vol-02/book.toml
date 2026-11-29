@@ -8,12 +8,12 @@ imprint = "Oxford: Clarendon Press"
 collection = "indian-economic-history"
 language = "en"
 declared_scripts = ["Latin"]
-active_run_id = "g38-batch-v1"
+active_run_id = "g4-hydrogen-batch-v1"
 
 [source]
-archive_id = "tdl.46404-the-english-factories-in-india-1622-1623-a-calendar-of-documents-in-th"
+archive_id = "in.ernet.dli.2015.210931"
 source_pdf = "sources/english-factories-india-1622-1623-vol-02.originals.pdf"
-source_pdf_sha256 = "4abe331a932239c545fea4eb62b3ea9664bbdf37cd5387056a4857875bacdf26"
+source_pdf_sha256 = "6ff18f165ad0628e1e66fe6f207b361d0b4f85113dccda3c93a5fe61af796e4a"
 
 [taxonomy]
 period_covered = "1622-1623"

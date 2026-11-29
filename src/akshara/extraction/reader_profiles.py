@@ -1,8 +1,11 @@
 """Which model reads a book, declared per book (or collection) as a visible `reader_profile`.
 
-Measured on the hard-page exam (DECISIONS.md D12, D15, D28): gemini-4-hydrogen makes fewer accent errors and
-far fewer table-cell errors than Flash, so it reads accent-heavy, non-Latin-script and table-heavy books;
-gemini-3.8-flash reads ordinary English prose, with the book spelling note.
+Measured on the 54-page hard exam and 32-page stress bake-off (DECISIONS.md D12, D15, D28, D89):
+- Clean post-1890 English prose (`english_prose`) uses `gemini-3.8-flash` (`low`) with the book spelling note.
+- Quirky/archaic English prose (`english_prose_audited`: 17th-c. letters, 1830-1889 prose, Factory Records)
+  uses `gemini-3.8-flash` (`low`) with the spelling note plus a mandatory `gemini-4-hydrogen` Batch diff-audit.
+- Accent-heavy (`transliteration`), non-Latin (`indic_script`), table-heavy (`tables`), and pre-1830 long-s /
+  2-column glossary books (`historic_print`) use `gemini-4-hydrogen` (`low`) primary without the note.
 
 Set in `books/<id>/book.toml`:
 
@@ -35,12 +38,29 @@ READER_PROFILES: dict[str, dict[str, Any]] = {
         "thinking_level": "low",
         "spelling_note": False,
     },
-    # Ordinary English prose: Flash, with the book spelling note on prose pages.
+    # Ordinary clean English prose (1890+): Flash, with the book spelling note on prose pages.
     "english_prose": {
         "primary_provider": "gemini",
         "primary_model": FLASH,
         "thinking_level": "low",
         "spelling_note": True,
+    },
+    # Quirky/archaic English prose (17th-c. letters, 1830-1889 prose, Factory Records):
+    # Flash primary with spelling note + mandatory Gemini 4 Hydrogen Batch diff-audit (D89).
+    "english_prose_audited": {
+        "primary_provider": "gemini",
+        "primary_model": FLASH,
+        "thinking_level": "low",
+        "spelling_note": True,
+        "post_audit_model": HYDROGEN,
+    },
+    # Pre-1830 long-s typography, 2-column glossaries/dictionaries, and dense reference layouts:
+    # Hydrogen primary, no spelling note (D89).
+    "historic_print": {
+        "primary_provider": "gemini",
+        "primary_model": HYDROGEN,
+        "thinking_level": "low",
+        "spelling_note": False,
     },
     # Statistical and table-heavy reports: Hydrogen, no note (D28: about a fifth of Flash's table-cell errors).
     "tables": {

@@ -117,10 +117,11 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
    `thinking_level="low"` + `max_output_tokens=65536` (`D84`); keep a **`>= 4,096`-token** static
    prompt prefix before image bytes (`D84`), 1-page live warmup pacing for multi-worker non-batch
    Gemini 4 runs (`D85`), and explicit context caching (`48h` for Batch) + Batch API for full books.
-7. **Readers per book type (D15, D28).** Each book declares `reader_profile`: Hydrogen for accent-heavy,
-   non-Latin and table-heavy books; Flash with the spelling note for plain English prose. Change readers
-   by editing the profile, never by hidden heuristics. Neon is the surgical adjudicator (D36); targeted
-   second passes go where checks flag problems; the whole-page table adjudicator is opt-in (D22).
+7. **Readers per book type (`D15`, `D28`, `D89`).** Each book declares `reader_profile` in `book.toml` using the 3-bucket routing rule:
+   - Clean post-1890 English prose (`english_prose`): `gemini-3.8-flash` (`low`) + spelling note.
+   - Quirky/archaic English prose (`english_prose_audited` — 17th-c. letters/Factory Records, 1830–1889 prose): `gemini-3.8-flash` (`low`) + spelling note + mandatory `gemini-4-hydrogen` Batch diff-audit (`~$0.0086/p` total).
+   - Statistical tables (`tables`), accent-heavy (`transliteration`), non-Latin (`indic_script`), and pre-1830 long-`ſ` / 2-column glossaries (`historic_print`): `gemini-4-hydrogen` (`low`) primary, no spelling note.
+   Keep Flash at `thinking_level="low"` (never `medium`/`high`), do not pile negative anti-modernization rules onto the extraction prompt (`D89`), change readers only by editing `reader_profile` (never hidden heuristics), keep Neon as the surgical adjudicator (`D36`), and keep the whole-page table adjudicator opt-in (`D22`).
 8. **UI.** Editorial typography (fine serif, architectural grid, native `<dialog>` facsimile drawers,
    tabular numerals), no generic SaaS cards; Baseline Widely Available + progressive enhancement; no
    JS frameworks.

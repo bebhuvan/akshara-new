@@ -304,7 +304,7 @@ def test_rescue_chain_escalates_neon_then_38_flash_and_skips_duplicates(tmp_path
         prov.name = "fake-gemini"
         return prov
 
-    # Case 1: Hydrogen RECITATION -> Neon full RECITATION + 2-band RECITATION -> 3.8-flash succeeds with thinking=low
+    # Case 1 (D90): Hydrogen RECITATION skips 0%-yield Hydrogen retry/bands and Neon full/bands, jumping straight to 3.8-flash
     seq1: list[tuple[str, str]] = []
     seen_levels1: list[str | None] = []
     prim1 = _make_fake_gemini(
@@ -353,21 +353,15 @@ def test_rescue_chain_escalates_neon_then_38_flash_and_skips_duplicates(tmp_path
     assert rec1["status"] == "extracted"
     assert rec1["provenance"]["model"] == "gemini-3.8-flash"
     assert "Rájput chiefs" in blks1[0]["plain_text"]
-    assert seq1 == [
-        ("gemini-4-hydrogen", "full"),
-        ("gemini-4-hydrogen", "band"),
-        ("gemini-4-neon", "full"),
-        ("gemini-4-neon", "band"),
-        ("gemini-3.8-flash", "full"),
-    ]
+    assert seq1 == [("gemini-3.8-flash", "full")]
     assert all(lvl == "low" for lvl in seen_levels1), seen_levels1
-    assert any(e["stage"] == "secondary_gemini_rescue" for e in ledger1.entries)
+    assert not any(e["stage"] == "secondary_gemini_rescue" for e in ledger1.entries)
     assert any(e["stage"] == "tertiary_gemini_rescue" for e in ledger1.entries)
 
-    # Case 2: Neon returns PROVIDER_UNAVAILABLE -> skips Neon 2-band split (1 Neon call total) and advances to 3.8-flash
+    # Case 2: On non-RECITATION (MAX_TOKENS), Neon IS tried; PROVIDER_UNAVAILABLE skips Neon 2-band split and advances to 3.8-flash
     seq2: list[tuple[str, str]] = []
     prim2 = _make_fake_gemini(
-        "gemini-4-hydrogen", seq2, lambda _r: ProviderError(ProviderErrorKind.RECITATION, "prim blocked")
+        "gemini-4-hydrogen", seq2, lambda _r: ProviderError(ProviderErrorKind.MAX_TOKENS, "prim max tokens")
     )
     neon2 = _make_fake_gemini(
         "gemini-4-neon", seq2, lambda _r: ProviderError(ProviderErrorKind.PROVIDER_UNAVAILABLE, "neon down")
@@ -378,7 +372,7 @@ def test_rescue_chain_escalates_neon_then_38_flash_and_skips_duplicates(tmp_path
     ledger2 = CostLedger(tmp_path / "ledger2.json", ceiling_usd=2.0)
     _, rec2, _ = pipeline._rescue_failed_page(
         pnum=1,
-        err=ProviderError(ProviderErrorKind.RECITATION, "batch recite"),
+        err=ProviderError(ProviderErrorKind.MAX_TOKENS, "batch max_tokens"),
         png_path=png_path,
         pf=pf,
         total_pdf_pages=10,
@@ -393,6 +387,39 @@ def test_rescue_chain_escalates_neon_then_38_flash_and_skips_duplicates(tmp_path
     assert seq2.count(("gemini-4-neon", "full")) == 1
     assert ("gemini-4-neon", "band") not in seq2
     assert seq2[-1] == ("gemini-3.8-flash", "full")
+
+    # Case 2b: MAX_TOKENS on Hydrogen still preserves the full D46 Hydrogen band -> Neon full -> Neon band -> Flash chain
+    seq2b: list[tuple[str, str]] = []
+    prim2b = _make_fake_gemini(
+        "gemini-4-hydrogen", seq2b, lambda _r: ProviderError(ProviderErrorKind.MAX_TOKENS, "prim max tokens")
+    )
+    neon2b = _make_fake_gemini(
+        "gemini-4-neon", seq2b, lambda _r: ProviderError(ProviderErrorKind.MAX_TOKENS, "neon max tokens")
+    )
+    flash2b = _make_fake_gemini("gemini-3.8-flash", seq2b, _flash_ok)
+    raw2b = tmp_path / "raw2b"
+    raw2b.mkdir()
+    ledger2b = CostLedger(tmp_path / "ledger2b.json", ceiling_usd=2.0)
+    _, rec2b, _ = pipeline._rescue_failed_page(
+        pnum=1,
+        err=ProviderError(ProviderErrorKind.MAX_TOKENS, "batch max_tokens"),
+        png_path=png_path,
+        pf=pf,
+        total_pdf_pages=10,
+        primary_provider=prim2b,
+        secondary_fallback=neon2b,
+        tertiary_fallback=flash2b,
+        system_prompt="SYS",
+        raw_dir=raw2b,
+        ledger=ledger2b,
+    )
+    assert rec2b["status"] == "extracted"
+    assert seq2b == [
+        ("gemini-4-hydrogen", "band"),
+        ("gemini-4-neon", "full"),
+        ("gemini-4-neon", "band"),
+        ("gemini-3.8-flash", "full"),
+    ]
 
     # Case 3: primary == secondary (gemini-4-neon) -> duplicate secondary receives 0 calls (no A3/A4 repeat); tertiary rescues
     seq3: list[tuple[str, str]] = []
@@ -424,4 +451,104 @@ def test_rescue_chain_escalates_neon_then_38_flash_and_skips_duplicates(tmp_path
     )
     assert rec3["status"] == "extracted"
     assert sec3_calls == []
-    assert seq3[-1] == ("gemini-3.8-flash", "full")
+    assert seq3 == [("gemini-3.8-flash", "full")]
+
+
+def test_batch_rescue_defaults_to_flex_service_tier(tmp_path: Path, monkeypatch):
+    from akshara.core.cost import CostLedger
+    from akshara.extraction.rescue_policy import resolve_batch_rescue_service_tier
+    from akshara.providers.base import ProviderError, ProviderErrorKind
+    from akshara.source.pdf_ingest import PagePreflight
+
+    assert resolve_batch_rescue_service_tier({}) == "flex"
+    assert resolve_batch_rescue_service_tier({"service_tier": "standard"}) == "standard"
+    assert resolve_batch_rescue_service_tier({"service_tier": "PRIORITY"}) == "priority"
+
+    renders_dir = tmp_path / "renders"
+    renders_dir.mkdir()
+    (renders_dir / "page_0001.png").write_bytes(b"png")
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    run_root = tmp_path / "run"
+    (run_root / "evidence").mkdir(parents=True)
+
+    seen_rescue_tiers: list[str | None] = []
+
+    def _fake_rescue(**kwargs):
+        seen_rescue_tiers.append(kwargs.get("service_tier"))
+        return 1, {"page_number": 1, "status": "extracted"}, []
+
+    monkeypatch.setattr(pipeline, "_rescue_failed_page", _fake_rescue)
+
+    class _FakeBatchGemini:
+        name = "gemini"
+        pricing_family = "gemini"
+        model = "gemini-4-hydrogen"
+
+        def submit_batch_jobs(self, items, out_jsonl, **kwargs):
+            assert "service_tier" not in (items[0].request.settings or {})
+            return [{"job_name": "batches/test-1", "uploaded_file_name": "files/req-1"}]
+
+        def wait_and_collect_batches(self, job_names, req_by_key, **kwargs):
+            return {"page_0001": ProviderError(ProviderErrorKind.RECITATION, "recite")}
+
+    pf = PagePreflight(
+        page_number=1,
+        width_pt=595,
+        height_pt=842,
+        witness_text="word " * 80,
+        witness_char_count=400,
+        global_ink_ratio=0.1,
+        max_tile_ink_ratio=0.2,
+        is_blank_or_tissue=False,
+        likely_sideways=False,
+        source_page_sha256="d" * 64,
+    )
+    ledger = CostLedger(tmp_path / "batch_ledger.json", ceiling_usd=2.0)
+    pipeline._run_gemini_batch_primary(
+        primary_provider=_FakeBatchGemini(),
+        candidates=[1],
+        renders_dir=renders_dir,
+        raw_dir=raw_dir,
+        preflights={1: pf},
+        total_pdf_pages=1,
+        settings={"media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH", "thinking_level": "low"},
+        system_prompt="SYS",
+        extract_prompt="EXT",
+        cache_name=None,
+        book_glossary_hint="",
+        ledger=ledger,
+        page_records={},
+        blocks_by_page={},
+        secondary_fallback=None,
+        tertiary_fallback=None,
+        run_root=run_root,
+    )
+    assert seen_rescue_tiers == ["flex"]
+
+    # Explicit standard override is still honored
+    seen_rescue_tiers.clear()
+    pipeline._run_gemini_batch_primary(
+        primary_provider=_FakeBatchGemini(),
+        candidates=[1],
+        renders_dir=renders_dir,
+        raw_dir=raw_dir,
+        preflights={1: pf},
+        total_pdf_pages=1,
+        settings={
+            "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+            "thinking_level": "low",
+            "service_tier": "standard",
+        },
+        system_prompt="SYS",
+        extract_prompt="EXT",
+        cache_name=None,
+        book_glossary_hint="",
+        ledger=ledger,
+        page_records={},
+        blocks_by_page={},
+        secondary_fallback=None,
+        tertiary_fallback=None,
+        run_root=run_root,
+    )
+    assert seen_rescue_tiers == ["standard"]

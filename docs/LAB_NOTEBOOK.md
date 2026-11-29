@@ -8,6 +8,28 @@
 
 ---
 
+## 2026-11-29 — Witness Supersession (`in.ernet.dli.2015.210931`, 434 Leaves) & `gemini-4-hydrogen` Batch Run of *English Factories Vol. 2* (`g4-hydrogen-batch-v1`, `$10.4809`)
+- **Question**: Does replacing the corrupted 430-leaf bitonal TDL copy with the 600-PPI Rashtrapati Bhavan scan (`in.ernet.dli.2015.210931`, 434 leaves) + running full `gemini-4-hydrogen --batch` eliminate scan-damage `<unclear>` gaps and produce a clean canonical edition under `$12.00`?
+- **Setup & Run ID**: Replaced witness (`min_match=0.9992`, `600.2` median optical DPI, `0` missing/duplicate leaves, `0` JBIG2, `C1` triage), reset TDL corrections/ledger, ran `g4-hydrogen-batch-v1` (`--batch`, `--cost-ceiling-usd 12.00`, `--set-active`), added 7-section `chapter_map.json`, and compiled + generated Book Passport (`workspace/builds/passports/english-factories-india-1622-1623-vol-02.html`).
+- **Quantitative Result & Spend (`$10.4809 <= $12.00` cap)**:
+  - `434` leaves -> `431` extracted (`406` `gemini-4-hydrogen`, `25` `gemini-3.8-flash` Index `RECITATION` rescues incl. `pp. 402, 416` resume), `3` blank (`pp. 2, 433, 434`), `0` failed, `3,856` blocks.
+  - Batch primary (`406` pp.): `$7.2154` (`$0.01777/p`, `30/406 = 7.4%` implicit cache hits, `5.33%` cached tok, `11,462` avg in / `1,360` out / `1,203` thoughts); Index `RECITATION` cascade added `$3.1859` across 25 pp.; continuation arbiter (`384` pairs) `$0.0201`; Flash `pp. 402, 416` resume `$0.0595`.
+  - **Quality**: Recovered missing `p. 3` Ormus 1622 frontispiece map; `<unclear>` spans dropped from ~28 damaged TDL leaves to **`1`** (bindery mark `F 2`, `p. 108`), `0` CSX mojibake, `0` critical blockers, `11` review items, **`87.0` Rubric (`community`)**, TEI RelaxNG + EPUBCheck + `doctor` PASS.
+- **Decision**: Locked `in.ernet.dli.2015.210931` (`g4-hydrogen-batch-v1`) as canonical `active_run_id` and passed clean IR to `akshara_corrections` E2E validation.
+
+---
+
+## 2026-11-29 — Isolated 32-Page Bake-Off: `gemini-3.8-flash` vs. `gemini-4-hydrogen`, Hybrid Audit & Free NVIDIA (`_bakeoff_g38_vs_g4h_20261129`, `$2.4358`)
+- **Question**: Should Akshara migrate all 361 catalog books to `gemini-4-hydrogen`, or can `Flash` (`medium`, prompt refinement, or Flash+Hydrogen diff-audit) + archetype routing match quality cheaply, and how do free NVIDIA OCR/VLM models compare?
+- **Setup & Run**: `workspace/experiments/_bakeoff_g38_vs_g4h_20261129` (`$4.50` cap, `$2.4358` across `184` Gemini Batch calls under `D84` settings + `64` free NVIDIA calls), `32` stress pages (`16` tuning / `16` held-out; `12,413` gold words, `148` long-`ſ`, `821` non-Latin, `271` table rows), 100% crop-adjudicated (`REPORT.md`, `scorecard.json`).
+- **Quantitative Result**:
+  - `gemini-4-hydrogen` (`low`, `$0.02674/p` stress / `$0.0168/p` prod) cut `S0+S1` errors **84%** (`25 -> 4`, `ZWEP 59.4% -> 90.6%`, `0.31%` WER / `0.19%` CER) vs Flash `low` (`$0.00601/p` stress / `$0.0031/p` prod).
+  - **Failed Flash Levers**: `Flash medium` (`$0.01954/p`, `7,375` avg thoughts/p) gave `0%` held-out `S0+S1` gain (`13` vs `13`) and added diacritic hallucinations; 4-rule precision addendum (`tuning`, `$0.00580/p`) over-inserted long-`ſ` (`1.566x` gold) and broke table alignment. Free NVIDIA `nemotron-ocr-v1` (`51.2%` WER) & `nemotron-3.5-super-vl-120b` (`16.8%` WER, `0.0` long-`ſ`, drops Persian) unfit as readers.
+  - **Hybrid (`Flash low + Hydrogen Batch Diff-Audit`, `$0.01647/p` stress / `$0.0086/p` prod)**: **`96.3%` precision (`79/82` TP, `2.4%` FPR)** on prose/archaic/light-diacritic slips, but missed table/2-col shifts and hit audit fatigue on 20+ error pages.
+- **Decision (`D89`)**: Codified 3-bucket `reader_profile` routing (`english_prose` clean 1890+ -> Flash; `english_prose_audited` 17c./pre-1890 prose -> Flash + Hydrogen Batch audit; `historic_print` pre-1830 long-`ſ`/2-col glossaries + `tables`/`transliteration`/`indic_script` -> Hydrogen primary) in `AGENTS.md`, `reader_profiles.py`, and `akshara_radar`.
+
+---
+
 ## 2026-11-28 — Full Remaining-Page `gemini-4-hydrogen` Batch Audit of *English Factories Vol. 2* (`efi02-hydrogen-sweep-v1`, `$2.1916`)
 - **Question**: What silent Flash errors remain across the `363` unswept content pages of `english-factories-india-1622-1623-vol-02` (outside the `65` pages already swept in `D81` `E3a`/`E3b-P1` and `2` blank leaves)?
 - **Setup & Run ID**: `workspace/experiments/english-factories-india-1622-1623-vol-02/efi02-hydrogen-sweep-v1` (`$2.50` cap, `gemini-4-hydrogen` Batch API, `363` pages, `220`-DPI JPEG, `MEDIA_RESOLUTION_HIGH`, `thinking_level=low`, `0` parse errors, `$2.191597` total = `$0.00604/page`).

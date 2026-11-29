@@ -15,7 +15,12 @@ def describe_reader(pages: list[dict[str, Any]], settings: dict[str, Any]) -> st
     if not profile:
         return f"Read by {read}. No reader profile is declared; new readings use {configured}."
     sentence = f"Read by {read}. Declared reader profile: {profile} (new readings use {configured}"
-    sentence += ", with the book spelling note on prose pages)." if settings.get("spelling_note") else ")."
+    if settings.get("spelling_note"):
+        sentence += ", with the book spelling note on prose pages"
+    post_audit = settings.get("post_audit_model")
+    if post_audit:
+        sentence += f", followed by {post_audit} diff-audit"
+    sentence += ")."
     if configured and models and configured not in models:
         sentence += f" This edition predates that choice and has not been re-read with {configured}."
     return sentence
