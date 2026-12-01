@@ -1,6 +1,4 @@
 {
-  "src/akshara/compiler/book_ast.py": 1522,
-  "src/akshara/compiler/collection_portal.py": 1667,
   "src/akshara/extraction/hotspot_verifier.py": 1311,
   "src/akshara/extraction/pipeline.py": 2140
 }
