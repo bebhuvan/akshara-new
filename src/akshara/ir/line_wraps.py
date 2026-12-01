@@ -116,6 +116,225 @@ def merge_hyphenated_tagged_pair(left_tagged: str, right_tagged: str) -> tuple[s
     return f"{prefix_left}{trailing_closes}{leading_opens}{word_tail}{rest_right}", True
 
 
+def _format_wrap_verdict(left: str, close_t: str, open_t: str, right: str, verdict: str) -> str:
+    if verdict == "join":
+        if _same_style_boundary(close_t, open_t):
+            return f"{left}{right}"
+        return f"{left}{close_t}{open_t}{right}"
+    return f"{left}{close_t}-{open_t}{right}"
+
+
+def _resolve_explicit_newline_wraps(
+    tagged: str,
+    *,
+    block_id: Any,
+    page_num: int,
+    joined_counts: Counter[str],
+    hyphen_counts: Counter[str],
+    decisions: list[dict[str, Any]],
+) -> str:
+    def _replace(match: re.Match[str]) -> str:
+        left, close_t, open_t, right = (
+            match.group(1),
+            match.group(2) or "",
+            match.group(4) or "",
+            match.group(5),
+        )
+        if _has_adjacent_compound_hyphen(tagged, match.start(), match.end()) and not _joined_form_attested(
+            left, right, joined_counts, hyphen_counts
+        ):
+            verdict, basis = "keep", "multi_hyphen_compound_retain"
+        else:
+            verdict, basis = _judge_pair(left, right, joined_counts, hyphen_counts)
+        decisions.append(
+            {
+                "block_id": block_id,
+                "page_number": page_num,
+                "left": left,
+                "right": right,
+                "verdict": verdict,
+                "basis": basis,
+            }
+        )
+        return _format_wrap_verdict(left, close_t, open_t, right, verdict)
+
+    return _TAGGED_HYPHEN_WRAP_RE.sub(_replace, tagged)
+
+
+def _resolve_witnessed_inline_wraps(
+    tagged: str,
+    *,
+    btype: Any,
+    block_id: Any,
+    page_num: int,
+    blk_inline_budget: Counter[tuple[str, str]] | None,
+    page_inline_budget: Counter[tuple[str, str]] | None,
+    has_global_witness_context: bool,
+    joined_counts: Counter[str],
+    hyphen_counts: Counter[str],
+    decisions: list[dict[str, Any]],
+) -> str:
+    """Resolve inline hyphens attested at physical line ends, strongly attested heading splits,
+    or overwhelming bound-suffix splits in legacy-imported runs lacking witness files.
+    """
+
+    def _replace(match: re.Match[str]) -> str:
+        left, close_t, open_t, right = (
+            match.group(1),
+            match.group(2) or "",
+            match.group(4) or "",
+            match.group(5),
+        )
+        l_cf, r_cf = left.casefold(), right.casefold()
+        in_blk_witness = bool(blk_inline_budget and blk_inline_budget[(l_cf, r_cf)] > 0)
+        in_page_witness = not in_blk_witness and bool(page_inline_budget and page_inline_budget[(l_cf, r_cf)] > 0)
+        in_witness = in_blk_witness or in_page_witness
+        joined_key = f"{l_cf}{r_cf}"
+        hyphen_key = f"{l_cf}-{r_cf}"
+        strong_heading_repair = btype in HEADING_TYPES and joined_counts[joined_key] >= max(
+            3, hyphen_counts[hyphen_key] * 5
+        )
+        legacy_bound_repair = (
+            not has_global_witness_context
+            and not in_witness
+            and left.isalpha()
+            and right.isalpha()
+            and right.islower()
+            and l_cf not in _PRODUCTIVE_COMPOUND_PREFIXES
+            and r_cf not in _COMPOUND_NOUN_HEADS
+            and r_cf not in _ARABIC_PERSIAN_CLITICS
+            and r_cf in _LEGACY_INLINE_BOUND_TAILS
+            and joined_counts[joined_key] >= max(6, hyphen_counts[hyphen_key] * 8)
+        )
+        if not in_witness and not strong_heading_repair and not legacy_bound_repair:
+            return match.group(0)
+        if in_blk_witness and blk_inline_budget is not None:
+            blk_inline_budget[(l_cf, r_cf)] -= 1
+        elif in_page_witness and page_inline_budget is not None:
+            page_inline_budget[(l_cf, r_cf)] -= 1
+
+        if _has_adjacent_compound_hyphen(tagged, match.start(), match.end()):
+            verdict, basis = "keep", "multi_hyphen_compound_retain"
+        elif strong_heading_repair and not in_witness:
+            verdict, basis = "join", "heading_corpus_repair"
+        elif legacy_bound_repair and not in_witness:
+            verdict, basis = "join", "legacy_bound_corpus_repair"
+        else:
+            verdict, basis = _judge_pair(left, right, joined_counts, hyphen_counts)
+        decisions.append(
+            {
+                "block_id": block_id,
+                "page_number": page_num,
+                "left": left,
+                "right": right,
+                "verdict": verdict,
+                "basis": f"witness_line_end+{basis}" if in_witness else basis,
+            }
+        )
+        return _format_wrap_verdict(left, close_t, open_t, right, verdict)
+
+    return _INLINE_HYPHEN_RE.sub(_replace, tagged)
+
+
+def _resolve_spaced_hyphen_wraps(
+    tagged: str,
+    *,
+    block_id: Any,
+    page_num: int,
+    joined_counts: Counter[str],
+    hyphen_counts: Counter[str],
+    decisions: list[dict[str, Any]],
+) -> str:
+    def _replace(match: re.Match[str]) -> str:
+        left, close_t, open_t, right = (
+            match.group(1),
+            match.group(2) or "",
+            match.group(4) or "",
+            match.group(5),
+        )
+        l_cf, r_cf = left.casefold(), right.casefold()
+        if (
+            not left.isalpha()
+            or not right.isalpha()
+            or not right[0].islower()
+            or r_cf in _SUSPENDED_HYPHEN_RIGHT_STOPS
+            or l_cf in _PRODUCTIVE_COMPOUND_PREFIXES
+            or _ADJACENT_RIGHT_HYPHEN_RE.match(tagged[match.end() :])
+        ):
+            return match.group(0)
+        has_left_hyp = bool(_ADJACENT_LEFT_HYPHEN_RE.search(tagged[: match.start()]))
+        j_cnt = joined_counts[f"{l_cf}{r_cf}"] + sum(
+            n for key, n in hyphen_counts.items() if key.endswith(f"-{l_cf}{r_cf}")
+        )
+        h_cnt = hyphen_counts[f"{l_cf}-{r_cf}"]
+        retained_compound = _is_retained_compound_pair(left, right)[0]
+        if retained_compound and not (j_cnt >= max(5, h_cnt * 10) and h_cnt == 0):
+            return match.group(0)
+        if j_cnt >= 1 and j_cnt > h_cnt and (len(left) >= 3 or j_cnt >= 2):
+            decisions.append(
+                {
+                    "block_id": block_id,
+                    "page_number": page_num,
+                    "left": left,
+                    "right": right,
+                    "verdict": "join",
+                    "basis": "spaced_hyphen_corpus_join",
+                }
+            )
+            return _format_wrap_verdict(left, close_t, open_t, right, "join")
+        if not has_left_hyp and not retained_compound and h_cnt >= 1 and h_cnt > j_cnt:
+            decisions.append(
+                {
+                    "block_id": block_id,
+                    "page_number": page_num,
+                    "left": left,
+                    "right": right,
+                    "verdict": "keep",
+                    "basis": "spaced_hyphen_compound_close",
+                }
+            )
+            return f"{left}{close_t}-{open_t}{right}"
+        return match.group(0)
+
+    return _SPACED_HYPHEN_WRAP_RE.sub(_replace, tagged)
+
+
+def _reevaluate_prior_joined_sites(
+    tagged: str,
+    *,
+    block_id: Any,
+    page_num: int,
+    blk_prior: list[dict[str, Any]],
+    joined_counts: Counter[str],
+    hyphen_counts: Counter[str],
+    decisions: list[dict[str, Any]],
+) -> str:
+    cur = tagged
+    for site in blk_prior:
+        if site.get("verdict") != "join":
+            continue
+        s_left = str(site.get("left") or "").strip()
+        s_right = str(site.get("right") or "").strip()
+        if not (s_left and s_right and s_left.isalpha() and s_right.isalpha()):
+            continue
+        v_site, b_site = _judge_pair(s_left, s_right, joined_counts, hyphen_counts)
+        if v_site == "keep":
+            pat_joined = re.compile(rf"(?<!\w){re.escape(s_left)}{re.escape(s_right)}(?!\w)")
+            if pat_joined.search(cur):
+                cur = pat_joined.sub(f"{s_left}-{s_right}", cur, count=1)
+                decisions.append(
+                    {
+                        "block_id": block_id,
+                        "page_number": page_num,
+                        "left": s_left,
+                        "right": s_right,
+                        "verdict": "keep",
+                        "basis": f"prior_reeval+{b_site}",
+                    }
+                )
+    return cur
+
+
 def _resolve_single_block_wraps(
     block: dict[str, Any],
     *,
@@ -133,208 +352,74 @@ def _resolve_single_block_wraps(
         return block
 
     page_num = int(block.get("page_number") or 0)
-    blk_id_str = str(block.get("block_id") or "")
+    blk_id = block["block_id"]
+    blk_id_str = str(blk_id or "")
     blk_inline_budget = block_inline_by_key.get((page_num, blk_id_str))
     page_inline_budget = remaining_inline_by_page.get(page_num)
     tagged = _hyphen_outside_close_tag(str(block.get("tagged_text") or ""))
 
-    def _replace_newline_wrap(match: re.Match[str]) -> str:
-        left, close_t, _, open_t, right = (
-            match.group(1),
-            match.group(2) or "",
-            match.group(3),
-            match.group(4) or "",
-            match.group(5),
-        )
-        if _has_adjacent_compound_hyphen(tagged, match.start(), match.end()) and not _joined_form_attested(
-            left, right, joined_counts, hyphen_counts
-        ):
-            verdict, basis = "keep", "multi_hyphen_compound_retain"
-        else:
-            verdict, basis = _judge_pair(left, right, joined_counts, hyphen_counts)
-        decisions.append(
-            {
-                "block_id": block["block_id"],
-                "page_number": page_num,
-                "left": left,
-                "right": right,
-                "verdict": verdict,
-                "basis": basis,
-            }
-        )
-        if verdict == "join":
-            if _same_style_boundary(close_t, open_t):
-                return f"{left}{right}"
-            return f"{left}{close_t}{open_t}{right}"
-        return f"{left}{close_t}-{open_t}{right}"
+    new_tagged = _resolve_explicit_newline_wraps(
+        tagged,
+        block_id=blk_id,
+        page_num=page_num,
+        joined_counts=joined_counts,
+        hyphen_counts=hyphen_counts,
+        decisions=decisions,
+    )
 
-    new_tagged = _TAGGED_HYPHEN_WRAP_RE.sub(_replace_newline_wrap, tagged)
-
-    # Check inline hyphens attested at physical line ends, strongly attested heading splits,
-    # OR overwhelming bound-suffix splits in legacy-imported runs lacking witness files
     if blk_inline_budget or page_inline_budget or btype in HEADING_TYPES or not has_global_witness_context:
-
-        def _replace_witnessed_inline(match: re.Match[str]) -> str:
-            left, close_t, _hyp, open_t, right = (
-                match.group(1),
-                match.group(2) or "",
-                match.group(3),
-                match.group(4) or "",
-                match.group(5),
-            )
-            l_cf = left.casefold()
-            r_cf = right.casefold()
-            in_blk_witness = bool(blk_inline_budget and blk_inline_budget[(l_cf, r_cf)] > 0)
-            in_page_witness = not in_blk_witness and bool(page_inline_budget and page_inline_budget[(l_cf, r_cf)] > 0)
-            in_witness = in_blk_witness or in_page_witness
-            joined_key = f"{l_cf}{r_cf}"
-            hyphen_key = f"{l_cf}-{r_cf}"
-            strong_heading_repair = btype in HEADING_TYPES and joined_counts[joined_key] >= max(
-                3, hyphen_counts[hyphen_key] * 5
-            )
-            legacy_bound_repair = (
-                not has_global_witness_context
-                and not in_witness
-                and left.isalpha()
-                and right.isalpha()
-                and right.islower()
-                and l_cf not in _PRODUCTIVE_COMPOUND_PREFIXES
-                and r_cf not in _COMPOUND_NOUN_HEADS
-                and r_cf not in _ARABIC_PERSIAN_CLITICS
-                and r_cf in _LEGACY_INLINE_BOUND_TAILS
-                and joined_counts[joined_key] >= max(6, hyphen_counts[hyphen_key] * 8)
-            )
-            if not in_witness and not strong_heading_repair and not legacy_bound_repair:
-                return match.group(0)
-            if in_blk_witness and blk_inline_budget is not None:
-                blk_inline_budget[(l_cf, r_cf)] -= 1
-            elif in_page_witness and page_inline_budget is not None:
-                page_inline_budget[(l_cf, r_cf)] -= 1
-            if _has_adjacent_compound_hyphen(new_tagged, match.start(), match.end()):
-                verdict, basis = "keep", "multi_hyphen_compound_retain"
-            elif strong_heading_repair and not in_witness:
-                verdict, basis = "join", "heading_corpus_repair"
-            elif legacy_bound_repair and not in_witness:
-                verdict, basis = "join", "legacy_bound_corpus_repair"
-            else:
-                verdict, basis = _judge_pair(left, right, joined_counts, hyphen_counts)
-            decisions.append(
-                {
-                    "block_id": block["block_id"],
-                    "page_number": page_num,
-                    "left": left,
-                    "right": right,
-                    "verdict": verdict,
-                    "basis": f"witness_line_end+{basis}" if in_witness else basis,
-                }
-            )
-            if verdict == "join":
-                if _same_style_boundary(close_t, open_t):
-                    return f"{left}{right}"
-                return f"{left}{close_t}{open_t}{right}"
-            return f"{left}{close_t}-{open_t}{right}"
-
-        new_tagged = _INLINE_HYPHEN_RE.sub(_replace_witnessed_inline, new_tagged)
+        new_tagged = _resolve_witnessed_inline_wraps(
+            new_tagged,
+            btype=btype,
+            block_id=blk_id,
+            page_num=page_num,
+            blk_inline_budget=blk_inline_budget,
+            page_inline_budget=page_inline_budget,
+            has_global_witness_context=has_global_witness_context,
+            joined_counts=joined_counts,
+            hyphen_counts=hyphen_counts,
+            decisions=decisions,
+        )
 
     if _SPACED_HYPHEN_WRAP_RE.search(new_tagged):
-
-        def _replace_spaced_hyphen_wrap(match: re.Match[str]) -> str:
-            left, close_t, _hyp, open_t, right = (
-                match.group(1),
-                match.group(2) or "",
-                match.group(3),
-                match.group(4) or "",
-                match.group(5),
-            )
-            l_cf, r_cf = left.casefold(), right.casefold()
-            if (
-                not left.isalpha()
-                or not right.isalpha()
-                or not right[0].islower()
-                or r_cf in _SUSPENDED_HYPHEN_RIGHT_STOPS
-                or l_cf in _PRODUCTIVE_COMPOUND_PREFIXES
-                or _ADJACENT_RIGHT_HYPHEN_RE.match(new_tagged[match.end() :])
-            ):
-                return match.group(0)
-            has_left_hyp = bool(_ADJACENT_LEFT_HYPHEN_RE.search(new_tagged[: match.start()]))
-            j_cnt = joined_counts[f"{l_cf}{r_cf}"] + sum(
-                n for key, n in hyphen_counts.items() if key.endswith(f"-{l_cf}{r_cf}")
-            )
-            h_cnt = hyphen_counts[f"{l_cf}-{r_cf}"]
-            retained_compound = _is_retained_compound_pair(left, right)[0]
-            if retained_compound and not (j_cnt >= max(5, h_cnt * 10) and h_cnt == 0):
-                return match.group(0)
-            if j_cnt >= 1 and j_cnt > h_cnt and (len(left) >= 3 or j_cnt >= 2):
-                decisions.append(
-                    {
-                        "block_id": block["block_id"],
-                        "page_number": page_num,
-                        "left": left,
-                        "right": right,
-                        "verdict": "join",
-                        "basis": "spaced_hyphen_corpus_join",
-                    }
-                )
-                if _same_style_boundary(close_t, open_t):
-                    return f"{left}{right}"
-                return f"{left}{close_t}{open_t}{right}"
-            if not has_left_hyp and not retained_compound and h_cnt >= 1 and h_cnt > j_cnt:
-                decisions.append(
-                    {
-                        "block_id": block["block_id"],
-                        "page_number": page_num,
-                        "left": left,
-                        "right": right,
-                        "verdict": "keep",
-                        "basis": "spaced_hyphen_compound_close",
-                    }
-                )
-                return f"{left}{close_t}-{open_t}{right}"
-            return match.group(0)
-
-        new_tagged = _SPACED_HYPHEN_WRAP_RE.sub(_replace_spaced_hyphen_wrap, new_tagged)
+        new_tagged = _resolve_spaced_hyphen_wraps(
+            new_tagged,
+            block_id=blk_id,
+            page_num=page_num,
+            joined_counts=joined_counts,
+            hyphen_counts=hyphen_counts,
+            decisions=decisions,
+        )
 
     if prior_sites_by_block and blk_id_str not in locked_bids:
         blk_prior = [
             *prior_sites_by_block.get((page_num, blk_id_str), []),
             *(prior_sites_by_block.get((page_num, ""), []) if blk_id_str else []),
         ]
-        for site in blk_prior:
-            if site.get("verdict") != "join":
-                continue
-            s_left = str(site.get("left") or "").strip()
-            s_right = str(site.get("right") or "").strip()
-            if not (s_left and s_right and s_left.isalpha() and s_right.isalpha()):
-                continue
-            v_site, b_site = _judge_pair(s_left, s_right, joined_counts, hyphen_counts)
-            if v_site == "keep":
-                pat_joined = re.compile(rf"(?<!\w){re.escape(s_left)}{re.escape(s_right)}(?!\w)")
-                if pat_joined.search(new_tagged):
-                    new_tagged = pat_joined.sub(f"{s_left}-{s_right}", new_tagged, count=1)
-                    decisions.append(
-                        {
-                            "block_id": block["block_id"],
-                            "page_number": page_num,
-                            "left": s_left,
-                            "right": s_right,
-                            "verdict": "keep",
-                            "basis": f"prior_reeval+{b_site}",
-                        }
-                    )
+        if blk_prior:
+            new_tagged = _reevaluate_prior_joined_sites(
+                new_tagged,
+                block_id=blk_id,
+                page_num=page_num,
+                blk_prior=blk_prior,
+                joined_counts=joined_counts,
+                hyphen_counts=hyphen_counts,
+                decisions=decisions,
+            )
 
     # Collapse mid-prose newlines to spaces, except where a correction keeps printed lines (verse in a note, D73)
     if (btype in PROSE_TYPES or btype in HEADING_TYPES) and not block.get("keeps_lines"):
         new_tagged = re.sub(r"[ \t]*\n[ \t]*", " ", new_tagged)
 
-    if new_tagged != tagged:
-        canonical_tagged, plain_text, spans = parse_tagged_text(new_tagged)
-        copied = dict(block)
-        copied["tagged_text"] = canonical_tagged
-        copied["plain_text"] = plain_text
-        copied["style_spans"] = [s.to_dict() for s in spans]
-        return copied
-    else:
+    if new_tagged == tagged:
         return block
+    canonical_tagged, plain_text, spans = parse_tagged_text(new_tagged)
+    return {
+        **block,
+        "tagged_text": canonical_tagged,
+        "plain_text": plain_text,
+        "style_spans": [s.to_dict() for s in spans],
+    }
 
 
 def resolve_book_line_wraps(

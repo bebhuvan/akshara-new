@@ -11,6 +11,7 @@ import json
 import os
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -266,326 +267,451 @@ def _surface_doc(ctx: BookAssemblyContext, assertion: dict[str, Any]) -> dict[st
     return ctx.reading_doc if assertion.get("surface") == "reading" else ctx.ast_doc
 
 
-def _eval_assertion(assertion: dict[str, Any], spread: dict[str, Any], ctx: BookAssemblyContext) -> tuple[bool, str]:
-    atype = str(assertion.get("type") or "")
-    pages = _target_pages(assertion, spread)
-    doc = _surface_doc(ctx, assertion)
+def _assertion_kinds(assertion: dict[str, Any]) -> set[str] | None:
+    if assertion.get("kinds"):
+        return set(assertion["kinds"])
+    if assertion.get("kind"):
+        return {str(assertion["kind"])}
+    return None
 
-    if atype == "figure_caption_contains":
-        figs = _iter_doc_nodes(doc, pages=pages, kinds={"figure"})
-        region = assertion.get("bbox_region")
-        if region is not None:
-            rx0, ry0, rx1, ry1 = [float(v) for v in region]
-            in_region: list[dict[str, Any]] = []
-            centers: list[tuple[str, float, float]] = []
-            for fig in figs:
-                bb = fig.get("bbox")
-                if not isinstance(bb, list) or len(bb) != 4:
-                    continue
-                cx = (float(bb[0]) + float(bb[2])) * 0.5
-                cy = (float(bb[1]) + float(bb[3])) * 0.5
-                centers.append((str(fig.get("figure_id") or "?"), round(cx, 1), round(cy, 1)))
-                if rx0 <= cx <= rx1 and ry0 <= cy <= ry1:
-                    in_region.append(fig)
-            if not in_region:
-                return False, f"no figures with center inside bbox_region={region}; saw_centers={centers}"
-            figs = in_region
-        if "figure_index" in assertion and assertion["figure_index"] is not None:
-            idx = int(assertion["figure_index"])
-            if idx < 0 or idx >= len(figs):
-                return False, f"figure_index {idx} out of range (found {len(figs)} figures)"
-            candidates = [figs[idx]]
-        else:
-            candidates = figs
-        req_all = [str(s) for s in (assertion.get("contains_all") or [])]
-        if assertion.get("substring"):
-            req_all.append(str(assertion["substring"]))
-        excl_any = [str(s) for s in (assertion.get("excludes_any") or [])]
-        for fig in candidates:
-            cap = _norm_plain(fig.get("caption_tagged") or fig.get("caption_plain") or "")
-            if all(sub in cap for sub in req_all) and not any(ex in cap for ex in excl_any):
-                return True, f"matched figure {fig.get('figure_id')} caption {cap[:100]!r}"
-        caps = [
-            f"{f.get('figure_id')}:{_norm_plain(f.get('caption_tagged') or f.get('caption_plain') or '')!r}"
-            for f in candidates
-        ]
-        return False, f"no figure caption matched contains_all={req_all} excludes_any={excl_any}; saw={caps}"
 
-    if atype == "page_figures_all_captioned":
-        figs = _iter_doc_nodes(doc, pages=pages, kinds={"figure"})
-        min_figs = int(assertion.get("min_figures", 1))
-        max_empty = int(assertion.get("max_empty_captions", 0))
-        empty = [
-            f.get("figure_id") for f in figs if not _norm_plain(f.get("caption_tagged") or f.get("caption_plain") or "")
-        ]
-        ok = len(figs) >= min_figs and len(empty) <= max_empty
-        return ok, f"figures={len(figs)} (min={min_figs}), empty_captions={len(empty)} (max={max_empty})"
-
-    if atype == "figure_crop_orientation":
-        figs = _iter_doc_nodes(doc, pages=pages, kinds={"figure"})
-        if not figs:
-            return False, f"no figures found on pages {sorted(pages or set())}"
-        idx = int(assertion.get("figure_index", 0))
+def _eval_figure_caption_contains(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    figs = _iter_doc_nodes(doc, pages=pages, kinds={"figure"})
+    region = assertion.get("bbox_region")
+    if region is not None:
+        rx0, ry0, rx1, ry1 = [float(v) for v in region]
+        in_region: list[dict[str, Any]] = []
+        centers: list[tuple[str, float, float]] = []
+        for fig in figs:
+            bb = fig.get("bbox")
+            if not isinstance(bb, list) or len(bb) != 4:
+                continue
+            cx = (float(bb[0]) + float(bb[2])) * 0.5
+            cy = (float(bb[1]) + float(bb[3])) * 0.5
+            centers.append((str(fig.get("figure_id") or "?"), round(cx, 1), round(cy, 1)))
+            if rx0 <= cx <= rx1 and ry0 <= cy <= ry1:
+                in_region.append(fig)
+        if not in_region:
+            return False, f"no figures with center inside bbox_region={region}; saw_centers={centers}"
+        figs = in_region
+    if "figure_index" in assertion and assertion["figure_index"] is not None:
+        idx = int(assertion["figure_index"])
         if idx < 0 or idx >= len(figs):
             return False, f"figure_index {idx} out of range (found {len(figs)} figures)"
-        fig = figs[idx]
-        pnum = int(fig.get("page_number") or 0)
-        p_rec = ctx.pages_by_num.get(pnum) or {}
-        fig_blk = ctx.blocks_by_id.get(str(fig.get("block_id") or "")) or {"bbox": fig.get("bbox")}
-        explicit = fig.get("crop_orientation") or fig.get("effective_orientation")
-        if explicit:
-            eff_orient = str(explicit)
-        else:
-            cap_ids = [str(cid) for cid in (fig.get("caption_block_ids") or [])]
-            cap_blks = [ctx.blocks_by_id[cid] for cid in cap_ids if cid in ctx.blocks_by_id]
-            adj_cap = next((cb for cb in cap_blks if cb.get("type") == "caption"), cap_blks[-1] if cap_blks else None)
-            eff_orient, _, _ = resolve_figure_crop_plan(
-                fig_blk=fig_blk,
-                adj_cap_blk=adj_cap,
-                page_orientation=p_rec.get("page_orientation"),
-                prerot_orient=None,
-            )
-        allowed = set(assertion.get("allowed_orientations") or [])
-        ok = eff_orient in allowed
-        return ok, f"figure {fig.get('figure_id')} effective_orientation={eff_orient!r}, allowed={sorted(allowed)}"
+        candidates = [figs[idx]]
+    else:
+        candidates = figs
+    req_all = [str(s) for s in (assertion.get("contains_all") or [])]
+    if assertion.get("substring"):
+        req_all.append(str(assertion["substring"]))
+    excl_any = [str(s) for s in (assertion.get("excludes_any") or [])]
+    for fig in candidates:
+        cap = _norm_plain(fig.get("caption_tagged") or fig.get("caption_plain") or "")
+        if all(sub in cap for sub in req_all) and not any(ex in cap for ex in excl_any):
+            return True, f"matched figure {fig.get('figure_id')} caption {cap[:100]!r}"
+    caps = [
+        f"{f.get('figure_id')}:{_norm_plain(f.get('caption_tagged') or f.get('caption_plain') or '')!r}"
+        for f in candidates
+    ]
+    return False, f"no figure caption matched contains_all={req_all} excludes_any={excl_any}; saw={caps}"
 
-    if atype == "node_present":
-        kinds = (
-            set(assertion["kinds"])
-            if assertion.get("kinds")
-            else ({str(assertion["kind"])} if assertion.get("kind") else None)
+
+def _eval_page_figures_all_captioned(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    figs = _iter_doc_nodes(doc, pages=pages, kinds={"figure"})
+    min_figs = int(assertion.get("min_figures", 1))
+    max_empty = int(assertion.get("max_empty_captions", 0))
+    empty = [
+        f.get("figure_id") for f in figs if not _norm_plain(f.get("caption_tagged") or f.get("caption_plain") or "")
+    ]
+    ok = len(figs) >= min_figs and len(empty) <= max_empty
+    return ok, f"figures={len(figs)} (min={min_figs}), empty_captions={len(empty)} (max={max_empty})"
+
+
+def _eval_figure_crop_orientation(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    figs = _iter_doc_nodes(doc, pages=pages, kinds={"figure"})
+    if not figs:
+        return False, f"no figures found on pages {sorted(pages or set())}"
+    idx = int(assertion.get("figure_index", 0))
+    if idx < 0 or idx >= len(figs):
+        return False, f"figure_index {idx} out of range (found {len(figs)} figures)"
+    fig = figs[idx]
+    pnum = int(fig.get("page_number") or 0)
+    p_rec = ctx.pages_by_num.get(pnum) or {}
+    fig_blk = ctx.blocks_by_id.get(str(fig.get("block_id") or "")) or {"bbox": fig.get("bbox")}
+    explicit = fig.get("crop_orientation") or fig.get("effective_orientation")
+    if explicit:
+        eff_orient = str(explicit)
+    else:
+        cap_ids = [str(cid) for cid in (fig.get("caption_block_ids") or [])]
+        cap_blks = [ctx.blocks_by_id[cid] for cid in cap_ids if cid in ctx.blocks_by_id]
+        adj_cap = next((cb for cb in cap_blks if cb.get("type") == "caption"), cap_blks[-1] if cap_blks else None)
+        eff_orient, _, _ = resolve_figure_crop_plan(
+            fig_blk=fig_blk,
+            adj_cap_blk=adj_cap,
+            page_orientation=p_rec.get("page_orientation"),
+            prerot_orient=None,
         )
-        nodes = _iter_doc_nodes(doc, pages=pages, kinds=kinds)
-        req_all = [str(s) for s in (assertion.get("contains_all") or [])]
-        excl_any = [str(s) for s in (assertion.get("excludes_any") or [])]
-        for node in nodes:
-            txt = _node_searchable_plain(node)
-            if all(sub in txt for sub in req_all) and not any(ex in txt for ex in excl_any):
-                return True, f"matched {node.get('kind')} node on pages={sorted(_node_pages(node))}"
-        return False, f"no node (kinds={sorted(kinds) if kinds else 'any'}) matched contains_all={req_all}"
+    allowed = set(assertion.get("allowed_orientations") or [])
+    ok = eff_orient in allowed
+    return ok, f"figure {fig.get('figure_id')} effective_orientation={eff_orient!r}, allowed={sorted(allowed)}"
 
-    if atype == "node_absent":
-        kinds = (
-            set(assertion["kinds"])
-            if assertion.get("kinds")
-            else ({str(assertion["kind"])} if assertion.get("kind") else None)
+
+def _eval_node_present(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    kinds = _assertion_kinds(assertion)
+    nodes = _iter_doc_nodes(doc, pages=pages, kinds=kinds)
+    req_all = [str(s) for s in (assertion.get("contains_all") or [])]
+    excl_any = [str(s) for s in (assertion.get("excludes_any") or [])]
+    for node in nodes:
+        txt = _node_searchable_plain(node)
+        if all(sub in txt for sub in req_all) and not any(ex in txt for ex in excl_any):
+            return True, f"matched {node.get('kind')} node on pages={sorted(_node_pages(node))}"
+    return False, f"no node (kinds={sorted(kinds) if kinds else 'any'}) matched contains_all={req_all}"
+
+
+def _eval_node_absent(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    kinds = _assertion_kinds(assertion)
+    nodes = _iter_doc_nodes(doc, pages=pages, kinds=kinds)
+    sub = assertion.get("substring")
+    pattern = re.compile(assertion["regex"]) if assertion.get("regex") else None
+    hits: list[str] = []
+    for node in nodes:
+        txt = _node_searchable_plain(node)
+        if sub is None and pattern is None:
+            hits.append(f"{node.get('kind')}:{txt[:60]!r}")
+        elif (sub is not None and str(sub) in txt) or (pattern is not None and pattern.search(txt)):
+            hits.append(f"{node.get('kind')}:{txt[:80]!r}")
+    return not hits, ("absent" if not hits else f"unexpected node(s): {hits[:3]}")
+
+
+def _eval_nodes_distinct(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    kinds = {str(assertion["kind"])} if assertion.get("kind") else None
+    nodes = _iter_doc_nodes(doc, pages=pages, kinds=kinds)
+    first_sub = str(assertion["first_contains"])
+    second_sub = str(assertion["second_contains"])
+    first_idxs = [i for i, n in enumerate(nodes) if first_sub in _node_searchable_plain(n)]
+    second_idxs = [i for i, n in enumerate(nodes) if second_sub in _node_searchable_plain(n)]
+    if not first_idxs or not second_idxs:
+        return False, f"missing text: first_matches={len(first_idxs)}, second_matches={len(second_idxs)}"
+    shared = set(first_idxs) & set(second_idxs)
+    if shared:
+        return False, f"{first_sub!r} and {second_sub!r} fused into same node index {sorted(shared)}"
+    return True, f"distinct nodes: first={first_idxs}, second={second_idxs}"
+
+
+def _eval_margin_note_anchored(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    nodes = _iter_doc_nodes(doc, pages=pages)
+    mn_sub = str(assertion["margin_text"])
+    target_sub = str(assertion["target_contains"])
+    not_target = assertion.get("not_target_contains")
+    anchored_to: list[str] = []
+    for node in nodes:
+        mns = [_norm_plain(m.get("plain_text") or m.get("tagged_text") or "") for m in (node.get("margin_notes") or [])]
+        if any(mn_sub in mn for mn in mns):
+            anchored_to.append(_node_searchable_plain(node))
+    if not anchored_to:
+        return False, f"margin note {mn_sub!r} not found on pages {sorted(pages or set())}"
+    if not any(target_sub in txt for txt in anchored_to):
+        return False, f"margin note {mn_sub!r} anchored to {[t[:80] for t in anchored_to]}, expected {target_sub!r}"
+    if not_target and any(str(not_target) in txt for txt in anchored_to):
+        return False, f"margin note {mn_sub!r} still anchored to forbidden target {not_target!r}"
+    return True, f"margin note {mn_sub!r} anchored cleanly to target"
+
+
+def _footnote_satisfies_criteria(
+    fn: dict[str, Any],
+    assertion: dict[str, Any],
+    ctx: BookAssemblyContext,
+) -> bool:
+    req_all = [str(s) for s in (assertion.get("contains_all") or [])]
+    excl_any = [str(s) for s in (assertion.get("excludes_any") or [])]
+    exp_unlinked = assertion.get("is_unlinked")
+    txt = _footnote_searchable_plain(fn)
+    if not all(sub in txt for sub in req_all) or any(ex in txt for ex in excl_any):
+        return False
+    if exp_unlinked is not None and bool(fn.get("is_unlinked")) != bool(exp_unlinked):
+        return False
+    if assertion.get("no_doubled_label"):
+        pnum = int(fn.get("page_number") or fn.get("page") or 0)
+        fn_lbl = str(fn.get("label") or "").strip()
+        if (pnum, fn_lbl) in ctx.doubled_label_notes:
+            return False
+    return True
+
+
+def _eval_footnote_check(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    fns = _iter_footnotes(doc, pages=pages)
+    lbl = assertion.get("label")
+    match_sub = assertion.get("match_contains")
+    candidates = [
+        fn
+        for fn in fns
+        if (lbl is None or str(fn.get("label") or "").strip() == str(lbl).strip())
+        and (match_sub is None or str(match_sub) in _footnote_searchable_plain(fn))
+    ]
+    if assertion.get("expect_count") is not None:
+        exp_n = int(assertion["expect_count"])
+        if len(candidates) != exp_n:
+            return False, f"expected {exp_n} matching footnotes, found {len(candidates)}"
+        if exp_n == 0:
+            return True, "0 footnotes as expected"
+    if assertion.get("exists") is False:
+        return len(candidates) == 0, f"expected 0 matching footnotes, found {len(candidates)}"
+    if not candidates:
+        return (
+            False,
+            f"no footnote matched label={lbl!r} match_contains={match_sub!r} on pages={sorted(pages or set())}",
         )
-        nodes = _iter_doc_nodes(doc, pages=pages, kinds=kinds)
-        sub = assertion.get("substring")
-        pattern = re.compile(assertion["regex"]) if assertion.get("regex") else None
-        hits: list[str] = []
-        for node in nodes:
-            txt = _node_searchable_plain(node)
-            if sub is None and pattern is None:
-                hits.append(f"{node.get('kind')}:{txt[:60]!r}")
-            elif (sub is not None and str(sub) in txt) or (pattern is not None and pattern.search(txt)):
-                hits.append(f"{node.get('kind')}:{txt[:80]!r}")
-        return not hits, ("absent" if not hits else f"unexpected node(s): {hits[:3]}")
-
-    if atype == "nodes_distinct":
-        kinds = {str(assertion["kind"])} if assertion.get("kind") else None
-        nodes = _iter_doc_nodes(doc, pages=pages, kinds=kinds)
-        first_sub = str(assertion["first_contains"])
-        second_sub = str(assertion["second_contains"])
-        first_idxs = [i for i, n in enumerate(nodes) if first_sub in _node_searchable_plain(n)]
-        second_idxs = [i for i, n in enumerate(nodes) if second_sub in _node_searchable_plain(n)]
-        if not first_idxs or not second_idxs:
-            return False, f"missing text: first_matches={len(first_idxs)}, second_matches={len(second_idxs)}"
-        shared = set(first_idxs) & set(second_idxs)
-        if shared:
-            return False, f"{first_sub!r} and {second_sub!r} fused into same node index {sorted(shared)}"
-        return True, f"distinct nodes: first={first_idxs}, second={second_idxs}"
-
-    if atype == "margin_note_anchored":
-        nodes = _iter_doc_nodes(doc, pages=pages)
-        mn_sub = str(assertion["margin_text"])
-        target_sub = str(assertion["target_contains"])
-        not_target = assertion.get("not_target_contains")
-        anchored_to: list[str] = []
-        for node in nodes:
-            mns = [
-                _norm_plain(m.get("plain_text") or m.get("tagged_text") or "") for m in (node.get("margin_notes") or [])
-            ]
-            if any(mn_sub in mn for mn in mns):
-                anchored_to.append(_node_searchable_plain(node))
-        if not anchored_to:
-            return False, f"margin note {mn_sub!r} not found on pages {sorted(pages or set())}"
-        if not any(target_sub in txt for txt in anchored_to):
-            return False, f"margin note {mn_sub!r} anchored to {[t[:80] for t in anchored_to]}, expected {target_sub!r}"
-        if not_target and any(str(not_target) in txt for txt in anchored_to):
-            return False, f"margin note {mn_sub!r} still anchored to forbidden target {not_target!r}"
-        return True, f"margin note {mn_sub!r} anchored cleanly to target"
-
-    if atype == "footnote_check":
-        fns = _iter_footnotes(doc, pages=pages)
-        lbl = assertion.get("label")
-        match_sub = assertion.get("match_contains")
-        candidates = [
-            fn
-            for fn in fns
-            if (lbl is None or str(fn.get("label") or "").strip() == str(lbl).strip())
-            and (match_sub is None or str(match_sub) in _footnote_searchable_plain(fn))
-        ]
-        if assertion.get("expect_count") is not None:
-            exp_n = int(assertion["expect_count"])
-            if len(candidates) != exp_n:
-                return False, f"expected {exp_n} matching footnotes, found {len(candidates)}"
-            if exp_n == 0:
-                return True, "0 footnotes as expected"
-        if assertion.get("exists") is False:
-            return len(candidates) == 0, f"expected 0 matching footnotes, found {len(candidates)}"
-        if not candidates:
-            return (
-                False,
-                f"no footnote matched label={lbl!r} match_contains={match_sub!r} on pages={sorted(pages or set())}",
-            )
-        req_all = [str(s) for s in (assertion.get("contains_all") or [])]
-        excl_any = [str(s) for s in (assertion.get("excludes_any") or [])]
-        exp_unlinked = assertion.get("is_unlinked")
-        no_doubled = bool(assertion.get("no_doubled_label"))
-        for fn in candidates:
-            txt = _footnote_searchable_plain(fn)
-            if not all(sub in txt for sub in req_all):
-                continue
-            if any(ex in txt for ex in excl_any):
-                continue
-            if exp_unlinked is not None and bool(fn.get("is_unlinked")) != bool(exp_unlinked):
-                continue
-            if no_doubled:
-                pnum = int(fn.get("page_number") or fn.get("page") or 0)
-                fn_lbl = str(fn.get("label") or "").strip()
-                if (pnum, fn_lbl) in ctx.doubled_label_notes:
-                    continue
+    for fn in candidates:
+        if _footnote_satisfies_criteria(fn, assertion, ctx):
             return True, f"footnote label={fn.get('label')!r} p.{fn.get('page_number')} satisfied checks"
-        summary = [
-            {
-                "page": fn.get("page_number"),
-                "label": fn.get("label"),
-                "unlinked": fn.get("is_unlinked"),
-                "text": _footnote_searchable_plain(fn)[:90],
-            }
-            for fn in candidates
-        ]
-        return False, f"footnote criteria unmet; candidates={summary}"
+    summary = [
+        {
+            "page": fn.get("page_number"),
+            "label": fn.get("label"),
+            "unlinked": fn.get("is_unlinked"),
+            "text": _footnote_searchable_plain(fn)[:90],
+        }
+        for fn in candidates
+    ]
+    return False, f"footnote criteria unmet; candidates={summary}"
 
-    if atype == "footnote_order_on_page":
-        fns = _iter_footnotes(doc, pages=pages)
-        actual = [str(fn.get("label") or "").strip() for fn in fns]
-        expected = [str(x).strip() for x in (assertion.get("expected_labels") or [])]
-        return actual == expected, f"actual_labels={actual}, expected={expected}"
 
-    if atype == "callout_linking":
-        kinds = set(assertion["kinds"]) if assertion.get("kinds") else None
-        nodes = _iter_doc_nodes(doc, pages=pages, kinds=kinds)
-        blob = "\n".join(_node_searchable_raw(n) for n in nodes)
-        for pat in assertion.get("must_be_linked_patterns") or []:
-            if not re.search(str(pat), blob):
-                return False, f"required linked callout regex not found: {pat!r}"
-        for pat in assertion.get("must_not_be_linked_patterns") or []:
-            if re.search(str(pat), blob):
-                return False, f"forbidden callout link regex matched: {pat!r}"
-        return True, "callout linking patterns matched"
+def _eval_footnote_order_on_page(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    fns = _iter_footnotes(doc, pages=pages)
+    actual = [str(fn.get("label") or "").strip() for fn in fns]
+    expected = [str(x).strip() for x in (assertion.get("expected_labels") or [])]
+    return actual == expected, f"actual_labels={actual}, expected={expected}"
 
-    if atype == "table_check":
-        tables = _iter_doc_nodes(doc, pages=pages, kinds={"table"})
-        cap_filter = assertion.get("caption_filter")
-        if cap_filter:
-            tables = [t for t in tables if str(cap_filter) in _norm_plain(t.get("caption_tagged") or t.get("caption"))]
-        has_positive_constraints = any(
-            assertion.get(k) is not None
-            for k in (
-                "min_body_rows",
-                "max_body_rows",
-                "min_columns",
-                "caption_contains_all",
-                "cells_contain_all",
-                "cells_exclude_any",
-            )
+
+def _eval_callout_linking(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    kinds = set(assertion["kinds"]) if assertion.get("kinds") else None
+    nodes = _iter_doc_nodes(doc, pages=pages, kinds=kinds)
+    blob = "\n".join(_node_searchable_raw(n) for n in nodes)
+    for pat in assertion.get("must_be_linked_patterns") or []:
+        if not re.search(str(pat), blob):
+            return False, f"required linked callout regex not found: {pat!r}"
+    for pat in assertion.get("must_not_be_linked_patterns") or []:
+        if re.search(str(pat), blob):
+            return False, f"forbidden callout link regex matched: {pat!r}"
+    return True, "callout linking patterns matched"
+
+
+def _table_satisfies_constraints(tbl: dict[str, Any], assertion: dict[str, Any]) -> bool:
+    row_count = len(tbl.get("body_rows") or [])
+    col_count = int(tbl.get("column_count") or 0)
+    min_rows = assertion.get("min_body_rows")
+    max_rows = assertion.get("max_body_rows")
+    min_cols = assertion.get("min_columns")
+    if min_rows is not None and row_count < int(min_rows):
+        return False
+    if max_rows is not None and row_count > int(max_rows):
+        return False
+    if min_cols is not None and col_count < int(min_cols):
+        return False
+    cap = _norm_plain(tbl.get("caption_tagged") or tbl.get("caption") or "")
+    if not all(str(sub) in cap for sub in (assertion.get("caption_contains_all") or [])):
+        return False
+    cells_blob = " ".join(_table_all_cell_texts(tbl, raw=False))
+    req_cells = [str(s) for s in (assertion.get("cells_contain_all") or [])]
+    excl_cells = [str(s) for s in (assertion.get("cells_exclude_any") or [])]
+    return all(sub in cells_blob for sub in req_cells) and not any(ex in cells_blob for ex in excl_cells)
+
+
+def _eval_table_check(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    tables = _iter_doc_nodes(doc, pages=pages, kinds={"table"})
+    cap_filter = assertion.get("caption_filter")
+    if cap_filter:
+        tables = [t for t in tables if str(cap_filter) in _norm_plain(t.get("caption_tagged") or t.get("caption"))]
+    has_positive_constraints = any(
+        assertion.get(k) is not None
+        for k in (
+            "min_body_rows",
+            "max_body_rows",
+            "min_columns",
+            "caption_contains_all",
+            "cells_contain_all",
+            "cells_exclude_any",
         )
-        if assertion.get("exact_table_count") is not None:
-            exp = int(assertion["exact_table_count"])
-            if len(tables) != exp:
-                return False, f"expected {exp} table(s), found {len(tables)}"
-            if exp == 0 and not has_positive_constraints:
-                return True, "0 tables as expected"
-        if not tables:
-            return False, f"no tables found on pages {sorted(pages or set())}"
-        req_cells = [str(s) for s in (assertion.get("cells_contain_all") or [])]
-        excl_cells = [str(s) for s in (assertion.get("cells_exclude_any") or [])]
-        req_cap = [str(s) for s in (assertion.get("caption_contains_all") or [])]
-        min_rows = assertion.get("min_body_rows")
-        max_rows = assertion.get("max_body_rows")
-        min_cols = assertion.get("min_columns")
-        for tbl in tables:
+    )
+    if assertion.get("exact_table_count") is not None:
+        exp = int(assertion["exact_table_count"])
+        if len(tables) != exp:
+            return False, f"expected {exp} table(s), found {len(tables)}"
+        if exp == 0 and not has_positive_constraints:
+            return True, "0 tables as expected"
+    if not tables:
+        return False, f"no tables found on pages {sorted(pages or set())}"
+    for tbl in tables:
+        if _table_satisfies_constraints(tbl, assertion):
             row_count = len(tbl.get("body_rows") or [])
             col_count = int(tbl.get("column_count") or 0)
-            cap = _norm_plain(tbl.get("caption_tagged") or tbl.get("caption") or "")
-            cells_blob = " ".join(_table_all_cell_texts(tbl, raw=False))
-            if min_rows is not None and row_count < int(min_rows):
-                continue
-            if max_rows is not None and row_count > int(max_rows):
-                continue
-            if min_cols is not None and col_count < int(min_cols):
-                continue
-            if not all(sub in cap for sub in req_cap):
-                continue
-            if not all(sub in cells_blob for sub in req_cells):
-                continue
-            if any(ex in cells_blob for ex in excl_cells):
-                continue
             return True, f"table {tbl.get('table_id')} rows={row_count} cols={col_count} satisfied checks"
-        stats = [
-            {
-                "id": t.get("table_id"),
-                "pages": [t.get("start_page"), t.get("end_page")],
-                "rows": len(t.get("body_rows") or []),
-                "cols": t.get("column_count"),
-                "cap": _norm_plain(t.get("caption_tagged") or t.get("caption") or "")[:60],
-            }
-            for t in tables
-        ]
-        return False, f"no table satisfied constraints; tables={stats}"
+    stats = [
+        {
+            "id": t.get("table_id"),
+            "pages": [t.get("start_page"), t.get("end_page")],
+            "rows": len(t.get("body_rows") or []),
+            "cols": t.get("column_count"),
+            "cap": _norm_plain(t.get("caption_tagged") or t.get("caption") or "")[:60],
+        }
+        for t in tables
+    ]
+    return False, f"no table satisfied constraints; tables={stats}"
 
-    if atype == "list_items_order":
-        items = _iter_doc_nodes(doc, pages=pages, kinds={"list_item"})
-        texts = [_norm_plain(n.get("tagged_text") or n.get("plain_text") or "") for n in items]
-        prefixes = [str(p) for p in (assertion.get("expected_prefixes") or [])]
-        positions: list[int] = []
-        cursor = 0
-        for pref in prefixes:
-            found = next((i for i in range(cursor, len(texts)) if texts[i].startswith(pref)), None)
-            if found is None:
-                return False, f"list prefix {pref!r} out of order or missing; items={texts[:12]}"
-            positions.append(found)
-            cursor = found + 1
-        return True, f"list items ordered at indices {positions}"
 
-    if atype == "page_geometry_check":
-        target_pgs = sorted(pages or set())
-        if assertion.get("expect_not_transposed_upright"):
-            bad = [p for p in target_pgs if p in ctx.transposed_pages]
-            if bad:
-                return False, f"upright page(s) still have transposed bboxes: {bad}"
-        exp_orient = assertion.get("expect_page_orientation")
-        if exp_orient is not None:
-            for p in target_pgs:
-                actual_orient = str((ctx.pages_by_num.get(p) or {}).get("page_orientation") or "upright")
-                if actual_orient != str(exp_orient):
-                    return False, f"page {p} orientation={actual_orient!r}, expected={exp_orient!r}"
-        return True, f"page geometry verified for pages {target_pgs}"
+def _eval_list_items_order(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del ctx
+    items = _iter_doc_nodes(doc, pages=pages, kinds={"list_item"})
+    texts = [_norm_plain(n.get("tagged_text") or n.get("plain_text") or "") for n in items]
+    prefixes = [str(p) for p in (assertion.get("expected_prefixes") or [])]
+    positions: list[int] = []
+    cursor = 0
+    for pref in prefixes:
+        found = next((i for i in range(cursor, len(texts)) if texts[i].startswith(pref)), None)
+        if found is None:
+            return False, f"list prefix {pref!r} out of order or missing; items={texts[:12]}"
+        positions.append(found)
+        cursor = found + 1
+    return True, f"list items ordered at indices {positions}"
 
-    if atype == "section_not_ending_with_heading":
-        sub = str(assertion["substring"])
-        for sec in doc.get("sections") or []:
-            content_nodes = [n for n in (sec.get("nodes") or []) if n.get("kind") != "page_anchor"]
-            if len(content_nodes) <= 1:
-                continue
-            last = content_nodes[-1]
-            if last.get("kind") == "heading" and sub in _node_searchable_plain(last):
-                return False, f"section {sec.get('slug')!r} ends with trailing heading {_node_searchable_plain(last)!r}"
-        return True, f"no multi-node section ends with heading {sub!r}"
 
-    return False, f"unsupported assertion type: {atype!r}"
+def _eval_page_geometry_check(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del doc
+    target_pgs = sorted(pages or set())
+    if assertion.get("expect_not_transposed_upright"):
+        bad = [p for p in target_pgs if p in ctx.transposed_pages]
+        if bad:
+            return False, f"upright page(s) still have transposed bboxes: {bad}"
+    exp_orient = assertion.get("expect_page_orientation")
+    if exp_orient is not None:
+        for p in target_pgs:
+            actual_orient = str((ctx.pages_by_num.get(p) or {}).get("page_orientation") or "upright")
+            if actual_orient != str(exp_orient):
+                return False, f"page {p} orientation={actual_orient!r}, expected={exp_orient!r}"
+    return True, f"page geometry verified for pages {target_pgs}"
+
+
+def _eval_section_not_ending_with_heading(
+    assertion: dict[str, Any],
+    doc: dict[str, Any],
+    pages: set[int] | None,
+    ctx: BookAssemblyContext,
+) -> tuple[bool, str]:
+    del pages, ctx
+    sub = str(assertion["substring"])
+    for sec in doc.get("sections") or []:
+        content_nodes = [n for n in (sec.get("nodes") or []) if n.get("kind") != "page_anchor"]
+        if len(content_nodes) <= 1:
+            continue
+        last = content_nodes[-1]
+        if last.get("kind") == "heading" and sub in _node_searchable_plain(last):
+            return False, f"section {sec.get('slug')!r} ends with trailing heading {_node_searchable_plain(last)!r}"
+    return True, f"no multi-node section ends with heading {sub!r}"
+
+
+_AssertionHandler = Callable[
+    [dict[str, Any], dict[str, Any], set[int] | None, BookAssemblyContext],
+    tuple[bool, str],
+]
+
+_ASSERTION_HANDLERS: dict[str, _AssertionHandler] = {
+    "figure_caption_contains": _eval_figure_caption_contains,
+    "page_figures_all_captioned": _eval_page_figures_all_captioned,
+    "figure_crop_orientation": _eval_figure_crop_orientation,
+    "node_present": _eval_node_present,
+    "node_absent": _eval_node_absent,
+    "nodes_distinct": _eval_nodes_distinct,
+    "margin_note_anchored": _eval_margin_note_anchored,
+    "footnote_check": _eval_footnote_check,
+    "footnote_order_on_page": _eval_footnote_order_on_page,
+    "callout_linking": _eval_callout_linking,
+    "table_check": _eval_table_check,
+    "list_items_order": _eval_list_items_order,
+    "page_geometry_check": _eval_page_geometry_check,
+    "section_not_ending_with_heading": _eval_section_not_ending_with_heading,
+}
+
+
+def _eval_assertion(assertion: dict[str, Any], spread: dict[str, Any], ctx: BookAssemblyContext) -> tuple[bool, str]:
+    atype = str(assertion.get("type") or "")
+    handler = _ASSERTION_HANDLERS.get(atype)
+    if handler is None:
+        return False, f"unsupported assertion type: {atype!r}"
+    return handler(assertion, _surface_doc(ctx, assertion), _target_pages(assertion, spread), ctx)
 
 
 def validate_assembly_key_files(key_dir: Path) -> list[str]:

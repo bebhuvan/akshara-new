@@ -285,23 +285,7 @@ def compile_all_formats(
     }
 
 
-def stage_public_library_bundle(
-    collection_slug: str,
-    book_id: str,
-    staging_root: str | Path,
-    *,
-    allow_blocked: bool = False,
-    release_base_url: str | None = None,
-    paths: RepoPaths | None = None,
-) -> dict[str, Any]:
-    """Stage clean text/HTML/CSV/figure files for `akshara-library` Git repo (<25MB per file) and binary release assets,
-    running a strict secret & local-filesystem-path scrubber and ensuring zero dead 404 links in `git_repo/`.
-    """
-    repo = paths or RepoPaths.from_root()
-    edition_root = repo.edition_dir(collection_slug, book_id)
-    if not edition_root.is_dir():
-        raise FileNotFoundError(f"Compiled edition not found at {edition_root}")
-
+def _enforce_staging_gate(edition_root: Path, book_id: str, *, allow_blocked: bool) -> None:
     manifest_path = edition_root / "edition_manifest.json"
     rubric_path = edition_root / "rubric_score.json"
     rubric_doc = json.loads(rubric_path.read_text(encoding="utf-8")) if rubric_path.is_file() else {}
@@ -329,26 +313,16 @@ def stage_public_library_bundle(
             f"Refusing to stage blocked/draft edition `{book_id}` (`{rec_gate}`) for public release (pass allow_blocked=True to override)."
         )
 
-    stage = Path(staging_root)
-    git_tree = stage / "git_repo" / collection_slug / book_id
-    release_assets = stage / "github_release_assets" / book_id
-    git_tree.mkdir(parents=True, exist_ok=True)
-    release_assets.mkdir(parents=True, exist_ok=True)
 
-    # Copy lightweight text/web/markdown/tei/datasets (proofing lives externally in akshara_proofing)
+def _copy_edition_git_tree(edition_root: Path, git_tree: Path, book_id: str) -> None:
     for sub in ("web", "markdown", "tei", "datasets"):
         src_sub = edition_root / sub
         if src_sub.is_dir():
             dst_sub = git_tree / sub
             if dst_sub.exists():
                 shutil.rmtree(dst_sub)
-            shutil.copytree(
-                src_sub,
-                dst_sub,
-                ignore=shutil.ignore_patterns("scans", "*.parquet"),
-            )
+            shutil.copytree(src_sub, dst_sub, ignore=shutil.ignore_patterns("scans", "*.parquet"))
 
-    # Copy cropped plate figures (`figures/*.webp`) so `web/chapters/*.html` never 404 on figures!
     src_figs = edition_root / "figures"
     if src_figs.is_dir():
         dst_figs = git_tree / "figures"
@@ -357,7 +331,6 @@ def stage_public_library_bundle(
             if fig_file.is_file() and fig_file.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
                 shutil.copy2(fig_file, dst_figs / fig_file.name)
 
-    # Copy top-level metadata & `book_ast.json` (when under cap) so `Living-Book AST` link never 404s
     for top_doc in (
         "cover.svg",
         "cover.webp",
@@ -371,7 +344,6 @@ def stage_public_library_bundle(
         if src_top.is_file() and src_top.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
             shutil.copy2(src_top, git_tree / top_doc)
 
-    # The one-page edition and the Typst source of the print edition travel with the book.
     for src_doc, sub_dir in (
         (edition_root / "html" / f"{book_id}.html", "html"),
         (edition_root / "print" / f"{book_id}.typ", "print"),
@@ -380,9 +352,9 @@ def stage_public_library_bundle(
             (git_tree / sub_dir).mkdir(parents=True, exist_ok=True)
             shutil.copy2(src_doc, git_tree / sub_dir / src_doc.name)
 
-    # Refresh & stage collection-level shelf/atlas and master library front door
+
+def _stage_portals_and_collection_files(repo: RepoPaths, git_root: Path, collection_slug: str) -> Path:
     build_library_portals(collection_slug=collection_slug, paths=repo)
-    git_root = stage / "git_repo"
     for root_doc in ("index.html", "portal.css", "catalog.json"):
         src_root_doc = repo.library_dir / root_doc
         if src_root_doc.is_file():
@@ -404,45 +376,38 @@ def stage_public_library_bundle(
         if dst_coll_ds.exists():
             shutil.rmtree(dst_coll_ds)
         shutil.copytree(coll_src / "datasets", dst_coll_ds, ignore=shutil.ignore_patterns("*.parquet"))
+    return coll_dst
 
-    epub_src = edition_root / "epub" / f"{book_id}.epub"
-    pdf_src = edition_root / "print" / f"{book_id}.pdf"
-    for bin_file in (epub_src, pdf_src):
-        if bin_file.is_file():
-            shutil.copy2(bin_file, release_assets / bin_file.name)
 
-    base_cdn = release_base_url.rstrip("/") if release_base_url else ""
-    web_idx = git_tree / "web" / "index.html"
-    html_rewrite_targets = [p for p in (web_idx, coll_dst / "index.html", git_root / "index.html") if p.is_file()]
+def _stage_binary_asset(
+    bin_src: Path,
+    *,
+    sub_dir: str,
+    ext: str,
+    book_id: str,
+    collection_slug: str,
+    base_cdn: str,
+    git_tree: Path,
+    release_assets: Path,
+    html_rewrite_targets: list[Path],
+) -> None:
+    if not bin_src.is_file():
+        return
+    shutil.copy2(bin_src, release_assets / bin_src.name)
+    if base_cdn:
+        cdn_url = f"{base_cdn}/{book_id}.{ext}"
+        for hp in html_rewrite_targets:
+            t = hp.read_text(encoding="utf-8")
+            t = t.replace(f"../{sub_dir}/{book_id}.{ext}", cdn_url)
+            t = t.replace(f"{collection_slug}/{book_id}/{sub_dir}/{book_id}.{ext}", cdn_url)
+            t = t.replace(f"{book_id}/{sub_dir}/{book_id}.{ext}", cdn_url)
+            hp.write_text(t, encoding="utf-8")
+    elif bin_src.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
+        (git_tree / sub_dir).mkdir(parents=True, exist_ok=True)
+        shutil.copy2(bin_src, git_tree / sub_dir / bin_src.name)
 
-    # Ensure EPUB & PDF links in staged HTML resolve cleanly (either to release_base_url or in-repo files <= 25 MB)
-    if epub_src.is_file():
-        if base_cdn:
-            epub_cdn = f"{base_cdn}/{book_id}.epub"
-            for hp in html_rewrite_targets:
-                t = hp.read_text(encoding="utf-8")
-                t = t.replace(f"../epub/{book_id}.epub", epub_cdn)
-                t = t.replace(f"{collection_slug}/{book_id}/epub/{book_id}.epub", epub_cdn)
-                t = t.replace(f"{book_id}/epub/{book_id}.epub", epub_cdn)
-                hp.write_text(t, encoding="utf-8")
-        elif epub_src.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
-            (git_tree / "epub").mkdir(parents=True, exist_ok=True)
-            shutil.copy2(epub_src, git_tree / "epub" / epub_src.name)
 
-    if pdf_src.is_file():
-        if base_cdn:
-            pdf_cdn = f"{base_cdn}/{book_id}.pdf"
-            for hp in html_rewrite_targets:
-                t = hp.read_text(encoding="utf-8")
-                t = t.replace(f"../print/{book_id}.pdf", pdf_cdn)
-                t = t.replace(f"{collection_slug}/{book_id}/print/{book_id}.pdf", pdf_cdn)
-                t = t.replace(f"{book_id}/print/{book_id}.pdf", pdf_cdn)
-                hp.write_text(t, encoding="utf-8")
-        elif pdf_src.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
-            (git_tree / "print").mkdir(parents=True, exist_ok=True)
-            shutil.copy2(pdf_src, git_tree / "print" / pdf_src.name)
-
-    # Scrub & audit every file in git_root for leaked API keys, /home/<user>/ paths, and size caps
+def _scrub_and_audit_staged_tree(git_root: Path) -> int:
     total_git_bytes = 0
     for fpath in sorted(git_root.rglob("*")):
         if not fpath.is_file():
@@ -456,6 +421,65 @@ def stage_public_library_bundle(
             scrubbed = SECRET_OR_LOCAL_PATH_RE.sub("[REDACTED_LOCAL]", txt)
             if scrubbed != txt:
                 fpath.write_text(scrubbed, encoding="utf-8")
+    return total_git_bytes
+
+
+def stage_public_library_bundle(
+    collection_slug: str,
+    book_id: str,
+    staging_root: str | Path,
+    *,
+    allow_blocked: bool = False,
+    release_base_url: str | None = None,
+    paths: RepoPaths | None = None,
+) -> dict[str, Any]:
+    """Stage clean text/HTML/CSV/figure files for `akshara-library` Git repo (<25MB per file) and binary release assets,
+    running a strict secret & local-filesystem-path scrubber and ensuring zero dead 404 links in `git_repo/`.
+    """
+    repo = paths or RepoPaths.from_root()
+    edition_root = repo.edition_dir(collection_slug, book_id)
+    if not edition_root.is_dir():
+        raise FileNotFoundError(f"Compiled edition not found at {edition_root}")
+
+    _enforce_staging_gate(edition_root, book_id, allow_blocked=allow_blocked)
+
+    stage = Path(staging_root)
+    git_root = stage / "git_repo"
+    git_tree = git_root / collection_slug / book_id
+    release_assets = stage / "github_release_assets" / book_id
+    git_tree.mkdir(parents=True, exist_ok=True)
+    release_assets.mkdir(parents=True, exist_ok=True)
+
+    _copy_edition_git_tree(edition_root, git_tree, book_id)
+    coll_dst = _stage_portals_and_collection_files(repo, git_root, collection_slug)
+
+    base_cdn = release_base_url.rstrip("/") if release_base_url else ""
+    html_rewrite_targets = [
+        p for p in (git_tree / "web" / "index.html", coll_dst / "index.html", git_root / "index.html") if p.is_file()
+    ]
+    _stage_binary_asset(
+        edition_root / "epub" / f"{book_id}.epub",
+        sub_dir="epub",
+        ext="epub",
+        book_id=book_id,
+        collection_slug=collection_slug,
+        base_cdn=base_cdn,
+        git_tree=git_tree,
+        release_assets=release_assets,
+        html_rewrite_targets=html_rewrite_targets,
+    )
+    _stage_binary_asset(
+        edition_root / "print" / f"{book_id}.pdf",
+        sub_dir="print",
+        ext="pdf",
+        book_id=book_id,
+        collection_slug=collection_slug,
+        base_cdn=base_cdn,
+        git_tree=git_tree,
+        release_assets=release_assets,
+        html_rewrite_targets=html_rewrite_targets,
+    )
+    total_git_bytes = _scrub_and_audit_staged_tree(git_root)
 
     return {
         "git_tree_dir": str(git_tree),

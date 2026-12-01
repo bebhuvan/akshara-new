@@ -436,6 +436,83 @@ def _split_side_by_side_footnotes(blocks: list[dict[str, Any]]) -> list[dict[str
     return out
 
 
+_APPARATUS_CARRIER_TYPES = frozenset({"body", "heading", "blockquote", "verse", "table_row", "caption", "list_item"})
+
+
+def _collect_page_apparatus_attestations(
+    upgraded: list[dict[str, Any]],
+    indices: list[int],
+) -> tuple[list[str], set[str], set[str]]:
+    attested_symbols: list[str] = []
+    attested_alpha_notes: set[str] = set()
+    existing_prose_sups: set[str] = set()
+    for i in indices:
+        blk = upgraded[i]
+        bt = blk.get("type")
+        if bt == "footnote" and not blk.get("continues_from_prev"):
+            for m in split_note_label_markers(blk.get("note_label")):
+                if m in _TYPO_FN_SYMBOLS and m not in attested_symbols:
+                    attested_symbols.append(m)
+                elif len(m) == 1 and m.isalpha() and m.islower():
+                    attested_alpha_notes.add(m)
+        elif bt in _APPARATUS_CARRIER_TYPES and bt != "table_row":
+            existing_prose_sups.update(extract_inline_markers(str(blk.get("tagged_text") or "")))
+    return attested_symbols, attested_alpha_notes, existing_prose_sups
+
+
+def _upgrade_table_row_callouts(
+    blk: dict[str, Any],
+    attested_symbols: list[str],
+    attested_alpha_notes: set[str],
+) -> dict[str, Any]:
+    cells = blk.get("cells") or []
+    if cells:
+        cell_changed = False
+        new_cells: list[dict[str, Any]] = []
+        for c in cells:
+            ct = str(c.get("text") or "")
+            wrapped_ct, n_hits = _wrap_bare_symbols_in_tagged(
+                ct, attested_symbols, max_per_symbol=4, allow_leading_digit=True
+            )
+            if attested_alpha_notes:
+                wrapped_ct, alpha_hits = _wrap_paren_alpha_notes_in_tagged(wrapped_ct, attested_alpha_notes)
+                n_hits += alpha_hits
+            if n_hits > 0:
+                ct_n, cp_n, _ = parse_tagged_text(wrapped_ct)
+                new_cells.append({**c, "text": ct_n, "plain_text": cp_n})
+                cell_changed = True
+            else:
+                new_cells.append(c)
+        if not cell_changed:
+            return blk
+        joined = " | ".join(c["text"] for c in new_cells)
+        ct_j, cp_j, sp_j = parse_tagged_text(joined)
+        return {
+            **blk,
+            "tagged_text": ct_j,
+            "plain_text": cp_j,
+            "style_spans": [s.to_dict() for s in sp_j],
+            "cells": new_cells,
+        }
+
+    tagged_tr = str(blk.get("tagged_text") or "")
+    wrapped_tr, n_hits = _wrap_bare_symbols_in_tagged(
+        tagged_tr, attested_symbols, max_per_symbol=6, allow_leading_digit=True
+    )
+    if attested_alpha_notes:
+        wrapped_tr, alpha_hits = _wrap_paren_alpha_notes_in_tagged(wrapped_tr, attested_alpha_notes)
+        n_hits += alpha_hits
+    if n_hits <= 0:
+        return blk
+    ct_j, cp_j, sp_j = parse_tagged_text(wrapped_tr)
+    return {
+        **blk,
+        "tagged_text": ct_j,
+        "plain_text": cp_j,
+        "style_spans": [s.to_dict() for s in sp_j],
+    }
+
+
 def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Canonicalize leading typographic `note_label`s, split sequential side-by-side footnotes, and wrap
     cap-height symbol callouts (`districts,*`, `18,770,551*`, `tervals, †`) in `<sup>...</sup>` strictly when attested.
@@ -453,24 +530,10 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
                 upgraded[i] = {**blk, "note_label": canon_lbl}
         by_page_indices.setdefault(pnum, []).append(i)
 
-    carrier_types = {"body", "heading", "blockquote", "verse", "table_row", "caption", "list_item"}
     for _pnum, indices in by_page_indices.items():
-        attested_symbols: list[str] = []
-        attested_alpha_notes: set[str] = set()
-        existing_prose_sups: set[str] = set()
-        for i in indices:
-            blk = upgraded[i]
-            bt = blk.get("type")
-            if bt == "footnote" and not blk.get("continues_from_prev"):
-                for m in split_note_label_markers(blk.get("note_label")):
-                    if m in _TYPO_FN_SYMBOLS and m not in attested_symbols:
-                        attested_symbols.append(m)
-                    elif len(m) == 1 and m.isalpha() and m.islower():
-                        attested_alpha_notes.add(m)
-            elif bt in carrier_types and bt != "table_row":
-                for m in extract_inline_markers(str(blk.get("tagged_text") or "")):
-                    existing_prose_sups.add(m)
-
+        attested_symbols, attested_alpha_notes, existing_prose_sups = _collect_page_apparatus_attestations(
+            upgraded, indices
+        )
         if not attested_symbols and not attested_alpha_notes:
             continue
 
@@ -478,53 +541,10 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
         for i in indices:
             blk = upgraded[i]
             bt = blk.get("type")
-            if bt not in carrier_types:
+            if bt not in _APPARATUS_CARRIER_TYPES:
                 continue
             if bt == "table_row":
-                cells = blk.get("cells") or []
-                if cells:
-                    cell_changed = False
-                    new_cells: list[dict[str, Any]] = []
-                    for c in cells:
-                        ct = str(c.get("text") or "")
-                        wrapped_ct, n_hits = _wrap_bare_symbols_in_tagged(
-                            ct, attested_symbols, max_per_symbol=4, allow_leading_digit=True
-                        )
-                        if attested_alpha_notes:
-                            wrapped_ct, alpha_hits = _wrap_paren_alpha_notes_in_tagged(wrapped_ct, attested_alpha_notes)
-                            n_hits += alpha_hits
-                        if n_hits > 0:
-                            ct_n, cp_n, _ = parse_tagged_text(wrapped_ct)
-                            new_cells.append({**c, "text": ct_n, "plain_text": cp_n})
-                            cell_changed = True
-                        else:
-                            new_cells.append(c)
-                    if cell_changed:
-                        joined = " | ".join(c["text"] for c in new_cells)
-                        ct_j, cp_j, sp_j = parse_tagged_text(joined)
-                        upgraded[i] = {
-                            **blk,
-                            "tagged_text": ct_j,
-                            "plain_text": cp_j,
-                            "style_spans": [s.to_dict() for s in sp_j],
-                            "cells": new_cells,
-                        }
-                else:
-                    tagged_tr = str(blk.get("tagged_text") or "")
-                    wrapped_tr, n_hits = _wrap_bare_symbols_in_tagged(
-                        tagged_tr, attested_symbols, max_per_symbol=6, allow_leading_digit=True
-                    )
-                    if attested_alpha_notes:
-                        wrapped_tr, alpha_hits = _wrap_paren_alpha_notes_in_tagged(wrapped_tr, attested_alpha_notes)
-                        n_hits += alpha_hits
-                    if n_hits > 0:
-                        ct_j, cp_j, sp_j = parse_tagged_text(wrapped_tr)
-                        upgraded[i] = {
-                            **blk,
-                            "tagged_text": ct_j,
-                            "plain_text": cp_j,
-                            "style_spans": [s.to_dict() for s in sp_j],
-                        }
+                upgraded[i] = _upgrade_table_row_callouts(blk, attested_symbols, attested_alpha_notes)
             elif prose_needed:
                 tagged = str(blk.get("tagged_text") or "")
                 wrapped_t, claimed_syms = _wrap_bare_symbols_in_prose(tagged, prose_needed)

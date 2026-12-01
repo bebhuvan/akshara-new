@@ -108,23 +108,7 @@ def _load_optional_json(path: Path) -> Any:
         return None
 
 
-def _collect_verification_context(
-    *,
-    book: BookConfig,
-    envelope: dict[str, Any],
-    ast_doc: dict[str, Any],
-    rubric_report: dict[str, Any],
-    run_dir: Path,
-) -> dict[str, Any]:
-    pages = envelope.get("pages") or []
-    blocks = envelope.get("blocks") or []
-    sections = ast_doc.get("sections") or []
-    q_sum = ast_doc.get("quality_summary") or {}
-    readiness = q_sum.get("readiness") or {}
-    review_items = q_sum.get("review_items") or []
-    corr_report = q_sum.get("corrections") or {}
-
-    run_summary = _load_optional_json(run_dir / "run_summary.json") or {}
+def _load_cost_telemetry(run_dir: Path, run_summary: dict[str, Any]) -> dict[str, Any]:
     cost_ledger = _load_optional_json(run_dir / "cost_ledger.json") or {}
     if not cost_ledger.get("entries") and (run_dir / "cost_ledger.jsonl").is_file():
         jsonl_entries: list[dict[str, Any]] = []
@@ -140,42 +124,6 @@ def _collect_verification_context(
                 "entries": jsonl_entries,
                 "total_spent_usd": round(sum(float(e.get("cost_usd") or 0.0) for e in jsonl_entries), 6),
             }
-    line_wraps = _load_optional_json(run_dir / "ir" / "line_wraps.json") or {}
-    witness_diffs_raw = _load_optional_json(run_dir / "evidence" / "witness_numeric_diffs.json") or {}
-    adjud_raw = _load_optional_json(run_dir / "evidence" / "pro_table_adjudications.json") or {}
-    strips_raw = _load_optional_json(run_dir / "evidence" / "blind_totals_strips.json") or {}
-
-    witness_diffs: list[dict[str, Any]] = list(witness_diffs_raw.get("findings") or [])
-    adjudications: list[dict[str, Any]] = list(adjud_raw.get("adjudications") or [])
-    blind_strips: list[dict[str, Any]] = list(strips_raw.get("findings") or [])
-
-    # Page status & orientation accounting
-    extracted_pages = [int(p["page_number"]) for p in pages if p.get("status") == "extracted"]
-    blank_pages = [int(p["page_number"]) for p in pages if p.get("status") == "blank_preflight"]
-    failed_pages = [int(p["page_number"]) for p in pages if p.get("status") == "fail_closed"]
-    rotated_pages = sorted(
-        set(run_summary.get("rotated_sideways_pages") or [])
-        | {int(p["page_number"]) for p in pages if str(p.get("page_orientation") or "upright") not in {"upright", ""}}
-    )
-
-    # Model attribution & rescue/retry pages
-    model_page_counts: Counter[str] = Counter()
-    rescued_pages: list[dict[str, Any]] = []
-    for p in pages:
-        if p.get("status") != "extracted":
-            continue
-        pnum = int(p["page_number"])
-        prov = p.get("provenance") or {}
-        model = str(
-            prov.get("model")
-            or ("imported:" + str(prov.get("imported_from")) if prov.get("imported_from") else "unknown")
-        )
-        model_page_counts[model] += 1
-        stage = str(prov.get("stage") or "")
-        if stage and stage not in {"page_extract", "page_extract_batch"}:
-            rescued_pages.append({"page_number": pnum, "stage": stage, "model": model})
-
-    # Cost & token telemetry
     ledger_entries = list(cost_ledger.get("entries") or [])
     total_spent_usd = float(
         cost_ledger.get("total_spent_usd")
@@ -185,10 +133,7 @@ def _collect_verification_context(
     spend_by_stage: dict[str, float] = {}
     calls_by_stage: Counter[str] = Counter()
     spend_by_model: dict[str, float] = {}
-    total_in_tok = 0
-    total_cached_tok = 0
-    total_out_tok = 0
-    total_thought_tok = 0
+    total_in_tok = total_cached_tok = total_out_tok = total_thought_tok = 0
     for ent in ledger_entries:
         st = str(ent.get("stage") or "unknown")
         mod = f"{ent.get('provider', 'unknown')}/{ent.get('model', 'unknown')}"
@@ -200,10 +145,22 @@ def _collect_verification_context(
         total_cached_tok += int(ent.get("cached_input_tokens") or 0)
         total_out_tok += int(ent.get("output_tokens") or 0)
         total_thought_tok += int(ent.get("thoughts_tokens") or 0)
+    return {
+        "total_spent_usd": total_spent_usd,
+        "spend_by_stage": spend_by_stage,
+        "calls_by_stage": dict(calls_by_stage),
+        "spend_by_model": spend_by_model,
+        "total_in_tok": total_in_tok,
+        "total_cached_tok": total_cached_tok,
+        "total_out_tok": total_out_tok,
+        "total_thought_tok": total_thought_tok,
+        "cache_hit_ratio": (total_cached_tok / total_in_tok) if total_in_tok > 0 else 0.0,
+    }
 
-    cache_hit_ratio = (total_cached_tok / total_in_tok) if total_in_tok > 0 else 0.0
 
-    # Cross-page stitch counts from BookAST
+def _collect_ast_stitch_metrics(
+    sections: list[dict[str, Any]],
+) -> tuple[int, list[tuple[int, int, str]], list[tuple[int, int, str]], int]:
     rejoined_paragraphs = 0
     split_footnotes: list[tuple[int, int, str]] = []
     multipage_tables: list[tuple[int, int, str]] = []
@@ -229,56 +186,50 @@ def _collect_verification_context(
                     split_footnotes.append(
                         (pages_spanned[0], pages_spanned[-1], str(fn.get("label") or fn.get("symbol") or ""))
                     )
+    return rejoined_paragraphs, split_footnotes, multipage_tables, total_footnotes
 
-    # Suppressed outer-flyleaf / scanner_residue audit
-    total_pdf_pages = int(envelope.get("page_count") or len(pages) or 1)
-    suppressed_blocks: list[dict[str, Any]] = []
-    for blk in blocks:
-        if blk.get("type") in {"scanner_residue", "noise"}:
-            snippet = " ".join(str(blk.get("plain_text") or "").split())[:90]
-            if snippet:
-                suppressed_blocks.append(
-                    {
-                        "page_number": int(blk["page_number"]),
-                        "block_id": blk["block_id"],
-                        "type": blk["type"],
-                        "snippet": snippet,
-                    }
-                )
 
-    # Line-wrap hyphenation summary + unattested fallback sites
-    wrap_sites = list(line_wraps.get("sites") or [])
+def _collect_unattested_line_wraps(line_wraps: dict[str, Any]) -> list[dict[str, Any]]:
     unattested_wraps: list[dict[str, Any]] = []
     seen_wrap_pairs: set[tuple[str, str]] = set()
-    for site in wrap_sites:
+    for site in line_wraps.get("sites") or []:
         basis = str(site.get("basis") or "")
-        if basis in {"morphological_soft_wrap", "conservative_retain"}:
-            pair = (str(site.get("left") or ""), str(site.get("right") or ""))
-            key = (pair[0].casefold(), pair[1].casefold())
-            if key not in seen_wrap_pairs:
-                seen_wrap_pairs.add(key)
-                unattested_wraps.append(
-                    {
-                        "page_number": int(site.get("page_number") or 0),
-                        "block_id": site.get("block_id"),
-                        "word_joined": f"{pair[0]}{pair[1]}"
-                        if site.get("verdict") == "join"
-                        else f"{pair[0]}-{pair[1]}",
-                        "verdict": site.get("verdict"),
-                        "basis": basis,
-                    }
-                )
+        if basis not in {"morphological_soft_wrap", "conservative_retain"}:
+            continue
+        pair = (str(site.get("left") or ""), str(site.get("right") or ""))
+        key = (pair[0].casefold(), pair[1].casefold())
+        if key not in seen_wrap_pairs:
+            seen_wrap_pairs.add(key)
+            unattested_wraps.append(
+                {
+                    "page_number": int(site.get("page_number") or 0),
+                    "block_id": site.get("block_id"),
+                    "word_joined": f"{pair[0]}{pair[1]}" if site.get("verdict") == "join" else f"{pair[0]}-{pair[1]}",
+                    "verdict": site.get("verdict"),
+                    "basis": basis,
+                }
+            )
+    return unattested_wraps
 
-    # Script & non-ASCII diacritic inventory across reader blocks
+
+def _collect_block_script_and_residue_stats(
+    blocks: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], dict[str, int], int, list[str], list[dict[str, Any]]]:
+    suppressed_blocks: list[dict[str, Any]] = []
     script_totals: Counter[str] = Counter()
     diacritic_pages_set: set[int] = set()
     distinct_non_ascii: set[str] = set()
     unclear_contexts: list[dict[str, Any]] = []
     for blk in blocks:
-        if blk.get("type") in {"scanner_residue", "noise"}:
-            continue
         pnum = int(blk["page_number"])
         ptxt = str(blk.get("plain_text") or "")
+        if blk.get("type") in {"scanner_residue", "noise"}:
+            snippet = " ".join(ptxt.split())[:90]
+            if snippet:
+                suppressed_blocks.append(
+                    {"page_number": pnum, "block_id": blk["block_id"], "type": blk["type"], "snippet": snippet}
+                )
+            continue
         for sc, cnt in script_histogram(ptxt).items():
             script_totals[sc] += cnt
         for ch in _NON_ASCII_LETTER_RE.findall(ptxt):
@@ -297,12 +248,24 @@ def _collect_verification_context(
                         "context": " ".join(ptxt[st:en].split()),
                     }
                 )
+    return (
+        suppressed_blocks,
+        dict(script_totals),
+        len(diacritic_pages_set),
+        sorted(distinct_non_ascii),
+        unclear_contexts,
+    )
 
-    # Group review items into the 4 Community Missions + Operator Priority Queue
+
+def _partition_missions_and_sections(
+    review_items: list[dict[str, Any]],
+    sections: list[dict[str, Any]],
+    readiness: dict[str, Any],
+    extracted_pages: list[int],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     mission_tables: list[dict[str, Any]] = []
     mission_apparatus: list[dict[str, Any]] = []
     mission_orthography: list[dict[str, Any]] = []
-
     table_cats = {
         "table_total_mismatch",
         "table_blind_total_disagreement",
@@ -317,7 +280,6 @@ def _collect_verification_context(
         "column_zigzag_order",
         "fail_closed_page",
     }
-
     hotspots_by_page: Counter[int] = Counter()
     for it in review_items:
         pnum = int(it.get("page_number") or 1)
@@ -337,22 +299,19 @@ def _collect_verification_context(
         else:
             mission_orthography.append(entry)
 
-    # Section sign-off table
-    verified_pages_set = set(
+    verified_pages_set = {
         int(p) for p in (readiness.get("human_verified_pages") or readiness.get("verified_pages") or [])
-    )
+    }
     extracted_pages_set = set(extracted_pages)
     section_rows: list[dict[str, Any]] = []
     for sec in sections:
-        sp = int(sec["start_page"])
-        ep = int(sec["end_page"])
+        sp, ep = int(sec["start_page"]), int(sec["end_page"])
         sec_pnums = sec.get("page_numbers")
-        if sec_pnums is not None:
-            sec_leaves = [int(p) for p in sec_pnums if int(p) in extracted_pages_set]
-        else:
-            sec_leaves = [p for p in range(sp, ep + 1) if p in extracted_pages_set]
-        sec_hotspots = sum(hotspots_by_page[p] for p in sec_leaves)
-        sec_verified = sum(1 for p in sec_leaves if p in verified_pages_set)
+        sec_leaves = (
+            [int(p) for p in sec_pnums if int(p) in extracted_pages_set]
+            if sec_pnums is not None
+            else [p for p in range(sp, ep + 1) if p in extracted_pages_set]
+        )
         section_rows.append(
             {
                 "section_id": sec["section_id"],
@@ -360,10 +319,78 @@ def _collect_verification_context(
                 "start_page": sp,
                 "end_page": ep,
                 "leaf_count": len(sec_leaves),
-                "hotspots": sec_hotspots,
-                "verified_leaves": sec_verified,
+                "hotspots": sum(hotspots_by_page[p] for p in sec_leaves),
+                "verified_leaves": sum(1 for p in sec_leaves if p in verified_pages_set),
             }
         )
+    return mission_tables, mission_apparatus, mission_orthography, section_rows
+
+
+def _collect_verification_context(
+    *,
+    book: BookConfig,
+    envelope: dict[str, Any],
+    ast_doc: dict[str, Any],
+    rubric_report: dict[str, Any],
+    run_dir: Path,
+) -> dict[str, Any]:
+    pages = envelope.get("pages") or []
+    blocks = envelope.get("blocks") or []
+    sections = ast_doc.get("sections") or []
+    q_sum = ast_doc.get("quality_summary") or {}
+    readiness = q_sum.get("readiness") or {}
+    review_items = q_sum.get("review_items") or []
+    corr_report = q_sum.get("corrections") or {}
+
+    run_summary = _load_optional_json(run_dir / "run_summary.json") or {}
+    cost_stats = _load_cost_telemetry(run_dir, run_summary)
+    line_wraps = _load_optional_json(run_dir / "ir" / "line_wraps.json") or {}
+    witness_diffs: list[dict[str, Any]] = list(
+        (_load_optional_json(run_dir / "evidence" / "witness_numeric_diffs.json") or {}).get("findings") or []
+    )
+    adjudications: list[dict[str, Any]] = list(
+        (_load_optional_json(run_dir / "evidence" / "pro_table_adjudications.json") or {}).get("adjudications") or []
+    )
+    blind_strips: list[dict[str, Any]] = list(
+        (_load_optional_json(run_dir / "evidence" / "blind_totals_strips.json") or {}).get("findings") or []
+    )
+
+    extracted_pages = [int(p["page_number"]) for p in pages if p.get("status") == "extracted"]
+    blank_pages = [int(p["page_number"]) for p in pages if p.get("status") == "blank_preflight"]
+    failed_pages = [int(p["page_number"]) for p in pages if p.get("status") == "fail_closed"]
+    rotated_pages = sorted(
+        set(run_summary.get("rotated_sideways_pages") or [])
+        | {int(p["page_number"]) for p in pages if str(p.get("page_orientation") or "upright") not in {"upright", ""}}
+    )
+
+    model_page_counts: Counter[str] = Counter()
+    rescued_pages: list[dict[str, Any]] = []
+    for p in pages:
+        if p.get("status") != "extracted":
+            continue
+        prov = p.get("provenance") or {}
+        model = str(
+            prov.get("model")
+            or ("imported:" + str(prov.get("imported_from")) if prov.get("imported_from") else "unknown")
+        )
+        model_page_counts[model] += 1
+        stage = str(prov.get("stage") or "")
+        if stage and stage not in {"page_extract", "page_extract_batch"}:
+            rescued_pages.append({"page_number": int(p["page_number"]), "stage": stage, "model": model})
+
+    rejoined_paragraphs, split_footnotes, multipage_tables, total_footnotes = _collect_ast_stitch_metrics(sections)
+    total_pdf_pages = int(envelope.get("page_count") or len(pages) or 1)
+    unattested_wraps = _collect_unattested_line_wraps(line_wraps)
+    (
+        suppressed_blocks,
+        script_totals,
+        diacritic_page_count,
+        distinct_non_ascii,
+        unclear_contexts,
+    ) = _collect_block_script_and_residue_stats(blocks)
+    mission_tables, mission_apparatus, mission_orthography, section_rows = _partition_missions_and_sections(
+        review_items, sections, readiness, extracted_pages
+    )
 
     briefing_payload = {
         "book_id": book.book_id,
@@ -393,7 +420,7 @@ def _collect_verification_context(
                 "validator_items": mission_orthography[:40],
                 "unclear_spans": unclear_contexts[:30],
                 "unattested_line_wraps": unattested_wraps[:25],
-                "distinct_non_ascii_glyphs": sorted(distinct_non_ascii),
+                "distinct_non_ascii_glyphs": distinct_non_ascii,
             },
             "chapter_signoff": {
                 "title": "Mission 4 — Chapter-by-Chapter Fresh-Eyes Sign-Off",
@@ -420,15 +447,7 @@ def _collect_verification_context(
         "adjudications": adjudications,
         "blind_strips": blind_strips,
         "witness_diffs": witness_diffs,
-        "total_spent_usd": total_spent_usd,
-        "spend_by_stage": spend_by_stage,
-        "calls_by_stage": dict(calls_by_stage),
-        "spend_by_model": spend_by_model,
-        "total_in_tok": total_in_tok,
-        "total_cached_tok": total_cached_tok,
-        "total_out_tok": total_out_tok,
-        "total_thought_tok": total_thought_tok,
-        "cache_hit_ratio": cache_hit_ratio,
+        **cost_stats,
         "rejoined_paragraphs": rejoined_paragraphs,
         "split_footnotes": split_footnotes,
         "multipage_tables": multipage_tables,
@@ -436,9 +455,9 @@ def _collect_verification_context(
         "wrap_site_count": int(line_wraps.get("site_count") or 0),
         "unattested_wraps": unattested_wraps,
         "suppressed_blocks": suppressed_blocks,
-        "script_totals": dict(script_totals),
-        "diacritic_page_count": len(diacritic_pages_set),
-        "distinct_non_ascii": sorted(distinct_non_ascii),
+        "script_totals": script_totals,
+        "diacritic_page_count": diacritic_page_count,
+        "distinct_non_ascii": distinct_non_ascii,
         "unclear_contexts": unclear_contexts,
         "corr_report": corr_report,
         "readiness": readiness,

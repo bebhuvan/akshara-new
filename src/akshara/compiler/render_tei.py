@@ -20,6 +20,7 @@ from __future__ import annotations
 import html
 import re
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -307,6 +308,194 @@ def _render_margin_notes_tei(
     return "".join(parts)
 
 
+@dataclass(slots=True)
+class _TeiSectionCtx:
+    archive_id: str
+    global_seen_pages: set[int]
+    local_surfaces: dict[int, str]
+    emitted_ref_ids: dict[str, str]
+
+    def tin(self, txt: str) -> str:
+        return _resolve_tei_inline(
+            txt,
+            archive_id=self.archive_id,
+            global_seen_pages=self.global_seen_pages,
+            local_surfaces=self.local_surfaces,
+            emitted_ref_ids=self.emitted_ref_ids,
+        )
+
+    def mnotes(self, m_list: list[dict[str, Any]]) -> str:
+        return _render_margin_notes_tei(
+            m_list,
+            archive_id=self.archive_id,
+            global_seen_pages=self.global_seen_pages,
+            local_surfaces=self.local_surfaces,
+            emitted_ref_ids=self.emitted_ref_ids,
+        )
+
+    def pb(self, pnum: int, folio_esc: str) -> str:
+        return _pb_tei(
+            pnum,
+            folio_esc,
+            archive_id=self.archive_id,
+            global_seen_pages=self.global_seen_pages,
+            local_surfaces=self.local_surfaces,
+        )
+
+    def render_figure_xml(self, node: dict[str, Any]) -> str:
+        fig_id = html.escape(str(node.get("figure_id") or "fig"))
+        graphic_xml = f'<graphic url="../{html.escape(str(node["image_src"]))}"/>' if node.get("image_src") else ""
+        head_xml = f"<head>{self.tin(str(node['caption_tagged']))}</head>" if node.get("caption_tagged") else ""
+        desc_txt = html.escape(str(node.get("alt_text") or node.get("placeholder_label") or ""))
+        fig_desc = f"<figDesc>{desc_txt}</figDesc>" if desc_txt else ""
+        return f'<figure xml:id="{fig_id}">{graphic_xml}{head_xml}{fig_desc}</figure>'
+
+    def render_body_node(self, node: dict[str, Any], pad: str, seen_body: bool) -> tuple[list[str], bool]:
+        kind = node.get("kind")
+        if kind == "page_anchor":
+            pnum = int(node["page_number"])
+            return [f"{pad}{self.pb(pnum, html.escape(str(node.get('printed_folio') or pnum)))}"], seen_body
+        if kind == "missing_page_banner":
+            pnum = int(node["page_number"])
+            out = (
+                [f"{pad}{self.pb(pnum, html.escape(str(node.get('printed_folio') or pnum)))}"]
+                if pnum not in self.global_seen_pages
+                else []
+            )
+            out.append(
+                f'{pad}<gap reason="illegible" unit="page" quantity="1"><desc>{html.escape(str(node.get("message") or ""))}</desc></gap>'
+            )
+            return out, True
+        if kind in {"paragraph", "blockquote", "imprint"}:
+            m_xml = self.mnotes(node.get("margin_notes") or [])
+            inner = self.tin(str(node.get("tagged_text") or ""))
+            en_id = f' xml:id="{html.escape(str(node["endnote_id"]))}"' if node.get("endnote_id") else ""
+            if kind == "blockquote":
+                return [f"{pad}<quote{en_id}><p>{m_xml}{inner}</p></quote>"], True
+            if kind == "imprint":
+                return [f'{pad}<p{en_id} rend="imprint">{m_xml}{inner}</p>'], True
+            return [f"{pad}<p{en_id}>{m_xml}{inner}</p>"], True
+        if kind == "verse":
+            m_xml = self.mnotes(node.get("margin_notes") or [])
+            v_lines = [
+                f"{pad}  <l>{self.tin(ln)}</l>"
+                for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
+                if ln.strip()
+            ]
+            if not v_lines:
+                return [], seen_body
+            lead_note = f"{pad}  {m_xml.strip()}\n" if m_xml.strip() else ""
+            return [f"{pad}<lg>\n" + lead_note + "\n".join(v_lines) + f"\n{pad}</lg>"], True
+        if kind == "epigraph":
+            m_xml = self.mnotes(node.get("margin_notes") or [])
+            e_lines = [self.tin(ln) for ln in split_tagged_lines(str(node.get("tagged_text") or "")) if ln.strip()]
+            joined_e = "<lb/>".join(e_lines)
+            if not seen_body:
+                return [f"{pad}<epigraph><p>{m_xml}{joined_e}</p></epigraph>"], seen_body
+            return [f'{pad}<cit type="epigraph"><quote><p>{m_xml}{joined_e}</p></quote></cit>'], seen_body
+        if kind == "toc_entry":
+            return [f'{pad}<p rend="toc-entry">{self.tin(str(node.get("tagged_text") or ""))}</p>'], True
+        if kind == "figure":
+            return [f"{pad}{self.render_figure_xml(node)}"], True
+        if kind == "table":
+            m_xml = self.mnotes(node.get("margin_notes") or []).strip()
+            out_t = [f"{pad}{m_xml}"] if m_xml else []
+            out_t.append(
+                _render_tei_table(
+                    node,
+                    archive_id=self.archive_id,
+                    global_seen_pages=self.global_seen_pages,
+                    local_surfaces=self.local_surfaces,
+                    emitted_ref_ids=self.emitted_ref_ids,
+                    indent=pad,
+                )
+            )
+            return out_t, True
+        return [], seen_body
+
+    def render_fn_child_nodes(self, fn_nodes: list[dict[str, Any]]) -> list[str]:
+        fn_parts: list[str] = []
+        c_idx = 0
+        while c_idx < len(fn_nodes):
+            cn = fn_nodes[c_idx]
+            ck = cn.get("kind")
+            if ck == "list_item":
+                li_xml: list[str] = []
+                while c_idx < len(fn_nodes) and fn_nodes[c_idx].get("kind") == "list_item":
+                    li_xml.append(f"<item>{self.tin(str(fn_nodes[c_idx].get('tagged_text') or ''))}</item>")
+                    c_idx += 1
+                fn_parts.append(f"<list>{''.join(li_xml)}</list>")
+                continue
+            if ck == "table":
+                fn_parts.append(
+                    _render_tei_table(
+                        cn,
+                        archive_id=self.archive_id,
+                        global_seen_pages=self.global_seen_pages,
+                        local_surfaces=self.local_surfaces,
+                        emitted_ref_ids=self.emitted_ref_ids,
+                        indent="        ",
+                    )
+                )
+            elif ck == "figure":
+                fn_parts.append(self.render_figure_xml(cn))
+            elif ck == "verse":
+                vl = [
+                    f"<l>{self.tin(ln)}</l>"
+                    for ln in split_tagged_lines(str(cn.get("tagged_text") or ""))
+                    if ln.strip()
+                ]
+                if vl:
+                    fn_parts.append(f"<lg>{''.join(vl)}</lg>")
+            elif ck == "heading":
+                fn_parts.append(f'<p rend="fn-heading">{self.tin(str(cn.get("tagged_text") or ""))}</p>')
+            elif ck == "blockquote":
+                fn_parts.append(f"<quote><p>{self.tin(str(cn.get('tagged_text') or ''))}</p></quote>")
+            elif str(cn.get("tagged_text") or "").strip():
+                fn_parts.append(f"<p>{self.tin(str(cn.get('tagged_text') or '')).replace(chr(10), '<lb/>')}</p>")
+            c_idx += 1
+        return fn_parts
+
+    def render_footnotes_div(self, footnotes: list[dict[str, Any]]) -> str:
+        fn_xml_rows: list[str] = []
+        for fn in footnotes:
+            nid = html.escape(str(fn["note_id"]))
+            lbl = html.escape(str(fn.get("label") or ""))
+            unlinked_attr = ' type="unlinked"' if fn.get("is_unlinked") else ""
+            corresp = (
+                f' target="#{html.escape(self.emitted_ref_ids[str(fn["note_id"])])}"'
+                if str(fn["note_id"]) in self.emitted_ref_ids
+                else ""
+            )
+            fn_nodes = list(fn.get("nodes") or [])
+            fn_margins = list(fn.get("margin_notes") or [])
+            if not fn_nodes and not fn_margins:
+                inner = self.tin(str(fn.get("tagged_text") or "")).replace("\n\n", '<lb type="paragraph"/>')
+                inner = inner.replace("\n", "<lb/>")
+                fn_xml_rows.append(
+                    f'      <item><note xml:id="{nid}" place="foot" n="{lbl}"{unlinked_attr}{corresp}>{inner}</note></item>'
+                )
+                continue
+            fn_parts = [
+                f'<note place="margin" type="{html.escape(str(fm.get("role") or "gloss"))}">{self.tin(str(fm.get("tagged_text") or ""))}</note>'
+                for fm in fn_margins
+            ]
+            raw_lead = str(fn.get("tagged_text") or "")
+            if raw_lead.strip():
+                fn_parts.extend(
+                    f"<p>{self.tin(para).replace(chr(10), '<lb/>')}</p>"
+                    for para in raw_lead.split("\n\n")
+                    if para.strip()
+                )
+            fn_parts.extend(self.render_fn_child_nodes(fn_nodes))
+            fn_xml_rows.append(
+                f'      <item><note xml:id="{nid}" place="foot" n="{lbl}"{unlinked_attr}{corresp}>{"".join(fn_parts)}</note></item>'
+            )
+        return (
+            '  <div type="notes">\n    <list type="footnotes">\n' + "\n".join(fn_xml_rows) + "\n    </list>\n  </div>"
+        )
+
+
 def _render_section_div(
     sec: dict[str, Any],
     *,
@@ -319,24 +508,7 @@ def _render_section_div(
     sec_kind = html.escape(str(sec.get("kind") or "chapter"))
     sec_slug = html.escape(str(sec.get("slug") or sec_id))
     sec_title = html.escape(str(sec.get("title") or ""))
-
-    def _tin(txt: str) -> str:
-        return _resolve_tei_inline(
-            txt,
-            archive_id=archive_id,
-            global_seen_pages=global_seen_pages,
-            local_surfaces=local_surfaces,
-            emitted_ref_ids=emitted_ref_ids,
-        )
-
-    def _mnotes(m_list: list[dict[str, Any]]) -> str:
-        return _render_margin_notes_tei(
-            m_list,
-            archive_id=archive_id,
-            global_seen_pages=global_seen_pages,
-            local_surfaces=local_surfaces,
-            emitted_ref_ids=emitted_ref_ids,
-        )
+    ctx = _TeiSectionCtx(archive_id, global_seen_pages, local_surfaces, emitted_ref_ids)
 
     out: list[str] = [f'<div xml:id="{sec_id}" type="{sec_kind}" n="{sec_slug}">', f"  <head>{sec_title}</head>"]
     open_subdiv_levels: list[int] = []
@@ -353,9 +525,9 @@ def _render_section_div(
             items_xml: list[str] = []
             while idx < len(nodes) and nodes[idx].get("kind") == "list_item":
                 lnode = nodes[idx]
-                m_xml = _mnotes(lnode.get("margin_notes") or [])
-                inner = _tin(str(lnode.get("tagged_text") or ""))
-                items_xml.append(f"{pad}  <item>{m_xml}{inner}</item>")
+                items_xml.append(
+                    f"{pad}  <item>{ctx.mnotes(lnode.get('margin_notes') or [])}{ctx.tin(str(lnode.get('tagged_text') or ''))}</item>"
+                )
                 idx += 1
             out.append(f"{pad}<list>\n" + "\n".join(items_xml) + f"\n{pad}</list>")
             seen_body_in_cur_div = True
@@ -364,98 +536,28 @@ def _render_section_div(
         if kind == "index_entry":
             idx_items_xml: list[str] = []
             while idx < len(nodes) and nodes[idx].get("kind") == "index_entry":
-                idx_items_xml.append(render_index_entry_tei(nodes[idx], inline_fn=_tin, pad=f"{pad}  "))
+                idx_items_xml.append(render_index_entry_tei(nodes[idx], inline_fn=ctx.tin, pad=f"{pad}  "))
                 idx += 1
             out.append(f'{pad}<list type="index">\n' + "\n".join(idx_items_xml) + f"\n{pad}</list>")
             seen_body_in_cur_div = True
             continue
 
-        if kind == "page_anchor":
-            pnum = int(node["page_number"])
-            folio_esc = html.escape(str(node.get("printed_folio") or pnum))
-            out.append(
-                f"{pad}{_pb_tei(pnum, folio_esc, archive_id=archive_id, global_seen_pages=global_seen_pages, local_surfaces=local_surfaces)}"
-            )
-        elif kind == "missing_page_banner":
-            pnum = int(node["page_number"])
-            folio_esc = html.escape(str(node.get("printed_folio") or pnum))
-            if pnum not in global_seen_pages:
-                out.append(
-                    f"{pad}{_pb_tei(pnum, folio_esc, archive_id=archive_id, global_seen_pages=global_seen_pages, local_surfaces=local_surfaces)}"
-                )
-            out.append(
-                f'{pad}<gap reason="illegible" unit="page" quantity="1"><desc>{html.escape(str(node.get("message") or ""))}</desc></gap>'
-            )
-            seen_body_in_cur_div = True
-        elif kind == "heading":
+        if kind == "heading":
             lvl = max(1, min(3, int(node.get("level") or 2)))
             while open_subdiv_levels and open_subdiv_levels[-1] >= lvl:
                 open_subdiv_levels.pop()
                 out.append("  " * (len(open_subdiv_levels) + 1) + "</div>")
             sub_pad = "  " * (len(open_subdiv_levels) + 1)
-            inner = _tin(str(node.get("tagged_text") or ""))
             en_id = f' xml:id="{html.escape(str(node["endnote_id"]))}"' if node.get("endnote_id") else ""
             out.append(f'{sub_pad}<div type="subsection" n="h{lvl}">')
-            out.append(f"{sub_pad}  <head{en_id}>{inner}</head>")
+            out.append(f"{sub_pad}  <head{en_id}>{ctx.tin(str(node.get('tagged_text') or ''))}</head>")
             open_subdiv_levels.append(lvl)
             seen_body_in_cur_div = False
-        elif kind in {"paragraph", "blockquote", "imprint"}:
-            m_xml = _mnotes(node.get("margin_notes") or [])
-            inner = _tin(str(node.get("tagged_text") or ""))
-            en_id = f' xml:id="{html.escape(str(node["endnote_id"]))}"' if node.get("endnote_id") else ""
-            if kind == "blockquote":
-                out.append(f"{pad}<quote{en_id}><p>{m_xml}{inner}</p></quote>")
-            elif kind == "imprint":
-                out.append(f'{pad}<p{en_id} rend="imprint">{m_xml}{inner}</p>')
-            else:
-                out.append(f"{pad}<p{en_id}>{m_xml}{inner}</p>")
-            seen_body_in_cur_div = True
-        elif kind == "verse":
-            m_xml = _mnotes(node.get("margin_notes") or [])
-            v_lines = [
-                f"{pad}  <l>{_tin(ln)}</l>"
-                for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
-                if ln.strip()
-            ]
-            if v_lines:
-                lead_note = f"{pad}  {m_xml.strip()}\n" if m_xml.strip() else ""
-                out.append(f"{pad}<lg>\n" + lead_note + "\n".join(v_lines) + f"\n{pad}</lg>")
-                seen_body_in_cur_div = True
-        elif kind == "epigraph":
-            m_xml = _mnotes(node.get("margin_notes") or [])
-            e_lines = [_tin(ln) for ln in split_tagged_lines(str(node.get("tagged_text") or "")) if ln.strip()]
-            joined_e = "<lb/>".join(e_lines)
-            if not seen_body_in_cur_div:
-                out.append(f"{pad}<epigraph><p>{m_xml}{joined_e}</p></epigraph>")
-            else:
-                out.append(f'{pad}<cit type="epigraph"><quote><p>{m_xml}{joined_e}</p></quote></cit>')
-        elif kind == "toc_entry":
-            inner = _tin(str(node.get("tagged_text") or ""))
-            out.append(f'{pad}<p rend="toc-entry">{inner}</p>')
-            seen_body_in_cur_div = True
-        elif kind == "figure":
-            fig_id = html.escape(str(node.get("figure_id") or "fig"))
-            graphic_xml = f'<graphic url="../{html.escape(str(node["image_src"]))}"/>' if node.get("image_src") else ""
-            head_xml = f"<head>{_tin(str(node['caption_tagged']))}</head>" if node.get("caption_tagged") else ""
-            desc_txt = html.escape(str(node.get("alt_text") or node.get("placeholder_label") or ""))
-            fig_desc = f"<figDesc>{desc_txt}</figDesc>" if desc_txt else ""
-            out.append(f'{pad}<figure xml:id="{fig_id}">{graphic_xml}{head_xml}{fig_desc}</figure>')
-            seen_body_in_cur_div = True
-        elif kind == "table":
-            m_xml = _mnotes(node.get("margin_notes") or []).strip()
-            if m_xml:
-                out.append(f"{pad}{m_xml}")
-            out.append(
-                _render_tei_table(
-                    node,
-                    archive_id=archive_id,
-                    global_seen_pages=global_seen_pages,
-                    local_surfaces=local_surfaces,
-                    emitted_ref_ids=emitted_ref_ids,
-                    indent=pad,
-                )
-            )
-            seen_body_in_cur_div = True
+            idx += 1
+            continue
+
+        rendered_lines, seen_body_in_cur_div = ctx.render_body_node(node, pad, seen_body_in_cur_div)
+        out.extend(rendered_lines)
         idx += 1
 
     while open_subdiv_levels:
@@ -463,90 +565,7 @@ def _render_section_div(
         out.append("  " * (len(open_subdiv_levels) + 1) + "</div>")
 
     if sec.get("footnotes"):
-        fn_xml_rows: list[str] = []
-        for fn in sec["footnotes"]:
-            nid = html.escape(str(fn["note_id"]))
-            lbl = html.escape(str(fn.get("label") or ""))
-            unlinked_attr = ' type="unlinked"' if fn.get("is_unlinked") else ""
-            corresp = (
-                f' target="#{html.escape(emitted_ref_ids[str(fn["note_id"])])}"'
-                if str(fn["note_id"]) in emitted_ref_ids
-                else ""
-            )
-            fn_nodes = list(fn.get("nodes") or [])
-            fn_margins = list(fn.get("margin_notes") or [])
-            if not fn_nodes and not fn_margins:
-                # A note's printed breaks (D72): a new paragraph of the note, or a verse or list line.
-                inner = _tin(str(fn.get("tagged_text") or "")).replace("\n\n", '<lb type="paragraph"/>')
-                inner = inner.replace("\n", "<lb/>")
-                fn_xml_rows.append(
-                    f'      <item><note xml:id="{nid}" place="foot" n="{lbl}"{unlinked_attr}{corresp}>{inner}</note></item>'
-                )
-            else:
-                fn_parts: list[str] = []
-                for fm in fn_margins:
-                    role_m = html.escape(str(fm.get("role") or "gloss"))
-                    fn_parts.append(
-                        f'<note place="margin" type="{role_m}">{_tin(str(fm.get("tagged_text") or ""))}</note>'
-                    )
-                raw_lead = str(fn.get("tagged_text") or "")
-                if raw_lead.strip():
-                    for para in raw_lead.split("\n\n"):
-                        if para.strip():
-                            fn_parts.append(f"<p>{_tin(para).replace(chr(10), '<lb/>')}</p>")
-                c_idx = 0
-                while c_idx < len(fn_nodes):
-                    cn = fn_nodes[c_idx]
-                    ck = cn.get("kind")
-                    if ck == "list_item":
-                        li_xml: list[str] = []
-                        while c_idx < len(fn_nodes) and fn_nodes[c_idx].get("kind") == "list_item":
-                            li_xml.append(f"<item>{_tin(str(fn_nodes[c_idx].get('tagged_text') or ''))}</item>")
-                            c_idx += 1
-                        fn_parts.append(f"<list>{''.join(li_xml)}</list>")
-                        continue
-                    if ck == "table":
-                        fn_parts.append(
-                            _render_tei_table(
-                                cn,
-                                archive_id=archive_id,
-                                global_seen_pages=global_seen_pages,
-                                local_surfaces=local_surfaces,
-                                emitted_ref_ids=emitted_ref_ids,
-                                indent="        ",
-                            )
-                        )
-                    elif ck == "figure":
-                        fid = html.escape(str(cn.get("figure_id") or "fig"))
-                        g_xml = (
-                            f'<graphic url="../{html.escape(str(cn["image_src"]))}"/>' if cn.get("image_src") else ""
-                        )
-                        h_xml = f"<head>{_tin(str(cn['caption_tagged']))}</head>" if cn.get("caption_tagged") else ""
-                        d_txt = html.escape(str(cn.get("alt_text") or cn.get("placeholder_label") or ""))
-                        d_xml = f"<figDesc>{d_txt}</figDesc>" if d_txt else ""
-                        fn_parts.append(f'<figure xml:id="{fid}">{g_xml}{h_xml}{d_xml}</figure>')
-                    elif ck == "verse":
-                        vl = [
-                            f"<l>{_tin(ln)}</l>"
-                            for ln in split_tagged_lines(str(cn.get("tagged_text") or ""))
-                            if ln.strip()
-                        ]
-                        if vl:
-                            fn_parts.append(f"<lg>{''.join(vl)}</lg>")
-                    elif ck == "heading":
-                        fn_parts.append(f'<p rend="fn-heading">{_tin(str(cn.get("tagged_text") or ""))}</p>')
-                    elif ck == "blockquote":
-                        fn_parts.append(f"<quote><p>{_tin(str(cn.get('tagged_text') or ''))}</p></quote>")
-                    elif str(cn.get("tagged_text") or "").strip():
-                        fn_parts.append(f"<p>{_tin(str(cn.get('tagged_text') or '')).replace(chr(10), '<lb/>')}</p>")
-                    c_idx += 1
-                fn_xml_rows.append(
-                    f'      <item><note xml:id="{nid}" place="foot" n="{lbl}"{unlinked_attr}{corresp}>'
-                    f"{''.join(fn_parts)}</note></item>"
-                )
-        out.append(
-            '  <div type="notes">\n    <list type="footnotes">\n' + "\n".join(fn_xml_rows) + "\n    </list>\n  </div>"
-        )
+        out.append(ctx.render_footnotes_div(sec["footnotes"]))
 
     out.append("</div>")
     return "\n      ".join(out)

@@ -216,6 +216,355 @@ class _SectionState:
         )
         self.open_table = None
 
+    def prepare_attached_margins(
+        self, margin_by_target: dict[str, list[dict[str, Any]]], bid: str
+    ) -> list[dict[str, Any]]:
+        attached_margins = margin_by_target.get(bid, [])
+        for m_note in attached_margins:
+            mt = m_note["tagged_text"]
+            if ("<sup>" in mt or "(" in mt) and "[[NOTE:" not in mt:
+                m_note["plain_text"] = strip_footnote_callouts_plain(mt)
+                m_note["tagged_text"] = self.link_notes(
+                    {"block_id": m_note["block_id"], "page_number": m_note["page_number"], "tagged_text": mt}
+                )
+        return attached_margins
+
+    def append_table_caption_block(
+        self,
+        blk: dict[str, Any],
+        p_blocks: list[dict[str, Any]],
+        b_idx: int,
+        next_tbl_prose: dict[str, Any] | None,
+        tagged_with_notes: str,
+    ) -> None:
+        if not should_defer_mid_sentence_table(self.open_paragraph, p_blocks, b_idx, next_tbl_prose):
+            self.flush_paragraph()
+        self.flush_table()
+        if is_bare_column_head(str(blk.get("plain_text") or "")):
+            self.discarded.append({"block_id": blk["block_id"], "reason": "column_head"})
+            return
+        extra_cap_ids = ([blk["right_block_id"]] if blk.get("right_block_id") else []) + list(
+            blk.get("right_block_ids") or []
+        )
+        cap_plain = strip_footnote_callouts_plain(blk["tagged_text"]) or blk["plain_text"]
+        self.pending_titles.append(
+            {
+                "block_ids": [blk["block_id"], *extra_cap_ids],
+                "page_number": int(blk["page_number"]),
+                "plain": re.sub(r"\s*\n+\s*", " ", cap_plain).strip(),
+                "tagged": re.sub(r"\s*\n+\s*", " ", tagged_with_notes).strip(),
+            }
+        )
+
+    def append_table_row_block(
+        self,
+        blk: dict[str, Any],
+        p_blocks: list[dict[str, Any]],
+        b_idx: int,
+        next_tbl_prose: dict[str, Any] | None,
+        attached_margins: list[dict[str, Any]],
+    ) -> None:
+        bid, pnum = blk["block_id"], int(blk["page_number"])
+        folio_label = self.assembler.folio_by_page.get(pnum, str(pnum))
+        defer_tbl = bool(self.open_table and self.open_table.get("_defer_after_paragraph")) or (
+            self.open_table is None
+            and should_defer_mid_sentence_table(self.open_paragraph, p_blocks, b_idx, next_tbl_prose)
+        )
+        if not defer_tbl:
+            self.flush_paragraph()
+        row_cells = self.build_cells(blk)
+        role = blk.get("table_role") or "data"
+        row_end_page = int(blk.get("end_page") or pnum)
+        if (
+            self.open_table is not None
+            and role in {"header", "subheader"}
+            and bool(self.open_table["body_rows"])
+            and pnum > int(self.open_table["start_page"])
+            and tuple(str(c.get("plain_text") or "").strip().lower() for c in row_cells)
+            in {
+                tuple(str(c.get("plain_text") or "").strip().lower() for c in (h.get("cells") or []))
+                for h in self.open_table["header_rows"]
+            }
+        ):
+            self.discarded.append({"block_id": bid, "reason": "repeated_table_header"})
+            self.reconcile_hdr(blk)
+            self.open_table["end_page"] = max(int(self.open_table["end_page"]), row_end_page)
+            if attached_margins:
+                self.open_table.setdefault("margin_notes", []).extend(attached_margins)
+            return
+
+        if self.open_table is None:
+            self.open_table = {
+                "kind": "table",
+                "caption": " — ".join(t["plain"] for t in self.pending_titles) or None,
+                "caption_tagged": " — ".join(t["tagged"] for t in self.pending_titles) or None,
+                "caption_block_ids": [i for t in self.pending_titles for i in t["block_ids"]],
+                "start_page": pnum,
+                "end_page": row_end_page,
+                "column_count": sum(int(c.get("colspan") or 1) for c in row_cells),
+                "header_rows": [],
+                "body_rows": [],
+                "margin_notes": list(attached_margins),
+                **({"spread_layout": blk["spread_layout"]} if blk.get("spread_layout") else {}),
+                **({"_defer_after_paragraph": True} if defer_tbl else {}),
+            }
+            self.pending_titles.clear()
+        else:
+            if attached_margins:
+                self.open_table.setdefault("margin_notes", []).extend(attached_margins)
+            if (
+                pnum > int(self.open_table["start_page"])
+                and pnum not in self.assembler.emitted_page_anchors
+                and row_cells
+            ):
+                self.assembler.emitted_page_anchors.add(pnum)
+                lead_tt = str(row_cells[0].get("tagged_text") or "").lstrip()
+                ftag = f"[[FOLIO:{pnum}:{folio_label}]]"
+                row_cells[0] = {**row_cells[0], "tagged_text": f"{ftag} {lead_tt}" if lead_tt else ftag}
+            self.open_table["end_page"] = max(int(self.open_table["end_page"]), row_end_page)
+            self.open_table["column_count"] = max(
+                self.open_table["column_count"], sum(int(c.get("colspan") or 1) for c in row_cells)
+            )
+
+        is_body_group_divider = False
+        if role == "subheader" and self.open_table["header_rows"] and not self.open_table["body_rows"]:
+            non_empty_idxs = [i for i, c in enumerate(row_cells) if str(c.get("plain_text") or "").strip()]
+            if len(row_cells) == 1 or (
+                len(row_cells) >= 3
+                and all(int(c.get("colspan") or 1) == 1 for c in row_cells)
+                and non_empty_idxs
+                and max(non_empty_idxs) <= 1
+                and sum(1 for c in row_cells[2:] if not str(c.get("plain_text") or "").strip()) >= 2
+            ):
+                is_body_group_divider = True
+
+        row_obj: dict[str, Any] = {"block_id": bid, "page_number": pnum, "role": role, "cells": row_cells}
+        if blk.get("right_block_id"):
+            row_obj["right_block_id"] = blk["right_block_id"]
+        if blk.get("right_block_ids"):
+            row_obj["right_block_ids"] = list(blk["right_block_ids"])
+        if role in {"header", "subheader"} and not self.open_table["body_rows"] and not is_body_group_divider:
+            self.open_table["header_rows"].append(row_obj)
+        else:
+            self.open_table["body_rows"].append(row_obj)
+
+    def append_heading_block(
+        self, blk: dict[str, Any], spec_kind: str, p_blocks: list[dict[str, Any]], tagged_with_notes: str
+    ) -> None:
+        self.flush_paragraph()
+        raw_h = str(blk.get("plain_text") or "").strip()
+        alpha_h = re.sub(r"[^A-Za-z]+", "", raw_h).upper()
+        in_toc_or_idx = spec_kind in {"contents", "index"} or any(
+            b.get("type") in {"toc_entry", "index_entry"} for b in p_blocks
+        )
+        if (
+            in_toc_or_idx
+            and len(raw_h) <= 14
+            and not any(ch.isdigit() for ch in raw_h)
+            and alpha_h in {"PAGE", "PAGES", "FOLIO", "FOLIOS", "CHAP", "CHAPTER"}
+        ):
+            return
+        h_node: dict[str, Any] = {
+            "kind": "heading",
+            "block_id": blk["block_id"],
+            "page_number": int(blk["page_number"]),
+            "level": max(1, min(3, int(blk.get("heading_level") or 2))),
+            "tagged_text": tagged_with_notes,
+            "plain_text": blk["plain_text"],
+        }
+        if blk.get("right_block_id"):
+            h_node["right_block_id"] = blk["right_block_id"]
+        if blk.get("right_block_ids"):
+            h_node["right_block_ids"] = list(blk["right_block_ids"])
+        self.nodes.append(h_node)
+
+    def append_illustration_block(
+        self,
+        blk: dict[str, Any],
+        p_blocks: list[dict[str, Any]],
+        b_idx: int,
+        plate_only_open_leaf: bool,
+        dropped_repeated_headers: set[str],
+        plate_caption_map: dict[str, list[dict[str, Any]]] | None,
+    ) -> None:
+        asm = self.assembler
+        bid, pnum = blk["block_id"], int(blk["page_number"])
+        folio_label = asm.folio_by_page.get(pnum, str(pnum))
+        defer_figure = plate_only_open_leaf or (
+            self.open_paragraph is not None
+            and self.open_paragraph.get("kind") in {"paragraph", "blockquote"}
+            and ends_incomplete_prose(self.open_paragraph["tagged_text"])
+        )
+        if not defer_figure:
+            self.flush_paragraph()
+        adj_cap_blks, adj_cap_blk = select_adjacent_figure_captions(
+            p_blocks=p_blocks,
+            b_idx=b_idx,
+            bid=bid,
+            consumed_caption_ids=self.consumed_caption_ids,
+            dropped_repeated_headers=dropped_repeated_headers,
+            plate_caption_map=plate_caption_map,
+        )
+        if is_decorative_printer_ornament(
+            blk, page_number=pnum, page_count=asm.page_count, has_adjacent_caption=bool(adj_cap_blks)
+        ):
+            self.flush_paragraph()
+            self.discarded.append({"block_id": bid, "reason": "printer_ornament"})
+            return
+        asm.figure_counter += 1
+        fig_node = build_figure_node(
+            blk=blk,
+            fig_id=f"fig-{asm.figure_counter:03d}",
+            pnum=pnum,
+            folio_label=folio_label,
+            p_blocks=p_blocks,
+            b_idx=b_idx,
+            adj_cap_blks=adj_cap_blks,
+            adj_cap_blk=adj_cap_blk,
+            pending_titles=self.pending_titles,
+            consumed_caption_ids=self.consumed_caption_ids,
+            attach_note_refs_fn=self.link_notes,
+            cell_joined_counts=asm.cell_joined_counts,
+            cell_hyphen_counts=asm.cell_hyphen_counts,
+            pages_by_num=asm.pages_by_num,
+            source_pdf_path=asm.source_pdf_path,
+            figures_out_dir=asm.figures_out_dir,
+            resolved_run_dir=asm.resolved_run_dir,
+        )
+        (self.pending_deferred_nodes if defer_figure else self.nodes).append(fig_node)
+        asm.figures_index.append(fig_node)
+
+    def append_index_entry_block(
+        self, blk: dict[str, Any], tagged_with_notes: str, active_p_blocks: list[dict[str, Any]]
+    ) -> None:
+        self.flush_paragraph()
+        bid, pnum = blk["block_id"], int(blk["page_number"])
+        folio_label = self.assembler.folio_by_page.get(pnum, str(pnum))
+        idx_lines_tagged = "\n".join(split_tagged_lines(tagged_with_notes))
+        idx_plain = str(blk.get("plain_text") or "")
+        if not (
+            self.nodes
+            and self.nodes[-1].get("kind") == "index_entry"
+            and is_index_entry_continuation(self.nodes[-1], idx_plain)
+        ):
+            self.nodes.append(
+                {
+                    "kind": "index_entry",
+                    "block_id": bid,
+                    "page_number": pnum,
+                    "printed_folio": folio_label,
+                    "tagged_text": idx_lines_tagged,
+                    "plain_text": blk["plain_text"],
+                }
+            )
+            return
+        prev_idx = self.nodes[-1]
+        prev_idx_tt = str(prev_idx.get("tagged_text") or "").rstrip()
+        prev_idx_pt = str(prev_idx.get("plain_text") or "").rstrip()
+        folio_seam = ""
+        if (
+            active_p_blocks
+            and active_p_blocks[0]["block_id"] == bid
+            and pnum > int(prev_idx.get("page_number") or pnum)
+            and pnum not in self.assembler.emitted_page_anchors
+        ):
+            self.assembler.emitted_page_anchors.add(pnum)
+            folio_seam = f"[[FOLIO:{pnum}:{folio_label}]] "
+        nxt_clean = idx_plain.lstrip()
+        if nxt_clean.startswith(("—", "–")):
+            prev_idx["tagged_text"] = f"{prev_idx_tt}\n{folio_seam}{idx_lines_tagged.lstrip()}"
+            prev_idx["plain_text"] = f"{prev_idx_pt}\n{nxt_clean}"
+        elif re.search(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF][-‐]$", prev_idx_tt) and nxt_clean[:1].islower():
+            merged_i, did_mi = merge_hyphenated_tagged_pair(prev_idx_tt, idx_lines_tagged.lstrip())
+            prev_idx["tagged_text"] = merged_i if did_mi else f"{prev_idx_tt}{idx_lines_tagged.lstrip()}"
+            if folio_seam:
+                prev_idx["tagged_text"] = prev_idx["tagged_text"] + " " + folio_seam.strip()
+            prev_idx["plain_text"] = f"{prev_idx_pt.rstrip('-‐')}{nxt_clean}" if did_mi else f"{prev_idx_pt}{nxt_clean}"
+        else:
+            sep_i = f" {folio_seam}" if folio_seam else " "
+            prev_idx["tagged_text"] = f"{prev_idx_tt}{sep_i}{idx_lines_tagged.lstrip()}"
+            prev_idx["plain_text"] = f"{prev_idx_pt} {nxt_clean}"
+
+    def append_prose_block(
+        self,
+        blk: dict[str, Any],
+        b_idx: int,
+        tagged_with_notes: str,
+        attached_margins: list[dict[str, Any]],
+        page_lead_id: str | None,
+        prev_sec_page: int | None,
+        blocks_by_page: dict[int, list[dict[str, Any]]],
+    ) -> None:
+        asm = self.assembler
+        bid, btype, pnum = blk["block_id"], blk["type"], int(blk["page_number"])
+        folio_label = asm.folio_by_page.get(pnum, str(pnum))
+        open_end_p = int(self.open_paragraph["end_page"]) if self.open_paragraph is not None else pnum - 1
+        pjoin = (asm.cont_map.get(f"{open_end_p:04d}_{pnum:04d}", {}).get("prose_join")) or {}
+        intervening_clean = intervening_clean_for_open(self.open_paragraph, pnum, blocks_by_page, asm.pages_by_num)
+        logical_adj = bool(
+            self.open_paragraph is not None
+            and prev_sec_page is not None
+            and int(self.open_paragraph["end_page"]) == prev_sec_page
+        )
+        should_join = (page_lead_id == bid) and can_join_open_paragraph(
+            self.open_paragraph, blk, pjoin, pnum, intervening_clean=intervening_clean, logical_adjacent=logical_adj
+        )
+        _, prev_plain_check, _ = parse_tagged_text(
+            re.sub(r"\[\[NOTE:[^\]]+\]\]|\[\[FOLIO:[^\]]+\]\]", "", self.open_paragraph["tagged_text"])
+            if self.open_paragraph is not None
+            else ""
+        )
+        same_page_margin_join = (
+            self.open_paragraph is not None
+            and b_idx > 0
+            and self.open_paragraph["end_page"] == pnum
+            and self.open_paragraph["kind"] == "paragraph"
+            and btype == "body"
+            and bool(prev_plain_check.rstrip())
+            and (
+                (
+                    bool(attached_margins)
+                    and allows_uppercase_margin_seam_join(prev_plain_check, str(blk.get("plain_text") or ""))
+                )
+                or is_syntactic_prose_continuation(self.open_paragraph["tagged_text"], str(blk.get("plain_text") or ""))
+            )
+        )
+        if same_page_margin_join and self.open_paragraph is not None:
+            self.open_paragraph["tagged_text"] = join_boundary_tagged_pair(
+                self.open_paragraph["tagged_text"],
+                tagged_with_notes,
+                separator=" ",
+                joined_counts=asm.cell_joined_counts,
+                hyphen_counts=asm.cell_hyphen_counts,
+            )
+            self.open_paragraph["block_ids"].append(bid)
+            self.open_paragraph["margin_notes"].extend(attached_margins)
+        elif should_join and self.open_paragraph is not None:
+            asm.emitted_page_anchors.add(pnum)
+            self.open_paragraph["tagged_text"] = join_boundary_tagged_pair(
+                self.open_paragraph["tagged_text"],
+                tagged_with_notes,
+                separator=f" [[FOLIO:{pnum}:{folio_label}]] ",
+                explicit_action=blk.get("join_hyphen_override") or pjoin.get("hyphen_action"),
+                joined_counts=asm.cell_joined_counts,
+                hyphen_counts=asm.cell_hyphen_counts,
+            )
+            self.open_paragraph["end_page"] = pnum
+            self.open_paragraph["block_ids"].append(bid)
+            self.open_paragraph["margin_notes"].extend(attached_margins)
+        else:
+            self.flush_paragraph()
+            node_kind = btype if btype in {"blockquote", "imprint", "list_item"} else "paragraph"
+            self.open_paragraph = {
+                "kind": node_kind,
+                "block_ids": [bid],
+                "page_number": pnum,
+                "end_page": pnum,
+                "printed_folio": folio_label,
+                "tagged_text": tagged_with_notes,
+                "margin_notes": list(attached_margins),
+            }
+
 
 @dataclass(slots=True)
 class BookSectionAssembler:
@@ -322,6 +671,73 @@ class BookSectionAssembler:
 
         return start_p, end_p, sec_blocks, sec_pages
 
+    def _prepare_page_boundary(
+        self,
+        st: _SectionState,
+        *,
+        pnum: int,
+        cur_sec_idx: int,
+        folio_label: str,
+        sec_pages: list[int],
+        active_p_blocks: list[dict[str, Any]],
+        blocks_by_page: dict[int, list[dict[str, Any]]],
+        prev_sec_page: int | None,
+    ) -> tuple[bool, dict[str, list[dict[str, Any]]] | None, bool, dict[str, Any] | None, str | None]:
+        is_plate_leaf, plate_caption_map = prepare_plate_leaf(
+            active_p_blocks, pages_by_num=self.pages_by_num, pnum=pnum, page_count=self.page_count
+        )
+        if not active_p_blocks:
+            return is_plate_leaf, plate_caption_map, False, None, None
+        next_tbl_prose = (
+            next_prose_after_table(sec_pages, cur_sec_idx, blocks_by_page, self.pages_by_num)
+            if any(b.get("type") in {"table_row", "table_caption"} for b in active_p_blocks)
+            else None
+        )
+        open_end = int(st.open_paragraph["end_page"]) if st.open_paragraph is not None else pnum - 1
+        pjoin_top = (self.cont_map.get(f"{open_end:04d}_{pnum:04d}", {}).get("prose_join")) or {}
+        first_blk = select_page_lead_block(active_p_blocks, st.open_paragraph)
+        page_lead_id = first_blk["block_id"]
+        intervening_clean = intervening_clean_for_open(st.open_paragraph, pnum, blocks_by_page, self.pages_by_num)
+        logical_adj = bool(
+            st.open_paragraph is not None
+            and prev_sec_page is not None
+            and int(st.open_paragraph["end_page"]) == prev_sec_page
+        )
+        joins_prev = (not is_plate_leaf) and can_join_open_paragraph(
+            st.open_paragraph,
+            first_blk,
+            pjoin_top,
+            pnum,
+            intervening_clean=intervening_clean,
+            logical_adjacent=logical_adj,
+        )
+        continues_open_table = st.open_table is not None and first_blk.get("type") == "table_row"
+        joins_prev_index = (
+            st.open_paragraph is None
+            and st.open_table is None
+            and not st.pending_deferred_nodes
+            and bool(st.nodes and st.nodes[-1].get("kind") == "index_entry")
+            and first_blk.get("type") == "index_entry"
+            and is_index_entry_continuation(st.nodes[-1], str(first_blk.get("plain_text") or ""))
+        )
+        plate_only_open_leaf = is_deferred_open_leaf(
+            st.open_paragraph, active_p_blocks, is_plate_leaf=is_plate_leaf, next_page_prose=next_tbl_prose
+        )
+        if not (continues_open_table or joins_prev_index):
+            if plate_only_open_leaf:
+                if pnum not in self.emitted_page_anchors:
+                    self.emitted_page_anchors.add(pnum)
+                    st.pending_deferred_nodes.append(
+                        {"kind": "page_anchor", "page_number": pnum, "printed_folio": folio_label}
+                    )
+            elif not joins_prev:
+                st.flush_paragraph()
+                st.flush_table()
+                if pnum not in self.emitted_page_anchors:
+                    self.emitted_page_anchors.add(pnum)
+                    st.nodes.append({"kind": "page_anchor", "page_number": pnum, "printed_folio": folio_label})
+        return is_plate_leaf, plate_caption_map, plate_only_open_leaf, next_tbl_prose, page_lead_id
+
     def assemble_section(
         self,
         sec_idx: int,
@@ -381,72 +797,18 @@ class BookSectionAssembler:
                 for b in p_blocks
                 if b["block_id"] not in st.consumed_caption_ids and b["block_id"] not in dropped_repeated_headers
             ]
-            is_plate_leaf, plate_caption_map = prepare_plate_leaf(
-                active_p_blocks, pages_by_num=self.pages_by_num, pnum=pnum, page_count=self.page_count
+            is_plate_leaf, plate_caption_map, plate_only_open_leaf, next_tbl_prose, page_lead_id = (
+                self._prepare_page_boundary(
+                    st,
+                    pnum=pnum,
+                    cur_sec_idx=cur_sec_idx,
+                    folio_label=folio_label,
+                    sec_pages=sec_pages,
+                    active_p_blocks=active_p_blocks,
+                    blocks_by_page=blocks_by_page,
+                    prev_sec_page=prev_sec_page,
+                )
             )
-            plate_only_open_leaf = False
-            next_tbl_prose: dict[str, Any] | None = None
-            page_lead_id: str | None = None
-            if active_p_blocks:
-                if any(b.get("type") in {"table_row", "table_caption"} for b in active_p_blocks):
-                    next_tbl_prose = next_prose_after_table(sec_pages, cur_sec_idx, blocks_by_page, self.pages_by_num)
-                open_end = int(st.open_paragraph["end_page"]) if st.open_paragraph is not None else pnum - 1
-                pair_dec = self.cont_map.get(f"{open_end:04d}_{pnum:04d}", {})
-                pjoin_top = pair_dec.get("prose_join") or {}
-                first_blk = select_page_lead_block(active_p_blocks, st.open_paragraph)
-                page_lead_id = first_blk["block_id"]
-                intervening_clean = intervening_clean_for_open(
-                    st.open_paragraph, pnum, blocks_by_page, self.pages_by_num
-                )
-                logical_adj = bool(
-                    st.open_paragraph is not None
-                    and prev_sec_page is not None
-                    and int(st.open_paragraph["end_page"]) == prev_sec_page
-                )
-                joins_prev = (not is_plate_leaf) and can_join_open_paragraph(
-                    st.open_paragraph,
-                    first_blk,
-                    pjoin_top,
-                    pnum,
-                    intervening_clean=intervening_clean,
-                    logical_adjacent=logical_adj,
-                )
-                continues_open_table = st.open_table is not None and first_blk.get("type") == "table_row"
-                joins_prev_index = (
-                    st.open_paragraph is None
-                    and st.open_table is None
-                    and not st.pending_deferred_nodes
-                    and bool(st.nodes and st.nodes[-1].get("kind") == "index_entry")
-                    and first_blk.get("type") == "index_entry"
-                    and is_index_entry_continuation(st.nodes[-1], str(first_blk.get("plain_text") or ""))
-                )
-                plate_only_open_leaf = is_deferred_open_leaf(
-                    st.open_paragraph, active_p_blocks, is_plate_leaf=is_plate_leaf, next_page_prose=next_tbl_prose
-                )
-                if continues_open_table or joins_prev_index:
-                    pass
-                elif plate_only_open_leaf:
-                    if pnum not in self.emitted_page_anchors:
-                        self.emitted_page_anchors.add(pnum)
-                        st.pending_deferred_nodes.append(
-                            {
-                                "kind": "page_anchor",
-                                "page_number": pnum,
-                                "printed_folio": folio_label,
-                            }
-                        )
-                elif not joins_prev:
-                    st.flush_paragraph()
-                    st.flush_table()
-                    if pnum not in self.emitted_page_anchors:
-                        self.emitted_page_anchors.add(pnum)
-                        st.nodes.append(
-                            {
-                                "kind": "page_anchor",
-                                "page_number": pnum,
-                                "printed_folio": folio_label,
-                            }
-                        )
 
             for b_idx, blk in enumerate(p_blocks):
                 bid = blk["block_id"]
@@ -463,130 +825,13 @@ class BookSectionAssembler:
                 tagged_with_notes = (
                     blk["tagged_text"] if btype in {"table_row", "illustration", "caption"} else st.link_notes(blk)
                 )
-                attached_margins = margin_by_target.get(bid, [])
-                for m_note in attached_margins:
-                    if ("<sup>" in m_note["tagged_text"] or "(" in m_note["tagged_text"]) and "[[NOTE:" not in m_note[
-                        "tagged_text"
-                    ]:
-                        m_note["plain_text"] = strip_footnote_callouts_plain(m_note["tagged_text"])
-                        m_note["tagged_text"] = st.link_notes(
-                            {
-                                "block_id": m_note["block_id"],
-                                "page_number": m_note["page_number"],
-                                "tagged_text": m_note["tagged_text"],
-                            }
-                        )
+                attached_margins = st.prepare_attached_margins(margin_by_target, bid)
 
                 if btype == "table_caption":
-                    if not should_defer_mid_sentence_table(st.open_paragraph, p_blocks, b_idx, next_tbl_prose):
-                        st.flush_paragraph()
-                    st.flush_table()
-                    if is_bare_column_head(str(blk.get("plain_text") or "")):
-                        st.discarded.append({"block_id": bid, "reason": "column_head"})
-                        continue
-                    extra_cap_ids = ([blk["right_block_id"]] if blk.get("right_block_id") else []) + list(
-                        blk.get("right_block_ids") or []
-                    )
-                    cap_plain = strip_footnote_callouts_plain(blk["tagged_text"]) or blk["plain_text"]
-                    st.pending_titles.append(
-                        {
-                            "block_ids": [bid, *extra_cap_ids],
-                            "page_number": pnum,
-                            "plain": re.sub(r"\s*\n+\s*", " ", cap_plain).strip(),
-                            "tagged": re.sub(r"\s*\n+\s*", " ", tagged_with_notes).strip(),
-                        }
-                    )
+                    st.append_table_caption_block(blk, p_blocks, b_idx, next_tbl_prose, tagged_with_notes)
                     continue
-
                 if btype == "table_row":
-                    defer_tbl = bool(st.open_table and st.open_table.get("_defer_after_paragraph")) or (
-                        st.open_table is None
-                        and should_defer_mid_sentence_table(st.open_paragraph, p_blocks, b_idx, next_tbl_prose)
-                    )
-                    if not defer_tbl:
-                        st.flush_paragraph()
-                    row_cells = st.build_cells(blk)
-                    role = blk.get("table_role") or "data"
-                    row_end_page = int(blk.get("end_page") or pnum)
-                    is_repeated_cont_header = (
-                        st.open_table is not None
-                        and role in {"header", "subheader"}
-                        and bool(st.open_table["body_rows"])
-                        and pnum > int(st.open_table["start_page"])
-                        and tuple(str(c.get("plain_text") or "").strip().lower() for c in row_cells)
-                        in {
-                            tuple(str(c.get("plain_text") or "").strip().lower() for c in (h.get("cells") or []))
-                            for h in st.open_table["header_rows"]
-                        }
-                    )
-                    if is_repeated_cont_header and st.open_table is not None:
-                        st.discarded.append({"block_id": bid, "reason": "repeated_table_header"})
-                        st.reconcile_hdr(blk)
-                        st.open_table["end_page"] = max(int(st.open_table["end_page"]), row_end_page)
-                        if attached_margins:
-                            st.open_table.setdefault("margin_notes", []).extend(attached_margins)
-                        continue
-                    if st.open_table is None:
-                        st.open_table = {
-                            "kind": "table",
-                            "caption": " — ".join(t["plain"] for t in st.pending_titles) or None,
-                            "caption_tagged": " — ".join(t["tagged"] for t in st.pending_titles) or None,
-                            "caption_block_ids": [i for t in st.pending_titles for i in t["block_ids"]],
-                            "start_page": pnum,
-                            "end_page": row_end_page,
-                            "column_count": sum(int(c.get("colspan") or 1) for c in row_cells),
-                            "header_rows": [],
-                            "body_rows": [],
-                            "margin_notes": list(attached_margins),
-                            **({"spread_layout": blk["spread_layout"]} if blk.get("spread_layout") else {}),
-                            **({"_defer_after_paragraph": True} if defer_tbl else {}),
-                        }
-                        st.pending_titles.clear()
-                    else:
-                        if attached_margins:
-                            st.open_table.setdefault("margin_notes", []).extend(attached_margins)
-                        if (
-                            pnum > int(st.open_table["start_page"])
-                            and pnum not in self.emitted_page_anchors
-                            and row_cells
-                        ):
-                            self.emitted_page_anchors.add(pnum)
-                            lead_tt = str(row_cells[0].get("tagged_text") or "").lstrip()
-                            row_cells[0] = {
-                                **row_cells[0],
-                                "tagged_text": (
-                                    f"[[FOLIO:{pnum}:{folio_label}]] {lead_tt}"
-                                    if lead_tt
-                                    else f"[[FOLIO:{pnum}:{folio_label}]]"
-                                ),
-                            }
-                        st.open_table["end_page"] = max(int(st.open_table["end_page"]), row_end_page)
-                        st.open_table["column_count"] = max(
-                            st.open_table["column_count"],
-                            sum(int(c.get("colspan") or 1) for c in row_cells),
-                        )
-
-                    is_body_group_divider = False
-                    if role == "subheader" and st.open_table["header_rows"] and not st.open_table["body_rows"]:
-                        non_empty_idxs = [i for i, c in enumerate(row_cells) if str(c.get("plain_text") or "").strip()]
-                        if len(row_cells) == 1 or (
-                            len(row_cells) >= 3
-                            and all(int(c.get("colspan") or 1) == 1 for c in row_cells)
-                            and non_empty_idxs
-                            and max(non_empty_idxs) <= 1
-                            and sum(1 for c in row_cells[2:] if not str(c.get("plain_text") or "").strip()) >= 2
-                        ):
-                            is_body_group_divider = True
-
-                    row_obj: dict[str, Any] = {"block_id": bid, "page_number": pnum, "role": role, "cells": row_cells}
-                    if blk.get("right_block_id"):
-                        row_obj["right_block_id"] = blk["right_block_id"]
-                    if blk.get("right_block_ids"):
-                        row_obj["right_block_ids"] = list(blk["right_block_ids"])
-                    if role in {"header", "subheader"} and not st.open_table["body_rows"] and not is_body_group_divider:
-                        st.open_table["header_rows"].append(row_obj)
-                    else:
-                        st.open_table["body_rows"].append(row_obj)
+                    st.append_table_row_block(blk, p_blocks, b_idx, next_tbl_prose, attached_margins)
                     continue
 
                 st.flush_table()
@@ -602,103 +847,18 @@ class BookSectionAssembler:
                     continue
 
                 if btype == "heading":
-                    st.flush_paragraph()
-                    raw_h = str(blk.get("plain_text") or "").strip()
-                    alpha_h = re.sub(r"[^A-Za-z]+", "", raw_h).upper()
-                    in_toc_or_idx = spec["kind"] in {"contents", "index"} or any(
-                        b.get("type") in {"toc_entry", "index_entry"} for b in p_blocks
-                    )
-                    if (
-                        in_toc_or_idx
-                        and len(raw_h) <= 14
-                        and not any(ch.isdigit() for ch in raw_h)
-                        and alpha_h in {"PAGE", "PAGES", "FOLIO", "FOLIOS", "CHAP", "CHAPTER"}
-                    ):
-                        continue
-                    lvl = max(1, min(3, int(blk.get("heading_level") or 2)))
-                    h_node: dict[str, Any] = {
-                        "kind": "heading",
-                        "block_id": bid,
-                        "page_number": pnum,
-                        "level": lvl,
-                        "tagged_text": tagged_with_notes,
-                        "plain_text": blk["plain_text"],
-                    }
-                    if blk.get("right_block_id"):
-                        h_node["right_block_id"] = blk["right_block_id"]
-                    if blk.get("right_block_ids"):
-                        h_node["right_block_ids"] = list(blk["right_block_ids"])
-                    st.nodes.append(h_node)
+                    st.append_heading_block(blk, spec["kind"], p_blocks, tagged_with_notes)
                 elif btype == "caption" and b_idx + 1 < len(p_blocks) and p_blocks[b_idx + 1]["type"] == "illustration":
                     continue
                 elif btype == "illustration":
-                    defer_figure = plate_only_open_leaf or (
-                        st.open_paragraph is not None
-                        and st.open_paragraph.get("kind") in {"paragraph", "blockquote"}
-                        and ends_incomplete_prose(st.open_paragraph["tagged_text"])
+                    st.append_illustration_block(
+                        blk, p_blocks, b_idx, plate_only_open_leaf, dropped_repeated_headers, plate_caption_map
                     )
-                    if not defer_figure:
-                        st.flush_paragraph()
-                    adj_cap_blks, adj_cap_blk = select_adjacent_figure_captions(
-                        p_blocks=p_blocks,
-                        b_idx=b_idx,
-                        bid=bid,
-                        consumed_caption_ids=st.consumed_caption_ids,
-                        dropped_repeated_headers=dropped_repeated_headers,
-                        plate_caption_map=plate_caption_map,
-                    )
-                    if is_decorative_printer_ornament(
-                        blk,
-                        page_number=pnum,
-                        page_count=self.page_count,
-                        has_adjacent_caption=bool(adj_cap_blks),
-                    ):
-                        st.flush_paragraph()
-                        st.discarded.append({"block_id": bid, "reason": "printer_ornament"})
-                        continue
-
-                    self.figure_counter += 1
-                    fig_id = f"fig-{self.figure_counter:03d}"
-                    fig_node = build_figure_node(
-                        blk=blk,
-                        fig_id=fig_id,
-                        pnum=pnum,
-                        folio_label=folio_label,
-                        p_blocks=p_blocks,
-                        b_idx=b_idx,
-                        adj_cap_blks=adj_cap_blks,
-                        adj_cap_blk=adj_cap_blk,
-                        pending_titles=st.pending_titles,
-                        consumed_caption_ids=st.consumed_caption_ids,
-                        attach_note_refs_fn=st.link_notes,
-                        cell_joined_counts=self.cell_joined_counts,
-                        cell_hyphen_counts=self.cell_hyphen_counts,
-                        pages_by_num=self.pages_by_num,
-                        source_pdf_path=self.source_pdf_path,
-                        figures_out_dir=self.figures_out_dir,
-                        resolved_run_dir=self.resolved_run_dir,
-                    )
-                    if defer_figure:
-                        st.pending_deferred_nodes.append(fig_node)
-                    else:
-                        st.nodes.append(fig_node)
-                    self.figures_index.append(fig_node)
-                elif btype == "verse":
+                elif btype in {"verse", "epigraph"}:
                     st.flush_paragraph()
                     st.nodes.append(
                         {
-                            "kind": "verse",
-                            "block_id": bid,
-                            "page_number": pnum,
-                            "tagged_text": "\n".join(split_tagged_lines(tagged_with_notes)),
-                            "margin_notes": attached_margins,
-                        }
-                    )
-                elif btype == "epigraph":
-                    st.flush_paragraph()
-                    st.nodes.append(
-                        {
-                            "kind": "epigraph",
+                            "kind": btype,
                             "block_id": bid,
                             "page_number": pnum,
                             "tagged_text": "\n".join(split_tagged_lines(tagged_with_notes)),
@@ -717,147 +877,11 @@ class BookSectionAssembler:
                         }
                     )
                 elif btype == "index_entry":
-                    st.flush_paragraph()
-                    idx_lines_tagged = "\n".join(split_tagged_lines(tagged_with_notes))
-                    idx_plain = str(blk.get("plain_text") or "")
-                    if (
-                        st.nodes
-                        and st.nodes[-1].get("kind") == "index_entry"
-                        and is_index_entry_continuation(st.nodes[-1], idx_plain)
-                    ):
-                        prev_idx = st.nodes[-1]
-                        prev_idx_tt = str(prev_idx.get("tagged_text") or "").rstrip()
-                        prev_idx_pt = str(prev_idx.get("plain_text") or "").rstrip()
-                        is_first_active_blk = bool(active_p_blocks and active_p_blocks[0]["block_id"] == bid)
-                        folio_seam = ""
-                        if (
-                            is_first_active_blk
-                            and pnum > int(prev_idx.get("page_number") or pnum)
-                            and pnum not in self.emitted_page_anchors
-                        ):
-                            self.emitted_page_anchors.add(pnum)
-                            folio_seam = f"[[FOLIO:{pnum}:{folio_label}]] "
-                        nxt_clean = idx_plain.lstrip()
-                        if nxt_clean.startswith(("—", "–")):
-                            prev_idx["tagged_text"] = f"{prev_idx_tt}\n{folio_seam}{idx_lines_tagged.lstrip()}"
-                            prev_idx["plain_text"] = f"{prev_idx_pt}\n{nxt_clean}"
-                        elif (
-                            re.search(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF][-‐]$", prev_idx_tt)
-                            and nxt_clean[:1].islower()
-                        ):
-                            merged_i, did_mi = merge_hyphenated_tagged_pair(prev_idx_tt, idx_lines_tagged.lstrip())
-                            prev_idx["tagged_text"] = (
-                                merged_i if did_mi else f"{prev_idx_tt}{idx_lines_tagged.lstrip()}"
-                            )
-                            if folio_seam:
-                                prev_idx["tagged_text"] = prev_idx["tagged_text"] + " " + folio_seam.strip()
-                            prev_idx["plain_text"] = (
-                                f"{prev_idx_pt.rstrip('-‐')}{nxt_clean}" if did_mi else f"{prev_idx_pt}{nxt_clean}"
-                            )
-                        else:
-                            sep_i = f" {folio_seam}" if folio_seam else " "
-                            prev_idx["tagged_text"] = f"{prev_idx_tt}{sep_i}{idx_lines_tagged.lstrip()}"
-                            prev_idx["plain_text"] = f"{prev_idx_pt} {nxt_clean}"
-                    else:
-                        st.nodes.append(
-                            {
-                                "kind": "index_entry",
-                                "block_id": bid,
-                                "page_number": pnum,
-                                "printed_folio": folio_label,
-                                "tagged_text": idx_lines_tagged,
-                                "plain_text": blk["plain_text"],
-                            }
-                        )
+                    st.append_index_entry_block(blk, tagged_with_notes, active_p_blocks)
                 else:
-                    open_end_p = int(st.open_paragraph["end_page"]) if st.open_paragraph is not None else pnum - 1
-                    pair_dec = self.cont_map.get(f"{open_end_p:04d}_{pnum:04d}", {})
-                    pjoin = pair_dec.get("prose_join") or {}
-                    is_first_active = page_lead_id == bid
-                    intervening_clean = intervening_clean_for_open(
-                        st.open_paragraph, pnum, blocks_by_page, self.pages_by_num
+                    st.append_prose_block(
+                        blk, b_idx, tagged_with_notes, attached_margins, page_lead_id, prev_sec_page, blocks_by_page
                     )
-                    logical_adj = bool(
-                        st.open_paragraph is not None
-                        and prev_sec_page is not None
-                        and int(st.open_paragraph["end_page"]) == prev_sec_page
-                    )
-                    should_join = is_first_active and can_join_open_paragraph(
-                        st.open_paragraph,
-                        blk,
-                        pjoin,
-                        pnum,
-                        intervening_clean=intervening_clean,
-                        logical_adjacent=logical_adj,
-                    )
-                    _, prev_plain_check, _ = parse_tagged_text(
-                        re.sub(r"\[\[NOTE:[^\]]+\]\]|\[\[FOLIO:[^\]]+\]\]", "", st.open_paragraph["tagged_text"])
-                        if st.open_paragraph is not None
-                        else ""
-                    )
-                    prev_plain_stripped = prev_plain_check.rstrip()
-                    same_page_margin_join = (
-                        st.open_paragraph is not None
-                        and b_idx > 0
-                        and st.open_paragraph["end_page"] == pnum
-                        and st.open_paragraph["kind"] == "paragraph"
-                        and btype == "body"
-                        and bool(prev_plain_stripped)
-                        and (
-                            (
-                                bool(attached_margins)
-                                and allows_uppercase_margin_seam_join(
-                                    prev_plain_check, str(blk.get("plain_text") or "")
-                                )
-                            )
-                            or is_syntactic_prose_continuation(
-                                st.open_paragraph["tagged_text"], str(blk.get("plain_text") or "")
-                            )
-                        )
-                    )
-                    if same_page_margin_join and st.open_paragraph is not None:
-                        st.open_paragraph["tagged_text"] = join_boundary_tagged_pair(
-                            st.open_paragraph["tagged_text"],
-                            tagged_with_notes,
-                            separator=" ",
-                            joined_counts=self.cell_joined_counts,
-                            hyphen_counts=self.cell_hyphen_counts,
-                        )
-                        st.open_paragraph["block_ids"].append(bid)
-                        st.open_paragraph["margin_notes"].extend(attached_margins)
-                    elif should_join and st.open_paragraph is not None:
-                        self.emitted_page_anchors.add(pnum)
-                        folio_inline = f" [[FOLIO:{pnum}:{folio_label}]] "
-                        st.open_paragraph["tagged_text"] = join_boundary_tagged_pair(
-                            st.open_paragraph["tagged_text"],
-                            tagged_with_notes,
-                            separator=folio_inline,
-                            explicit_action=blk.get("join_hyphen_override") or pjoin.get("hyphen_action"),
-                            joined_counts=self.cell_joined_counts,
-                            hyphen_counts=self.cell_hyphen_counts,
-                        )
-                        st.open_paragraph["end_page"] = pnum
-                        st.open_paragraph["block_ids"].append(bid)
-                        st.open_paragraph["margin_notes"].extend(attached_margins)
-                    else:
-                        st.flush_paragraph()
-                        if btype == "blockquote":
-                            node_kind = "blockquote"
-                        elif btype == "imprint":
-                            node_kind = "imprint"
-                        elif btype == "list_item":
-                            node_kind = "list_item"
-                        else:
-                            node_kind = "paragraph"
-                        st.open_paragraph = {
-                            "kind": node_kind,
-                            "block_ids": [bid],
-                            "page_number": pnum,
-                            "end_page": pnum,
-                            "printed_folio": folio_label,
-                            "tagged_text": tagged_with_notes,
-                            "margin_notes": list(attached_margins),
-                        }
 
             prev_sec_page = pnum
 

@@ -349,26 +349,7 @@ def test_zero_cross_renderer_coupling() -> None:
     assert violations == [], f"Cross-renderer imports forbidden: {violations}"
 
 
-def test_complete_acyclic_import_dag() -> None:
-    """Enforce zero module-level SCC cycles, strict package rank DAG, and Zone A isolation (D38)."""
-    src = RepoPaths.from_root().root / "src" / "akshara"
-    ranks = {
-        "size_budget": 0,
-        "core": 1,
-        "ir": 2,
-        "source": 3,
-        "providers": 3,
-        "validation": 4,
-        "rubric": 5,
-        "proofing": 6,
-        "compiler": 7,
-        "extraction": 8,
-        "qa": 9,
-        "maintenance": 10,
-        "cli": 11,
-    }
-    zone_a = {"size_budget", "core", "ir", "source", "validation", "rubric", "proofing", "compiler", "maintenance"}
-
+def _discover_akshara_modules(src: Path) -> dict[str, tuple[Path, str]]:
     modules: dict[str, tuple[Path, str]] = {}
     for py in sorted(src.rglob("*.py")):
         rel = py.relative_to(src)
@@ -380,52 +361,36 @@ def test_complete_acyclic_import_dag() -> None:
         else:
             mod, pkg = "akshara." + ".".join(parts), parts[0]
         modules[mod] = (py, pkg)
+    return modules
 
-    def _resolve_target(name: str) -> str | None:
-        cur = name
-        while cur:
-            if cur in modules:
-                return cur
-            if "." not in cur:
-                return None
-            cur = cur.rsplit(".", 1)[0]
-        return None
 
-    adj: dict[str, set[str]] = {m: set() for m in modules if m != "akshara"}
-    pkg_violations: list[str] = []
-    zone_a_violations: list[str] = []
+def _resolve_akshara_target(name: str, modules: dict[str, tuple[Path, str]]) -> str | None:
+    cur = name
+    while cur:
+        if cur in modules:
+            return cur
+        if "." not in cur:
+            return None
+        cur = cur.rsplit(".", 1)[0]
+    return None
 
-    for mod, (py, pkg) in modules.items():
-        if mod == "akshara":
-            continue
-        assert pkg in ranks, f"Unranked package/module {pkg!r} for {py}"
-        tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
-        for node in ast.walk(tree):
-            cands: list[str] = []
-            if isinstance(node, ast.Import):
-                cands.extend(a.name for a in node.names if a.name.startswith("akshara"))
-            elif isinstance(node, ast.ImportFrom) and node.module:
-                if node.level == 0 and node.module.startswith("akshara"):
-                    cands.append(node.module)
-                    cands.extend(f"{node.module}.{a.name}" for a in node.names)
-                elif node.level > 0:
-                    pkg_violations.append(f"{py.relative_to(src)}:{node.lineno} uses relative import")
-            for cand in cands:
-                tmod = _resolve_target(cand)
-                if not tmod or tmod in {mod, "akshara"}:
-                    continue
-                adj[mod].add(tmod)
-                _, tpkg = modules[tmod]
-                if pkg != tpkg:
-                    if pkg in zone_a and tpkg in {"providers", "extraction"}:
-                        zone_a_violations.append(
-                            f"{py.relative_to(src)}:{node.lineno} Zone A {pkg} imports Zone B {tmod}"
-                        )
-                    if ranks[pkg] <= ranks[tpkg]:
-                        pkg_violations.append(
-                            f"{py.relative_to(src)}:{node.lineno} {pkg}(r={ranks[pkg]}) -> {tpkg}(r={ranks[tpkg]}) via {tmod}"
-                        )
 
+def _extract_akshara_import_candidates(
+    node: ast.AST,
+    rel_py: Path,
+    pkg_violations: list[str],
+) -> list[str]:
+    if isinstance(node, ast.Import):
+        return [a.name for a in node.names if a.name.startswith("akshara")]
+    if isinstance(node, ast.ImportFrom) and node.module:
+        if node.level == 0 and node.module.startswith("akshara"):
+            return [node.module, *(f"{node.module}.{a.name}" for a in node.names)]
+        if node.level > 0:
+            pkg_violations.append(f"{rel_py}:{node.lineno} uses relative import")
+    return []
+
+
+def _find_multi_node_sccs(adj: dict[str, set[str]]) -> list[list[str]]:
     index = 0
     indices: dict[str, int] = {}
     lowlink: dict[str, int] = {}
@@ -460,6 +425,56 @@ def test_complete_acyclic_import_dag() -> None:
     for m in sorted(adj):
         if m not in indices:
             _strongconnect(m)
+    return sccs
+
+
+def test_complete_acyclic_import_dag() -> None:
+    """Enforce zero module-level SCC cycles, strict package rank DAG, and Zone A isolation (D38)."""
+    src = RepoPaths.from_root().root / "src" / "akshara"
+    ranks = {
+        "size_budget": 0,
+        "core": 1,
+        "ir": 2,
+        "source": 3,
+        "providers": 3,
+        "validation": 4,
+        "rubric": 5,
+        "proofing": 6,
+        "compiler": 7,
+        "extraction": 8,
+        "qa": 9,
+        "maintenance": 10,
+        "cli": 11,
+    }
+    zone_a = {"size_budget", "core", "ir", "source", "validation", "rubric", "proofing", "compiler", "maintenance"}
+
+    modules = _discover_akshara_modules(src)
+    adj: dict[str, set[str]] = {m: set() for m in modules if m != "akshara"}
+    pkg_violations: list[str] = []
+    zone_a_violations: list[str] = []
+
+    for mod, (py, pkg) in modules.items():
+        if mod == "akshara":
+            continue
+        assert pkg in ranks, f"Unranked package/module {pkg!r} for {py}"
+        rel_py = py.relative_to(src)
+        tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
+        for node in ast.walk(tree):
+            for cand in _extract_akshara_import_candidates(node, rel_py, pkg_violations):
+                tmod = _resolve_akshara_target(cand, modules)
+                if not tmod or tmod in {mod, "akshara"}:
+                    continue
+                adj[mod].add(tmod)
+                _, tpkg = modules[tmod]
+                if pkg != tpkg:
+                    if pkg in zone_a and tpkg in {"providers", "extraction"}:
+                        zone_a_violations.append(f"{rel_py}:{node.lineno} Zone A {pkg} imports Zone B {tmod}")
+                    if ranks[pkg] <= ranks[tpkg]:
+                        pkg_violations.append(
+                            f"{rel_py}:{node.lineno} {pkg}(r={ranks[pkg]}) -> {tpkg}(r={ranks[tpkg]}) via {tmod}"
+                        )
+
+    sccs = _find_multi_node_sccs(adj)
 
     assert zone_a_violations == [], f"Zone A isolation violations: {zone_a_violations}"
     assert pkg_violations == [], f"Package rank DAG violations: {pkg_violations}"
@@ -521,6 +536,7 @@ def test_functional_core_zero_io_and_clock() -> None:
         src / "compiler" / "spread_gutter.py",
         src / "compiler" / "spread_tables.py",
         src / "compiler" / "taxonomy.py",
+        src / "compiler" / "toc_anchoring.py",
         src / "compiler" / "typst_template.py",
         src / "compiler" / "web_helpers.py",
     ]

@@ -99,6 +99,186 @@ def _find_leading_marker_in_zone(zone: list[dict[str, Any]]) -> tuple[int, str] 
     return None
 
 
+def _record_absorbed_zone(
+    zone_blocks: list[dict[str, Any]],
+    owner_bid: str,
+    plan: FootnoteContainerPlan,
+    absorbed_here: set[str],
+    owner_fn_bid_by_child_bid: dict[str, str],
+) -> None:
+    for zb in zone_blocks:
+        zbid = str(zb["block_id"])
+        plan.absorbed_block_ids.add(zbid)
+        absorbed_here.add(zbid)
+        owner_fn_bid_by_child_bid[zbid] = owner_bid
+
+
+def _absorb_cross_page_trailing_fn(
+    non_m: list[dict[str, Any]],
+    first_fn_i: int,
+    prev_info: dict[str, Any] | None,
+    plan: FootnoteContainerPlan,
+    absorbed_here: set[str],
+    owner_fn_bid_by_child_bid: dict[str, str],
+) -> None:
+    """Subcase B2: cross-page continuation of page p-1's trailing open/rich footnote."""
+    if not prev_info or first_fn_i <= 0:
+        return
+    pre_slice = non_m[:first_fn_i]
+    cand_start: int | None = None
+    for idx_b, blk in enumerate(pre_slice):
+        bb = blk.get("bbox") or [0, 0, 1000, 1000]
+        if len(bb) == 4 and int(bb[1]) < 480:
+            continue
+        bt = blk.get("type")
+        pt = str(blk.get("plain_text") or "").lstrip()
+        if (prev_info["ended_with_verse"] and bt == "verse") or (
+            prev_info["open_sentence"] and bt == "body" and pt[:1].islower()
+        ):
+            cand_start = idx_b
+            break
+    if cand_start is None:
+        return
+    tail = pre_slice[cand_start:]
+    if any(b.get("type") in _RICH_CHILD_TYPES for b in tail):
+        owner_bid = str(prev_info["fn_bid"])
+        plan.trailing_by_fn_bid.setdefault(owner_bid, []).extend(tail)
+        _record_absorbed_zone(tail, owner_bid, plan, absorbed_here, owner_fn_bid_by_child_bid)
+
+
+def _partition_same_page_fn_gap(
+    fn: dict[str, Any],
+    gap: list[dict[str, Any]],
+    *,
+    pnum: int,
+    prev_before_fn: dict[str, Any] | None,
+    nxt_fn: dict[str, Any] | None,
+    callouts_by_page: dict[int, set[str]],
+    plan: FootnoteContainerPlan,
+    absorbed_here: set[str],
+    owner_fn_bid_by_child_bid: dict[str, str],
+) -> None:
+    """Subcase B1: same-page embedded blocks inside the footnote zone below `fn`."""
+    fn_bid = str(fn["block_id"])
+    fn_plain = str(fn.get("plain_text") or "").strip()
+    # Never absorb a main-body table following a pre-table editorial headnote ("Note.—")
+    if (
+        fn.get("note_label") is None
+        and _EDITORIAL_NOTE_RE.match(fn_plain)
+        and (prev_before_fn is None or prev_before_fn.get("type") in {"table_caption", "heading"})
+    ):
+        return
+
+    prev_was_main_table = bool(
+        prev_before_fn is not None
+        and prev_before_fn.get("type") == "table_row"
+        and str(prev_before_fn["block_id"]) not in absorbed_here
+    )
+    nxt_fn_lbl = str(nxt_fn.get("note_label") or "").strip() if nxt_fn else ""
+
+    zone: list[dict[str, Any]] = []
+    for gb in gap:
+        gb_plain = str(gb.get("plain_text") or "").strip()
+        if gb.get("type") == "table_caption" and (prev_was_main_table or _MAJOR_HEAD_RE.match(gb_plain)):
+            break
+        if gb.get("type") == "heading" and _MAJOR_HEAD_RE.match(gb_plain):
+            break
+        zone.append(gb)
+    if not zone:
+        return
+
+    lead_hit = _find_leading_marker_in_zone(zone)
+    matches_nxt_lbl = bool(nxt_fn_lbl and lead_hit is not None and lead_hit[1] == nxt_fn_lbl)
+    has_rich = any(b.get("type") in _RICH_CHILD_TYPES for b in zone)
+    if not has_rich and not matches_nxt_lbl:
+        return
+
+    if prev_was_main_table and not matches_nxt_lbl and not _NOTE_INTRO_RE.search(fn_plain):
+        return
+    if (
+        fn.get("note_label") is None
+        and _EDITORIAL_NOTE_RE.match(fn_plain)
+        and zone[0].get("type") == "table_row"
+        and not _NOTE_INTRO_RE.search(fn_plain)
+    ):
+        return
+
+    # 1) Leading marker matches the immediately following footnote -> attach as leading children of nxt_fn.
+    if matches_nxt_lbl and nxt_fn is not None and lead_hit is not None:
+        m_idx, m_lbl = lead_hit
+        cleaned_zone = [_strip_leading_sup_from_block(b, m_lbl) if i == m_idx else b for i, b in enumerate(zone)]
+        nxt_bid = str(nxt_fn["block_id"])
+        plan.leading_by_fn_bid.setdefault(nxt_bid, []).extend(cleaned_zone)
+        _record_absorbed_zone(cleaned_zone, nxt_bid, plan, absorbed_here, owner_fn_bid_by_child_bid)
+        return
+
+    # 2) Leading marker on an embedded table differs from fn's own label and answers a body callout on p / p-1
+    fn_lbl = str(fn.get("note_label") or "").strip()
+    page_window_callouts = callouts_by_page.get(pnum, set()) | callouts_by_page.get(pnum - 1, set())
+    if (
+        lead_hit is not None
+        and lead_hit[1] != fn_lbl
+        and lead_hit[1] in page_window_callouts
+        and zone[lead_hit[0]].get("type") == "table_row"
+    ):
+        m_idx, m_lbl = lead_hit
+        cleaned_zone = [_strip_leading_sup_from_block(b, m_lbl) if i == m_idx else b for i, b in enumerate(zone)]
+        syn_spec = {
+            "label": m_lbl,
+            "page_number": pnum,
+            "end_page": max(int(b["page_number"]) for b in cleaned_zone),
+            "children": cleaned_zone,
+            "owner_block_ids": [str(b["block_id"]) for b in cleaned_zone],
+        }
+        plan.synthetic_fn_after_bid.setdefault(fn_bid, []).append(syn_spec)
+        _record_absorbed_zone(cleaned_zone, fn_bid, plan, absorbed_here, owner_fn_bid_by_child_bid)
+        return
+
+    # 3) Standard case: attach `zone` as trailing children of `fn`.
+    plan.trailing_by_fn_bid.setdefault(fn_bid, []).extend(zone)
+    _record_absorbed_zone(zone, fn_bid, plan, absorbed_here, owner_fn_bid_by_child_bid)
+
+
+def _absorb_footnote_zone_margin_notes(
+    pblks: list[dict[str, Any]],
+    non_m: list[dict[str, Any]],
+    absorbed_here: set[str],
+    owner_fn_bid_by_child_bid: dict[str, str],
+    plan: FootnoteContainerPlan,
+) -> None:
+    """Rule A: cut-in margin notes vertically inside the footnote zone."""
+    body_carriers = [
+        b for b in non_m if b.get("type") in _BODY_CARRIER_TYPES and str(b["block_id"]) not in absorbed_here
+    ]
+    fn_carriers = [b for b in non_m if b.get("type") == "footnote" or str(b["block_id"]) in absorbed_here]
+    for mb in pblks:
+        if mb.get("type") != "margin_note":
+            continue
+        mbb = mb.get("bbox") or [0, 0, 1000, 1000]
+        if len(mbb) != 4:
+            continue
+        my0, my1 = int(mbb[1]), int(mbb[3])
+        mymid = 0.5 * (my0 + my1)
+        body_contains = any(
+            len(cb.get("bbox") or []) == 4 and (int(cb["bbox"][1]) - 12) <= mymid <= (int(cb["bbox"][3]) + 12)
+            for cb in body_carriers
+        )
+        if body_contains:
+            continue
+        overlapping_fns = [
+            fb
+            for fb in fn_carriers
+            if len(fb.get("bbox") or []) == 4 and (int(fb["bbox"][1]) - 15) <= mymid <= (int(fb["bbox"][3]) + 15)
+        ]
+        if not overlapping_fns:
+            continue
+        best_fb = min(overlapping_fns, key=lambda fb: abs(my0 - int(fb["bbox"][1])))
+        fb_bid = str(best_fb["block_id"])
+        owner_bid = fb_bid if best_fb.get("type") == "footnote" else owner_fn_bid_by_child_bid.get(fb_bid, fb_bid)
+        plan.margin_notes_by_fn_bid.setdefault(owner_bid, []).append(mb)
+        plan.absorbed_block_ids.add(str(mb["block_id"]))
+
+
 def partition_footnote_containers(clean_blocks: list[dict[str, Any]]) -> FootnoteContainerPlan:
     """Partition embedded footnote tables, figures, verse, concluding prose, and cut-in margin notes."""
     plan = FootnoteContainerPlan()
@@ -126,144 +306,33 @@ def partition_footnote_containers(clean_blocks: list[dict[str, Any]]) -> Footnot
         absorbed_here: set[str] = set()
         owner_fn_bid_by_child_bid: dict[str, str] = {}
 
-        # Subcase B2: cross-page continuation of page p-1's trailing open/rich footnote when it contains
-        # rich embedded content (illustration/table_row/verse) directly above page p's first footnote.
-        prev_info = page_trailing_fn_info.get(pnum - 1)
         first_fn_i = next(i for i, b in enumerate(non_m) if b.get("type") == "footnote")
-        if prev_info and first_fn_i > 0:
-            pre_slice = non_m[:first_fn_i]
-            cand_start: int | None = None
-            for idx_b, blk in enumerate(pre_slice):
-                bb = blk.get("bbox") or [0, 0, 1000, 1000]
-                if len(bb) == 4 and int(bb[1]) < 480:
-                    continue
-                bt = blk.get("type")
-                pt = str(blk.get("plain_text") or "").lstrip()
-                if prev_info["ended_with_verse"] and bt == "verse":
-                    cand_start = idx_b
-                    break
-                if prev_info["open_sentence"] and bt == "body" and pt[:1].islower():
-                    cand_start = idx_b
-                    break
-            if cand_start is not None:
-                tail = pre_slice[cand_start:]
-                if any(b.get("type") in _RICH_CHILD_TYPES for b in tail):
-                    owner_bid = str(prev_info["fn_bid"])
-                    plan.trailing_by_fn_bid.setdefault(owner_bid, []).extend(tail)
-                    for tb in tail:
-                        tbid = str(tb["block_id"])
-                        plan.absorbed_block_ids.add(tbid)
-                        absorbed_here.add(tbid)
-                        owner_fn_bid_by_child_bid[tbid] = owner_bid
+        _absorb_cross_page_trailing_fn(
+            non_m,
+            first_fn_i,
+            page_trailing_fn_info.get(pnum - 1),
+            plan,
+            absorbed_here,
+            owner_fn_bid_by_child_bid,
+        )
 
-        # Subcase B1: same-page embedded blocks inside the footnote zone below a footnote.
         fn_indices = [i for i, b in enumerate(non_m) if b.get("type") == "footnote"]
         for k, fi in enumerate(fn_indices):
-            fn = non_m[fi]
-            fn_bid = str(fn["block_id"])
             nxt_fi = fn_indices[k + 1] if k + 1 < len(fn_indices) else len(non_m)
             gap = non_m[fi + 1 : nxt_fi]
             if not gap:
                 continue
-
-            fn_plain = str(fn.get("plain_text") or "").strip()
-            prev_before_fn = non_m[fi - 1] if fi > 0 else None
-            # Never absorb a main-body table following a pre-table editorial headnote ("Note.—")
-            if (
-                fn.get("note_label") is None
-                and _EDITORIAL_NOTE_RE.match(fn_plain)
-                and (prev_before_fn is None or prev_before_fn.get("type") in {"table_caption", "heading"})
-            ):
-                continue
-
-            prev_was_main_table = bool(
-                prev_before_fn is not None
-                and prev_before_fn.get("type") == "table_row"
-                and str(prev_before_fn["block_id"]) not in absorbed_here
+            _partition_same_page_fn_gap(
+                non_m[fi],
+                gap,
+                pnum=pnum,
+                prev_before_fn=non_m[fi - 1] if fi > 0 else None,
+                nxt_fn=non_m[nxt_fi] if nxt_fi < len(non_m) else None,
+                callouts_by_page=callouts_by_page,
+                plan=plan,
+                absorbed_here=absorbed_here,
+                owner_fn_bid_by_child_bid=owner_fn_bid_by_child_bid,
             )
-
-            nxt_fn = non_m[nxt_fi] if nxt_fi < len(non_m) else None
-            nxt_fn_lbl = str(nxt_fn.get("note_label") or "").strip() if nxt_fn else ""
-
-            zone: list[dict[str, Any]] = []
-            for gb in gap:
-                gb_plain = str(gb.get("plain_text") or "").strip()
-                if gb.get("type") == "table_caption" and (prev_was_main_table or _MAJOR_HEAD_RE.match(gb_plain)):
-                    break
-                if gb.get("type") == "heading" and _MAJOR_HEAD_RE.match(gb_plain):
-                    break
-                zone.append(gb)
-            if not zone:
-                continue
-
-            lead_hit = _find_leading_marker_in_zone(zone)
-            matches_nxt_lbl = bool(nxt_fn_lbl and lead_hit is not None and lead_hit[1] == nxt_fn_lbl)
-            has_rich = any(b.get("type") in _RICH_CHILD_TYPES for b in zone)
-            if not has_rich and not matches_nxt_lbl:
-                continue
-
-            if prev_was_main_table and not matches_nxt_lbl and not _NOTE_INTRO_RE.search(fn_plain):
-                continue
-            if (
-                fn.get("note_label") is None
-                and _EDITORIAL_NOTE_RE.match(fn_plain)
-                and zone[0].get("type") == "table_row"
-                and not _NOTE_INTRO_RE.search(fn_plain)
-            ):
-                continue
-
-            # Determine exact footnote owner:
-            # 1) Leading marker matches the immediately following footnote -> attach as leading children of nxt_fn.
-            if matches_nxt_lbl and nxt_fn is not None and lead_hit is not None:
-                m_idx, m_lbl = lead_hit
-                cleaned_zone = [
-                    _strip_leading_sup_from_block(b, m_lbl) if i == m_idx else b for i, b in enumerate(zone)
-                ]
-                nxt_bid = str(nxt_fn["block_id"])
-                plan.leading_by_fn_bid.setdefault(nxt_bid, []).extend(cleaned_zone)
-                for zb in cleaned_zone:
-                    zbid = str(zb["block_id"])
-                    plan.absorbed_block_ids.add(zbid)
-                    absorbed_here.add(zbid)
-                    owner_fn_bid_by_child_bid[zbid] = nxt_bid
-                continue
-
-            # 2) Leading marker on an embedded table differs from fn's own label and answers a body callout on p / p-1
-            #    -> open a new synthetic footnote container (e.g. a table-only footnote 2 below footnote 1).
-            fn_lbl = str(fn.get("note_label") or "").strip()
-            page_window_callouts = callouts_by_page.get(pnum, set()) | callouts_by_page.get(pnum - 1, set())
-            if (
-                lead_hit is not None
-                and lead_hit[1] != fn_lbl
-                and lead_hit[1] in page_window_callouts
-                and zone[lead_hit[0]].get("type") == "table_row"
-            ):
-                m_idx, m_lbl = lead_hit
-                cleaned_zone = [
-                    _strip_leading_sup_from_block(b, m_lbl) if i == m_idx else b for i, b in enumerate(zone)
-                ]
-                syn_spec = {
-                    "label": m_lbl,
-                    "page_number": pnum,
-                    "end_page": max(int(b["page_number"]) for b in cleaned_zone),
-                    "children": cleaned_zone,
-                    "owner_block_ids": [str(b["block_id"]) for b in cleaned_zone],
-                }
-                plan.synthetic_fn_after_bid.setdefault(fn_bid, []).append(syn_spec)
-                for zb in cleaned_zone:
-                    zbid = str(zb["block_id"])
-                    plan.absorbed_block_ids.add(zbid)
-                    absorbed_here.add(zbid)
-                    owner_fn_bid_by_child_bid[zbid] = fn_bid
-                continue
-
-            # 3) Standard case: attach `zone` as trailing children of `fn`.
-            plan.trailing_by_fn_bid.setdefault(fn_bid, []).extend(zone)
-            for zb in zone:
-                zbid = str(zb["block_id"])
-                plan.absorbed_block_ids.add(zbid)
-                absorbed_here.add(zbid)
-                owner_fn_bid_by_child_bid[zbid] = fn_bid
 
         last_fn = fns[-1]
         last_fn_plain = str(last_fn.get("plain_text") or "").rstrip()
@@ -276,42 +345,112 @@ def partition_footnote_containers(clean_blocks: list[dict[str, Any]]) -> Footnot
                 "fn_bid": str(last_fn["block_id"]),
             }
 
-        # Rule A: cut-in margin notes vertically inside the footnote zone (no main-body carrier contains m_ymid).
-        body_carriers = [
-            b for b in non_m if b.get("type") in _BODY_CARRIER_TYPES and str(b["block_id"]) not in absorbed_here
-        ]
-        fn_carriers = [b for b in non_m if b.get("type") == "footnote" or str(b["block_id"]) in absorbed_here]
-        for mb in pblks:
-            if mb.get("type") != "margin_note":
-                continue
-            mbb = mb.get("bbox") or [0, 0, 1000, 1000]
-            if len(mbb) != 4:
-                continue
-            my0, my1 = int(mbb[1]), int(mbb[3])
-            mymid = 0.5 * (my0 + my1)
-            body_contains = any(
-                len(cb.get("bbox") or []) == 4 and (int(cb["bbox"][1]) - 12) <= mymid <= (int(cb["bbox"][3]) + 12)
-                for cb in body_carriers
-            )
-            if body_contains:
-                continue
-            overlapping_fns = [
-                fb
-                for fb in fn_carriers
-                if len(fb.get("bbox") or []) == 4 and (int(fb["bbox"][1]) - 15) <= mymid <= (int(fb["bbox"][3]) + 15)
-            ]
-            if not overlapping_fns:
-                continue
-            best_fb = min(
-                overlapping_fns,
-                key=lambda fb: abs(my0 - int(fb["bbox"][1])),
-            )
-            fb_bid = str(best_fb["block_id"])
-            owner_bid = fb_bid if best_fb.get("type") == "footnote" else owner_fn_bid_by_child_bid.get(fb_bid, fb_bid)
-            plan.margin_notes_by_fn_bid.setdefault(owner_bid, []).append(mb)
-            plan.absorbed_block_ids.add(str(mb["block_id"]))
+        _absorb_footnote_zone_margin_notes(pblks, non_m, absorbed_here, owner_fn_bid_by_child_bid, plan)
 
     return plan
+
+
+def _finalize_footnote_child_table(
+    open_table: dict[str, Any],
+    *,
+    fn: dict[str, Any],
+    sec_id: str,
+    slug: str,
+    folio_by_page: dict[int, str],
+    child_nodes: list[dict[str, Any]],
+    tables_index: list[dict[str, Any]],
+    table_counter: int,
+) -> int:
+    normalize_ast_table_columns(open_table)
+    apply_ast_header_colspans(open_table)
+    total_rows = len(open_table["header_rows"]) + len(open_table["body_rows"])
+    if (
+        not open_table["body_rows"]
+        or total_rows < 2
+        or (open_table["column_count"] < 2 and len(open_table["body_rows"]) < 2)
+    ):
+        orphan_rows = [*(open_table.get("header_rows") or []), *(open_table.get("body_rows") or [])]
+        parts = [
+            str(c.get("tagged_text") or "").strip()
+            for r in orphan_rows
+            for c in (r.get("cells") or [])
+            if str(c.get("plain_text") or "").strip()
+        ]
+        if open_table.get("caption_tagged"):
+            parts.insert(0, str(open_table["caption_tagged"]))
+        if parts:
+            child_nodes.append(
+                {
+                    "kind": "paragraph",
+                    "block_ids": [
+                        *open_table.get("caption_block_ids", []),
+                        *(str(r["block_id"]) for r in orphan_rows if r.get("block_id")),
+                    ],
+                    "page_number": open_table["start_page"],
+                    "end_page": open_table["end_page"],
+                    "printed_folio": folio_by_page.get(open_table["start_page"], str(open_table["start_page"])),
+                    "tagged_text": " — ".join(parts),
+                    "margin_notes": [],
+                }
+            )
+        return table_counter
+
+    table_counter += 1
+    t_id = f"tbl-{table_counter:03d}"
+    open_table["table_id"] = t_id
+    inferred_cap = open_table.get("caption")
+    if not inferred_cap and child_nodes and child_nodes[-1].get("kind") == "heading":
+        cand_h = str(child_nodes[-1].get("plain_text") or "").replace("\n", " ").strip()
+        if 2 <= len(cand_h) <= 140:
+            inferred_cap = cand_h
+    child_nodes.append(open_table)
+    tables_index.append(
+        {
+            "table_id": t_id,
+            "section_id": sec_id,
+            "section_slug": slug,
+            "footnote_id": str(fn["note_id"]),
+            "caption": inferred_cap or f"Table {table_counter}",
+            "start_page": open_table["start_page"],
+            "end_page": open_table["end_page"],
+            "printed_folio": folio_by_page.get(open_table["start_page"], str(open_table["start_page"])),
+            "column_count": open_table["column_count"],
+            "row_count": len(open_table["body_rows"]),
+            "header_rows": open_table["header_rows"],
+            "body_rows": open_table["body_rows"],
+        }
+    )
+    return table_counter
+
+
+def _can_merge_fn_child_para(
+    open_para: dict[str, Any],
+    blk: dict[str, Any],
+    *,
+    pnum: int,
+    plain_p: str,
+    cur_bb: Any,
+    cur_is_fn: bool,
+    last_para_bbox: Any,
+    last_para_is_fn: bool,
+) -> bool:
+    same_p = pnum == int(open_para["end_page"])
+    prev_tail = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", open_para["tagged_text"]).rstrip()
+    # Never fuse a standalone numeric total (e.g. "6,534,963") or a body-typed block into a separate footnote prose column
+    is_numeric_only_prev = bool(prev_tail) and not any(ch.isalpha() for ch in prev_tail)
+    role_boundary = same_p and cur_is_fn and not last_para_is_fn
+    should_split = same_p and (
+        role_boundary
+        or is_numeric_only_prev
+        or starts_note_paragraph(last_para_bbox, cur_bb, open_para["tagged_text"], plain_p)
+    )
+    cross_page_new_para = (
+        not same_p
+        and not blk.get("continues_from_prev")
+        and bool(prev_tail and _SENTENCE_END_RE.search(prev_tail))
+        and plain_p[:1].isupper()
+    )
+    return not should_split and not cross_page_new_para
 
 
 def _materialize_footnote_rem_children(
@@ -353,69 +492,18 @@ def _materialize_footnote_rem_children(
 
     def _flush_table() -> None:
         nonlocal open_table, table_counter
-        if open_table is None:
-            return
-        normalize_ast_table_columns(open_table)
-        apply_ast_header_colspans(open_table)
-        total_rows = len(open_table["header_rows"]) + len(open_table["body_rows"])
-        if (
-            not open_table["body_rows"]
-            or total_rows < 2
-            or (open_table["column_count"] < 2 and len(open_table["body_rows"]) < 2)
-        ):
-            orphan_rows = [*(open_table.get("header_rows") or []), *(open_table.get("body_rows") or [])]
-            parts = [
-                str(c.get("tagged_text") or "").strip()
-                for r in orphan_rows
-                for c in (r.get("cells") or [])
-                if str(c.get("plain_text") or "").strip()
-            ]
-            if open_table.get("caption_tagged"):
-                parts.insert(0, str(open_table["caption_tagged"]))
-            if parts:
-                child_nodes.append(
-                    {
-                        "kind": "paragraph",
-                        "block_ids": [
-                            *open_table.get("caption_block_ids", []),
-                            *(str(r["block_id"]) for r in orphan_rows if r.get("block_id")),
-                        ],
-                        "page_number": open_table["start_page"],
-                        "end_page": open_table["end_page"],
-                        "printed_folio": folio_by_page.get(open_table["start_page"], str(open_table["start_page"])),
-                        "tagged_text": " — ".join(parts),
-                        "margin_notes": [],
-                    }
-                )
+        if open_table is not None:
+            table_counter = _finalize_footnote_child_table(
+                open_table,
+                fn=fn,
+                sec_id=sec_id,
+                slug=slug,
+                folio_by_page=folio_by_page,
+                child_nodes=child_nodes,
+                tables_index=tables_index,
+                table_counter=table_counter,
+            )
             open_table = None
-            return
-
-        table_counter += 1
-        t_id = f"tbl-{table_counter:03d}"
-        open_table["table_id"] = t_id
-        inferred_cap = open_table.get("caption")
-        if not inferred_cap and child_nodes and child_nodes[-1].get("kind") == "heading":
-            cand_h = str(child_nodes[-1].get("plain_text") or "").replace("\n", " ").strip()
-            if 2 <= len(cand_h) <= 140:
-                inferred_cap = cand_h
-        child_nodes.append(open_table)
-        tables_index.append(
-            {
-                "table_id": t_id,
-                "section_id": sec_id,
-                "section_slug": slug,
-                "footnote_id": str(fn["note_id"]),
-                "caption": inferred_cap or f"Table {table_counter}",
-                "start_page": open_table["start_page"],
-                "end_page": open_table["end_page"],
-                "printed_folio": folio_by_page.get(open_table["start_page"], str(open_table["start_page"])),
-                "column_count": open_table["column_count"],
-                "row_count": len(open_table["body_rows"]),
-                "header_rows": open_table["header_rows"],
-                "body_rows": open_table["body_rows"],
-            }
-        )
-        open_table = None
 
     def _flush_caps() -> None:
         if pending_table_caps:
@@ -585,23 +673,17 @@ def _materialize_footnote_rem_children(
         plain_p = str(blk.get("plain_text") or "").lstrip()
         cur_bb = blk.get("bbox")
         if open_para is not None:
-            same_p = pnum == int(open_para["end_page"])
-            prev_tail = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", open_para["tagged_text"]).rstrip()
-            # Never fuse a standalone numeric total (e.g. "6,534,963") or a body-typed block into a separate footnote prose column
-            is_numeric_only_prev = bool(prev_tail) and not any(ch.isalpha() for ch in prev_tail)
-            role_boundary = same_p and cur_is_fn and not last_para_is_fn
-            should_split = same_p and (
-                role_boundary
-                or is_numeric_only_prev
-                or starts_note_paragraph(last_para_bbox, cur_bb, open_para["tagged_text"], plain_p)
-            )
-            cross_page_new_para = (
-                not same_p
-                and not blk.get("continues_from_prev")
-                and bool(prev_tail and _SENTENCE_END_RE.search(prev_tail))
-                and plain_p[:1].isupper()
-            )
-            if not should_split and not cross_page_new_para:
+            if _can_merge_fn_child_para(
+                open_para,
+                blk,
+                pnum=pnum,
+                plain_p=plain_p,
+                cur_bb=cur_bb,
+                cur_is_fn=cur_is_fn,
+                last_para_bbox=last_para_bbox,
+                last_para_is_fn=last_para_is_fn,
+            ):
+                same_p = pnum == int(open_para["end_page"])
                 sep = " " if same_p else f" [[FNFOLIO:{pnum}:{folio}]] "
                 h_act = str(blk.get("_hyphen_action") or "none")
                 open_para["tagged_text"] = join_boundary_tagged_pair(

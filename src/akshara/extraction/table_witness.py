@@ -198,6 +198,152 @@ def _compute_witness_numeric_diffs(
     return findings
 
 
+def _resolve_totals_strip_crop_source(
+    pnum: int,
+    bbox: list[int],
+    *,
+    pdf_path: Path,
+    renders_dir: Path,
+    totals_strip_dir: Path,
+    rotated_pages: set[int],
+    preflights: dict[int, Any] | None,
+    page_records: dict[int, dict[str, Any]] | None,
+    page_orient: str,
+) -> tuple[Path, str, str | None]:
+    pf = (preflights or {}).get(pnum)
+    transpose_orient = "upright"
+    prerot_orient: str | None = None
+    if pnum in rotated_pages:
+        oriented_png = renders_dir / f"page_{pnum:04d}.oriented.png"
+        if oriented_png.is_file():
+            crop_src = oriented_png
+        elif pdf_path.is_file():
+            crop_src = pdf_path
+            prerot_orient = resolve_page_prerotation(
+                (page_records or {}).get(pnum),
+                run_dir=totals_strip_dir.parent.parent,
+                source_pdf_path=pdf_path,
+            )
+            if page_orient in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}:
+                transpose_orient = page_orient
+        else:
+            crop_src = _effective_page_png(renders_dir, pnum, rotated_pages)
+    elif (
+        pf is not None and getattr(pf, "likely_sideways", False) and (bbox[2] - bbox[0]) > 2 * max(1, bbox[3] - bbox[1])
+    ):
+        raw_png = renders_dir / f"page_{pnum:04d}.png"
+        oriented_png = renders_dir / f"page_{pnum:04d}.oriented.png"
+        if raw_png.is_file() and not oriented_png.is_file():
+            orientation = detect_sideways_orientation(raw_png, getattr(pf, "witness_text", ""))
+            orient_sideways_page(raw_png, orientation, oriented_png)
+        crop_src = oriented_png if oriented_png.is_file() else pdf_path
+    else:
+        crop_src = pdf_path
+        if page_orient in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}:
+            transpose_orient = page_orient
+    return crop_src, transpose_orient, prerot_orient
+
+
+def _execute_batch_totals_strips(
+    provider: GeminiProvider,
+    pending_strips: list[tuple[str, int, Path, Path, ProviderRequest]],
+    totals_strip_dir: Path,
+    ledger: CostLedger,
+) -> dict[str, dict[str, Any]]:
+    strip_wire_by_key: dict[str, dict[str, Any]] = {}
+    batch_meta_path = totals_strip_dir / "totals_strip_batch_job.json"
+    items = [BatchItemRequest(key=key, request=req) for key, _, _, _, req in pending_strips]
+    req_by_key = {key: req for key, _, _, _, req in pending_strips}
+    strip_keys = [key for key, *_ in pending_strips]
+    saved_meta: dict[str, Any] = {}
+    if batch_meta_path.is_file():
+        saved_meta = json.loads(batch_meta_path.read_text(encoding="utf-8"))
+        meta_ok = (
+            (not saved_meta.get("model") or saved_meta.get("model") == provider.model)
+            and (saved_meta.get("strip_keys") is None or list(saved_meta.get("strip_keys")) == strip_keys)
+            and (saved_meta.get("strip_count") is None or int(saved_meta.get("strip_count")) == len(pending_strips))
+        )
+        if not meta_ok:
+            saved_meta = {}
+
+    shards: list[dict[str, Any]] | None = None
+    if saved_meta and (saved_meta.get("complete") or ("job_name" in saved_meta and "shards" not in saved_meta)):
+        shards = list(saved_meta.get("shards") or [{"job_name": str(saved_meta["job_name"])}])
+    else:
+        run_submission = True
+        if ledger.ceiling_usd is not None:
+            est_batch = estimate_cost_usd(
+                provider.pricing_family,
+                provider.model,
+                input_tokens=len(pending_strips) * 1400,
+                output_tokens=len(pending_strips) * 250,
+                is_batch=True,
+            )
+            if (ledger.total_spent_usd + est_batch) > ledger.ceiling_usd:
+                run_submission = False
+        if run_submission:
+            shards = provider.submit_batch_jobs(
+                items,
+                totals_strip_dir / "totals_strip_batch_requests.jsonl",
+                display_name=f"akshara-totals-{totals_strip_dir.parent.parent.name}",
+                existing_shards=saved_meta.get("shards"),
+                on_shard_submitted=lambda partial: atomic_write_json(
+                    batch_meta_path,
+                    {
+                        "shards": partial,
+                        "complete": False,
+                        "model": provider.model,
+                        "strip_keys": strip_keys,
+                        "strip_count": len(pending_strips),
+                    },
+                ),
+            )
+            atomic_write_json(
+                batch_meta_path,
+                {
+                    "shards": shards,
+                    "complete": True,
+                    "model": provider.model,
+                    "strip_keys": strip_keys,
+                    "strip_count": len(pending_strips),
+                },
+            )
+
+    if shards:
+        job_names = [str(s["job_name"]) for s in shards]
+        uploaded_by_job = {
+            str(s["job_name"]): str(s["uploaded_file_name"]) for s in shards if s.get("uploaded_file_name")
+        }
+        strip_collect_kw: dict[str, Any] = {"uploaded_files_by_job": uploaded_by_job or None}
+        if type(provider).wait_and_collect_batches is GeminiProvider.wait_and_collect_batches:
+            strip_collect_kw["raw_output_dir"] = totals_strip_dir / "batch_outputs"
+        batch_results = provider.wait_and_collect_batches(job_names, req_by_key, **strip_collect_kw)
+        for key, pnum, _, saved, _ in pending_strips:
+            res = batch_results.get(key)
+            if isinstance(res, ProviderSuccess):
+                prov = res.provenance
+                ledger.release_and_record(
+                    0.0,
+                    stage="blind_totals_strip_batch",
+                    provider=prov.get("provider", provider.name),
+                    model=prov.get("model", provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                    is_batch=True,
+                )
+                atomic_write_json(saved, {"wire": res.data, "provenance": prov})
+                strip_wire_by_key[key] = res.data
+            elif isinstance(res, ProviderError):
+                release_error_or_record(
+                    ledger, 0.0, "blind_totals_strip_batch", provider, res, page_number=pnum, is_batch=True
+                )
+    return strip_wire_by_key
+
+
 def _run_blind_totals_strip_checks(
     *,
     provider: Any,
@@ -235,39 +381,17 @@ def _run_blind_totals_strip_checks(
                 strip_wire_by_key[key] = json.loads(saved.read_text(encoding="utf-8"))["wire"]
                 continue
 
-            pf = (preflights or {}).get(pnum)
-            transpose_orient = "upright"
-            prerot_orient: str | None = None
-            if pnum in rotated_pages:
-                oriented_png = renders_dir / f"page_{pnum:04d}.oriented.png"
-                if oriented_png.is_file():
-                    crop_src = oriented_png
-                elif pdf_path.is_file():
-                    crop_src = pdf_path
-                    prerot_orient = resolve_page_prerotation(
-                        (page_records or {}).get(pnum),
-                        run_dir=totals_strip_dir.parent.parent,
-                        source_pdf_path=pdf_path,
-                    )
-                    if page_orient in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}:
-                        transpose_orient = page_orient
-                else:
-                    crop_src = _effective_page_png(renders_dir, pnum, rotated_pages)
-            elif (
-                pf is not None
-                and getattr(pf, "likely_sideways", False)
-                and (bbox[2] - bbox[0]) > 2 * max(1, bbox[3] - bbox[1])
-            ):
-                raw_png = renders_dir / f"page_{pnum:04d}.png"
-                oriented_png = renders_dir / f"page_{pnum:04d}.oriented.png"
-                if raw_png.is_file() and not oriented_png.is_file():
-                    orientation = detect_sideways_orientation(raw_png, getattr(pf, "witness_text", ""))
-                    orient_sideways_page(raw_png, orientation, oriented_png)
-                crop_src = oriented_png if oriented_png.is_file() else pdf_path
-            else:
-                crop_src = pdf_path
-                if page_orient in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}:
-                    transpose_orient = page_orient
+            crop_src, transpose_orient, prerot_orient = _resolve_totals_strip_crop_source(
+                pnum,
+                bbox,
+                pdf_path=pdf_path,
+                renders_dir=renders_dir,
+                totals_strip_dir=totals_strip_dir,
+                rotated_pages=rotated_pages,
+                preflights=preflights,
+                page_records=page_records,
+                page_orient=page_orient,
+            )
             crop_normalized_bbox(
                 crop_src,
                 bbox,
@@ -293,96 +417,7 @@ def _run_blind_totals_strip_checks(
             pending_strips.append((key, pnum, strip_png, saved, req))
 
     if use_batch and isinstance(provider, GeminiProvider) and len(pending_strips) >= 15:
-        batch_meta_path = totals_strip_dir / "totals_strip_batch_job.json"
-        items = [BatchItemRequest(key=key, request=req) for key, _, _, _, req in pending_strips]
-        req_by_key = {key: req for key, _, _, _, req in pending_strips}
-        strip_keys = [key for key, *_ in pending_strips]
-        saved_meta: dict[str, Any] = {}
-        if batch_meta_path.is_file():
-            saved_meta = json.loads(batch_meta_path.read_text(encoding="utf-8"))
-            meta_ok = (
-                (not saved_meta.get("model") or saved_meta.get("model") == provider.model)
-                and (saved_meta.get("strip_keys") is None or list(saved_meta.get("strip_keys")) == strip_keys)
-                and (saved_meta.get("strip_count") is None or int(saved_meta.get("strip_count")) == len(pending_strips))
-            )
-            if not meta_ok:
-                saved_meta = {}
-
-        shards: list[dict[str, Any]] | None = None
-        if saved_meta and (saved_meta.get("complete") or ("job_name" in saved_meta and "shards" not in saved_meta)):
-            shards = list(saved_meta.get("shards") or [{"job_name": str(saved_meta["job_name"])}])
-        else:
-            run_submission = True
-            if ledger.ceiling_usd is not None:
-                est_batch = estimate_cost_usd(
-                    provider.pricing_family,
-                    provider.model,
-                    input_tokens=len(pending_strips) * 1400,
-                    output_tokens=len(pending_strips) * 250,
-                    is_batch=True,
-                )
-                if (ledger.total_spent_usd + est_batch) > ledger.ceiling_usd:
-                    run_submission = False
-            if run_submission:
-                shards = provider.submit_batch_jobs(
-                    items,
-                    totals_strip_dir / "totals_strip_batch_requests.jsonl",
-                    display_name=f"akshara-totals-{totals_strip_dir.parent.parent.name}",
-                    existing_shards=saved_meta.get("shards"),
-                    on_shard_submitted=lambda partial: atomic_write_json(
-                        batch_meta_path,
-                        {
-                            "shards": partial,
-                            "complete": False,
-                            "model": provider.model,
-                            "strip_keys": strip_keys,
-                            "strip_count": len(pending_strips),
-                        },
-                    ),
-                )
-                atomic_write_json(
-                    batch_meta_path,
-                    {
-                        "shards": shards,
-                        "complete": True,
-                        "model": provider.model,
-                        "strip_keys": strip_keys,
-                        "strip_count": len(pending_strips),
-                    },
-                )
-
-        if shards:
-            job_names = [str(s["job_name"]) for s in shards]
-            uploaded_by_job = {
-                str(s["job_name"]): str(s["uploaded_file_name"]) for s in shards if s.get("uploaded_file_name")
-            }
-            strip_collect_kw: dict[str, Any] = {"uploaded_files_by_job": uploaded_by_job or None}
-            if type(provider).wait_and_collect_batches is GeminiProvider.wait_and_collect_batches:
-                strip_collect_kw["raw_output_dir"] = totals_strip_dir / "batch_outputs"
-            batch_results = provider.wait_and_collect_batches(job_names, req_by_key, **strip_collect_kw)
-            for key, pnum, _, saved, _ in pending_strips:
-                res = batch_results.get(key)
-                if isinstance(res, ProviderSuccess):
-                    prov = res.provenance
-                    ledger.release_and_record(
-                        0.0,
-                        stage="blind_totals_strip_batch",
-                        provider=prov.get("provider", provider.name),
-                        model=prov.get("model", provider.model),
-                        cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                        page_number=pnum,
-                        input_tokens=int(prov.get("input_tokens") or 0),
-                        cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                        output_tokens=int(prov.get("output_tokens") or 0),
-                        thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-                        is_batch=True,
-                    )
-                    atomic_write_json(saved, {"wire": res.data, "provenance": prov})
-                    strip_wire_by_key[key] = res.data
-                elif isinstance(res, ProviderError):
-                    release_error_or_record(
-                        ledger, 0.0, "blind_totals_strip_batch", provider, res, page_number=pnum, is_batch=True
-                    )
+        strip_wire_by_key.update(_execute_batch_totals_strips(provider, pending_strips, totals_strip_dir, ledger))
     else:
         for key, pnum, _, saved, req in pending_strips:
             try:

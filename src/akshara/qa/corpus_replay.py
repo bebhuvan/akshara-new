@@ -13,6 +13,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter
+from pathlib import Path
 from typing import Any
 
 from akshara.core.config import BookConfig
@@ -212,8 +213,8 @@ def _iter_section_content_nodes(sec: dict[str, Any]) -> list[dict[str, Any]]:
     return nodes
 
 
-def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
-    counts: dict[str, int] = {
+def _empty_corpus_counts() -> dict[str, int]:
+    return {
         "compiled_books": 0,
         "extracted_pages": 0,
         "blank_pages": 0,
@@ -272,6 +273,313 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "print_pdf_text_overlap_pages": 0,
         "print_pdf_offpage_pages": 0,
     }
+
+
+def _replay_ast_and_print_surfaces(
+    ast_doc: dict[str, Any],
+    ed_dir: Path,
+    prompt_phrases: set[str],
+    counts: dict[str, int],
+) -> None:
+    counts["ast_leaked_html_entities_or_pseudo_tags"] += count_ast_leaked_entities_and_pseudo_tags(ast_doc)
+    counts["ast_escaped_pseudo_tags"] += count_ast_escaped_pseudo_tags(ast_doc)
+    counts["ast_duplicate_adjacent_callouts"] += len(assembly_integrity.find_duplicate_adjacent_callouts(ast_doc))
+    counts["ast_thead_rowspan_overflows"] += count_ast_thead_rowspan_overflows(ast_doc)
+    counts["ast_spread_header_grid_overflows"] += len(
+        assembly_integrity.find_table_header_grid_overflows(ast_doc, spread_only=True)
+    )
+    counts["ast_escaped_control_sequences"] += assembly_integrity.count_escaped_control_sequences(ast_doc)
+    counts["suspected_dead_body_callouts"] += len(assembly_integrity.find_bare_body_callouts(ast_doc))
+    counts["ast_blocks_published_twice"] += len(assembly_integrity.find_blocks_published_twice(ast_doc))
+    counts["ast_heading_level_skips"] += len(assembly_integrity.find_heading_level_skips(ast_doc))
+    counts["ast_prompt_text_leaks"] += assembly_integrity.count_prompt_text_leaks(ast_doc, prompt_phrases)
+    counts["suspected_glued_words"] += len(assembly_integrity.find_glued_words(ast_doc))
+    counts["suspected_severed_paragraphs"] += len(assembly_integrity.find_severed_paragraphs(ast_doc))
+    counts["ast_notes_starting_with_own_label"] += len(assembly_integrity.find_notes_starting_with_own_label(ast_doc))
+    counts["suspected_paragraphs_split_by_table"] += len(assembly_integrity.find_paragraphs_split_by_table(ast_doc))
+    counts["false_unlinked_note_stamps"] += count_false_unlinked_note_stamps(ast_doc, ed_dir)
+    counts["fragmented_index_blocks"] += count_fragmented_index_blocks(ed_dir)
+    counts["post_reading_heading_skips"] += count_html_heading_level_skips(ed_dir)
+    print_dir = ed_dir / "print"
+    if not print_dir.is_dir():
+        return
+    for typ_f in sorted(print_dir.glob("*.typ")):
+        typ_txt = typ_f.read_text(encoding="utf-8")
+        counts["typst_duplicate_same_page_footnotes"] += count_typst_same_page_duplicate_footnotes(typ_txt)
+        counts["typst_header_footnotes"] += assembly_integrity.count_typst_header_footnotes(typ_txt)
+    for pdf_f in sorted(print_dir.glob("*.pdf")):
+        ov = inspect_print_pdf_overlaps(pdf_f)
+        counts["print_pdf_table_overlap_pages"] += ov["table_overlap_pages"]
+        counts["print_pdf_text_overlap_pages"] += ov["overlap_pages"]
+        counts["print_pdf_offpage_pages"] += ov["offpage_pages"]
+
+
+def _replay_active_run_ir(
+    repo: RepoPaths,
+    cfg: BookConfig,
+    ast_doc: dict[str, Any],
+    counts: dict[str, int],
+) -> None:
+    if not cfg.active_run_id:
+        return
+    run_dir = repo.run_dir(cfg.book_id, cfg.active_run_id, kind="canonical")
+    ir_path = run_dir / "ir" / "blocks.json"
+    if not ir_path.is_file():
+        return
+    ir_doc = json.loads(ir_path.read_text(encoding="utf-8"))
+    pages = ir_doc.get("pages") or []
+    for p_rec in pages:
+        st = p_rec.get("status")
+        if st == "extracted":
+            counts["extracted_pages"] += 1
+        elif st in {"blank", "blank_preflight"}:
+            counts["blank_pages"] += 1
+        elif st == "fail_closed":
+            counts["fail_closed_pages"] += 1
+    expected_pc = ir_doc.get("page_count")
+    if not ir_doc.get("is_partial") and expected_pc and len(pages) != int(expected_pc):
+        counts["page_accounting_mismatches"] += 1
+    raw_blocks = ir_doc.get("blocks") or []
+    counts["raw_ir_blocks"] += len(raw_blocks)
+    book_corrs = load_book_corrections(cfg.book_id, paths=repo)
+    corrected, _ = prepare_post_correction_blocks(
+        raw_blocks,
+        book_corrs,
+        run_dir=run_dir,
+        book_id=cfg.book_id,
+        pages=pages,
+        paths=repo,
+    )
+    counts["ineffective_applied_corrections"] += len(
+        assembly_integrity.find_ineffective_applied_corrections(ast_doc, raw_blocks, corrected, book_corrs)
+    )
+    counts["ast_content_blocks_missing"] += len(
+        assembly_integrity.find_content_blocks_missing_from_ast(ast_doc, corrected)
+    )
+    counts["suspected_footnote_spills_into_body"] += len(
+        assembly_integrity.find_footnote_spills_into_body(ast_doc, corrected)
+    )
+    counts["suspected_prose_below_footnotes"] += len(assembly_integrity.find_prose_below_footnotes(corrected))
+    counts["ast_figure_orientation_conflicts"] += len(
+        assembly_integrity.find_figure_orientation_parity_conflicts(pages, corrected)
+    )
+    counts["ir_transposed_upright_pages"] += len(assembly_integrity.find_transposed_upright_pages(pages, corrected))
+    counts["ast_plate_caption_overlaps"] += len(assembly_integrity.find_plate_caption_overlaps(ast_doc, corrected))
+
+
+def _inspect_ast_table_node(
+    node: dict[str, Any],
+    tables_by_id: dict[str, bool],
+    counts: dict[str, int],
+) -> None:
+    has_total = any(row.get("role") == "total" for row in (node.get("body_rows") or []))
+    tid = str(node.get("table_id") or "")
+    if tid:
+        tables_by_id[tid] = has_total
+    counts["ast_tables"] += 1
+    if has_total:
+        counts["ast_tables_with_total_row"] += 1
+    for hr in (node.get("header_rows") or [])[1:]:
+        if hr.get("role") != "subheader":
+            continue
+        rcells = hr.get("cells") or []
+        ne_idxs = [ci for ci, c in enumerate(rcells) if str(c.get("plain_text") or "").strip()]
+        if len(rcells) == 1 or (
+            len(rcells) >= 3
+            and all(int(c.get("colspan") or 1) == 1 for c in rcells)
+            and ne_idxs
+            and max(ne_idxs) <= 1
+            and sum(1 for c in rcells[2:] if not str(c.get("plain_text") or "").strip()) >= 2
+        ):
+            counts["swallowed_table_subheaders"] += 1
+
+
+def _inspect_ast_section_footnotes(sec: dict[str, Any], counts: dict[str, int]) -> None:
+    for fn in sec.get("footnotes") or []:
+        counts["total_ast_footnotes"] += 1
+        if fn.get("is_unlinked"):
+            counts["unlinked_ast_footnotes"] += 1
+        fn_txt = str(fn.get("tagged_text") or "")
+        if fn_txt:
+            if _has_hard_corruption(fn_txt):
+                counts["hard_corruption_nodes"] += 1
+            counts["adjacent_uncoalesced_style_tags"] += len(_ADJ_STYLE_TAG_RE.findall(fn_txt))
+        for mn in fn.get("margin_notes") or []:
+            if mn.get("role") == "locus" and classify_margin_note_role(str(mn.get("plain_text") or "")) != "locus":
+                counts["false_locus_margin_notes"] += 1
+            mn_txt = str(mn.get("tagged_text") or "")
+            if mn_txt:
+                if _has_hard_corruption(mn_txt):
+                    counts["hard_corruption_nodes"] += 1
+                counts["adjacent_uncoalesced_style_tags"] += len(_ADJ_STYLE_TAG_RE.findall(mn_txt))
+
+
+def _replay_ast_sections(ast_doc: dict[str, Any], counts: dict[str, int]) -> dict[str, bool]:
+    tables_by_id: dict[str, bool] = {}
+    for sec in ast_doc.get("sections") or []:
+        for node in _iter_section_content_nodes(sec):
+            kind = node.get("kind")
+            if kind == "table":
+                _inspect_ast_table_node(node, tables_by_id, counts)
+            for mn in node.get("margin_notes") or []:
+                if mn.get("role") == "locus" and classify_margin_note_role(str(mn.get("plain_text") or "")) != "locus":
+                    counts["false_locus_margin_notes"] += 1
+            for field in ("tagged_text", "caption_tagged", "plain_text"):
+                val = str(node.get(field) or "")
+                if val and _has_hard_corruption(val):
+                    counts["hard_corruption_nodes"] += 1
+                    break
+            adj_re = _ADJ_SAME_LINE_TAG_RE if kind in {"verse", "epigraph", "index_entry"} else _ADJ_STYLE_TAG_RE
+            for field in ("tagged_text", "caption_tagged"):
+                val = str(node.get(field) or "")
+                if val:
+                    counts["adjacent_uncoalesced_style_tags"] += len(adj_re.findall(val))
+            if kind in {"verse", "epigraph", "index_entry"} and _has_multiline_open_style(
+                str(node.get("tagged_text") or "")
+            ):
+                counts["multiline_style_spans_crossing_newline"] += 1
+        _inspect_ast_section_footnotes(sec, counts)
+    return tables_by_id
+
+
+def _replay_manifests_and_tidy(
+    ed_dir: Path,
+    tables_by_id: dict[str, bool],
+    counts: dict[str, int],
+) -> None:
+    tm_path = ed_dir / "datasets" / "tables_manifest.json"
+    if tm_path.is_file():
+        tm_doc = json.loads(tm_path.read_text(encoding="utf-8"))
+        for tbl in tm_doc.get("tables") or []:
+            counts["manifest_tables"] += 1
+            if tbl.get("arithmetic_verified"):
+                counts["tables_marked_arithmetic_verified"] += 1
+                if not tables_by_id.get(str(tbl.get("table_id") or ""), False):
+                    counts["unjudged_tables_marked_verified"] += 1
+
+    em_path = ed_dir / "edition_manifest.json"
+    if em_path.is_file():
+        em_raw = em_path.read_text(encoding="utf-8")
+        if "/home/" in em_raw or "/Users/" in em_raw:
+            counts["manifests_leaking_local_home_path"] += 1
+        if '"tables:arithmetic"' in em_raw and tables_by_id and not any(tables_by_id.values()):
+            counts["books_with_zero_total_tables_badged_arithmetic"] += 1
+
+    tidy_dir = ed_dir / "datasets" / "tidy"
+    if tidy_dir.is_dir():
+        for tf in tidy_dir.glob("*.tidy.csv"):
+            with tf.open("r", encoding="utf-8", newline="") as fh:
+                for trow in csv.DictReader(fh):
+                    if not trow.get("value_numeric") and re.fullmatch(
+                        r"\s*[+\-–—−]?\s*\d[\d,]*\u00b7\d*\s*", trow.get("raw_text") or ""
+                    ):
+                        counts["tidy_unparsed_raised_decimals"] += 1
+
+
+def _replay_markdown_web_and_onepage(
+    ed_dir: Path,
+    ast_note_counts: Counter[str],
+    counts: dict[str, int],
+) -> None:
+    expected_note_occ = sum(ast_note_counts.values())
+    md_dir = ed_dir / "markdown"
+    if md_dir.is_dir():
+        md_counts: Counter[str] = Counter()
+        md_files = list(md_dir.glob("*.md"))
+        for md_file in md_files:
+            md_txt = md_file.read_text(encoding="utf-8")
+            counts["markdown_leaked_placeholder_tokens"] += len(_LEAKED_PLACEHOLDER_RE.findall(md_txt))
+            counts["markdown_lazy_margin_blockquotes"] += len(_MD_LAZY_MARGIN_BLOCKQUOTE_RE.findall(md_txt))
+            md_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", md_txt, flags=re.M)))
+        if md_files and ast_note_counts:
+            counts["markdown_dropped_ast_note_callouts"] += sum(
+                max(0, cnt - md_counts.get(nid, 0)) for nid, cnt in ast_note_counts.items()
+            )
+
+    web_ch_dir = ed_dir / "web" / "chapters"
+    if web_ch_dir.is_dir():
+        for wf in web_ch_dir.glob("*.html"):
+            if re.search(r'<p\s+class="imprint-kicker">[^<]*·\s*FOLIOS\s+', wf.read_text(encoding="utf-8")):
+                counts["web_leaf_labeled_as_folio_kickers"] += 1
+
+    hugo_dir = ed_dir / "web" / "hugo"
+    if hugo_dir.is_dir():
+        chap_dir = hugo_dir / "chapters"
+        hugo_files = (
+            list(chap_dir.glob("*.md"))
+            if chap_dir.is_dir()
+            else [p for p in hugo_dir.glob("*.md") if p.name != "_index.md"]
+        )
+        hugo_counts: Counter[str] = Counter()
+        for hf in hugo_files:
+            h_txt = hf.read_text(encoding="utf-8")
+            counts["markdown_leaked_placeholder_tokens"] += len(_LEAKED_PLACEHOLDER_RE.findall(h_txt))
+            fm_m = _HUGO_FRONTMATTER_RE.match(h_txt)
+            h_body = h_txt[fm_m.end() :] if fm_m else h_txt
+            if 'data-fn-target="' in h_body or 'class="prose-unit"' in h_body or 'class="apparatus-zone"' in h_body:
+                hugo_counts.update(html.unescape(x) for x in _HUGO_FN_TARGET_RE.findall(h_body))
+            else:
+                hugo_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", h_body, flags=re.M)))
+        if hugo_files and ast_note_counts:
+            counts["markdown_dropped_ast_note_callouts"] += sum(
+                max(0, cnt - hugo_counts.get(nid, 0)) for nid, cnt in ast_note_counts.items()
+            )
+
+    # The one-page edition carries every note mark and a link back from each note (D61; the
+    # metric keeps its old name so corpus snapshots stay comparable).
+    op_dir = ed_dir / "html"
+    if op_dir.is_dir():
+        for op_file in op_dir.glob("*.html"):
+            op_txt = op_file.read_text(encoding="utf-8")
+            ref_cnt = op_txt.count('class="nref"')
+            back_cnt = op_txt.count('role="doc-backlink"')
+            counts["print_unlinked_endnotes"] += max(0, expected_note_occ - ref_cnt) + max(0, ref_cnt - back_cnt)
+
+
+def _count_tei_div_violations(el: ET.Element) -> int:
+    violations = 1 if el.attrib.get("type") == "apparatus" else 0
+    seen_b = False
+    seen_sd = False
+    for ch in el:
+        ct = ch.tag.replace(_TEI_NS, "")
+        if ct == "pb":
+            continue
+        if ct in {"head", "epigraph"}:
+            if seen_b or seen_sd:
+                violations += 1
+        elif ct == "div":
+            seen_sd = True
+        else:
+            if seen_sd:
+                violations += 1
+            seen_b = True
+    return violations
+
+
+def _replay_tei_surface(ed_dir: Path, counts: dict[str, int]) -> None:
+    tei_dir = ed_dir / "tei"
+    if not tei_dir.is_dir():
+        return
+    for tei_file in tei_dir.glob("*.xml"):
+        try:
+            t_root = ET.parse(tei_file).getroot()
+        except ET.ParseError:
+            counts["tei_divtop_or_schema_violations"] += 1
+            continue
+        t_ids = {el.attrib[_XML_ID] for el in t_root.iter() if _XML_ID in el.attrib}
+        for el in t_root.iter():
+            for p_attr in ("target", "facs", "edRef"):
+                for tok in el.attrib.get(p_attr, "").split():
+                    if tok.startswith("#") and tok[1:] not in t_ids:
+                        counts["tei_dangling_internal_refs"] += 1
+            if el.tag == f"{_TEI_NS}div":
+                counts["tei_divtop_or_schema_violations"] += _count_tei_div_violations(el)
+            elif el.tag == f"{_TEI_NS}row" and el.attrib.get("role", "data") not in {"data", "label"}:
+                counts["tei_divtop_or_schema_violations"] += 1
+
+
+def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
+    counts = _empty_corpus_counts()
     if not repo.books_dir.is_dir():
         return counts
     prompt_phrases = assembly_integrity.load_prompt_phrases(repo.root / "prompts")
@@ -288,274 +596,13 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
 
         counts["compiled_books"] += 1
         ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
-        counts["ast_leaked_html_entities_or_pseudo_tags"] += count_ast_leaked_entities_and_pseudo_tags(ast_doc)
-        counts["ast_escaped_pseudo_tags"] += count_ast_escaped_pseudo_tags(ast_doc)
-        counts["ast_duplicate_adjacent_callouts"] += len(assembly_integrity.find_duplicate_adjacent_callouts(ast_doc))
-        counts["ast_thead_rowspan_overflows"] += count_ast_thead_rowspan_overflows(ast_doc)
-        counts["ast_spread_header_grid_overflows"] += len(
-            assembly_integrity.find_table_header_grid_overflows(ast_doc, spread_only=True)
-        )
-        counts["ast_escaped_control_sequences"] += assembly_integrity.count_escaped_control_sequences(ast_doc)
-        counts["suspected_dead_body_callouts"] += len(assembly_integrity.find_bare_body_callouts(ast_doc))
-        counts["ast_blocks_published_twice"] += len(assembly_integrity.find_blocks_published_twice(ast_doc))
-        counts["ast_heading_level_skips"] += len(assembly_integrity.find_heading_level_skips(ast_doc))
-        counts["ast_prompt_text_leaks"] += assembly_integrity.count_prompt_text_leaks(ast_doc, prompt_phrases)
-        counts["suspected_glued_words"] += len(assembly_integrity.find_glued_words(ast_doc))
-        counts["suspected_severed_paragraphs"] += len(assembly_integrity.find_severed_paragraphs(ast_doc))
-        counts["ast_notes_starting_with_own_label"] += len(
-            assembly_integrity.find_notes_starting_with_own_label(ast_doc)
-        )
-        counts["suspected_paragraphs_split_by_table"] += len(assembly_integrity.find_paragraphs_split_by_table(ast_doc))
-        counts["false_unlinked_note_stamps"] += count_false_unlinked_note_stamps(ast_doc, ed_dir)
-        counts["fragmented_index_blocks"] += count_fragmented_index_blocks(ed_dir)
-        counts["post_reading_heading_skips"] += count_html_heading_level_skips(ed_dir)
-        print_dir = ed_dir / "print"
-        if print_dir.is_dir():
-            for typ_f in sorted(print_dir.glob("*.typ")):
-                typ_txt = typ_f.read_text(encoding="utf-8")
-                counts["typst_duplicate_same_page_footnotes"] += count_typst_same_page_duplicate_footnotes(typ_txt)
-                counts["typst_header_footnotes"] += assembly_integrity.count_typst_header_footnotes(typ_txt)
-            for pdf_f in sorted(print_dir.glob("*.pdf")):
-                ov = inspect_print_pdf_overlaps(pdf_f)
-                counts["print_pdf_table_overlap_pages"] += ov["table_overlap_pages"]
-                counts["print_pdf_text_overlap_pages"] += ov["overlap_pages"]
-                counts["print_pdf_offpage_pages"] += ov["offpage_pages"]
-
-        if cfg.active_run_id:
-            run_dir = repo.run_dir(cfg.book_id, cfg.active_run_id, kind="canonical")
-            ir_path = run_dir / "ir" / "blocks.json"
-            if ir_path.is_file():
-                ir_doc = json.loads(ir_path.read_text(encoding="utf-8"))
-                pages = ir_doc.get("pages") or []
-                for p_rec in pages:
-                    st = p_rec.get("status")
-                    if st == "extracted":
-                        counts["extracted_pages"] += 1
-                    elif st in {"blank", "blank_preflight"}:
-                        counts["blank_pages"] += 1
-                    elif st == "fail_closed":
-                        counts["fail_closed_pages"] += 1
-                expected_pc = ir_doc.get("page_count")
-                if not ir_doc.get("is_partial") and expected_pc and len(pages) != int(expected_pc):
-                    counts["page_accounting_mismatches"] += 1
-                counts["raw_ir_blocks"] += len(ir_doc.get("blocks") or [])
-                book_corrs = load_book_corrections(cfg.book_id, paths=repo)
-                corrected, _ = prepare_post_correction_blocks(
-                    ir_doc.get("blocks") or [],
-                    book_corrs,
-                    run_dir=run_dir,
-                    book_id=cfg.book_id,
-                    pages=pages,
-                    paths=repo,
-                )
-                counts["ineffective_applied_corrections"] += len(
-                    assembly_integrity.find_ineffective_applied_corrections(
-                        ast_doc, ir_doc.get("blocks") or [], corrected, book_corrs
-                    )
-                )
-                counts["ast_content_blocks_missing"] += len(
-                    assembly_integrity.find_content_blocks_missing_from_ast(ast_doc, corrected)
-                )
-                counts["suspected_footnote_spills_into_body"] += len(
-                    assembly_integrity.find_footnote_spills_into_body(ast_doc, corrected)
-                )
-                counts["suspected_prose_below_footnotes"] += len(
-                    assembly_integrity.find_prose_below_footnotes(corrected)
-                )
-                counts["ast_figure_orientation_conflicts"] += len(
-                    assembly_integrity.find_figure_orientation_parity_conflicts(pages, corrected)
-                )
-                counts["ir_transposed_upright_pages"] += len(
-                    assembly_integrity.find_transposed_upright_pages(pages, corrected)
-                )
-                counts["ast_plate_caption_overlaps"] += len(
-                    assembly_integrity.find_plate_caption_overlaps(ast_doc, corrected)
-                )
-
-        tables_by_id: dict[str, bool] = {}
-        for sec in ast_doc.get("sections") or []:
-            for node in _iter_section_content_nodes(sec):
-                kind = node.get("kind")
-                if kind == "table":
-                    has_total = any(row.get("role") == "total" for row in (node.get("body_rows") or []))
-                    tid = str(node.get("table_id") or "")
-                    if tid:
-                        tables_by_id[tid] = has_total
-                    counts["ast_tables"] += 1
-                    if has_total:
-                        counts["ast_tables_with_total_row"] += 1
-                    for hr in (node.get("header_rows") or [])[1:]:
-                        if hr.get("role") != "subheader":
-                            continue
-                        rcells = hr.get("cells") or []
-                        ne_idxs = [ci for ci, c in enumerate(rcells) if str(c.get("plain_text") or "").strip()]
-                        if len(rcells) == 1 or (
-                            len(rcells) >= 3
-                            and all(int(c.get("colspan") or 1) == 1 for c in rcells)
-                            and ne_idxs
-                            and max(ne_idxs) <= 1
-                            and sum(1 for c in rcells[2:] if not str(c.get("plain_text") or "").strip()) >= 2
-                        ):
-                            counts["swallowed_table_subheaders"] += 1
-                for mn in node.get("margin_notes") or []:
-                    if (
-                        mn.get("role") == "locus"
-                        and classify_margin_note_role(str(mn.get("plain_text") or "")) != "locus"
-                    ):
-                        counts["false_locus_margin_notes"] += 1
-                for field in ("tagged_text", "caption_tagged", "plain_text"):
-                    val = str(node.get(field) or "")
-                    if val and _has_hard_corruption(val):
-                        counts["hard_corruption_nodes"] += 1
-                        break
-                adj_re = _ADJ_SAME_LINE_TAG_RE if kind in {"verse", "epigraph", "index_entry"} else _ADJ_STYLE_TAG_RE
-                for field in ("tagged_text", "caption_tagged"):
-                    val = str(node.get(field) or "")
-                    if val:
-                        counts["adjacent_uncoalesced_style_tags"] += len(adj_re.findall(val))
-                if kind in {"verse", "epigraph", "index_entry"} and _has_multiline_open_style(
-                    str(node.get("tagged_text") or "")
-                ):
-                    counts["multiline_style_spans_crossing_newline"] += 1
-
-            for fn in sec.get("footnotes") or []:
-                counts["total_ast_footnotes"] += 1
-                if fn.get("is_unlinked"):
-                    counts["unlinked_ast_footnotes"] += 1
-                fn_txt = str(fn.get("tagged_text") or "")
-                if fn_txt:
-                    if _has_hard_corruption(fn_txt):
-                        counts["hard_corruption_nodes"] += 1
-                    counts["adjacent_uncoalesced_style_tags"] += len(_ADJ_STYLE_TAG_RE.findall(fn_txt))
-                for mn in fn.get("margin_notes") or []:
-                    if (
-                        mn.get("role") == "locus"
-                        and classify_margin_note_role(str(mn.get("plain_text") or "")) != "locus"
-                    ):
-                        counts["false_locus_margin_notes"] += 1
-                    mn_txt = str(mn.get("tagged_text") or "")
-                    if mn_txt:
-                        if _has_hard_corruption(mn_txt):
-                            counts["hard_corruption_nodes"] += 1
-                        counts["adjacent_uncoalesced_style_tags"] += len(_ADJ_STYLE_TAG_RE.findall(mn_txt))
-
-        tm_path = ed_dir / "datasets" / "tables_manifest.json"
-        if tm_path.is_file():
-            tm_doc = json.loads(tm_path.read_text(encoding="utf-8"))
-            for tbl in tm_doc.get("tables") or []:
-                counts["manifest_tables"] += 1
-                if tbl.get("arithmetic_verified"):
-                    counts["tables_marked_arithmetic_verified"] += 1
-                    if not tables_by_id.get(str(tbl.get("table_id") or ""), False):
-                        counts["unjudged_tables_marked_verified"] += 1
-
-        em_path = ed_dir / "edition_manifest.json"
-        if em_path.is_file():
-            em_raw = em_path.read_text(encoding="utf-8")
-            if "/home/" in em_raw or "/Users/" in em_raw:
-                counts["manifests_leaking_local_home_path"] += 1
-            if '"tables:arithmetic"' in em_raw and tables_by_id and not any(tables_by_id.values()):
-                counts["books_with_zero_total_tables_badged_arithmetic"] += 1
-
+        _replay_ast_and_print_surfaces(ast_doc, ed_dir, prompt_phrases, counts)
+        _replay_active_run_ir(repo, cfg, ast_doc, counts)
+        tables_by_id = _replay_ast_sections(ast_doc, counts)
+        _replay_manifests_and_tidy(ed_dir, tables_by_id, counts)
         ast_note_counts = count_ast_section_note_callouts(ast_doc)
-        expected_note_occ = sum(ast_note_counts.values())
-        md_dir = ed_dir / "markdown"
-        if md_dir.is_dir():
-            md_counts: Counter[str] = Counter()
-            md_files = list(md_dir.glob("*.md"))
-            for md_file in md_files:
-                md_txt = md_file.read_text(encoding="utf-8")
-                counts["markdown_leaked_placeholder_tokens"] += len(_LEAKED_PLACEHOLDER_RE.findall(md_txt))
-                counts["markdown_lazy_margin_blockquotes"] += len(_MD_LAZY_MARGIN_BLOCKQUOTE_RE.findall(md_txt))
-                md_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", md_txt, flags=re.M)))
-            if md_files and ast_note_counts:
-                counts["markdown_dropped_ast_note_callouts"] += sum(
-                    max(0, cnt - md_counts.get(nid, 0)) for nid, cnt in ast_note_counts.items()
-                )
-
-        web_ch_dir = ed_dir / "web" / "chapters"
-        if web_ch_dir.is_dir():
-            for wf in web_ch_dir.glob("*.html"):
-                if re.search(r'<p\s+class="imprint-kicker">[^<]*·\s*FOLIOS\s+', wf.read_text(encoding="utf-8")):
-                    counts["web_leaf_labeled_as_folio_kickers"] += 1
-
-        tidy_dir = ed_dir / "datasets" / "tidy"
-        if tidy_dir.is_dir():
-            for tf in tidy_dir.glob("*.tidy.csv"):
-                with tf.open("r", encoding="utf-8", newline="") as fh:
-                    for trow in csv.DictReader(fh):
-                        if not trow.get("value_numeric") and re.fullmatch(
-                            r"\s*[+\-–—−]?\s*\d[\d,]*\u00b7\d*\s*", trow.get("raw_text") or ""
-                        ):
-                            counts["tidy_unparsed_raised_decimals"] += 1
-
-        hugo_dir = ed_dir / "web" / "hugo"
-        if hugo_dir.is_dir():
-            chap_dir = hugo_dir / "chapters"
-            hugo_files = (
-                list(chap_dir.glob("*.md"))
-                if chap_dir.is_dir()
-                else [p for p in hugo_dir.glob("*.md") if p.name != "_index.md"]
-            )
-            hugo_counts: Counter[str] = Counter()
-            for hf in hugo_files:
-                h_txt = hf.read_text(encoding="utf-8")
-                counts["markdown_leaked_placeholder_tokens"] += len(_LEAKED_PLACEHOLDER_RE.findall(h_txt))
-                fm_m = _HUGO_FRONTMATTER_RE.match(h_txt)
-                h_body = h_txt[fm_m.end() :] if fm_m else h_txt
-                if 'data-fn-target="' in h_body or 'class="prose-unit"' in h_body or 'class="apparatus-zone"' in h_body:
-                    hugo_counts.update(html.unescape(x) for x in _HUGO_FN_TARGET_RE.findall(h_body))
-                else:
-                    hugo_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", h_body, flags=re.M)))
-            if hugo_files and ast_note_counts:
-                counts["markdown_dropped_ast_note_callouts"] += sum(
-                    max(0, cnt - hugo_counts.get(nid, 0)) for nid, cnt in ast_note_counts.items()
-                )
-
-        tei_dir = ed_dir / "tei"
-        if tei_dir.is_dir():
-            for tei_file in tei_dir.glob("*.xml"):
-                try:
-                    t_root = ET.parse(tei_file).getroot()
-                except ET.ParseError:
-                    counts["tei_divtop_or_schema_violations"] += 1
-                    continue
-                t_ids = {el.attrib[_XML_ID] for el in t_root.iter() if _XML_ID in el.attrib}
-                for el in t_root.iter():
-                    for p_attr in ("target", "facs", "edRef"):
-                        for tok in el.attrib.get(p_attr, "").split():
-                            if tok.startswith("#") and tok[1:] not in t_ids:
-                                counts["tei_dangling_internal_refs"] += 1
-                    if el.tag == f"{_TEI_NS}div":
-                        if el.attrib.get("type") == "apparatus":
-                            counts["tei_divtop_or_schema_violations"] += 1
-                        seen_b = False
-                        seen_sd = False
-                        for ch in el:
-                            ct = ch.tag.replace(_TEI_NS, "")
-                            if ct == "pb":
-                                continue
-                            if ct in {"head", "epigraph"}:
-                                if seen_b or seen_sd:
-                                    counts["tei_divtop_or_schema_violations"] += 1
-                            elif ct == "div":
-                                seen_sd = True
-                            else:
-                                if seen_sd:
-                                    counts["tei_divtop_or_schema_violations"] += 1
-                                seen_b = True
-                    elif el.tag == f"{_TEI_NS}row" and el.attrib.get("role", "data") not in {"data", "label"}:
-                        counts["tei_divtop_or_schema_violations"] += 1
-
-        # The one-page edition carries every note mark and a link back from each note (D61; the
-        # metric keeps its old name so corpus snapshots stay comparable).
-        op_dir = ed_dir / "html"
-        if op_dir.is_dir():
-            for op_file in op_dir.glob("*.html"):
-                op_txt = op_file.read_text(encoding="utf-8")
-                ref_cnt = op_txt.count('class="nref"')
-                back_cnt = op_txt.count('role="doc-backlink"')
-                counts["print_unlinked_endnotes"] += max(0, expected_note_occ - ref_cnt) + max(0, ref_cnt - back_cnt)
+        _replay_markdown_web_and_onepage(ed_dir, ast_note_counts, counts)
+        _replay_tei_surface(ed_dir, counts)
 
     return counts
 

@@ -55,6 +55,79 @@ _BENGALI_CURRENCY_FRACTIONS: dict[str, float] = {
 _OCR_DIGIT_LOOKALIKES = str.maketrans({"I": "1", "l": "1", "|": "1", "O": "0", "o": "0"})
 
 
+def _is_dual_dated_year(whole_s: str, num_s: str, den_s: str, num_i: int, den_i: int) -> bool:
+    """Reject dual-dated historical years (`15 19/20`, `16 89/90`, `140 7/8`, `135 0/1`)."""
+    if (
+        len(whole_s) == 2
+        and 14 <= int(whole_s) <= 19
+        and len(num_s) == 2
+        and len(den_s) == 2
+        and (den_i == num_i + 1 or (num_s == "99" and den_s == "00"))
+    ):
+        return True
+    return (
+        len(whole_s) == 3
+        and whole_s[0] == "1"
+        and len(num_s) == 1
+        and len(den_s) == 1
+        and (den_i == num_i + 1 or (num_s == "9" and den_s == "0"))
+        and (num_i, den_i) not in {(1, 2), (2, 3), (3, 4)}
+    )
+
+
+def _try_parse_ascii_fraction(text: str) -> tuple[bool, float | None]:
+    m_frac = _ASCII_FRACTION_RE.match(text)
+    if not m_frac:
+        return False, None
+    whole_s, num_s, den_s = m_frac.groups()
+    num_i, den_i = int(num_s), int(den_s)
+    if whole_s and whole_s.isdigit() and _is_dual_dated_year(whole_s, num_s, den_s, num_i, den_i):
+        return True, None
+    if 0 < num_i < den_i <= 1000:
+        whole_v = float(whole_s.replace(",", "")) if whole_s else 0.0
+        f_val = num_i / float(den_i)
+        return True, (whole_v - f_val if whole_v < 0 else whole_v + f_val)
+    return False, None
+
+
+def _try_parse_compound_currency(text: str, currency_hint: str) -> float | None:
+    if currency_hint == "annas_pies":
+        m_ap = _ANNAS_PIES_PAIR_RE.match(text)
+        if m_ap:
+            annas_i, pies_i = int(m_ap.group(1)), int(m_ap.group(2))
+            if annas_i < 16 and pies_i < 12:
+                return (annas_i / 16.0) + (pies_i / 192.0)
+
+    # Compound triplets e.g. "Rs. 12-8-6" or "4 12 6" apply only with an explicit currency symbol or currency column
+    m_trip = _COMPOUND_TRIPLET_RE.match(text)
+    if m_trip:
+        symbol, major_s, _sep, mid_s, minor_s = m_trip.groups()
+        if symbol or currency_hint in {"Rs", "GBP"}:
+            major, mid, minor = int(major_s), int(mid_s), int(minor_s)
+            is_sterling = bool(symbol and "£" in symbol) or currency_hint == "GBP"
+            if is_sterling and mid < 20 and minor < 12:
+                return major + (mid / 20.0) + (minor / 240.0)
+            if not is_sterling and mid < 16 and minor < 12:
+                return major + (mid / 16.0) + (minor / 192.0)
+    return None
+
+
+def _extract_vulgar_and_bengali_fractions(text: str) -> tuple[str, float]:
+    frac_bonus = 0.0
+    for ch, val in _VULGAR_FRACTIONS.items():
+        if ch in text:
+            frac_bonus += val
+            text = text.replace(ch, "")
+    if any("\u09f4" <= c <= "\u09f9" for c in text):
+        for ch, val in _BENGALI_CURRENCY_FRACTIONS.items():
+            if ch in text:
+                frac_bonus += val * text.count(ch)
+                text = text.replace(ch, "")
+        text = text.replace("\u09f9", "")
+        text = re.sub(r"/[-=]*$", "", text)
+    return text, frac_bonus
+
+
 def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | None:
     """Parse standard numerals, Indian lakh/crore commas, vulgar fractions, or Rs.a.p. / £.s.d. triplets."""
     text = cell.strip()
@@ -82,66 +155,15 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
                 return float(sum(v for v in line_vals if v is not None))
             return None
 
-    # Check ASCII proper/mixed vulgar fractions e.g. "1/2", "2 1/2", "72 1/2", "18 14/77"
-    m_frac = _ASCII_FRACTION_RE.match(text)
-    if m_frac:
-        whole_s, num_s, den_s = m_frac.groups()
-        num_i, den_i = int(num_s), int(den_s)
-        if whole_s and whole_s.isdigit():
-            # Reject dual-dated historical years (`15 19/20`, `16 89/90`, `140 7/8`, `135 0/1`)
-            if (
-                len(whole_s) == 2
-                and 14 <= int(whole_s) <= 19
-                and len(num_s) == 2
-                and len(den_s) == 2
-                and (den_i == num_i + 1 or (num_s == "99" and den_s == "00"))
-            ):
-                return None
-            if (
-                len(whole_s) == 3
-                and whole_s[0] == "1"
-                and len(num_s) == 1
-                and len(den_s) == 1
-                and (den_i == num_i + 1 or (num_s == "9" and den_s == "0"))
-                and (num_i, den_i) not in {(1, 2), (2, 3), (3, 4)}
-            ):
-                return None
-        if 0 < num_i < den_i <= 1000:
-            whole_v = float(whole_s.replace(",", "")) if whole_s else 0.0
-            f_val = num_i / float(den_i)
-            return whole_v - f_val if whole_v < 0 else whole_v + f_val
+    handled_frac, frac_val = _try_parse_ascii_fraction(text)
+    if handled_frac:
+        return frac_val
 
-    if currency_hint == "annas_pies":
-        m_ap = _ANNAS_PIES_PAIR_RE.match(text)
-        if m_ap:
-            annas_i, pies_i = int(m_ap.group(1)), int(m_ap.group(2))
-            if annas_i < 16 and pies_i < 12:
-                return (annas_i / 16.0) + (pies_i / 192.0)
+    compound_val = _try_parse_compound_currency(text, currency_hint)
+    if compound_val is not None:
+        return compound_val
 
-    # Check compound triplet e.g. "Rs. 12-8-6" or "4 12 6" (only when explicit currency symbol or currency column)
-    m_trip = _COMPOUND_TRIPLET_RE.match(text)
-    if m_trip:
-        symbol, major_s, _sep, mid_s, minor_s = m_trip.groups()
-        if symbol or currency_hint in {"Rs", "GBP"}:
-            major, mid, minor = int(major_s), int(mid_s), int(minor_s)
-            is_sterling = bool(symbol and "£" in symbol) or currency_hint == "GBP"
-            if is_sterling and mid < 20 and minor < 12:
-                return major + (mid / 20.0) + (minor / 240.0)
-            if not is_sterling and mid < 16 and minor < 12:
-                return major + (mid / 16.0) + (minor / 192.0)
-
-    frac_bonus = 0.0
-    for ch, val in _VULGAR_FRACTIONS.items():
-        if ch in text:
-            frac_bonus += val
-            text = text.replace(ch, "")
-    if any("\u09f4" <= c <= "\u09f9" for c in text):
-        for ch, val in _BENGALI_CURRENCY_FRACTIONS.items():
-            if ch in text:
-                frac_bonus += val * text.count(ch)
-                text = text.replace(ch, "")
-        text = text.replace("\u09f9", "")
-        text = re.sub(r"/[-=]*$", "", text)
+    text, frac_bonus = _extract_vulgar_and_bengali_fractions(text)
 
     # Never concatenate whitespace-separated distinct numbers (e.g. "1,234 5,678" or "1895 96")
     # or comma-space lists ("85, 152", "151, 160, 199"); keep only valid spaced Indian lakh/crore grouping.

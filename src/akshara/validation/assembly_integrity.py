@@ -716,6 +716,63 @@ def count_typst_header_footnotes(typ_text: str) -> int:
     return total
 
 
+def _index_ast_table_row_cells(ast_doc: dict[str, Any]) -> dict[str, list[str]]:
+    ast_row_cells: dict[str, list[str]] = {}
+    for sec in ast_doc.get("sections") or []:
+        all_nodes = list(sec.get("nodes") or [])
+        for fn in sec.get("footnotes") or []:
+            all_nodes.extend(fn.get("nodes") or [])
+        for node in all_nodes:
+            if node.get("kind") != "table":
+                continue
+            for row in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
+                rbid = str(row.get("block_id") or "")
+                if rbid:
+                    ast_row_cells[rbid] = [
+                        " ".join(str(c.get("plain_text") or "").split()) for c in (row.get("cells") or [])
+                    ]
+    return ast_row_cells
+
+
+def _norm_correction_cell(s: str) -> str:
+    cleaned = re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO|ENDNOTE):[^\]]+\]\]", "", s)
+    return " ".join(cleaned.split())
+
+
+def _norm_ast_cell_for_cmp(s: str) -> str:
+    # Keep fraction numerators before `⁄`, strip inline callout superscripts/tags, and join soft line-wrap hyphens.
+    cleaned = re.sub(r"<sup>([^<]*)</sup>(?=\u2044)", r"\1", s)
+    cleaned = re.sub(r"<sup>[^<]*</sup>", "", cleaned)
+    cleaned = re.sub(r"</?(?:i|b|sc|sub|unclear)>", "", cleaned)
+    cleaned = re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO|ENDNOTE):[^\]]+\]\]", "", cleaned)
+    cleaned = re.sub(r"([A-Za-z])-\s+([A-Za-z])", r"\1\2", cleaned)
+    cleaned = re.sub(r"[*†‡§‖¶]", "", cleaned)
+    return " ".join(cleaned.split())
+
+
+def _cell_present_in_ast(val: str, ast_norms: list[str]) -> bool:
+    if not val:
+        return True
+    if any(val in av or (len(av) >= 3 and av in val) for av in ast_norms):
+        return True
+    # Handle spread-gutter header merges (e.g. `CE I` merged into `CEPHALIC INDEX.`).
+    parts = [p for p in val.split() if p]
+    if len(parts) < 2:
+        return False
+    for av in ast_norms:
+        pos = 0
+        matched_all = True
+        for tok in parts:
+            found = av.find(tok, pos)
+            if found == -1:
+                matched_all = False
+                break
+            pos = found + len(tok)
+        if matched_all:
+            return True
+    return False
+
+
 def find_ineffective_applied_corrections(
     ast_doc: dict[str, Any],
     raw_blocks: list[dict[str, Any]],
@@ -727,75 +784,27 @@ def find_ineffective_applied_corrections(
         return []
     raw_by_id = {str(b.get("block_id") or ""): b for b in raw_blocks}
     post_by_id = {str(b.get("block_id") or ""): b for b in corrected_blocks}
+    ast_row_cells = _index_ast_table_row_cells(ast_doc)
 
-    # Index published table rows by block_id (both main-body tables and footnote-embedded tables).
-    ast_row_cells: dict[str, list[str]] = {}
-    for sec in ast_doc.get("sections") or []:
-        all_nodes = list(sec.get("nodes") or [])
-        for fn in sec.get("footnotes") or []:
-            all_nodes.extend(fn.get("nodes") or [])
-        for node in all_nodes:
-            if node.get("kind") != "table":
-                continue
-            for row in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
-                rbid = str(row.get("block_id") or "")
-                if not rbid:
-                    continue
-                ast_row_cells[rbid] = [
-                    " ".join(str(c.get("plain_text") or "").split()) for c in (row.get("cells") or [])
-                ]
-
-    touched_table_ids: set[str] = set()
-    for corr in corrections:
-        if corr.get("op") in {"set_text", "set_cells"}:
-            hint = str(corr.get("block_id_hint") or "")
-            if hint and hint in post_by_id:
-                touched_table_ids.add(hint)
-
-    def _norm(s: str) -> str:
-        cleaned = re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO|ENDNOTE):[^\]]+\]\]", "", s)
-        return " ".join(cleaned.split())
-
-    def _ast_cmp(s: str) -> str:
-        # Keep fraction numerators before `⁄`, strip inline callout superscripts/tags, and join soft line-wrap hyphens.
-        cleaned = re.sub(r"<sup>([^<]*)</sup>(?=\u2044)", r"\1", s)
-        cleaned = re.sub(r"<sup>[^<]*</sup>", "", cleaned)
-        cleaned = re.sub(r"</?(?:i|b|sc|sub|unclear)>", "", cleaned)
-        cleaned = re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO|ENDNOTE):[^\]]+\]\]", "", cleaned)
-        cleaned = re.sub(r"([A-Za-z])-\s+([A-Za-z])", r"\1\2", cleaned)
-        cleaned = re.sub(r"[*†‡§‖¶]", "", cleaned)
-        return " ".join(cleaned.split())
-
-    def _cell_present(val: str, ast_norms: list[str]) -> bool:
-        if not val:
-            return True
-        if any(val in av or (len(av) >= 3 and av in val) for av in ast_norms):
-            return True
-        # Handle spread-gutter header merges (e.g. `CE I` merged into `CEPHALIC INDEX.`).
-        parts = [p for p in val.split() if p]
-        if len(parts) >= 2:
-            for av in ast_norms:
-                pos = 0
-                matched_all = True
-                for tok in parts:
-                    found = av.find(tok, pos)
-                    if found == -1:
-                        matched_all = False
-                        break
-                    pos = found + len(tok)
-                if matched_all:
-                    return True
-        return False
+    touched_table_ids = {
+        str(corr.get("block_id_hint") or "")
+        for corr in corrections
+        if corr.get("op") in {"set_text", "set_cells"} and str(corr.get("block_id_hint") or "") in post_by_id
+    }
 
     hits: list[dict[str, Any]] = []
     for bid in sorted(touched_table_ids):
         post = post_by_id.get(bid)
         if not post or post.get("type") != "table_row" or not post.get("cells"):
             continue
-        post_cells = [_norm(str(c.get("plain_text") or c.get("text") or "")) for c in post["cells"]]
-        post_nonempty = [x for x in post_cells if x]
-        plain_parts = [_norm(p) for p in str(post.get("plain_text") or "").split("|")]
-        plain_nonempty = [x for x in plain_parts if x]
+        post_nonempty = [
+            x
+            for x in (_norm_correction_cell(str(c.get("plain_text") or c.get("text") or "")) for c in post["cells"])
+            if x
+        ]
+        plain_nonempty = [
+            x for x in (_norm_correction_cell(p) for p in str(post.get("plain_text") or "").split("|")) if x
+        ]
         if post_nonempty != plain_nonempty:
             hits.append(
                 {
@@ -810,15 +819,17 @@ def find_ineffective_applied_corrections(
         if bid in ast_row_cells:
             raw = raw_by_id.get(bid)
             raw_cmp = (
-                [_ast_cmp(str(c.get("text") or c.get("plain_text") or "")) for c in (raw.get("cells") or [])]
+                [
+                    _norm_ast_cell_for_cmp(str(c.get("text") or c.get("plain_text") or ""))
+                    for c in (raw.get("cells") or [])
+                ]
                 if raw and raw.get("cells")
                 else []
             )
-            post_cmp = [_ast_cmp(str(c.get("text") or c.get("plain_text") or "")) for c in post["cells"]]
-            ast_cmp = [_ast_cmp(x) for x in ast_row_cells[bid] if x]
-            # Verify every newly changed non-empty cell value actually appears in the published AST row.
+            post_cmp = [_norm_ast_cell_for_cmp(str(c.get("text") or c.get("plain_text") or "")) for c in post["cells"]]
+            ast_cmp = [_norm_ast_cell_for_cmp(x) for x in ast_row_cells[bid] if x]
             changed_vals = [v for v in post_cmp if v and v not in raw_cmp]
-            missing_vals = [v for v in changed_vals if not _cell_present(v, ast_cmp)]
+            missing_vals = [v for v in changed_vals if not _cell_present_in_ast(v, ast_cmp)]
             if missing_vals:
                 hits.append(
                     {

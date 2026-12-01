@@ -432,6 +432,88 @@ def _collapse_pending_folios(folios: list[str]) -> str:
     return f"#pm({str_lit(span)}, hair: false)"
 
 
+def _render_typst_body_node(
+    node: dict[str, Any],
+    *,
+    notes: _Notes,
+    side: str,
+    marks: str,
+    en_lbl: str,
+    indent: float,
+    plates_on_disk: set[str],
+    plate_widths: dict[str, int] | None,
+    emitted_page_labels: set[int] | None,
+) -> str | None:
+    kind = node.get("kind")
+    tagged = str(node.get("tagged_text") or "")
+    if kind == "heading":
+        return f"{en_lbl}{side}#subhead[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+    if kind in ("paragraph", "imprint"):
+        if node.get("opening"):
+            return f"{en_lbl}{side}#opening[{marks}{inline(with_opening_small_caps(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
+        if kind == "imprint":
+            return (
+                f"{en_lbl}{side}#align(center)[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+            )
+        return f"{en_lbl}{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n"
+    if kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
+        joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
+        return f"{en_lbl}{side}#quote-block[{marks}{inline(joined, notes, emitted_page_labels=emitted_page_labels)}]"
+    if kind in ("verse", "epigraph"):
+        lines = [ln for ln in tagged.split("\n") if ln.strip()]
+        if not lines:
+            return f"{side}{marks}" if (side or marks) else None
+        body = ", ".join(
+            f"[{(marks if i == 0 else '')}{inline(ln, notes, emitted_page_labels=emitted_page_labels)}]"
+            for i, ln in enumerate(lines)
+        )
+        label = node.get("stanza_label")
+        return f"{side}#stanza({str_lit(label) if label else 'none'}, ({body},), {indent:.1f})"
+    if kind == "figure":
+        src = node.get("image_src")
+        cap = inline(str(node.get("caption_tagged") or ""), notes, emitted_page_labels=emitted_page_labels)
+        if src and str(src) in plates_on_disk:
+            px_w = (plate_widths or {}).get(str(src))
+            max_w_arg = f", max-w: {max(0.65, px_w / 150.0):.2f}in" if px_w is not None and px_w < 400 else ""
+            return f"{side}{marks}#plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(node.get('alt_text') or ''))}{max_w_arg})"
+        miss = esc(str(node.get("placeholder_label") or ""))
+        return f"{side}{marks}#missing[{miss}" + (f" — {cap}]" if cap else "]")
+    if kind == "table":
+        return f"{marks}{side}{_table(node, notes, emitted_page_labels=emitted_page_labels)}"
+    if kind == "list_item":
+        return f"{side}#list-item[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+    if kind == "toc_entry":
+        return f"{side}#toc-line[{marks}{inline(_flat_lines(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
+    if kind == "missing_page_banner":
+        pnum = int(node["page_number"]) if node.get("page_number") else None
+        pga = _emit_pg_anchor(pnum, emitted_page_labels)
+        return f"{side}{pga}{marks}#missing[{esc(str(node.get('message') or 'A page here could not be read; see the scan.'))}]"
+    if tagged or side or marks:
+        return f"{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n"
+    return None
+
+
+def _render_typst_unused_notes(unused: list[dict[str, Any]], notes: _Notes) -> str:
+    end_rows: list[str] = []
+    for fn in unused:
+        raw_lbl = str(fn.get("label") or "").strip()
+        raw_body = str(fn.get("tagged_text") or "")
+        plain_body = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", raw_body).lstrip()
+        body = _render_fn_content(fn, notes)
+        if fn.get("is_unlinked"):
+            fol = str(fn.get("printed_folio") or fn.get("page_number") or "")
+            lbl_prefix = f"#strong[{esc(raw_lbl)}] " if raw_lbl and raw_lbl not in {"Unmarked", "Note"} else ""
+            stamp = esc(f"[Unlinked note, p. {fol}]" if fol else "[Unlinked note]")
+            end_rows.append(f"{lbl_prefix}{stamp} {body}")
+        elif raw_lbl.lower() == "note" and _EDITORIAL_NOTE_PREFIX_RE.match(plain_body):
+            end_rows.append(body)
+        else:
+            lbl_text = raw_lbl or "Note"
+            lbl_disp = esc(lbl_text) if lbl_text.startswith("[") else f"{esc(lbl_text)}\\."
+            end_rows.append(f"#strong[{lbl_disp}] {body}")
+    return f"#end-notes[{'\n\n'.join(end_rows)}]"
+
+
 def _section(
     sec: dict[str, Any],
     plates_on_disk: set[str],
@@ -488,58 +570,6 @@ def _section(
             index_lines.append(
                 f"{side}#index-alpha[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
             )
-        elif kind == "heading":
-            out.append(
-                f"{en_lbl}{side}#subhead[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
-            )
-        elif kind in ("paragraph", "imprint"):
-            if node.get("opening"):
-                out.append(
-                    f"{en_lbl}{side}#opening[{marks}{inline(with_opening_small_caps(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
-                )
-            elif kind == "imprint":
-                out.append(
-                    f"{en_lbl}{side}#align(center)[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
-                )
-            else:
-                out.append(f"{en_lbl}{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n")
-        elif kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
-            joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
-            out.append(
-                f"{en_lbl}{side}#quote-block[{marks}{inline(joined, notes, emitted_page_labels=emitted_page_labels)}]"
-            )
-        elif kind in ("verse", "epigraph"):
-            lines = [ln for ln in tagged.split("\n") if ln.strip()]
-            if not lines:
-                if side or marks:
-                    out.append(f"{side}{marks}")
-                continue
-            body = ", ".join(
-                f"[{(marks if i == 0 else '')}{inline(ln, notes, emitted_page_labels=emitted_page_labels)}]"
-                for i, ln in enumerate(lines)
-            )
-            label = node.get("stanza_label")
-            out.append(f"{side}#stanza({str_lit(label) if label else 'none'}, ({body},), {indent:.1f})")
-        elif kind == "figure":
-            src = node.get("image_src")
-            cap = inline(str(node.get("caption_tagged") or ""), notes, emitted_page_labels=emitted_page_labels)
-            if src and str(src) in plates_on_disk:
-                px_w = (plate_widths or {}).get(str(src))
-                max_w_arg = f", max-w: {max(0.65, px_w / 150.0):.2f}in" if px_w is not None and px_w < 400 else ""
-                out.append(
-                    f"{side}{marks}#plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(node.get('alt_text') or ''))}{max_w_arg})"
-                )
-            else:
-                miss = esc(str(node.get("placeholder_label") or ""))
-                out.append(f"{side}{marks}#missing[{miss}" + (f" — {cap}]" if cap else "]"))
-        elif kind == "table":
-            out.append(f"{marks}{side}{_table(node, notes, emitted_page_labels=emitted_page_labels)}")
-        elif kind == "list_item":
-            out.append(f"{side}#list-item[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]")
-        elif kind == "toc_entry":
-            out.append(
-                f"{side}#toc-line[{marks}{inline(_flat_lines(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
-            )
         elif kind == "index_entry":
             index_lines.extend(
                 render_index_entry_typst(
@@ -551,14 +581,20 @@ def _section(
                     marks=marks,
                 )
             )
-        elif kind == "missing_page_banner":
-            pnum = int(node["page_number"]) if node.get("page_number") else None
-            pga = _emit_pg_anchor(pnum, emitted_page_labels)
-            out.append(
-                f"{side}{pga}{marks}#missing[{esc(str(node.get('message') or 'A page here could not be read; see the scan.'))}]"
+        else:
+            rendered = _render_typst_body_node(
+                node,
+                notes=notes,
+                side=side,
+                marks=marks,
+                en_lbl=en_lbl,
+                indent=indent,
+                plates_on_disk=plates_on_disk,
+                plate_widths=plate_widths,
+                emitted_page_labels=emitted_page_labels,
             )
-        elif tagged or side or marks:
-            out.append(f"{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n")
+            if rendered is not None:
+                out.append(rendered)
     flush_index()
     if pending_anchors or pending_folios:
         out.append("".join(pending_anchors) + _collapse_pending_folios(pending_folios))
@@ -567,24 +603,7 @@ def _section(
         out.insert(1, _emit_pg_anchor(sec_start, emitted_page_labels))
     unused = notes.unused()
     if unused:
-        end_rows: list[str] = []
-        for fn in unused:
-            raw_lbl = str(fn.get("label") or "").strip()
-            raw_body = str(fn.get("tagged_text") or "")
-            plain_body = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", raw_body).lstrip()
-            body = _render_fn_content(fn, notes)
-            if fn.get("is_unlinked"):
-                fol = str(fn.get("printed_folio") or fn.get("page_number") or "")
-                lbl_prefix = f"#strong[{esc(raw_lbl)}] " if raw_lbl and raw_lbl not in {"Unmarked", "Note"} else ""
-                stamp = esc(f"[Unlinked note, p. {fol}]" if fol else "[Unlinked note]")
-                end_rows.append(f"{lbl_prefix}{stamp} {body}")
-            elif raw_lbl.lower() == "note" and _EDITORIAL_NOTE_PREFIX_RE.match(plain_body):
-                end_rows.append(body)
-            else:
-                lbl_text = raw_lbl or "Note"
-                lbl_disp = esc(lbl_text) if lbl_text.startswith("[") else f"{esc(lbl_text)}\\."
-                end_rows.append(f"#strong[{lbl_disp}] {body}")
-        out.append(f"#end-notes[{'\n\n'.join(end_rows)}]")
+        out.append(_render_typst_unused_notes(unused, notes))
     return "\n\n".join(out) + "\n"
 
 

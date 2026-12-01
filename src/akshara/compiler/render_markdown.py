@@ -43,6 +43,121 @@ def _format_md_epigraph_line(rendered_line: str) -> str:
     return f"_{s}_"
 
 
+def _md_margin_lines(margin_notes: list[dict[str, Any]] | None, *, prefix: str = "") -> list[str]:
+    if not margin_notes:
+        return []
+    out = [
+        f"{prefix}> _[{'Locus' if m.get('role') == 'locus' else 'Margin'}: {_md_notes(m['tagged_text'])}]_"
+        for m in margin_notes
+    ]
+    out.append("")
+    return out
+
+
+def _render_md_section_node(node: dict[str, Any]) -> list[str]:
+    k = node["kind"]
+    if k == "page_anchor":
+        return [f"\n<!-- page: {node['page_number']} | folio: {node['printed_folio']} -->"]
+    if k == "missing_page_banner":
+        return [f"\n> **{node['message']}**\n"]
+    if k == "heading":
+        hashes = "#" * min(6, int(node.get("level") or 2) + 2)
+        en_a = f'<a id="{node["endnote_id"]}"></a>' if node.get("endnote_id") else ""
+        return [f"\n{hashes} {en_a}{_md_notes(node['tagged_text'])}\n"]
+    if k in {"paragraph", "imprint"}:
+        out = _md_margin_lines(node.get("margin_notes"))
+        p_md = _md_notes(node["tagged_text"])
+        if k == "paragraph":
+            p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", p_md)
+        en_a = f'<a id="{node["endnote_id"]}"></a>' if node.get("endnote_id") else ""
+        out.append(f"{en_a}{p_md}\n")
+        return out
+    if k == "list_item":
+        return [*_md_margin_lines(node.get("margin_notes"), prefix="  "), f"- {_md_notes(node['tagged_text'])}"]
+    if k == "blockquote":
+        return [*_md_margin_lines(node.get("margin_notes")), f"> {_md_notes(node['tagged_text'])}\n"]
+    if k == "verse":
+        out = _md_margin_lines(node.get("margin_notes"))
+        v_lines = [vln for vln in split_tagged_lines(str(node["tagged_text"])) if vln.strip()]
+        out.extend(f"> {_md_notes(vln)}{'  ' if v_i + 1 < len(v_lines) else ''}" for v_i, vln in enumerate(v_lines))
+        out.append("")
+        return out
+    if k == "epigraph":
+        e_lines = [eln for eln in split_tagged_lines(str(node["tagged_text"])) if eln.strip()]
+        out = [
+            f"> {_format_md_epigraph_line(_md_notes(eln))}{'  ' if e_i + 1 < len(e_lines) else ''}"
+            for e_i, eln in enumerate(e_lines)
+        ]
+        out.append("")
+        return out
+    if k == "toc_entry":
+        return [f"- {_md_notes(node['tagged_text'])}"]
+    if k == "index_entry":
+        return render_index_entry_markdown(node, md_fn=_md_notes)
+    if k == "figure":
+        cap = node.get("caption_plain") or node["alt_text"]
+        raw_fig_cap = str(node.get("caption_tagged") or "")
+        fig_cap_md = re.sub(r"\s*\n+\s*", " ", _md_notes(raw_fig_cap)).strip() if "[[NOTE:" in raw_fig_cap else ""
+        placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
+        if node.get("image_src"):
+            return [f"\n![{cap}](../{node['image_src']})\n", *([f"*{fig_cap_md}*\n"] if fig_cap_md else [])]
+        return [f"\n*{fig_cap_md or placeholder_txt}*\n"]
+    if k == "table":
+        return [*_md_margin_lines(node.get("margin_notes")), _table_to_markdown(node)]
+    return []
+
+
+def _render_md_footnote_tail(fn: dict[str, Any]) -> list[str]:
+    tail_lines: list[str] = []
+    for fm in fn.get("margin_notes") or []:
+        lbl_m = "Locus" if fm.get("role") == "locus" else "Margin"
+        tail_lines.append(f"\n    > _[{lbl_m}: {_md_notes(str(fm.get('tagged_text') or ''))}]_")
+    for cnode in fn.get("nodes") or []:
+        ck = cnode.get("kind")
+        if ck == "table":
+            tbl_md = _table_to_markdown(cnode).strip()
+            if tbl_md:
+                tail_lines.append("\n" + "\n".join(f"    {ln}" if ln else "" for ln in tbl_md.splitlines()))
+        elif ck == "figure":
+            cap = cnode.get("caption_plain") or cnode.get("alt_text") or ""
+            if cnode.get("image_src"):
+                tail_lines.append(f"\n    ![{cap}](../{cnode['image_src']})")
+            else:
+                ph = cnode.get("placeholder_label") or f"[Illustration on p. {cnode.get('printed_folio', '')}: {cap}]"
+                tail_lines.append(f"\n    *{ph}*")
+        elif ck == "heading":
+            tail_lines.append(f"\n    **{_md_notes(str(cnode.get('tagged_text') or ''))}**")
+        elif ck == "verse":
+            vl = [v for v in split_tagged_lines(str(cnode.get("tagged_text") or "")) if v.strip()]
+            if vl:
+                tail_lines.append(
+                    "\n"
+                    + "\n".join(f"    > {_md_notes(v)}" + ("  " if i + 1 < len(vl) else "") for i, v in enumerate(vl))
+                )
+        elif ck == "blockquote":
+            tail_lines.append(f"\n    > {_md_notes(str(cnode.get('tagged_text') or ''))}")
+        elif ck == "list_item":
+            tail_lines.append(f"\n    - {_md_notes(str(cnode.get('tagged_text') or ''))}")
+        elif str(cnode.get("tagged_text") or "").strip():
+            p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", _md_notes(str(cnode["tagged_text"])))
+            tail_lines.append(f"\n    {p_md}")
+    return tail_lines
+
+
+def _format_md_footnote_lead(fn: dict[str, Any], body_md: str, *, is_ref: bool) -> str:
+    fol = fn.get("printed_folio") or fn.get("page_number") or ""
+    suffix = f" {body_md}" if body_md else ""
+    if fn.get("is_unlinked"):
+        lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
+        if is_ref:
+            return f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}]{suffix}"
+        return f"- {lbl_prefix}**[Unlinked note, p. {fol}]**{suffix}"
+    lbl_fmt = str(fn["label"]) if str(fn["label"]).startswith("[") else f"({fn['label']})"
+    if is_ref:
+        return f"[^{fn['note_id']}]: {lbl_fmt}{suffix}"
+    return f"- **{lbl_fmt}**{suffix}"
+
+
 def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) -> Path:
     meta = ast_doc["metadata"]
     authors = ", ".join(meta.get("authors") or ["Public Domain"])
@@ -57,83 +172,7 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
         lines.append(f"\n## {sec['title']}\n")
         sec_body: list[str] = []
         for node in sec["nodes"]:
-            k = node["kind"]
-            if k == "page_anchor":
-                sec_body.append(f"\n<!-- page: {node['page_number']} | folio: {node['printed_folio']} -->")
-            elif k == "missing_page_banner":
-                sec_body.append(f"\n> **{node['message']}**\n")
-            elif k == "heading":
-                hashes = "#" * min(6, int(node.get("level") or 2) + 2)
-                en_a = f'<a id="{node["endnote_id"]}"></a>' if node.get("endnote_id") else ""
-                sec_body.append(f"\n{hashes} {en_a}{_md_notes(node['tagged_text'])}\n")
-            elif k in {"paragraph", "imprint"}:
-                for m in node.get("margin_notes") or []:
-                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                    sec_body.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-                if node.get("margin_notes"):
-                    sec_body.append("")
-                p_md = _md_notes(node["tagged_text"])
-                if k == "paragraph":
-                    p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", p_md)
-                en_a = f'<a id="{node["endnote_id"]}"></a>' if node.get("endnote_id") else ""
-                sec_body.append(f"{en_a}{p_md}\n")
-            elif k == "list_item":
-                for m in node.get("margin_notes") or []:
-                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                    sec_body.append(f"  > _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-                if node.get("margin_notes"):
-                    sec_body.append("")
-                sec_body.append(f"- {_md_notes(node['tagged_text'])}")
-            elif k == "blockquote":
-                for m in node.get("margin_notes") or []:
-                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                    sec_body.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-                if node.get("margin_notes"):
-                    sec_body.append("")
-                sec_body.append(f"> {_md_notes(node['tagged_text'])}\n")
-            elif k == "verse":
-                for m in node.get("margin_notes") or []:
-                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                    sec_body.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-                if node.get("margin_notes"):
-                    sec_body.append("")
-                v_lines = [vln for vln in split_tagged_lines(str(node["tagged_text"])) if vln.strip()]
-                for v_i, vln in enumerate(v_lines):
-                    suffix = "  " if v_i + 1 < len(v_lines) else ""
-                    sec_body.append(f"> {_md_notes(vln)}{suffix}")
-                sec_body.append("")
-            elif k == "epigraph":
-                e_lines = [eln for eln in split_tagged_lines(str(node["tagged_text"])) if eln.strip()]
-                for e_i, eln in enumerate(e_lines):
-                    suffix = "  " if e_i + 1 < len(e_lines) else ""
-                    sec_body.append(f"> {_format_md_epigraph_line(_md_notes(eln))}{suffix}")
-                sec_body.append("")
-            elif k == "toc_entry":
-                sec_body.append(f"- {_md_notes(node['tagged_text'])}")
-            elif k == "index_entry":
-                sec_body.extend(render_index_entry_markdown(node, md_fn=_md_notes))
-            elif k == "figure":
-                cap = node.get("caption_plain") or node["alt_text"]
-                raw_fig_cap = str(node.get("caption_tagged") or "")
-                fig_cap_md = (
-                    re.sub(r"\s*\n+\s*", " ", _md_notes(raw_fig_cap)).strip() if "[[NOTE:" in raw_fig_cap else ""
-                )
-                placeholder_txt = (
-                    node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
-                )
-                if node.get("image_src"):
-                    sec_body.append(f"\n![{cap}](../{node['image_src']})\n")
-                    if fig_cap_md:
-                        sec_body.append(f"*{fig_cap_md}*\n")
-                else:
-                    sec_body.append(f"\n*{fig_cap_md or placeholder_txt}*\n")
-            elif k == "table":
-                for m in node.get("margin_notes") or []:
-                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                    sec_body.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-                if node.get("margin_notes"):
-                    sec_body.append("")
-                sec_body.append(_table_to_markdown(node))
+            sec_body.extend(_render_md_section_node(node))
 
         lines.extend(sec_body)
         if sec.get("footnotes"):
@@ -141,45 +180,7 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
             ref_corpus: list[str] = list(sec_body)
             for fn in sec["footnotes"]:
                 body_md = _md_note_body(fn["tagged_text"]) if str(fn.get("tagged_text") or "").strip() else ""
-                tail_lines: list[str] = []
-                for fm in fn.get("margin_notes") or []:
-                    lbl_m = "Locus" if fm.get("role") == "locus" else "Margin"
-                    tail_lines.append(f"\n    > _[{lbl_m}: {_md_notes(str(fm.get('tagged_text') or ''))}]_")
-                for cnode in fn.get("nodes") or []:
-                    ck = cnode.get("kind")
-                    if ck == "table":
-                        tbl_md = _table_to_markdown(cnode).strip()
-                        if tbl_md:
-                            tail_lines.append("\n" + "\n".join(f"    {ln}" if ln else "" for ln in tbl_md.splitlines()))
-                    elif ck == "figure":
-                        cap = cnode.get("caption_plain") or cnode.get("alt_text") or ""
-                        if cnode.get("image_src"):
-                            tail_lines.append(f"\n    ![{cap}](../{cnode['image_src']})")
-                        else:
-                            ph = (
-                                cnode.get("placeholder_label")
-                                or f"[Illustration on p. {cnode.get('printed_folio', '')}: {cap}]"
-                            )
-                            tail_lines.append(f"\n    *{ph}*")
-                    elif ck == "heading":
-                        tail_lines.append(f"\n    **{_md_notes(str(cnode.get('tagged_text') or ''))}**")
-                    elif ck == "verse":
-                        vl = [v for v in split_tagged_lines(str(cnode.get("tagged_text") or "")) if v.strip()]
-                        if vl:
-                            tail_lines.append(
-                                "\n"
-                                + "\n".join(
-                                    f"    > {_md_notes(v)}" + ("  " if i + 1 < len(vl) else "")
-                                    for i, v in enumerate(vl)
-                                )
-                            )
-                    elif ck == "blockquote":
-                        tail_lines.append(f"\n    > {_md_notes(str(cnode.get('tagged_text') or ''))}")
-                    elif ck == "list_item":
-                        tail_lines.append(f"\n    - {_md_notes(str(cnode.get('tagged_text') or ''))}")
-                    elif str(cnode.get("tagged_text") or "").strip():
-                        p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", _md_notes(str(cnode["tagged_text"])))
-                        tail_lines.append(f"\n    {p_md}")
+                tail_lines = _render_md_footnote_tail(fn)
                 if body_md:
                     ref_corpus.append(body_md)
                 ref_corpus.extend(tail_lines)
@@ -188,24 +189,7 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
             referenced_note_ids = set(re.findall(r"\[\^([^\]]+)\](?!:)", "\n".join(ref_corpus)))
             lines.append("\n### Notes\n")
             for fn, body_md, tail_lines in rendered_notes:
-                fol = fn.get("printed_folio") or fn.get("page_number") or ""
-                is_ref = fn["note_id"] in referenced_note_ids
-                if is_ref:
-                    if fn.get("is_unlinked"):
-                        lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
-                        lead_line = f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}]" + (
-                            f" {body_md}" if body_md else ""
-                        )
-                    else:
-                        lbl_fmt = str(fn["label"]) if str(fn["label"]).startswith("[") else f"({fn['label']})"
-                        lead_line = f"[^{fn['note_id']}]: {lbl_fmt}" + (f" {body_md}" if body_md else "")
-                elif fn.get("is_unlinked"):
-                    lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
-                    lead_line = f"- {lbl_prefix}**[Unlinked note, p. {fol}]**" + (f" {body_md}" if body_md else "")
-                else:
-                    lbl_fmt = str(fn["label"]) if str(fn["label"]).startswith("[") else f"({fn['label']})"
-                    lead_line = f"- **{lbl_fmt}**" + (f" {body_md}" if body_md else "")
-                lines.append(lead_line)
+                lines.append(_format_md_footnote_lead(fn, body_md, is_ref=(fn["note_id"] in referenced_note_ids)))
                 lines.extend(tail_lines)
             lines.append("")
 

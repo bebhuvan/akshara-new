@@ -27,6 +27,70 @@ _CELL_TRAILING_UNIT_OR_DITTO_RE = re.compile(
 )
 
 
+def _collect_explicit_note_links(
+    bid: str,
+    cont_map: dict[str, Any],
+    note_id_by_block_id: dict[str, str],
+) -> dict[str, str]:
+    explicit: dict[str, str] = {}
+    for pdata in cont_map.values():
+        for nl in pdata.get("note_links") or []:
+            if nl.get("source_block_id") == bid and nl.get("footnote_block_id") in note_id_by_block_id:
+                explicit[str(nl["marker"])] = note_id_by_block_id[nl["footnote_block_id"]]
+    return explicit
+
+
+def _norm_match_labels(fn: dict[str, Any]) -> list[str]:
+    return [str(x).strip("().\"'") for x in (fn.get("match_labels") or [fn["label"]])]
+
+
+def _resolve_inline_note_target(
+    marker: str,
+    *,
+    explicit: dict[str, str],
+    footnotes_list: list[dict[str, Any]],
+    same_unit_notes: list[dict[str, Any]],
+    next_page_notes: list[dict[str, Any]],
+    allow_claimed: bool = True,
+) -> dict[str, Any] | None:
+    norm_m = marker.strip("().\"'")
+    target_note_id = explicit.get(marker) or explicit.get(norm_m)
+    if target_note_id:
+        cand_fn = next((f for f in footnotes_list if f["note_id"] == target_note_id), None)
+        if cand_fn is not None and (cand_fn["label"] in {"Unmarked", "Note"} or norm_m in _norm_match_labels(cand_fn)):
+            return cand_fn
+    for fn in same_unit_notes:
+        if fn["linked_from_block_id"] is None and norm_m in _norm_match_labels(fn):
+            return fn
+    if allow_claimed:
+        for fn in same_unit_notes:
+            if norm_m in _norm_match_labels(fn):
+                return fn
+    # Pushed footnote fallback: callout near bottom of page N whose note landed at top of page N + 1
+    for fn in next_page_notes:
+        if fn["linked_from_block_id"] is None and norm_m in _norm_match_labels(fn):
+            return fn
+    return None
+
+
+def _emit_inline_note_tag(
+    target_entry: dict[str, Any],
+    marker: str,
+    *,
+    bid: str,
+    occ_by_nid: dict[str, int],
+    claimed_order: list[str],
+) -> str:
+    if target_entry["linked_from_block_id"] is None:
+        target_entry["linked_from_block_id"] = bid
+    nid = target_entry["note_id"]
+    if nid not in claimed_order:
+        claimed_order.append(nid)
+    occ = occ_by_nid.get(nid, 0) + 1
+    occ_by_nid[nid] = occ
+    return f"<sup>[[NOTE:{nid}:{occ}:{marker}]]</sup>"
+
+
 def attach_inline_note_refs(
     blk: dict[str, Any],
     *,
@@ -62,46 +126,26 @@ def attach_inline_note_refs(
     if "<sup>" not in tagged and not has_alpha_paren:
         return tagged
 
-    explicit: dict[str, str] = {}
-    for pdata in cont_map.values():
-        for nl in pdata.get("note_links") or []:
-            if nl.get("source_block_id") == bid and nl.get("footnote_block_id") in note_id_by_block_id:
-                explicit[str(nl["marker"])] = note_id_by_block_id[nl["footnote_block_id"]]
+    explicit = _collect_explicit_note_links(bid, cont_map, note_id_by_block_id)
 
-    def _resolve_target(marker: str, *, allow_claimed: bool = True) -> dict[str, Any] | None:
-        norm_m = marker.strip("().\"'")
-        target_note_id = explicit.get(marker) or explicit.get(norm_m)
-        if target_note_id:
-            cand_fn = next((f for f in footnotes_list if f["note_id"] == target_note_id), None)
-            if cand_fn is not None:
-                cand_labels = [str(x).strip("().\"'") for x in (cand_fn.get("match_labels") or [cand_fn["label"]])]
-                if cand_fn["label"] in {"Unmarked", "Note"} or norm_m in cand_labels:
-                    return cand_fn
-        for fn in same_unit_notes:
-            m_set = [str(x).strip("().\"'") for x in (fn.get("match_labels") or [fn["label"]])]
-            if fn["linked_from_block_id"] is None and norm_m in m_set:
-                return fn
-        if allow_claimed:
-            for fn in same_unit_notes:
-                m_set = [str(x).strip("().\"'") for x in (fn.get("match_labels") or [fn["label"]])]
-                if norm_m in m_set:
-                    return fn
-        # Pushed footnote fallback: callout near bottom of page N whose note landed at top of page N + 1
-        for fn in next_page_notes:
-            m_set = [str(x).strip("().\"'") for x in (fn.get("match_labels") or [fn["label"]])]
-            if fn["linked_from_block_id"] is None and norm_m in m_set:
-                return fn
-        return None
+    def _resolve(marker: str, *, allow_claimed: bool = True) -> dict[str, Any] | None:
+        return _resolve_inline_note_target(
+            marker,
+            explicit=explicit,
+            footnotes_list=footnotes_list,
+            same_unit_notes=same_unit_notes,
+            next_page_notes=next_page_notes,
+            allow_claimed=allow_claimed,
+        )
 
-    def _emit_note_tag(target_entry: dict[str, Any], marker: str) -> str:
-        if target_entry["linked_from_block_id"] is None:
-            target_entry["linked_from_block_id"] = bid
-        nid = target_entry["note_id"]
-        if nid not in claimed_order:
-            claimed_order.append(nid)
-        occ = occ_by_nid.get(nid, 0) + 1
-        occ_by_nid[nid] = occ
-        return f"<sup>[[NOTE:{nid}:{occ}:{marker}]]</sup>"
+    def _emit(target_entry: dict[str, Any], marker: str) -> str:
+        return _emit_inline_note_tag(
+            target_entry,
+            marker,
+            bid=bid,
+            occ_by_nid=occ_by_nid,
+            claimed_order=claimed_order,
+        )
 
     def _sub_sup(match: re.Match[str]) -> str:
         raw_marker = match.group(1).strip()
@@ -112,14 +156,14 @@ def attach_inline_note_refs(
         ):
             return match.group(0)
         parts_m, joiner = split_compound_callout_marker(raw_marker)
-        if len(parts_m) >= 2 and ("," in raw_marker or _resolve_target(raw_marker, allow_claimed=True) is None):
-            resolved_parts = [(pm, _resolve_target(pm, allow_claimed=True)) for pm in parts_m]
+        if len(parts_m) >= 2 and ("," in raw_marker or _resolve(raw_marker, allow_claimed=True) is None):
+            resolved_parts = [(pm, _resolve(pm, allow_claimed=True)) for pm in parts_m]
             if resolved_parts and all(te is not None for _, te in resolved_parts):
-                return joiner.join(_emit_note_tag(te, pm) for pm, te in resolved_parts if te is not None)
+                return joiner.join(_emit(te, pm) for pm, te in resolved_parts if te is not None)
             if "," in raw_marker:
                 return match.group(0)
-        target_entry = _resolve_target(raw_marker, allow_claimed=True)
-        return _emit_note_tag(target_entry, raw_marker) if target_entry is not None else match.group(0)
+        target_entry = _resolve(raw_marker, allow_claimed=True)
+        return _emit(target_entry, raw_marker) if target_entry is not None else match.group(0)
 
     out = INLINE_CALLOUT_SUP_RE.sub(_sub_sup, tagged) if "<sup>" in tagged else tagged
     if has_alpha_paren:
@@ -131,10 +175,8 @@ def attach_inline_note_refs(
             is_italic = bool(match.group(1) or match.group(2))
             if not is_italic and blk.get("type") not in {"table_row", "table_caption", "caption"}:
                 return match.group(0)
-            target_entry = _resolve_target(letter, allow_claimed=is_italic)
-            if target_entry is None:
-                return match.group(0)
-            return _emit_note_tag(target_entry, f"({letter})")
+            target_entry = _resolve(letter, allow_claimed=is_italic)
+            return _emit(target_entry, f"({letter})") if target_entry is not None else match.group(0)
 
         out = INLINE_ALPHA_CALLOUT_RE.sub(_sub_alpha, out)
     return out

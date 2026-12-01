@@ -513,6 +513,129 @@ def _is_run_active_or_pending_batch(run_dir: Path) -> bool:
     return bool(batch_meta.is_file() and not (run_dir / "ir" / "blocks.json").is_file())
 
 
+def _stage_gc_candidate(
+    candidates: list[dict[str, Any]],
+    target: Path,
+    category: str,
+    reason: str,
+    *,
+    repo_root: Path,
+    ws_root: Path,
+    archive_cache_root: Path,
+) -> None:
+    resolved = target.resolve()
+    allowed_roots = (ws_root, archive_cache_root) if category == "archive_download_cache" else (ws_root,)
+    if not any(ar in resolved.parents for ar in allowed_roots):
+        raise RuntimeError(f"Safety violation: refusing to touch path outside workspace/: {resolved}")
+    if not resolved.exists():
+        return
+    size = _dir_bytes(resolved)
+    if size == 0 and resolved.is_dir() and not any(resolved.iterdir()):
+        return
+    candidates.append(
+        {
+            "category": category,
+            "path": resolved.relative_to(repo_root).as_posix(),
+            "abs_path": resolved,
+            "bytes": size,
+            "size_mb": round(size / (1024 * 1024), 3),
+            "reason": reason,
+        }
+    )
+
+
+def _stage_completed_run_renders(repo: RepoPaths, stage_fn: Any) -> None:
+    for plane in (repo.runs_dir, repo.experiments_dir):
+        if not plane.is_dir():
+            continue
+        for b_dir in sorted(d for d in plane.iterdir() if d.is_dir()):
+            for r_dir in sorted(d for d in b_dir.iterdir() if d.is_dir()):
+                if _is_run_active_or_pending_batch(r_dir):
+                    continue
+                has_completed_ir = (r_dir / "ir" / "blocks.json").is_file() or (
+                    r_dir / "evidence" / "surgical_hotspot_verifications.json"
+                ).is_file()
+                if not has_completed_ir:
+                    continue
+                for sub_name in ("renders", "sideways_previews"):
+                    r_sub = r_dir / "evidence" / sub_name
+                    if r_sub.is_dir() and any(r_sub.iterdir()):
+                        stage_fn(
+                            r_sub,
+                            "regenerable_png_renders",
+                            "Completed run (`ir/blocks.json` & `raw_pages/*.json` preserved)",
+                        )
+                ev_dir = r_dir / "evidence"
+                if ev_dir.is_dir():
+                    batch_files = sorted(ev_dir.glob("batch_requests*.jsonl")) + sorted(
+                        (ev_dir / "continuation_arbiter").glob("*batch_requests*.jsonl")
+                    )
+                    for bfile in batch_files:
+                        if bfile.is_file():
+                            stage_fn(
+                                bfile,
+                                "regenerable_batch_payload",
+                                "Completed run upload staging JSONL (`batch_job.json` & `raw_pages/*.json` preserved)",
+                            )
+
+
+def _stage_superseded_experiments(repo: RepoPaths, keep_experiments_per_book: int, stage_fn: Any) -> None:
+    keep_n = max(0, int(keep_experiments_per_book))
+    for b_dir in sorted(d for d in repo.experiments_dir.iterdir() if d.is_dir()):
+        exp_dirs = sorted(
+            (d for d in b_dir.iterdir() if d.is_dir()),
+            key=lambda d: ((d / "ir" / "blocks.json") if (d / "ir" / "blocks.json").is_file() else d).stat().st_mtime,
+            reverse=True,
+        )
+        for stale_exp in exp_dirs[keep_n:]:
+            if not _is_run_active_or_pending_batch(stale_exp):
+                stage_fn(
+                    stale_exp,
+                    "superseded_experiment",
+                    f"Older than newest {keep_n} experiment(s) for `{b_dir.name}`",
+                )
+
+
+def _stage_archive_cache_dirs(repo: RepoPaths, archive_cache_root: Path, stage_fn: Any) -> None:
+    books_by_archive_id: dict[str, list[BookConfig]] = {}
+    if repo.books_dir.is_dir():
+        for b_dir in sorted(d for d in repo.books_dir.iterdir() if d.is_dir() and (d / "book.toml").is_file()):
+            bcfg = BookConfig.load(b_dir.name, paths=repo)
+            if bcfg.archive_id.strip():
+                books_by_archive_id.setdefault(bcfg.archive_id.strip(), []).append(bcfg)
+    for cache_sub in sorted(d for d in archive_cache_root.iterdir() if d.is_dir()):
+        if any(_is_lock_file_active(lk) for lk in cache_sub.glob("*.lock")):
+            continue
+        linked_books = books_by_archive_id.get(cache_sub.name, [])
+        if linked_books and not all(
+            (b.resolve_source_pdf_path(paths=repo) or Path("/nonexistent")).is_file() for b in linked_books
+        ):
+            continue
+        stage_fn(
+            cache_sub,
+            "archive_download_cache",
+            "Raw Archive.org `_jp2.zip` download cache (`.originals.pdf` preserved)",
+        )
+
+
+def _apply_gc_deletions(candidates: list[dict[str, Any]]) -> tuple[int, list[str]]:
+    reclaimed_bytes = 0
+    deleted_paths: list[str] = []
+    seen_deleted: set[Path] = set()
+    for item in sorted(candidates, key=lambda c: len(c["abs_path"].parts), reverse=True):
+        target_p: Path = item["abs_path"]
+        if any(parent in seen_deleted for parent in target_p.parents) or not target_p.exists():
+            continue
+        reclaimed_bytes += item["bytes"]
+        if target_p.is_dir():
+            shutil.rmtree(target_p)
+        else:
+            target_p.unlink()
+        seen_deleted.add(target_p)
+        deleted_paths.append(item["path"])
+    return reclaimed_bytes, deleted_paths
+
+
 def garbage_collect_workspace(
     paths: RepoPaths | None = None,
     *,
@@ -530,131 +653,41 @@ def garbage_collect_workspace(
     Defaults to `apply=False` (dry-run preview); pass `apply=True` (`--apply`) to execute deletions.
     """
     repo = paths or RepoPaths.from_root()
+    repo_root = repo.root.resolve()
     ws_root = repo.workspace_dir.resolve()
     archive_cache_root = (repo.sources_dir / "archive_cache").resolve()
     candidates: list[dict[str, Any]] = []
 
-    def _stage_dir_removal(target: Path, category: str, reason: str) -> None:
-        resolved = target.resolve()
-        allowed_roots = (ws_root, archive_cache_root) if category == "archive_download_cache" else (ws_root,)
-        if not any(ar in resolved.parents for ar in allowed_roots):
-            raise RuntimeError(f"Safety violation: refusing to touch path outside workspace/: {resolved}")
-        if not resolved.exists():
-            return
-        size = _dir_bytes(resolved)
-        if size == 0 and resolved.is_dir() and not any(resolved.iterdir()):
-            return
-        candidates.append(
-            {
-                "category": category,
-                "path": resolved.relative_to(repo.root.resolve()).as_posix(),
-                "abs_path": resolved,
-                "bytes": size,
-                "size_mb": round(size / (1024 * 1024), 3),
-                "reason": reason,
-            }
+    def _stage(target: Path, category: str, reason: str) -> None:
+        _stage_gc_candidate(
+            candidates,
+            target,
+            category,
+            reason,
+            repo_root=repo_root,
+            ws_root=ws_root,
+            archive_cache_root=archive_cache_root,
         )
 
     if prune_renders:
-        for plane in (repo.runs_dir, repo.experiments_dir):
-            if not plane.is_dir():
-                continue
-            for b_dir in sorted(d for d in plane.iterdir() if d.is_dir()):
-                for r_dir in sorted(d for d in b_dir.iterdir() if d.is_dir()):
-                    if _is_run_active_or_pending_batch(r_dir):
-                        continue
-                    if not (
-                        (r_dir / "ir" / "blocks.json").is_file()
-                        or (r_dir / "evidence" / "surgical_hotspot_verifications.json").is_file()
-                    ):
-                        continue
-                    for sub_name in ("renders", "sideways_previews"):
-                        r_sub = r_dir / "evidence" / sub_name
-                        if r_sub.is_dir() and any(r_sub.iterdir()):
-                            _stage_dir_removal(
-                                r_sub,
-                                "regenerable_png_renders",
-                                "Completed run (`ir/blocks.json` & `raw_pages/*.json` preserved)",
-                            )
-                    ev_dir = r_dir / "evidence"
-                    if ev_dir.is_dir():
-                        for bfile in sorted(ev_dir.glob("batch_requests*.jsonl")) + sorted(
-                            (ev_dir / "continuation_arbiter").glob("*batch_requests*.jsonl")
-                        ):
-                            if bfile.is_file():
-                                _stage_dir_removal(
-                                    bfile,
-                                    "regenerable_batch_payload",
-                                    "Completed run upload staging JSONL (`batch_job.json` & `raw_pages/*.json` preserved)",
-                                )
-
+        _stage_completed_run_renders(repo, _stage)
     if prune_previews and repo.previews_dir.is_dir():
         for child in sorted(repo.previews_dir.iterdir()):
-            _stage_dir_removal(child, "preview_build", "Transient experiment preview build")
-
+            _stage(child, "preview_build", "Transient experiment preview build")
     if prune_staging and repo.builds_dir.is_dir():
+        previews_resolved = repo.previews_dir.resolve()
         for child in sorted(repo.builds_dir.iterdir()):
-            if child.resolve() == repo.previews_dir.resolve():
-                continue
-            _stage_dir_removal(child, "staging_build", "Transient public release staging output")
-
+            if child.resolve() != previews_resolved:
+                _stage(child, "staging_build", "Transient public release staging output")
     if prune_old_experiments and repo.experiments_dir.is_dir():
-        keep_n = max(0, int(keep_experiments_per_book))
-        for b_dir in sorted(d for d in repo.experiments_dir.iterdir() if d.is_dir()):
-            exp_dirs = sorted(
-                (d for d in b_dir.iterdir() if d.is_dir()),
-                key=lambda d: (
-                    ((d / "ir" / "blocks.json") if (d / "ir" / "blocks.json").is_file() else d).stat().st_mtime
-                ),
-                reverse=True,
-            )
-            for stale_exp in exp_dirs[keep_n:]:
-                if _is_run_active_or_pending_batch(stale_exp):
-                    continue
-                _stage_dir_removal(
-                    stale_exp,
-                    "superseded_experiment",
-                    f"Older than newest {keep_n} experiment(s) for `{b_dir.name}`",
-                )
-
+        _stage_superseded_experiments(repo, keep_experiments_per_book, _stage)
     if prune_archive_cache and archive_cache_root.is_dir():
-        books_by_archive_id: dict[str, list[BookConfig]] = {}
-        if repo.books_dir.is_dir():
-            for b_dir in sorted(d for d in repo.books_dir.iterdir() if d.is_dir() and (d / "book.toml").is_file()):
-                bcfg = BookConfig.load(b_dir.name, paths=repo)
-                if bcfg.archive_id.strip():
-                    books_by_archive_id.setdefault(bcfg.archive_id.strip(), []).append(bcfg)
-        for cache_sub in sorted(d for d in archive_cache_root.iterdir() if d.is_dir()):
-            if any(_is_lock_file_active(lk) for lk in cache_sub.glob("*.lock")):
-                continue
-            linked_books = books_by_archive_id.get(cache_sub.name, [])
-            if linked_books and not all(
-                (b.resolve_source_pdf_path(paths=repo) or Path("/nonexistent")).is_file() for b in linked_books
-            ):
-                continue
-            _stage_dir_removal(
-                cache_sub,
-                "archive_download_cache",
-                "Raw Archive.org `_jp2.zip` download cache (`.originals.pdf` preserved)",
-            )
+        _stage_archive_cache_dirs(repo, archive_cache_root, _stage)
 
-    reclaimed_bytes = 0
-    deleted_paths: list[str] = []
     if apply:
-        seen_deleted: set[Path] = set()
-        for item in sorted(candidates, key=lambda c: len(c["abs_path"].parts), reverse=True):
-            target_p: Path = item["abs_path"]
-            if any(parent in seen_deleted for parent in target_p.parents) or not target_p.exists():
-                continue
-            reclaimed_bytes += item["bytes"]
-            if target_p.is_dir():
-                shutil.rmtree(target_p)
-            else:
-                target_p.unlink()
-            seen_deleted.add(target_p)
-            deleted_paths.append(item["path"])
+        reclaimed_bytes, deleted_paths = _apply_gc_deletions(candidates)
     else:
-        reclaimed_bytes = sum(c["bytes"] for c in candidates)
+        reclaimed_bytes, deleted_paths = sum(c["bytes"] for c in candidates), []
 
     public_items = [{k: v for k, v in c.items() if k != "abs_path"} for c in candidates]
     return {
@@ -665,6 +698,76 @@ def garbage_collect_workspace(
         "deleted_paths": deleted_paths,
         "items": public_items,
     }
+
+
+def _check_doc_sprawl(repo: RepoPaths, issues: list[dict[str, str]]) -> None:
+    allowed_root_md = {"README.md", "AGENTS.md", "CATALOG_STATUS.md", "DECISIONS.md"}
+    allowed_docs_md = {
+        "MANIFESTO_AND_EVOLUTION.md",
+        "DIGITIZATION_RUBRIC.md",
+        "ARCHITECTURE.md",
+        "HARD_WON_LESSONS.md",
+        "BUILD_PLAN.md",
+        "LAB_NOTEBOOK.md",
+        "EXPERIMENTS.md",
+    }
+    extra_root_md = sorted(p.name for p in repo.root.glob("*.md") if p.name not in allowed_root_md)
+    if extra_root_md:
+        issues.append(
+            {
+                "severity": "warning",
+                "check": "doc_sprawl",
+                "message": f"Root Markdown sprawl detected ({extra_root_md}); keep only {sorted(allowed_root_md)}.",
+            }
+        )
+    docs_dir = repo.root / "docs"
+    if docs_dir.is_dir():
+        extra_docs_md = sorted(p.name for p in docs_dir.glob("*.md") if p.name not in allowed_docs_md)
+        if extra_docs_md:
+            issues.append(
+                {
+                    "severity": "warning",
+                    "check": "doc_sprawl",
+                    "message": f"`docs/` Markdown sprawl detected ({extra_docs_md}); append experiment notes to `docs/LAB_NOTEBOOK.md` instead.",
+                }
+            )
+        extra_doc_dirs = sorted(d.name for d in docs_dir.iterdir() if d.is_dir())
+        if extra_doc_dirs:
+            issues.append(
+                {
+                    "severity": "warning",
+                    "check": "doc_sprawl",
+                    "message": f"Unexpected subdirectories in `docs/` ({extra_doc_dirs}); keep all 7 canonical docs flat inside `docs/`.",
+                }
+            )
+
+    reviews_dir = repo.root / "reviews"
+    if reviews_dir.is_dir():
+        active_reviews = sorted(p.name for p in reviews_dir.glob("*.md"))
+        if len(active_reviews) > 5:
+            issues.append(
+                {
+                    "severity": "warning",
+                    "check": "doc_sprawl",
+                    "message": (
+                        f"Active `reviews/` brief cap exceeded ({len(active_reviews)} > 5: {active_reviews}); "
+                        "archive superseded briefs in `reviews/archive/`."
+                    ),
+                }
+            )
+
+    for code_dir_name in ("src", "tests"):
+        code_dir = repo.root / code_dir_name
+        if code_dir.is_dir():
+            stray_code_md = sorted(p.relative_to(repo.root).as_posix() for p in code_dir.rglob("*.md"))
+            if stray_code_md:
+                issues.append(
+                    {
+                        "severity": "warning",
+                        "check": "doc_sprawl",
+                        "message": f"Markdown files are forbidden inside `{code_dir_name}/`: {stray_code_md}.",
+                    }
+                )
 
 
 def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
@@ -734,13 +837,7 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
             try:
                 load_human_pages(cfg.book_id, paths=repo)
             except Exception as exc:
-                issues.append(
-                    {
-                        "severity": "error",
-                        "check": f"human_pages:{cfg.book_id}",
-                        "message": str(exc),
-                    }
-                )
+                issues.append({"severity": "error", "check": f"human_pages:{cfg.book_id}", "message": str(exc)})
         ledger_path = repo.book_dir(cfg.book_id) / "proof_ledger.json"
         if ledger_path.is_file():
             from akshara.proofing.ledger import load_proof_ledger
@@ -748,13 +845,7 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
             try:
                 load_proof_ledger(cfg.book_id, paths=repo, verify_evidence_files=True)
             except Exception as exc:
-                issues.append(
-                    {
-                        "severity": "error",
-                        "check": f"proof_ledger:{cfg.book_id}",
-                        "message": str(exc),
-                    }
-                )
+                issues.append({"severity": "error", "check": f"proof_ledger:{cfg.book_id}", "message": str(exc)})
         ed_dir = repo.edition_dir(cfg.collection, cfg.book_id)
         if (ed_dir / "edition_manifest.json").is_file():
             ed_val = validate_compiled_edition(ed_dir, require_shelf_and_proofing=False)
@@ -767,74 +858,7 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
                     }
                 )
 
-    allowed_root_md = {"README.md", "AGENTS.md", "CATALOG_STATUS.md", "DECISIONS.md"}
-    allowed_docs_md = {
-        "MANIFESTO_AND_EVOLUTION.md",
-        "DIGITIZATION_RUBRIC.md",
-        "ARCHITECTURE.md",
-        "HARD_WON_LESSONS.md",
-        "BUILD_PLAN.md",
-        "LAB_NOTEBOOK.md",
-        "EXPERIMENTS.md",
-    }
-    extra_root_md = sorted(p.name for p in repo.root.glob("*.md") if p.name not in allowed_root_md)
-    if extra_root_md:
-        issues.append(
-            {
-                "severity": "warning",
-                "check": "doc_sprawl",
-                "message": f"Root Markdown sprawl detected ({extra_root_md}); keep only {sorted(allowed_root_md)}.",
-            }
-        )
-    docs_dir = repo.root / "docs"
-    if docs_dir.is_dir():
-        extra_docs_md = sorted(p.name for p in docs_dir.glob("*.md") if p.name not in allowed_docs_md)
-        if extra_docs_md:
-            issues.append(
-                {
-                    "severity": "warning",
-                    "check": "doc_sprawl",
-                    "message": f"`docs/` Markdown sprawl detected ({extra_docs_md}); append experiment notes to `docs/LAB_NOTEBOOK.md` instead.",
-                }
-            )
-        extra_doc_dirs = sorted(d.name for d in docs_dir.iterdir() if d.is_dir())
-        if extra_doc_dirs:
-            issues.append(
-                {
-                    "severity": "warning",
-                    "check": "doc_sprawl",
-                    "message": f"Unexpected subdirectories in `docs/` ({extra_doc_dirs}); keep all 7 canonical docs flat inside `docs/`.",
-                }
-            )
-
-    reviews_dir = repo.root / "reviews"
-    if reviews_dir.is_dir():
-        active_reviews = sorted(p.name for p in reviews_dir.glob("*.md"))
-        if len(active_reviews) > 5:
-            issues.append(
-                {
-                    "severity": "warning",
-                    "check": "doc_sprawl",
-                    "message": (
-                        f"Active `reviews/` brief cap exceeded ({len(active_reviews)} > 5: {active_reviews}); "
-                        "archive superseded briefs in `reviews/archive/`."
-                    ),
-                }
-            )
-
-    for code_dir_name in ("src", "tests"):
-        code_dir = repo.root / code_dir_name
-        if code_dir.is_dir():
-            stray_code_md = sorted(p.relative_to(repo.root).as_posix() for p in code_dir.rglob("*.md"))
-            if stray_code_md:
-                issues.append(
-                    {
-                        "severity": "warning",
-                        "check": "doc_sprawl",
-                        "message": f"Markdown files are forbidden inside `{code_dir_name}/`: {stray_code_md}.",
-                    }
-                )
-
+    _check_doc_sprawl(repo, issues)
     gc_preview = garbage_collect_workspace(paths=repo, apply=False)
     return {
         "ok": not any(i["severity"] == "error" for i in issues),

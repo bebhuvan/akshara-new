@@ -32,6 +32,77 @@ def _cell_plain_val(cell: dict[str, Any]) -> str:
     return str(cell.get("plain_text") or cell.get("text") or "").strip()
 
 
+def _pad_omitted_stub_headers(
+    working: list[list[dict[str, Any]]],
+    body_cell_lists: list[list[dict[str, Any]]],
+    target_w: int,
+    blank_cell_factory: Any,
+) -> tuple[list[list[dict[str, Any]]], bool]:
+    hdr_spans = [sum(max(1, int(c.get("colspan") or 1)) for c in r) for r in working]
+    if len(set(hdr_spans)) != 1:
+        return working, False
+    hdr_w = hdr_spans[0]
+    pad = target_w - hdr_w
+    if not (
+        hdr_w >= 2
+        and 1 <= pad <= 2
+        and hdr_w * 2 >= target_w
+        and all(
+            r
+            and _cell_plain_val(r[0])
+            and not _STUB_HEADER_NAME_RE.search(_cell_plain_val(r[0]))
+            and not any(int(c.get("rowspan") or 1) > 1 for c in r)
+            for r in working
+        )
+    ):
+        return working, False
+
+    full_body = [
+        b
+        for b in body_cell_lists
+        if len(b) == target_w and all(int(c.get("colspan") or 1) == 1 and int(c.get("rowspan") or 1) == 1 for c in b)
+    ]
+    if len(full_body) < 2:
+        return working, False
+
+    for sc in range(pad):
+        vals = [_cell_plain_val(b[sc]) for b in full_body if _cell_plain_val(b[sc])]
+        if not vals:
+            continue
+        stub_like = sum(
+            1
+            for v in vals
+            if parse_colonial_number(v) is None or _YEAR_STUB_RE.match(v) or v in {'"', "„", "”", "do.", "do"}
+        )
+        if stub_like * 10 < len(vals) * 6:
+            return working, False
+
+    right_vals = [_cell_plain_val(b[rc]) for b in full_body for rc in range(pad, target_w) if _cell_plain_val(b[rc])]
+    right_digits = sum(1 for v in right_vals if any(ch.isdigit() for ch in v))
+    if right_vals and right_digits * 2 >= len(right_vals):
+        return [[blank_cell_factory() for _ in range(pad)] + list(r) for r in working], True
+    return working, False
+
+
+def _advance_active_rowspans(
+    active_rowspans: dict[int, int],
+    occupied_cols: set[int],
+    final_cells: list[dict[str, Any]],
+) -> dict[int, int]:
+    next_rowspans: dict[int, int] = {col: rem - 1 for col, rem in active_rowspans.items() if rem > 1}
+    col_cursor = 0
+    for c in final_cells:
+        while col_cursor in occupied_cols:
+            col_cursor += 1
+        cs = max(1, int(c.get("colspan") or 1))
+        rs = max(1, int(c.get("rowspan") or 1))
+        if rs > 1:
+            for k in range(cs):
+                next_rowspans[col_cursor + k] = rs - 1
+        col_cursor += cs
+    return next_rowspans
+
+
 def align_header_cells_sequence(
     header_cell_lists: list[list[dict[str, Any]]],
     body_cell_lists: list[list[dict[str, Any]]],
@@ -50,59 +121,10 @@ def align_header_cells_sequence(
         return header_cell_lists, False
 
     working = [list(r) for r in header_cell_lists]
-    changed = False
-
-    # 1. Implicit blank left-stub alignment (`1 <= pad <= 2`)
-    hdr_spans = [sum(max(1, int(c.get("colspan") or 1)) for c in r) for r in working]
-    if len(set(hdr_spans)) == 1:
-        hdr_w = hdr_spans[0]
-        pad = target_w - hdr_w
-        if (
-            hdr_w >= 2
-            and 1 <= pad <= 2
-            and hdr_w * 2 >= target_w
-            and all(
-                r
-                and _cell_plain_val(r[0])
-                and not _STUB_HEADER_NAME_RE.search(_cell_plain_val(r[0]))
-                and not any(int(c.get("rowspan") or 1) > 1 for c in r)
-                for r in working
-            )
-        ):
-            full_body = [
-                b
-                for b in body_cell_lists
-                if len(b) == target_w
-                and all(int(c.get("colspan") or 1) == 1 and int(c.get("rowspan") or 1) == 1 for c in b)
-            ]
-            if len(full_body) >= 2:
-                stubs_ok = True
-                for sc in range(pad):
-                    vals = [_cell_plain_val(b[sc]) for b in full_body if _cell_plain_val(b[sc])]
-                    if not vals:
-                        continue
-                    stub_like = sum(
-                        1
-                        for v in vals
-                        if parse_colonial_number(v) is None
-                        or _YEAR_STUB_RE.match(v)
-                        or v in {'"', "„", "”", "do.", "do"}
-                    )
-                    if stub_like * 10 < len(vals) * 6:
-                        stubs_ok = False
-                        break
-                right_vals = [
-                    _cell_plain_val(b[rc]) for b in full_body for rc in range(pad, target_w) if _cell_plain_val(b[rc])
-                ]
-                right_digits = sum(1 for v in right_vals if any(ch.isdigit() for ch in v))
-                if stubs_ok and right_vals and right_digits * 2 >= len(right_vals):
-                    working = [[blank_cell_factory() for _ in range(pad)] + list(r) for r in working]
-                    changed = True
-
+    working, changed = _pad_omitted_stub_headers(working, body_cell_lists, target_w, blank_cell_factory)
     if target_w < 4:
         return working, changed
 
-    # 2. Uniform k >= 2 colspans + unannotated H0 rowspan=2 inference
     active_rowspans: dict[int, int] = {}
     for h_idx, cells in enumerate(working):
         if not cells:
@@ -110,7 +132,6 @@ def align_header_cells_sequence(
             continue
         occupied_cols = {col for col, rem in active_rowspans.items() if rem > 0}
         eff_target_w = target_w - len(occupied_cols)
-        col0_occupied = 0 in occupied_cols
         curr_span = sum(max(1, int(c.get("colspan") or 1)) for c in cells)
         final_cells = cells
 
@@ -135,7 +156,7 @@ def align_header_cells_sequence(
             and eff_target_w >= 4
             and all(int(c.get("colspan") or 1) == 1 for c in cells)
         ):
-            if not col0_occupied and len(cells) >= 3 and (eff_target_w - 1) % (len(cells) - 1) == 0:
+            if 0 not in occupied_cols and len(cells) >= 3 and (eff_target_w - 1) % (len(cells) - 1) == 0:
                 k_span = (eff_target_w - 1) // (len(cells) - 1)
                 if k_span >= 2:
                     final_cells = [{**cells[0], "colspan": 1}] + [{**c, "colspan": k_span} for c in cells[1:]]
@@ -163,18 +184,7 @@ def align_header_cells_sequence(
                 changed = True
 
         working[h_idx] = final_cells
-        next_rowspans: dict[int, int] = {col: rem - 1 for col, rem in active_rowspans.items() if rem > 1}
-        col_cursor = 0
-        for c in final_cells:
-            while col_cursor in occupied_cols:
-                col_cursor += 1
-            cs = max(1, int(c.get("colspan") or 1))
-            rs = max(1, int(c.get("rowspan") or 1))
-            if rs > 1:
-                for k in range(cs):
-                    next_rowspans[col_cursor + k] = rs - 1
-            col_cursor += cs
-        active_rowspans = next_rowspans
+        active_rowspans = _advance_active_rowspans(active_rowspans, occupied_cols, final_cells)
 
     return working, changed
 

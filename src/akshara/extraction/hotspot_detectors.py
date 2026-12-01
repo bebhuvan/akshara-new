@@ -365,6 +365,49 @@ def compute_table_row_internal_disagreements(
     return findings
 
 
+def _build_apparatus_hotspot_targets(
+    apparatus_items: list[Any],
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+) -> list[dict[str, Any]]:
+    apparatus_pages: dict[int, list[str]] = {}
+    for ait in apparatus_items:
+        if ait.category in {"footnote_marker_mismatch", "unlabelled_footnote"} and ait.page_number > 0:
+            apparatus_pages.setdefault(int(ait.page_number), []).append(ait.message)
+
+    apparatus_targets: list[dict[str, Any]] = []
+    for pnum, msgs in sorted(apparatus_pages.items()):
+        p_blks = blocks_by_page.get(pnum, [])
+        fn_blks = [
+            b
+            for b in p_blks
+            if b.get("type") == "footnote" and (b.get("bbox") or [0, 0, 1000, 1000]) != [0, 0, 1000, 1000]
+        ]
+        if not fn_blks:
+            continue
+        callouts: list[str] = []
+        labelled: set[str] = set()
+        for b in p_blks:
+            if b.get("type") in FOOTNOTE_CALLOUT_CARRIERS:
+                callouts.extend(extract_inline_markers(str(b.get("tagged_text") or "")))
+            if b.get("type") == "footnote" and b.get("note_label") is not None:
+                for m_lbl in split_note_label_markers(str(b["note_label"])) or (str(b["note_label"]),):
+                    labelled.add(m_lbl)
+        missing_markers = [c for c in dict.fromkeys(callouts) if c not in labelled]
+        min_y0 = min(int(b["bbox"][1]) for b in fn_blks)
+        max_y1 = max(int(b["bbox"][3]) for b in fn_blks)
+        band_bbox = [0, max(0, min_y0 - 25), 1000, min(1000, max_y1 + 25)]
+        apparatus_targets.append(
+            {
+                "page_number": pnum,
+                "bbox": band_bbox,
+                "footnote_blocks": fn_blks,
+                "missing_markers": missing_markers,
+                "messages": msgs,
+            }
+        )
+    return apparatus_targets
+
+
 def collect_run_hotspots(
     pages: list[dict[str, Any]],
     blocks: list[dict[str, Any]],
@@ -440,42 +483,7 @@ def collect_run_hotspots(
             if t is not None and sit.category not in t["reasons"]:
                 t["reasons"].append(sit.category)
 
-    apparatus_pages: dict[int, list[str]] = {}
-    for ait in apparatus_items:
-        if ait.category in {"footnote_marker_mismatch", "unlabelled_footnote"} and ait.page_number > 0:
-            apparatus_pages.setdefault(int(ait.page_number), []).append(ait.message)
-
-    apparatus_targets: list[dict[str, Any]] = []
-    for pnum, msgs in sorted(apparatus_pages.items()):
-        p_blks = blocks_by_page.get(pnum, [])
-        fn_blks = [
-            b
-            for b in p_blks
-            if b.get("type") == "footnote" and (b.get("bbox") or [0, 0, 1000, 1000]) != [0, 0, 1000, 1000]
-        ]
-        if not fn_blks:
-            continue
-        callouts: list[str] = []
-        labelled: set[str] = set()
-        for b in p_blks:
-            if b.get("type") in FOOTNOTE_CALLOUT_CARRIERS:
-                callouts.extend(extract_inline_markers(str(b.get("tagged_text") or "")))
-            if b.get("type") == "footnote" and b.get("note_label") is not None:
-                for m_lbl in split_note_label_markers(str(b["note_label"])) or (str(b["note_label"]),):
-                    labelled.add(m_lbl)
-        missing_markers = [c for c in dict.fromkeys(callouts) if c not in labelled]
-        min_y0 = min(int(b["bbox"][1]) for b in fn_blks)
-        max_y1 = max(int(b["bbox"][3]) for b in fn_blks)
-        band_bbox = [0, max(0, min_y0 - 25), 1000, min(1000, max_y1 + 25)]
-        apparatus_targets.append(
-            {
-                "page_number": pnum,
-                "bbox": band_bbox,
-                "footnote_blocks": fn_blks,
-                "missing_markers": missing_markers,
-                "messages": msgs,
-            }
-        )
+    apparatus_targets = _build_apparatus_hotspot_targets(apparatus_items, blocks_by_page)
 
     ordered_btargets = sorted(
         block_targets.values(),

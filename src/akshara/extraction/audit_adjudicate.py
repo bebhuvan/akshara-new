@@ -575,158 +575,110 @@ def _is_safe_strip_cell_edit(o_raw: str, z_raw: str) -> bool:
     )
 
 
-def adjudicate_pass_b_responses(
-    prepared: list[dict[str, Any]],
-    responses: dict[str, ProviderSuccess],
-    blocks_by_id: dict[str, dict[str, Any]],
-    blocks_by_page: dict[int, list[dict[str, Any]]],
-    *,
-    audit_id: str,
-    model_name: str,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-    """Convert raw Pass B crop observations into safety-vetoed `correction-v2` & `scan-check-v1` records."""
-    corrs, checks, log = [], [], []
-    reviewer = f"audit-book:{model_name}"
-    used_bids: set[str] = set()
-    strip_status_by_tot: dict[str, dict[str, int]] = {}
-    merged_row_cells: dict[str, dict[str, Any]] = {}
-    cell_proposals: dict[tuple[str, int], set[str]] = {}
-    total_jobs: dict[str, tuple[dict[str, Any], ProviderSuccess]] = {}
-
-    for item in prepared:
-        res = responses.get(item["key"])
-        if res is None:
-            continue
-        job, meta = item["job"], item["meta"]
-        mode, pnum = job["mode"], int(job["page_number"])
-        z_blocks = res.data.get("blocks") or []
-
-        if mode == "table_arithmetic_strip":
-            ct = job["target"]
-            tbid = str(ct["totals_block_id"])
-            st = strip_status_by_tot.setdefault(tbid, {"strips": 0, "matched": 0, "diffs": 0})
-            st["strips"] += 1
-            stub_cnt = len(meta["strip_meta"].get("stub_cols") or [1])
-            win_cols = meta["strip_meta"]["window_cols"]
-            win_len = len(win_cols)
-            ct_full = {**ct, "stub_cols": stub_cnt}
-            exact_z_blocks = [
-                zb
-                for zb in z_blocks
-                if zb.get("type") != "table_row"
-                or zb.get("table_role") in {"header", "subheader", "total", "subtotal"}
-                or len(zb.get("cells") or []) == stub_cnt + win_len
-            ]
-            matches = _match_column_strip_corrections(ct_full, exact_z_blocks, win_cols)
-            z_data_rows = [
-                zb
-                for zb in exact_z_blocks
-                if zb.get("type") == "table_row"
-                and zb.get("table_role") not in {"header", "subheader", "total", "subtotal"}
-                and len(zb.get("cells") or []) == stub_cnt + win_len
-            ]
-            orig_stubs = {
-                re.sub(
-                    r"[^a-z0-9]+",
-                    " ",
-                    str((r.get("cells") or [{}])[0].get("plain_text") or (r.get("cells") or [{}])[0].get("text") or ""),
+def _accumulate_strip_response(
+    job: dict[str, Any],
+    meta: dict[str, Any],
+    z_blocks: list[dict[str, Any]],
+    pnum: int,
+    strip_status_by_tot: dict[str, dict[str, int]],
+    merged_row_cells: dict[str, dict[str, Any]],
+    cell_proposals: dict[tuple[str, int], set[str]],
+) -> None:
+    ct = job["target"]
+    tbid = str(ct["totals_block_id"])
+    st = strip_status_by_tot.setdefault(tbid, {"strips": 0, "matched": 0, "diffs": 0})
+    st["strips"] += 1
+    stub_cnt = len(meta["strip_meta"].get("stub_cols") or [1])
+    win_cols = meta["strip_meta"]["window_cols"]
+    win_len = len(win_cols)
+    ct_full = {**ct, "stub_cols": stub_cnt}
+    exact_z_blocks = [
+        zb
+        for zb in z_blocks
+        if zb.get("type") != "table_row"
+        or zb.get("table_role") in {"header", "subheader", "total", "subtotal"}
+        or len(zb.get("cells") or []) == stub_cnt + win_len
+    ]
+    matches = _match_column_strip_corrections(ct_full, exact_z_blocks, win_cols)
+    z_data_rows = [
+        zb
+        for zb in exact_z_blocks
+        if zb.get("type") == "table_row"
+        and zb.get("table_role") not in {"header", "subheader", "total", "subtotal"}
+        and len(zb.get("cells") or []) == stub_cnt + win_len
+    ]
+    orig_stubs = {
+        re.sub(
+            r"[^a-z0-9]+",
+            " ",
+            str((r.get("cells") or [{}])[0].get("plain_text") or (r.get("cells") or [{}])[0].get("text") or ""),
+        )
+        .strip()
+        .casefold()
+        for r in (ct.get("data_rows") or [])
+        if r.get("cells")
+    }
+    matched_stubs = sum(
+        1
+        for zb in z_data_rows
+        if re.sub(r"[^a-z0-9]+", " ", str(zb["cells"][0].get("text") or "")).strip().casefold() in orig_stubs
+    )
+    if matches:
+        for orig_row, updated_cells, _ in matches:
+            rbid = str(orig_row["block_id"])
+            orig_cells = orig_row["cells"]
+            safe_cis = [
+                ci
+                for ci, uc in enumerate(updated_cells)
+                if str(uc.get("text") or "") != str(orig_cells[ci].get("text") or "")
+                and _is_safe_strip_cell_edit(
+                    str(orig_cells[ci].get("tagged_text") or orig_cells[ci].get("text") or ""),
+                    str(uc.get("text") or ""),
                 )
-                .strip()
-                .casefold()
-                for r in (ct.get("data_rows") or [])
-                if r.get("cells")
-            }
-            matched_stubs = sum(
-                1
-                for zb in z_data_rows
-                if re.sub(r"[^a-z0-9]+", " ", str(zb["cells"][0].get("text") or "")).strip().casefold() in orig_stubs
-            )
-            if matches:
-                for orig_row, updated_cells, _ in matches:
-                    rbid = str(orig_row["block_id"])
-                    orig_cells = orig_row["cells"]
-                    safe_cis = [
-                        ci
-                        for ci, uc in enumerate(updated_cells)
-                        if str(uc.get("text") or "") != str(orig_cells[ci].get("text") or "")
-                        and _is_safe_strip_cell_edit(
-                            str(orig_cells[ci].get("tagged_text") or orig_cells[ci].get("text") or ""),
-                            str(uc.get("text") or ""),
-                        )
-                    ]
-                    if not safe_cis:
-                        continue
-                    if win_len >= 2 and len(safe_cis) >= win_len:
-                        shifted = any(
-                            parse_tagged_text(str(updated_cells[ci].get("text") or ""))[1].strip()
-                            in {
-                                parse_tagged_text(str(oc.get("text") or ""))[1].strip()
-                                for k, oc in enumerate(orig_cells)
-                                if k != ci
-                            }
-                            for ci in safe_cis
-                        )
-                        if shifted:
-                            continue
-                    st["diffs"] += 1
-                    if rbid not in merged_row_cells:
-                        merged_row_cells[rbid] = {
-                            "row": orig_row,
-                            "cells": _norm_cells_list(orig_cells),
-                            "edits": {},
-                            "page": pnum,
-                        }
-                    cur = merged_row_cells[rbid]
-                    for ci in safe_cis:
-                        o_plain = parse_tagged_text(str(orig_cells[ci].get("text") or ""))[1].strip()
-                        new_raw = str(updated_cells[ci].get("text") or "")
-                        z_plain = parse_tagged_text(new_raw)[1].strip()
-                        cur["cells"][ci]["text"] = new_raw
-                        cur["edits"][ci] = f"C{ci + 1:02d}: {o_plain!r} -> {z_plain!r}"
-                        cell_proposals.setdefault((rbid, ci), set()).add(z_plain)
-            elif matched_stubs >= max(1, len(ct.get("data_rows") or []) // 2):
-                st["matched"] += 1
-        elif mode == "table_arithmetic_total":
-            total_jobs[str(job["block_id"])] = (job, res)
-        elif mode == "table_reconstruct" and str(job["block_id"]) not in used_bids:
-            c, lg = _adj_table_reconstruct(job, z_blocks, blocks_by_id[str(job["block_id"])], reviewer, audit_id)
-            if c:
-                used_bids.add(str(job["block_id"]))
-                corrs.append(c)
-            if lg:
-                log.append(lg)
-        elif mode == "token_glyph" and str(job["block_id"]) not in used_bids:
-            c, ck, lg = _adj_token_glyph(job, meta, z_blocks, blocks_by_id[str(job["block_id"])], reviewer, audit_id)
-            if c:
-                used_bids.add(str(job["block_id"]))
-                corrs.append(c)
-            if ck:
-                checks.append(ck)
-            log.append(lg)
-        elif mode == "apparatus_pair":
-            orig_fns = [b for b in blocks_by_page.get(pnum, []) if b.get("type") == "footnote"]
-            c, ck, lg = _adj_apparatus_pair(job, meta, z_blocks, orig_fns, used_bids, reviewer, audit_id)
-            if c:
-                used_bids.add(str(c["block_id_hint"]))
-                corrs.append(c)
-            if ck:
-                checks.append(ck)
-            if lg:
-                log.append(lg)
-        elif (
-            mode == "layout_seam"
-            and job.get("block_id")
-            and str(job["block_id"]) in blocks_by_id
-            and str(job["block_id"]) not in used_bids
-        ):
-            bid = str(job["block_id"])
-            c, lg = _adj_layout_seam(job, z_blocks, blocks_by_id[bid], reviewer, audit_id)
-            if c:
-                used_bids.add(bid)
-                corrs.append(c)
-            if lg:
-                log.append(lg)
+            ]
+            if not safe_cis:
+                continue
+            if win_len >= 2 and len(safe_cis) >= win_len:
+                shifted = any(
+                    parse_tagged_text(str(updated_cells[ci].get("text") or ""))[1].strip()
+                    in {
+                        parse_tagged_text(str(oc.get("text") or ""))[1].strip()
+                        for k, oc in enumerate(orig_cells)
+                        if k != ci
+                    }
+                    for ci in safe_cis
+                )
+                if shifted:
+                    continue
+            st["diffs"] += 1
+            if rbid not in merged_row_cells:
+                merged_row_cells[rbid] = {
+                    "row": orig_row,
+                    "cells": _norm_cells_list(orig_cells),
+                    "edits": {},
+                    "page": pnum,
+                }
+            cur = merged_row_cells[rbid]
+            for ci in safe_cis:
+                o_plain = parse_tagged_text(str(orig_cells[ci].get("text") or ""))[1].strip()
+                new_raw = str(updated_cells[ci].get("text") or "")
+                z_plain = parse_tagged_text(new_raw)[1].strip()
+                cur["cells"][ci]["text"] = new_raw
+                cur["edits"][ci] = f"C{ci + 1:02d}: {o_plain!r} -> {z_plain!r}"
+                cell_proposals.setdefault((rbid, ci), set()).add(z_plain)
+    elif matched_stubs >= max(1, len(ct.get("data_rows") or []) // 2):
+        st["matched"] += 1
 
+
+def _finalize_strip_corrections(
+    merged_row_cells: dict[str, dict[str, Any]],
+    cell_proposals: dict[tuple[str, int], set[str]],
+    used_bids: set[str],
+    reviewer: str,
+    audit_id: str,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    corrs: list[dict[str, Any]] = []
+    log: list[dict[str, Any]] = []
     for rbid, info in sorted(merged_row_cells.items()):
         row_orig = info["row"]
         orig_cells = row_orig.get("cells") or []
@@ -759,7 +711,20 @@ def adjudicate_pass_b_responses(
                 "notes": final_notes,
             }
         )
+    return corrs, log
 
+
+def _adjudicate_total_jobs(
+    total_jobs: dict[str, tuple[dict[str, Any], ProviderSuccess]],
+    blocks_by_id: dict[str, dict[str, Any]],
+    strip_status_by_tot: dict[str, dict[str, int]],
+    used_bids: set[str],
+    reviewer: str,
+    audit_id: str,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    corrs: list[dict[str, Any]] = []
+    checks: list[dict[str, Any]] = []
+    log: list[dict[str, Any]] = []
     for tbid, (tjob, tres) in total_jobs.items():
         if tbid in used_bids:
             continue
@@ -812,5 +777,89 @@ def adjudicate_pass_b_responses(
                         "verdict": "printed_as_read",
                     }
                 )
+    return corrs, checks, log
+
+
+def adjudicate_pass_b_responses(
+    prepared: list[dict[str, Any]],
+    responses: dict[str, ProviderSuccess],
+    blocks_by_id: dict[str, dict[str, Any]],
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+    *,
+    audit_id: str,
+    model_name: str,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Convert raw Pass B crop observations into safety-vetoed `correction-v2` & `scan-check-v1` records."""
+    corrs, checks, log = [], [], []
+    reviewer = f"audit-book:{model_name}"
+    used_bids: set[str] = set()
+    strip_status_by_tot: dict[str, dict[str, int]] = {}
+    merged_row_cells: dict[str, dict[str, Any]] = {}
+    cell_proposals: dict[tuple[str, int], set[str]] = {}
+    total_jobs: dict[str, tuple[dict[str, Any], ProviderSuccess]] = {}
+
+    for item in prepared:
+        res = responses.get(item["key"])
+        if res is None:
+            continue
+        job, meta = item["job"], item["meta"]
+        mode, pnum = job["mode"], int(job["page_number"])
+        z_blocks = res.data.get("blocks") or []
+
+        if mode == "table_arithmetic_strip":
+            _accumulate_strip_response(job, meta, z_blocks, pnum, strip_status_by_tot, merged_row_cells, cell_proposals)
+        elif mode == "table_arithmetic_total":
+            total_jobs[str(job["block_id"])] = (job, res)
+        elif mode == "table_reconstruct" and str(job["block_id"]) not in used_bids:
+            c, lg = _adj_table_reconstruct(job, z_blocks, blocks_by_id[str(job["block_id"])], reviewer, audit_id)
+            if c:
+                used_bids.add(str(job["block_id"]))
+                corrs.append(c)
+            if lg:
+                log.append(lg)
+        elif mode == "token_glyph" and str(job["block_id"]) not in used_bids:
+            c, ck, lg = _adj_token_glyph(job, meta, z_blocks, blocks_by_id[str(job["block_id"])], reviewer, audit_id)
+            if c:
+                used_bids.add(str(job["block_id"]))
+                corrs.append(c)
+            if ck:
+                checks.append(ck)
+            log.append(lg)
+        elif mode == "apparatus_pair":
+            orig_fns = [b for b in blocks_by_page.get(pnum, []) if b.get("type") == "footnote"]
+            c, ck, lg = _adj_apparatus_pair(job, meta, z_blocks, orig_fns, used_bids, reviewer, audit_id)
+            if c:
+                used_bids.add(str(c["block_id_hint"]))
+                corrs.append(c)
+            if ck:
+                checks.append(ck)
+            if lg:
+                log.append(lg)
+        elif (
+            mode == "layout_seam"
+            and job.get("block_id")
+            and str(job["block_id"]) in blocks_by_id
+            and str(job["block_id"]) not in used_bids
+        ):
+            bid = str(job["block_id"])
+            c, lg = _adj_layout_seam(job, z_blocks, blocks_by_id[bid], reviewer, audit_id)
+            if c:
+                used_bids.add(bid)
+                corrs.append(c)
+            if lg:
+                log.append(lg)
+
+    strip_corrs, strip_log = _finalize_strip_corrections(
+        merged_row_cells, cell_proposals, used_bids, reviewer, audit_id
+    )
+    corrs.extend(strip_corrs)
+    log.extend(strip_log)
+
+    tot_corrs, tot_checks, tot_log = _adjudicate_total_jobs(
+        total_jobs, blocks_by_id, strip_status_by_tot, used_bids, reviewer, audit_id
+    )
+    corrs.extend(tot_corrs)
+    checks.extend(tot_checks)
+    log.extend(tot_log)
 
     return corrs, checks, log

@@ -533,16 +533,36 @@ def note_breaks_html(rendered: str) -> str:
     return rendered.replace("\n\n", '<br class="fn-para">').replace("\n", "<br>")
 
 
-def render_tagged_to_markdown(tagged_text: str) -> str:
-    """Render canonical tagged text to scholarly Markdown (falling back to `<em>`/`<strong>` on CommonMark flanking edge cases)."""
-    _, plain, spans = parse_tagged_text(tagged_text)
-    if not spans:
-        return _escape_literal_tag_lookalikes(plain)
+_MD_OPEN_DELIMS: dict[str, str] = {
+    "italic": "*",
+    "italic_html": "<em>",
+    "bold": "**",
+    "bold_html": "<strong>",
+    "small_caps": '<span class="sc">',
+    "superscript": "<sup>",
+    "subscript": "<sub>",
+    "unclear": "[?",
+}
 
+_MD_CLOSE_DELIMS: dict[str, str] = {
+    "italic": "*",
+    "italic_html": "</em>",
+    "bold": "**",
+    "bold_html": "</strong>",
+    "small_caps": "</span>",
+    "superscript": "</sup>",
+    "subscript": "</sub>",
+    "unclear": "?]",
+}
+
+_MD_TRIM_STYLES = frozenset({"italic", "bold", "small_caps", "superscript", "subscript"})
+
+
+def _trim_markdown_spans(plain: str, spans: list[StyleSpan]) -> list[tuple[int, int, str]]:
     trimmed: list[tuple[int, int, str]] = []
     for span in spans:
         s_start, s_end = span.start, span.end
-        if span.style in {"italic", "bold", "small_caps", "superscript", "subscript"}:
+        if span.style in _MD_TRIM_STYLES:
             while s_start < s_end and plain[s_start].isspace():
                 s_start += 1
             while s_end > s_start and plain[s_end - 1].isspace():
@@ -550,7 +570,16 @@ def render_tagged_to_markdown(tagged_text: str) -> str:
             if s_end <= s_start:
                 continue
         trimmed.append((s_start, s_end, span.style))
+    return trimmed
 
+
+def render_tagged_to_markdown(tagged_text: str) -> str:
+    """Render canonical tagged text to scholarly Markdown (falling back to `<em>`/`<strong>` on CommonMark flanking edge cases)."""
+    _, plain, spans = parse_tagged_text(tagged_text)
+    if not spans:
+        return _escape_literal_tag_lookalikes(plain)
+
+    trimmed = _trim_markdown_spans(plain, spans)
     emph_opens = {s for s, _, st in trimmed if st in {"italic", "bold"}}
     emph_closes = {e for _, e, st in trimmed if st in {"italic", "bold"}}
 
@@ -570,40 +599,14 @@ def render_tagged_to_markdown(tagged_text: str) -> str:
     for pos in range(len(plain) + 1):
         if pos in closes:
             for _, _, style in sorted(closes[pos]):
-                if style == "italic":
-                    out.append("*")
-                elif style == "italic_html":
-                    out.append("</em>")
-                elif style == "bold":
-                    out.append("**")
-                elif style == "bold_html":
-                    out.append("</strong>")
-                elif style == "small_caps":
-                    out.append("</span>")
-                elif style == "superscript":
-                    out.append("</sup>")
-                elif style == "subscript":
-                    out.append("</sub>")
-                elif style == "unclear":
-                    out.append("?]")
+                delim = _MD_CLOSE_DELIMS.get(style)
+                if delim:
+                    out.append(delim)
         if pos in opens:
             for _, _, style in sorted(opens[pos]):
-                if style == "italic":
-                    out.append("*")
-                elif style == "italic_html":
-                    out.append("<em>")
-                elif style == "bold":
-                    out.append("**")
-                elif style == "bold_html":
-                    out.append("<strong>")
-                elif style == "small_caps":
-                    out.append('<span class="sc">')
-                elif style == "superscript":
-                    out.append("<sup>")
-                elif style == "subscript":
-                    out.append("<sub>")
-                elif style == "unclear":
-                    out.append("[?")
+                delim = _MD_OPEN_DELIMS.get(style)
+                if delim:
+                    out.append(delim)
         if pos < len(plain):
             ch = plain[pos]
             if ch == "<" and pos + 1 < len(plain) and (plain[pos + 1].isalpha() or plain[pos + 1] in "/!?"):

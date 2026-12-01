@@ -253,6 +253,203 @@ def blocks_to_dp_text(page_blocks: list[dict[str, Any]]) -> tuple[str, dict[str,
     }
 
 
+def _partition_dp_sections(lines: list[str]) -> list[tuple[dict[str, Any], list[str]]]:
+    parsed_sections: list[tuple[dict[str, Any], list[str]]] = []
+    cur_header: dict[str, Any] | None = None
+    cur_lines: list[str] = []
+
+    for line in lines:
+        m = BLOCK_HEADER_RE.match(line)
+        if m:
+            if cur_header is not None:
+                if cur_lines and cur_lines[-1] == "":
+                    cur_lines.pop()
+                parsed_sections.append((cur_header, cur_lines))
+            cur_header = _parse_block_header(m.group(1))
+            cur_lines = []
+        elif cur_header is None:
+            if not line.strip():
+                continue
+            cur_header = {
+                "block_id": "new",
+                "type": "body",
+                "table_role": None,
+                "note_label": None,
+                "heading_level": None,
+                "continues_from_prev": False,
+                "continues_to_next": False,
+                "unlinked_note": False,
+            }
+            cur_lines = [line]
+        else:
+            cur_lines.append(line)
+
+    if cur_header is not None:
+        while cur_lines and cur_lines[-1] == "":
+            cur_lines.pop()
+        parsed_sections.append((cur_header, cur_lines))
+    return parsed_sections
+
+
+def _reconstruct_table_row_block(
+    *,
+    bid: str,
+    page_number: int,
+    hinfo: dict[str, Any],
+    orig: dict[str, Any] | None,
+    cleaned_joined: str,
+    has_ed_note: bool,
+) -> dict[str, Any]:
+    role = hinfo["table_role"] if hinfo["table_role"] is not None else (orig.get("table_role") if orig else "data")
+    if (
+        orig is not None
+        and not has_ed_note
+        and orig.get("type") == "table_row"
+        and isinstance(orig.get("cells"), list)
+        and orig.get("table_role") == role
+        and bool(orig.get("continues_from_prev", False)) == hinfo["continues_from_prev"]
+        and bool(orig.get("continues_to_next", False)) == hinfo["continues_to_next"]
+        and _serialize_table_row_line(orig["cells"]) == cleaned_joined
+    ):
+        return dict(orig)
+
+    raw_cell_tokens = _split_escaped_pipe_cells(cleaned_joined) if cleaned_joined != "" else [""]
+    norm_cells: list[dict[str, Any]] = []
+    for tok in raw_cell_tokens:
+        pc = _parse_serialized_cell(tok)
+        ct, cp, _ = parse_tagged_text(pc["raw_text"])
+        norm_cells.append(
+            {
+                "text": ct,
+                "plain_text": cp,
+                "colspan": pc["colspan"],
+                "rowspan": pc["rowspan"],
+            }
+        )
+    tt, pt, spans = parse_tagged_text(" | ".join(c["text"] for c in norm_cells))
+    blk_out: dict[str, Any] = (
+        dict(orig)
+        if orig
+        else {
+            "block_id": bid,
+            "page_number": int(page_number),
+            "reading_order": 1,
+            "bbox": [80, 100, 920, 900],
+        }
+    )
+    blk_out["block_id"] = bid
+    blk_out["page_number"] = int(orig["page_number"]) if orig else int(page_number)
+    blk_out["type"] = "table_row"
+    blk_out["table_role"] = role
+    blk_out["cells"] = norm_cells
+    blk_out["tagged_text"] = tt
+    blk_out["plain_text"] = pt
+    blk_out["style_spans"] = [s.to_dict() for s in spans]
+    blk_out["continues_from_prev"] = hinfo["continues_from_prev"]
+    blk_out["continues_to_next"] = hinfo["continues_to_next"]
+    blk_out.pop("note_label", None)
+    blk_out.pop("heading_level", None)
+    blk_out.pop("unlinked_note", None)
+    return blk_out
+
+
+def _reconstruct_text_block(
+    *,
+    bid: str,
+    page_number: int,
+    btype: str,
+    hinfo: dict[str, Any],
+    orig: dict[str, Any] | None,
+    cleaned_joined: str,
+    has_ed_note: bool,
+) -> dict[str, Any]:
+    note_lbl = hinfo["note_label"]
+    h_lvl = (
+        hinfo["heading_level"]
+        if hinfo["heading_level"] is not None
+        else (orig.get("heading_level") if (orig and btype == "heading") else None)
+    )
+    if (
+        orig is not None
+        and not has_ed_note
+        and orig.get("type") == btype
+        and orig.get("note_label") == note_lbl
+        and orig.get("heading_level") == h_lvl
+        and bool(orig.get("continues_from_prev", False)) == hinfo["continues_from_prev"]
+        and bool(orig.get("continues_to_next", False)) == hinfo["continues_to_next"]
+        and bool(orig.get("unlinked_note", False)) == hinfo["unlinked_note"]
+        and str(orig.get("tagged_text") or "").rstrip("\n") == cleaned_joined.rstrip("\n")
+    ):
+        return dict(orig)
+
+    tt, pt, spans = parse_tagged_text(cleaned_joined)
+    blk_out: dict[str, Any] = (
+        dict(orig)
+        if orig
+        else {
+            "block_id": bid,
+            "page_number": int(page_number),
+            "reading_order": 1,
+            "bbox": [80, 100, 920, 900],
+        }
+    )
+    blk_out["block_id"] = bid
+    blk_out["page_number"] = int(orig["page_number"]) if orig else int(page_number)
+    blk_out["type"] = btype
+    blk_out["tagged_text"] = tt
+    blk_out["plain_text"] = pt
+    blk_out["style_spans"] = [s.to_dict() for s in spans]
+    blk_out["cells"] = None
+    blk_out["note_label"] = note_lbl
+    blk_out.pop("table_role", None)
+    if btype == "footnote" and hinfo["unlinked_note"]:
+        blk_out["unlinked_note"] = True
+    else:
+        blk_out.pop("unlinked_note", None)
+    if btype == "heading" and h_lvl is not None:
+        blk_out["heading_level"] = h_lvl
+    else:
+        blk_out.pop("heading_level", None)
+    blk_out["continues_from_prev"] = hinfo["continues_from_prev"]
+    blk_out["continues_to_next"] = hinfo["continues_to_next"]
+    return blk_out
+
+
+def _splice_furniture_blocks(
+    reconstructed_editable: list[dict[str, Any]],
+    furniture_before_first: list[dict[str, Any]],
+    furniture_after_id: dict[str, list[dict[str, Any]]],
+    explicit_ids_seen: set[str],
+) -> list[dict[str, Any]]:
+    emitted_furniture_ids: set[str] = set()
+    final_blocks: list[dict[str, Any]] = []
+    for fb in furniture_before_first:
+        fid = str(fb["block_id"])
+        if fid not in explicit_ids_seen:
+            final_blocks.append(dict(fb))
+            emitted_furniture_ids.add(fid)
+
+    for eb in reconstructed_editable:
+        final_blocks.append(eb)
+        for fb in furniture_after_id.get(str(eb["block_id"]), []):
+            fid = str(fb["block_id"])
+            if fid not in explicit_ids_seen and fid not in emitted_furniture_ids:
+                final_blocks.append(dict(fb))
+                emitted_furniture_ids.add(fid)
+
+    for aid, fbs in furniture_after_id.items():
+        if aid not in explicit_ids_seen:
+            for fb in fbs:
+                fid = str(fb["block_id"])
+                if fid not in explicit_ids_seen and fid not in emitted_furniture_ids:
+                    final_blocks.append(dict(fb))
+                    emitted_furniture_ids.add(fid)
+
+    for order_i, b in enumerate(final_blocks, start=1):
+        b["reading_order"] = order_i
+    return final_blocks
+
+
 def dp_text_to_blocks(
     dp_text: str,
     base_blocks: list[dict[str, Any]] | None = None,
@@ -273,7 +470,6 @@ def dp_text_to_blocks(
     clean_base = [dict(b) for b in (base_blocks or []) if b.get("type") not in _EXCLUDED_NOISE_TYPES]
     base_by_id: dict[str, dict[str, Any]] = {str(b["block_id"]): b for b in clean_base}
 
-    # Map furniture (`running_header` / `folio`) blocks to the editable block immediately preceding them
     furniture_before_first: list[dict[str, Any]] = []
     furniture_after_id: dict[str, list[dict[str, Any]]] = defaultdict(list)
     last_editable_id: str | None = None
@@ -286,42 +482,7 @@ def dp_text_to_blocks(
         else:
             last_editable_id = str(b["block_id"])
 
-    parsed_sections: list[tuple[dict[str, Any], list[str]]] = []
-    cur_header: dict[str, Any] | None = None
-    cur_lines: list[str] = []
-
-    for line in lines:
-        m = BLOCK_HEADER_RE.match(line)
-        if m:
-            if cur_header is not None:
-                if cur_lines and cur_lines[-1] == "":
-                    cur_lines.pop()
-                parsed_sections.append((cur_header, cur_lines))
-            cur_header = _parse_block_header(m.group(1))
-            cur_lines = []
-        else:
-            if cur_header is None:
-                if not line.strip():
-                    continue
-                cur_header = {
-                    "block_id": "new",
-                    "type": "body",
-                    "table_role": None,
-                    "note_label": None,
-                    "heading_level": None,
-                    "continues_from_prev": False,
-                    "continues_to_next": False,
-                    "unlinked_note": False,
-                }
-                cur_lines = [line]
-            else:
-                cur_lines.append(line)
-
-    if cur_header is not None:
-        while cur_lines and cur_lines[-1] == "":
-            cur_lines.pop()
-        parsed_sections.append((cur_header, cur_lines))
-
+    parsed_sections = _partition_dp_sections(lines)
     editor_notes: list[str] = []
     explicit_ids_seen: set[str] = set()
     used_ids: set[str] = {str(b["block_id"]) for b in clean_base}
@@ -354,147 +515,36 @@ def dp_text_to_blocks(
         cleaned_joined = _strip_editor_notes(raw_joined, editor_notes)
 
         if btype == "table_row":
-            role = (
-                hinfo["table_role"] if hinfo["table_role"] is not None else (orig.get("table_role") if orig else "data")
-            )
-            if (
-                orig is not None
-                and not has_ed_note
-                and orig.get("type") == "table_row"
-                and isinstance(orig.get("cells"), list)
-                and orig.get("table_role") == role
-                and bool(orig.get("continues_from_prev", False)) == hinfo["continues_from_prev"]
-                and bool(orig.get("continues_to_next", False)) == hinfo["continues_to_next"]
-                and _serialize_table_row_line(orig["cells"]) == cleaned_joined
-            ):
-                reconstructed_editable.append(dict(orig))
-                continue
-
-            raw_cell_tokens = _split_escaped_pipe_cells(cleaned_joined) if cleaned_joined != "" else [""]
-            parsed_cells_meta = [_parse_serialized_cell(tok) for tok in raw_cell_tokens]
-            norm_cells: list[dict[str, Any]] = []
-            for pc in parsed_cells_meta:
-                ct, cp, _ = parse_tagged_text(pc["raw_text"])
-                norm_cells.append(
-                    {
-                        "text": ct,
-                        "plain_text": cp,
-                        "colspan": pc["colspan"],
-                        "rowspan": pc["rowspan"],
-                    }
+            reconstructed_editable.append(
+                _reconstruct_table_row_block(
+                    bid=bid,
+                    page_number=page_number,
+                    hinfo=hinfo,
+                    orig=orig,
+                    cleaned_joined=cleaned_joined,
+                    has_ed_note=has_ed_note,
                 )
-            joined_tt = " | ".join(c["text"] for c in norm_cells)
-            tt, pt, spans = parse_tagged_text(joined_tt)
-            blk_out: dict[str, Any] = (
-                dict(orig)
-                if orig
-                else {
-                    "block_id": bid,
-                    "page_number": int(page_number),
-                    "reading_order": 1,
-                    "bbox": [80, 100, 920, 900],
-                }
             )
-            blk_out["block_id"] = bid
-            blk_out["page_number"] = int(orig["page_number"]) if orig else int(page_number)
-            blk_out["type"] = "table_row"
-            blk_out["table_role"] = role
-            blk_out["cells"] = norm_cells
-            blk_out["tagged_text"] = tt
-            blk_out["plain_text"] = pt
-            blk_out["style_spans"] = [s.to_dict() for s in spans]
-            blk_out["continues_from_prev"] = hinfo["continues_from_prev"]
-            blk_out["continues_to_next"] = hinfo["continues_to_next"]
-            blk_out.pop("note_label", None)
-            blk_out.pop("heading_level", None)
-            blk_out.pop("unlinked_note", None)
-            reconstructed_editable.append(blk_out)
-            continue
-
-        # Non-table block
-        note_lbl = hinfo["note_label"]
-        h_lvl = (
-            hinfo["heading_level"]
-            if hinfo["heading_level"] is not None
-            else (orig.get("heading_level") if (orig and btype == "heading") else None)
-        )
-        if (
-            orig is not None
-            and not has_ed_note
-            and orig.get("type") == btype
-            and orig.get("note_label") == note_lbl
-            and orig.get("heading_level") == h_lvl
-            and bool(orig.get("continues_from_prev", False)) == hinfo["continues_from_prev"]
-            and bool(orig.get("continues_to_next", False)) == hinfo["continues_to_next"]
-            and bool(orig.get("unlinked_note", False)) == hinfo["unlinked_note"]
-            and str(orig.get("tagged_text") or "").rstrip("\n") == cleaned_joined.rstrip("\n")
-        ):
-            reconstructed_editable.append(dict(orig))
-            continue
-
-        tt, pt, spans = parse_tagged_text(cleaned_joined)
-        blk_out = (
-            dict(orig)
-            if orig
-            else {
-                "block_id": bid,
-                "page_number": int(page_number),
-                "reading_order": 1,
-                "bbox": [80, 100, 920, 900],
-            }
-        )
-        blk_out["block_id"] = bid
-        blk_out["page_number"] = int(orig["page_number"]) if orig else int(page_number)
-        blk_out["type"] = btype
-        blk_out["tagged_text"] = tt
-        blk_out["plain_text"] = pt
-        blk_out["style_spans"] = [s.to_dict() for s in spans]
-        blk_out["cells"] = None
-        blk_out["note_label"] = note_lbl
-        blk_out.pop("table_role", None)
-        if btype == "footnote" and hinfo["unlinked_note"]:
-            blk_out["unlinked_note"] = True
         else:
-            blk_out.pop("unlinked_note", None)
-        if btype == "heading" and h_lvl is not None:
-            blk_out["heading_level"] = h_lvl
-        else:
-            blk_out.pop("heading_level", None)
-        blk_out["continues_from_prev"] = hinfo["continues_from_prev"]
-        blk_out["continues_to_next"] = hinfo["continues_to_next"]
-        reconstructed_editable.append(blk_out)
+            reconstructed_editable.append(
+                _reconstruct_text_block(
+                    bid=bid,
+                    page_number=page_number,
+                    btype=btype,
+                    hinfo=hinfo,
+                    orig=orig,
+                    cleaned_joined=cleaned_joined,
+                    has_ed_note=has_ed_note,
+                )
+            )
 
-    # Splice furniture (`running_header` / `folio`) blocks back into their relative positions
-    emitted_furniture_ids: set[str] = set()
-    final_blocks: list[dict[str, Any]] = []
-    for fb in furniture_before_first:
-        if str(fb["block_id"]) not in explicit_ids_seen:
-            final_blocks.append(dict(fb))
-            emitted_furniture_ids.add(str(fb["block_id"]))
-
-    for eb in reconstructed_editable:
-        final_blocks.append(eb)
-        for fb in furniture_after_id.get(str(eb["block_id"]), []):
-            fid = str(fb["block_id"])
-            if fid not in explicit_ids_seen and fid not in emitted_furniture_ids:
-                final_blocks.append(dict(fb))
-                emitted_furniture_ids.add(fid)
-
-    for aid, fbs in furniture_after_id.items():
-        if aid not in explicit_ids_seen:
-            for fb in fbs:
-                fid = str(fb["block_id"])
-                if fid not in explicit_ids_seen and fid not in emitted_furniture_ids:
-                    final_blocks.append(dict(fb))
-                    emitted_furniture_ids.add(fid)
-
-    for order_i, b in enumerate(final_blocks, start=1):
-        b["reading_order"] = order_i
-
+    final_blocks = _splice_furniture_blocks(
+        reconstructed_editable,
+        furniture_before_first,
+        furniture_after_id,
+        explicit_ids_seen,
+    )
     return final_blocks, editor_notes
-
-
-# --- Canonical Human-Page Storage (`books/<book_id>/human_pages/pNNNN.json`) ---
 
 
 def human_pages_dir(book_id: str, *, paths: RepoPaths | None = None) -> Path:

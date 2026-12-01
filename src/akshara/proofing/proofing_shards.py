@@ -55,6 +55,112 @@ def _build_style_sheet(title: str, year: Any, diacritic_chars: list[dict[str, An
     )
 
 
+_NON_LATIN_SCRIPT_PASSAGE_RE = re.compile(r"[\u0900-\u097F\u0370-\u03FF\u0600-\u06FF\u0980-\u09FF]")
+
+
+def _load_originals_leaf_map(orig_report_path: Path) -> tuple[dict[int, str], str, str]:
+    orig_leaf_by_page: dict[int, str] = {}
+    orig_zip_name = ""
+    if orig_report_path.is_file():
+        try:
+            orig_rep = json.loads(orig_report_path.read_text(encoding="utf-8"))
+            orig_zip_name = str(
+                (orig_rep.get("archive_files") or {}).get("jp2_zip")
+                or (Path(str(orig_rep["jp2_zip"])).name if orig_rep.get("jp2_zip") else "")
+            )
+            for op in orig_rep.get("pages") or []:
+                if isinstance(op, dict) and op.get("page_number") and op.get("leaf"):
+                    orig_leaf_by_page[int(op["page_number"])] = Path(str(op["leaf"])).name
+        except Exception:
+            orig_leaf_by_page = {}
+            orig_zip_name = ""
+    orig_zip_stem = Path(orig_zip_name).stem if orig_zip_name else ""
+    return orig_leaf_by_page, orig_zip_name, orig_zip_stem
+
+
+def _resolve_page_human_state(
+    lrec: dict[str, Any],
+    *,
+    scan_sha: str,
+    text_sha: str,
+    signoff_human: str,
+) -> tuple[str, str | None, str | None]:
+    # Honest D37 state mapping: ONLY signoff_method == 'human' with matching hashes counts!
+    if (
+        lrec.get("signoff_method") == signoff_human
+        and lrec.get("source_page_sha256") == scan_sha
+        and lrec.get("page_text_sha256") == text_sha
+    ):
+        if lrec.get("status") == "verified":
+            verified_by = str(lrec.get("reviewer") or "")
+            return "verified", str(lrec.get("p1_reviewer") or verified_by), verified_by
+        if lrec.get("status") == "p1_proofed":
+            return "proofread", str(lrec.get("reviewer") or ""), None
+    return "machine", None, None
+
+
+def _score_page_proofing_risk(
+    pnum: int,
+    dp_body: str,
+    p_blocks: list[dict[str, Any]],
+    *,
+    unclear_cnt: int,
+    table_row_cnt: int,
+    sideways_pages: set[int],
+    hotspot_pages: set[int],
+) -> tuple[float, list[str]]:
+    signals: list[str] = []
+    risk = 0.0
+    if unclear_cnt:
+        risk += 18.0 * min(unclear_cnt, 4)
+        signals.append(f"{unclear_cnt} <unclear> reading(s)")
+    if table_row_cnt > 0:
+        risk += 12.0
+        signals.append(f"statistical table ({table_row_cnt} rows)")
+    if pnum in sideways_pages:
+        risk += 20.0
+        signals.append("sideways landscape leaf")
+    if pnum in hotspot_pages:
+        risk += 15.0
+        signals.append("validator hotspot")
+    fn_cnt = sum(1 for b in p_blocks if b.get("type") == "footnote")
+    if fn_cnt >= 3:
+        risk += 4.0 * min(fn_cnt, 5)
+        signals.append(f"{fn_cnt} footnotes")
+    if _NON_LATIN_SCRIPT_PASSAGE_RE.search(dp_body):
+        risk += 10.0
+        signals.append("non-Latin script passage")
+    if len(dp_body.strip()) < 60:
+        risk = max(0.0, risk - 5.0)
+        if not signals:
+            signals.append("short or title leaf")
+    return round(risk, 1), signals
+
+
+def _build_page_iiif_urls(
+    book_id: str,
+    pnum: int,
+    *,
+    ia_id: str,
+    orig_zip_name: str,
+    orig_zip_stem: str,
+    leaf_file: str,
+) -> tuple[str, str, str]:
+    ia_leaf_idx = max(0, pnum - 1)
+    if ia_id and orig_zip_name and orig_zip_stem and leaf_file:
+        iiif_ident = quote(f"{ia_id}/{orig_zip_name}/{orig_zip_stem}/{leaf_file}", safe="")
+        iiif_service = f"https://iiif.archive.org/image/iiif/3/{iiif_ident}"
+        scan_id = f"ia:{ia_id} leaf {pnum} ({leaf_file})"
+    elif ia_id:
+        iiif_service = f"https://iiif.archive.org/iiif/{ia_id}${ia_leaf_idx}"
+        scan_id = f"ia:{ia_id} leaf {pnum} (n{ia_leaf_idx})"
+    else:
+        iiif_service = ""
+        scan_id = f"local:{book_id} leaf {pnum}"
+    ia_thumb = f"https://archive.org/download/{ia_id}/page/n{ia_leaf_idx}_w1000.jpg" if ia_id else ""
+    return scan_id, iiif_service, ia_thumb
+
+
 def export_proofing_shards(
     book_id: str,
     run_id: str | None = None,
@@ -82,10 +188,9 @@ def export_proofing_shards(
     envelope = json.loads(blocks_path.read_text(encoding="utf-8"))
     pages_list = list(envelope.get("pages") or [])
 
-    corrections = load_book_corrections(book_id, paths=repo)
     post_blocks, _ = prepare_post_correction_blocks(
         envelope.get("blocks", []),
-        corrections,
+        load_book_corrections(book_id, paths=repo),
         run_dir=run_dir,
         book_id=book_id,
         pages=pages_list,
@@ -118,31 +223,16 @@ def export_proofing_shards(
     }
 
     folio_by_page = solve_monotonic_folios(pages_list)
-    proof_ledger = load_proof_ledger(book_id, paths=repo)
-    ledger_pages = proof_ledger.get("pages") or {}
+    ledger_pages = load_proof_ledger(book_id, paths=repo).get("pages") or {}
 
     target_dir = Path(out_dir) if out_dir is not None else (ed_dir / "proofing_shards")
     pages_out = target_dir / "pages"
     pages_out.mkdir(parents=True, exist_ok=True)
 
     ia_id = (book.archive_id or "").strip()
-    orig_report_path = repo.sources_dir / f"{book_id}.originals.report.json"
-    orig_leaf_by_page: dict[int, str] = {}
-    orig_zip_name = ""
-    if orig_report_path.is_file():
-        try:
-            orig_rep = json.loads(orig_report_path.read_text(encoding="utf-8"))
-            orig_zip_name = str(
-                (orig_rep.get("archive_files") or {}).get("jp2_zip")
-                or (Path(str(orig_rep["jp2_zip"])).name if orig_rep.get("jp2_zip") else "")
-            )
-            for op in orig_rep.get("pages") or []:
-                if isinstance(op, dict) and op.get("page_number") and op.get("leaf"):
-                    orig_leaf_by_page[int(op["page_number"])] = Path(str(op["leaf"])).name
-        except Exception:
-            orig_leaf_by_page = {}
-            orig_zip_name = ""
-    orig_zip_stem = Path(orig_zip_name).stem if orig_zip_name else ""
+    orig_leaf_by_page, orig_zip_name, orig_zip_stem = _load_originals_leaf_map(
+        repo.sources_dir / f"{book_id}.originals.report.json"
+    )
     tier = str(em.get("edition_tier") or "community")
     rubric_score = float(em.get("rubric_score") or 0.0)
     author_str = ", ".join(book.authors) if book.authors else "Akshara Archive"
@@ -164,55 +254,26 @@ def export_proofing_shards(
         has_folio = bool(raw_folio) and str(p_rec.get("status") or "ok") != "blank_preflight"
         folio_str = str(raw_folio) if has_folio else ""
 
-        # Honest D37 state mapping: ONLY signoff_method == 'human' with matching hashes counts!
-        lrec = ledger_pages.get(str(pnum)) or {}
-        p_state = "machine"
-        last_author: str | None = None
-        verified_by: str | None = None
-        if (
-            lrec.get("signoff_method") == SIGNOFF_HUMAN
-            and lrec.get("source_page_sha256") == scan_sha
-            and lrec.get("page_text_sha256") == text_sha
-        ):
-            if lrec.get("status") == "verified":
-                p_state = "verified"
-                verified_by = str(lrec.get("reviewer") or "")
-                last_author = str(lrec.get("p1_reviewer") or verified_by)
-            elif lrec.get("status") == "p1_proofed":
-                p_state = "proofread"
-                last_author = str(lrec.get("reviewer") or "")
+        p_state, last_author, verified_by = _resolve_page_human_state(
+            ledger_pages.get(str(pnum)) or {},
+            scan_sha=scan_sha,
+            text_sha=text_sha,
+            signoff_human=SIGNOFF_HUMAN,
+        )
         human_counts[p_state] += 1
 
-        # Risk signals
-        signals: list[str] = []
-        risk = 0.0
         unclear_cnt = int(dp_meta["unclear_count"])
         table_row_cnt = int(dp_meta["table_row_count"])
         table_cnt = 1 if table_row_cnt > 0 else 0
-        if unclear_cnt:
-            risk += 18.0 * min(unclear_cnt, 4)
-            signals.append(f"{unclear_cnt} <unclear> reading(s)")
-        if table_cnt:
-            risk += 12.0
-            signals.append(f"statistical table ({table_row_cnt} rows)")
-        if pnum in sideways_pages:
-            risk += 20.0
-            signals.append("sideways landscape leaf")
-        if pnum in hotspot_pages:
-            risk += 15.0
-            signals.append("validator hotspot")
-        fn_cnt = sum(1 for b in p_blocks if b.get("type") == "footnote")
-        if fn_cnt >= 3:
-            risk += 4.0 * min(fn_cnt, 5)
-            signals.append(f"{fn_cnt} footnotes")
-        if re.search(r"[\u0900-\u097F\u0370-\u03FF\u0600-\u06FF\u0980-\u09FF]", dp_body):
-            risk += 10.0
-            signals.append("non-Latin script passage")
-        if len(dp_body.strip()) < 60:
-            risk = max(0.0, risk - 5.0)
-            if not signals:
-                signals.append("short or title leaf")
-        risk = round(risk, 1)
+        risk, signals = _score_page_proofing_risk(
+            pnum,
+            dp_body,
+            p_blocks,
+            unclear_cnt=unclear_cnt,
+            table_row_cnt=table_row_cnt,
+            sideways_pages=sideways_pages,
+            hotspot_pages=hotspot_pages,
+        )
 
         seen_chars: set[str] = set()
         for ch in dp_body:
@@ -226,19 +287,14 @@ def export_proofing_shards(
             if DIACRITIC_CHAR_RE.search(w) or (w[0].isupper() and len(w) >= 5):
                 good_word_counts[w] += 1
 
-        ia_leaf_idx = max(0, pnum - 1)
-        leaf_file = orig_leaf_by_page.get(pnum, "")
-        if ia_id and orig_zip_name and orig_zip_stem and leaf_file:
-            iiif_ident = quote(f"{ia_id}/{orig_zip_name}/{orig_zip_stem}/{leaf_file}", safe="")
-            iiif_service = f"https://iiif.archive.org/image/iiif/3/{iiif_ident}"
-            scan_id = f"ia:{ia_id} leaf {pnum} ({leaf_file})"
-        elif ia_id:
-            iiif_service = f"https://iiif.archive.org/iiif/{ia_id}${ia_leaf_idx}"
-            scan_id = f"ia:{ia_id} leaf {pnum} (n{ia_leaf_idx})"
-        else:
-            iiif_service = ""
-            scan_id = f"local:{book_id} leaf {pnum}"
-        ia_thumb = f"https://archive.org/download/{ia_id}/page/n{ia_leaf_idx}_w1000.jpg" if ia_id else ""
+        scan_id, iiif_service, ia_thumb = _build_page_iiif_urls(
+            book_id,
+            pnum,
+            ia_id=ia_id,
+            orig_zip_name=orig_zip_name,
+            orig_zip_stem=orig_zip_stem,
+            leaf_file=orig_leaf_by_page.get(pnum, ""),
+        )
 
         shard_payload: dict[str, Any] = {
             "version": "proofing-shard-v2",

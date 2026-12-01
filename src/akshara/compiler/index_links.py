@@ -165,6 +165,123 @@ def index_line_continues_locators(prev_plain: str) -> bool:
     return False
 
 
+def _is_non_locator_token_context(
+    tok: str,
+    *,
+    before_seg: str,
+    before_txt: str,
+    after_txt: str,
+    era_after: str,
+) -> bool:
+    if _INDEX_ERA_BEFORE_RE.search(before_txt) or _INDEX_ERA_AFTER_RE.search(era_after):
+        return True
+    if not tok.isdigit() and (
+        (before_txt and unicodedata.category(before_txt[-1])[0] in {"L", "M", "N"})
+        or _MIDWORD_ROMAN_HYPHEN_RE.search(before_txt)
+    ):
+        return True
+    if tok.isdigit():
+        if (
+            _THOUSANDS_ZERO_TAIL_RE.match(after_txt)
+            or _MULTI_GROUP_NUM_TAIL_RE.match(after_txt)
+            or _CURRENCY_BEFORE_RE.search(before_txt)
+            or _UNIT_OR_PENCE_AFTER_RE.match(after_txt)
+        ):
+            return True
+        if re.search(r"\d,$", before_seg) and (tok.startswith("0") or _CURRENCY_GROUP_BEFORE_RE.search(before_txt)):
+            return True
+    return False
+
+
+def _expand_range_locator(tok: str, before_seg: str) -> str | None:
+    m_rng = _RANGE_LEFT_NUM_RE.search(before_seg)
+    if not m_rng or not tok.isdigit():
+        return tok
+    left_num = m_rng.group(1)
+    if len(tok) < len(left_num):
+        expanded = left_num[: len(left_num) - len(tok)] + tok
+        return expanded if int(expanded) > int(left_num) else None
+    return tok if int(tok) > int(left_num) else None
+
+
+def _replace_index_locator_token(
+    tok: str,
+    start: int,
+    end: int,
+    *,
+    seg: str,
+    prefix_plain: str,
+    suffix_plain: str,
+    next_line_plain: str,
+    folio_targets: dict[str, tuple[str, int]],
+    build_href: Callable[[str, int], str],
+    format_link: Callable[[str, str, int], str] | None,
+    book_volume: int | None,
+    cur_vol: list[int | None],
+) -> str:
+    before_seg = seg[:start]
+    before_txt = prefix_plain + before_seg
+    after_seg = seg[end:]
+    after_txt = after_seg + suffix_plain
+    era_after = f"{after_txt} {next_line_plain}" if (next_line_plain and not after_txt.strip()) else after_txt
+
+    if _is_non_locator_token_context(
+        tok, before_seg=before_seg, before_txt=before_txt, after_txt=after_txt, era_after=era_after
+    ):
+        return tok
+    if re.search(r"\bvol(?:ume)?\.?\s*$", before_txt, re.I):
+        vol_n = int(tok) if tok.isdigit() else _roman_to_int(tok)
+        if vol_n is not None:
+            cur_vol[0] = vol_n
+        return tok
+    if _INDEX_STRUCT_PREFIX_RE.search(before_txt):
+        return tok
+    if tok.lower() == "v" and _INDEX_QV_BEFORE_RE.search(before_txt):
+        return tok
+
+    # Volume markers like "i. 23, 45; ii. 10; iii. 96" or "and i. 2" update active volume;
+    # so does a mark followed directly by other marks ("iii. i. 33", D69), which is never a folio.
+    if (
+        tok.islower()
+        and (
+            re.match(r"^\.\s+(?:[ivx]{1,5}\.\s+)*\d", after_txt)
+            or (book_volume is not None and re.match(r"^\.(?:\s+[ivx]{1,5}\.)*\s*$", after_txt))
+        )
+        and (not before_txt or before_txt[-1] in " \t\n,;:.(")
+    ):
+        vol_n = _roman_to_int(tok)
+        if vol_n is not None and 1 <= vol_n <= 20:
+            cur_vol[0] = vol_n
+            return tok
+
+    if _INDEX_DOUBLE_INITIAL_RE.search(before_txt):
+        return tok
+    m_init = _INDEX_SINGLE_INITIAL_RE.search(before_txt)
+    if m_init:
+        ltr = m_init.group(1).lower()
+        if ltr not in {"p", "i", "v", "x"} or (ltr in {"i", "v", "x"} and cur_vol[0] is None):
+            return tok
+
+    if book_volume is not None and cur_vol[0] is not None and cur_vol[0] != book_volume:
+        return tok
+
+    lookup_tok = _expand_range_locator(tok, before_seg)
+    if lookup_tok is None:
+        return tok
+
+    # A Roman numeral in capitals (regnal or table number, initial) only matches a folio printed in
+    # capitals; it never falls back to the lowercase front-matter folio (D70).
+    hit = folio_targets.get(lookup_tok)
+    if hit is None and not lookup_tok.isupper():
+        hit = folio_targets.get(lookup_tok.lower())
+    if not hit:
+        return tok
+    t_slug, t_pnum = hit
+    if format_link is not None:
+        return format_link(tok, t_slug, t_pnum)
+    return f'<a class="index-folio-link" href="{html.escape(build_href(t_slug, t_pnum))}">{html.escape(tok)}</a>'
+
+
 def linkify_index_folios_html(
     rendered_html: str,
     *,
@@ -214,93 +331,19 @@ def linkify_index_folios_html(
             _pre: str = prefix_plain,
             _suf: str = suffix_plain,
         ) -> str:
-            before_seg = _seg[:start]
-            before_txt = _pre + before_seg
-            after_seg = _seg[end:]
-            after_txt = after_seg + _suf
-            era_after = f"{after_txt} {next_line_plain}" if (next_line_plain and not after_txt.strip()) else after_txt
-
-            if _INDEX_ERA_BEFORE_RE.search(before_txt) or _INDEX_ERA_AFTER_RE.search(era_after):
-                return tok
-            if not tok.isdigit() and (
-                (before_txt and unicodedata.category(before_txt[-1])[0] in {"L", "M", "N"})
-                or _MIDWORD_ROMAN_HYPHEN_RE.search(before_txt)
-            ):
-                return tok
-            if tok.isdigit():
-                if (
-                    _THOUSANDS_ZERO_TAIL_RE.match(after_txt)
-                    or _MULTI_GROUP_NUM_TAIL_RE.match(after_txt)
-                    or _CURRENCY_BEFORE_RE.search(before_txt)
-                    or _UNIT_OR_PENCE_AFTER_RE.match(after_txt)
-                ):
-                    return tok
-                if re.search(r"\d,$", before_seg) and (
-                    tok.startswith("0") or _CURRENCY_GROUP_BEFORE_RE.search(before_txt)
-                ):
-                    return tok
-            if re.search(r"\bvol(?:ume)?\.?\s*$", before_txt, re.I):
-                vol_n = int(tok) if tok.isdigit() else _roman_to_int(tok)
-                if vol_n is not None:
-                    cur_vol[0] = vol_n
-                return tok
-            if _INDEX_STRUCT_PREFIX_RE.search(before_txt):
-                return tok
-            if tok.lower() == "v" and _INDEX_QV_BEFORE_RE.search(before_txt):
-                return tok
-
-            # Volume markers like "i. 23, 45; ii. 10; iii. 96" or "and i. 2" update active volume;
-            # so does a mark followed directly by other marks ("iii. i. 33", D69), which is never a folio.
-            if (
-                tok.islower()
-                and (
-                    re.match(r"^\.\s+(?:[ivx]{1,5}\.\s+)*\d", after_txt)
-                    or (book_volume is not None and re.match(r"^\.(?:\s+[ivx]{1,5}\.)*\s*$", after_txt))
-                )
-                and (not before_txt or before_txt[-1] in " \t\n,;:.(")
-            ):
-                vol_n = _roman_to_int(tok)
-                if vol_n is not None and 1 <= vol_n <= 20:
-                    cur_vol[0] = vol_n
-                    return tok
-
-            if _INDEX_DOUBLE_INITIAL_RE.search(before_txt):
-                return tok
-            m_init = _INDEX_SINGLE_INITIAL_RE.search(before_txt)
-            if m_init:
-                ltr = m_init.group(1).lower()
-                if ltr not in {"p", "i", "v", "x"}:
-                    return tok
-                if ltr in {"i", "v", "x"} and cur_vol[0] is None:
-                    return tok
-
-            if book_volume is not None and cur_vol[0] is not None and cur_vol[0] != book_volume:
-                return tok
-
-            lookup_tok = tok
-            m_rng = _RANGE_LEFT_NUM_RE.search(before_seg)
-            if m_rng and tok.isdigit():
-                left_num = m_rng.group(1)
-                if len(tok) < len(left_num):
-                    expanded = left_num[: len(left_num) - len(tok)] + tok
-                    if int(expanded) <= int(left_num):
-                        return tok
-                    lookup_tok = expanded
-                elif int(tok) <= int(left_num):
-                    return tok
-
-            # A Roman numeral in capitals (regnal or table number, initial) only matches a folio printed in
-            # capitals; it never falls back to the lowercase front-matter folio (D70).
-            hit = folio_targets.get(lookup_tok)
-            if hit is None and not lookup_tok.isupper():
-                hit = folio_targets.get(lookup_tok.lower())
-            if not hit:
-                return tok
-            t_slug, t_pnum = hit
-            if format_link is not None:
-                return format_link(tok, t_slug, t_pnum)
-            return (
-                f'<a class="index-folio-link" href="{html.escape(build_href(t_slug, t_pnum))}">{html.escape(tok)}</a>'
+            return _replace_index_locator_token(
+                tok,
+                start,
+                end,
+                seg=_seg,
+                prefix_plain=_pre,
+                suffix_plain=_suf,
+                next_line_plain=next_line_plain,
+                folio_targets=folio_targets,
+                build_href=build_href,
+                format_link=format_link,
+                book_volume=book_volume,
+                cur_vol=cur_vol,
             )
 
         prev_tag = parts[idx - 1] if idx >= 1 else ""

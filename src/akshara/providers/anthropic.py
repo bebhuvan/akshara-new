@@ -578,8 +578,6 @@ class AnthropicProvider:
             prov["is_batch"] = True
         return prov
 
-    # --- Anthropic Message Batches API (50% Discount + Ephemeral Prompt Caching) ---
-
     def submit_batch_jobs(
         self,
         items: list[BatchItemRequest],

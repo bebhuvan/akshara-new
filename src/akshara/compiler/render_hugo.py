@@ -7,6 +7,7 @@ import html
 import json
 import re
 import shutil
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -217,35 +218,31 @@ def _extract_featured_quote(ast_doc: dict[str, Any]) -> str:
     return ""
 
 
-def _render_hugo_section_body_html(
-    ast_doc: dict[str, Any],
-    sec: dict[str, Any],
-    *,
-    cur_file_slug: str,
-    folio_targets: dict[str, tuple[str, int]],
-    table_csv_map: dict[str, tuple[str, str]],
-    proof_base_url: str,
-    slug_to_file_slug: dict[str, str] | None = None,
-) -> tuple[str, int, int]:
-    book_id = str(ast_doc["book_id"])
-    book_volume = infer_book_volume(ast_doc)
-    archive_id = (ast_doc.get("metadata") or {}).get("archive_id")
-    body_parts: list[str] = []
-    emitted_ref_ids: dict[str, str] = {}
-    seen_page_ids: set[int] = set()
-    table_count = 0
+@dataclass(slots=True)
+class _HugoSectionCtx:
+    book_id: str
+    book_volume: int | None
+    archive_id: Any
+    cur_file_slug: str
+    folio_targets: dict[str, tuple[str, int]]
+    table_csv_map: dict[str, tuple[str, str]]
+    proof_base_url: str
+    slug_to_file_slug: dict[str, str] | None
+    emitted_ref_ids: dict[str, str] = field(default_factory=dict)
+    seen_page_ids: set[int] = field(default_factory=set)
+    table_count: int = 0
 
-    def _inline(text: str) -> str:
+    def inline(self, text: str, *, with_book_links: bool = False) -> str:
         return _resolve_inline_markers_html(
             text,
-            archive_id=archive_id,
-            emitted_ref_ids=emitted_ref_ids,
-            seen_page_ids=seen_page_ids,
-            book_id=book_id,
-            slug_to_file_slug=slug_to_file_slug,
+            archive_id=self.archive_id,
+            emitted_ref_ids=self.emitted_ref_ids,
+            seen_page_ids=self.seen_page_ids,
+            book_id=self.book_id if with_book_links else "",
+            slug_to_file_slug=self.slug_to_file_slug if with_book_links else None,
         )
 
-    def _en_target_attrs(node: dict[str, Any]) -> tuple[str, str]:
+    def en_target_attrs(self, node: dict[str, Any]) -> tuple[str, str]:
         eid = str(node.get("endnote_id") or "")
         if not eid:
             return "", ""
@@ -253,41 +250,25 @@ def _render_hugo_section_body_html(
         src_slug = str(node.get("endnote_source_slug") or "")
         refs = node.get("endnote_backlinks") or []
         if src_slug and refs:
-            src_fs = (slug_to_file_slug or {}).get(src_slug, src_slug)
-            href = f"/books/{html.escape(book_id)}/chapters/{html.escape(src_fs)}/#{html.escape(str(refs[0]))}"
+            src_fs = (self.slug_to_file_slug or {}).get(src_slug, src_slug)
+            href = f"/books/{html.escape(self.book_id)}/chapters/{html.escape(src_fs)}/#{html.escape(str(refs[0]))}"
             return id_attr, f' <a class="fn-back" href="{href}" role="doc-backlink" aria-label="Back to text">↩</a>'
         return id_attr, ""
 
-    def _margins(m_notes: list[dict[str, Any]]) -> str:
+    def margins(self, m_notes: list[dict[str, Any]]) -> str:
         if not m_notes:
             return ""
-        items = []
-        for m in m_notes:
-            cls = "shoulder-sidenote is-locus" if m.get("role") == "locus" else "shoulder-sidenote"
-            inner_m = _resolve_inline_markers_html(
-                str(m.get("tagged_text") or ""),
-                archive_id=archive_id,
-                emitted_ref_ids=emitted_ref_ids,
-                seen_page_ids=seen_page_ids,
-            )
-            items.append(f'<aside class="{cls}">{inner_m}</aside>')
+        items = [
+            f'<aside class="{"shoulder-sidenote is-locus" if m.get("role") == "locus" else "shoulder-sidenote"}">{self.inline(str(m.get("tagged_text") or ""))}</aside>'
+            for m in m_notes
+        ]
         return f'<div class="sidenote-stack">{"".join(items)}</div>'
 
-    def _render_table_block(tbl_node: dict[str, Any]) -> str:
-        nonlocal table_count
-        table_count += 1
-        tid = str(tbl_node.get("table_id") or f"tbl-{table_count:03d}")
+    def render_table_block(self, tbl_node: dict[str, Any]) -> str:
+        self.table_count += 1
+        tid = str(tbl_node.get("table_id") or f"tbl-{self.table_count:03d}")
         if tbl_node.get("caption_tagged"):
-            cap = (
-                "<caption>"
-                + _resolve_inline_markers_html(
-                    str(tbl_node["caption_tagged"]),
-                    archive_id=archive_id,
-                    emitted_ref_ids=emitted_ref_ids,
-                    seen_page_ids=seen_page_ids,
-                )
-                + "</caption>"
-            )
+            cap = f"<caption>{self.inline(str(tbl_node['caption_tagged']))}</caption>"
         elif tbl_node.get("caption"):
             cap = f"<caption>{html.escape(str(tbl_node['caption']))}</caption>"
         else:
@@ -300,13 +281,7 @@ def _render_hugo_section_body_html(
                 for c in r.get("cells") or []:
                     cs = f' colspan="{c["colspan"]}"' if int(c.get("colspan") or 1) > 1 else ""
                     rs = f' rowspan="{c["rowspan"]}"' if int(c.get("rowspan") or 1) > 1 else ""
-                    cell_in = _resolve_inline_markers_html(
-                        str(c.get("tagged_text") or ""),
-                        archive_id=archive_id,
-                        emitted_ref_ids=emitted_ref_ids,
-                        seen_page_ids=seen_page_ids,
-                    )
-                    ths.append(f'<th scope="col"{cs}{rs}>{cell_in}</th>')
+                    ths.append(f'<th scope="col"{cs}{rs}>{self.inline(str(c.get("tagged_text") or ""))}</th>')
                 h_rows.append(f"<tr>{''.join(ths)}</tr>")
             thead_html = f"<thead>{''.join(h_rows)}</thead>"
         b_rows = []
@@ -317,27 +292,20 @@ def _render_hugo_section_body_html(
                 cs = f' colspan="{c["colspan"]}"' if int(c.get("colspan") or 1) > 1 else ""
                 rs = f' rowspan="{c["rowspan"]}"' if int(c.get("rowspan") or 1) > 1 else ""
                 al = ' class="num"' if c.get("align") == "right" else ""
-                cell_in = _resolve_inline_markers_html(
-                    str(c.get("tagged_text") or ""),
-                    archive_id=archive_id,
-                    emitted_ref_ids=emitted_ref_ids,
-                    seen_page_ids=seen_page_ids,
-                )
-                tds.append(f"<td{al}{cs}{rs}>{cell_in}</td>")
+                tds.append(f"<td{al}{cs}{rs}>{self.inline(str(c.get('tagged_text') or ''))}</td>")
             b_rows.append(f"<tr{role_cls}>{''.join(tds)}</tr>")
         csv_bar = ""
-        if tid in table_csv_map:
-            dip_url, tidy_url = table_csv_map[tid]
+        if tid in self.table_csv_map:
+            dip_url, tidy_url = self.table_csv_map[tid]
             links = [f'<a href="{html.escape(dip_url)}" download>Diplomatic CSV</a>'] if dip_url else []
             if tidy_url:
                 links.append(f'<a href="{html.escape(tidy_url)}" download>Tidy CSV</a>')
             if links:
+                fol_str = html.escape(str(tbl_node.get("printed_folio") or tbl_node.get("start_page") or ""))
                 csv_bar = (
                     f'<div class="table-toolbar">'
-                    f'<span class="table-id-badge">{html.escape(tid.upper())} · FOLIO '
-                    f"{html.escape(str(tbl_node.get('printed_folio') or tbl_node.get('start_page') or ''))}</span>"
-                    f'<span class="table-csv-links">{" · ".join(links)}</span>'
-                    f"</div>"
+                    f'<span class="table-id-badge">{html.escape(tid.upper())} · FOLIO {fol_str}</span>'
+                    f'<span class="table-csv-links">{" · ".join(links)}</span></div>'
                 )
         spread = tbl_node.get("spread_layout") or {}
         spread_attr = (
@@ -351,175 +319,141 @@ def _render_hugo_section_body_html(
             f'<table class="ledger-table">{cap}{thead_html}<tbody>{"".join(b_rows)}</tbody></table></div></div>'
         )
 
-    def _render_figure_block(fig_node: dict[str, Any], extra_cls: str = "") -> str:
+    def render_figure_block(self, fig_node: dict[str, Any], extra_cls: str = "") -> str:
         img_rel = str(fig_node.get("image_src") or "")
         fname = Path(img_rel).name if img_rel else ""
         if fname:
             img_html = (
-                f'<img src="/figures/{html.escape(book_id)}/{html.escape(fname)}" '
+                f'<img src="/figures/{html.escape(self.book_id)}/{html.escape(fname)}" '
                 f'alt="{html.escape(str(fig_node.get("alt_text") or ""))}" loading="lazy">'
             )
         else:
             ph = fig_node.get("placeholder_label") or f"[Plate on p. {fig_node.get('printed_folio', '')}]"
             img_html = f'<div class="figure-placeholder">{html.escape(str(ph))}</div>'
-        cap_html = ""
-        if fig_node.get("caption_tagged"):
-            cap_inner = _resolve_inline_markers_html(
-                str(fig_node["caption_tagged"]),
-                archive_id=archive_id,
-                emitted_ref_ids=emitted_ref_ids,
-                seen_page_ids=seen_page_ids,
-            )
-            cap_html = f"<figcaption>{cap_inner}</figcaption>"
+        cap_html = (
+            f"<figcaption>{self.inline(str(fig_node['caption_tagged']))}</figcaption>"
+            if fig_node.get("caption_tagged")
+            else ""
+        )
         cls_str = f"archival-plate {extra_cls}".strip()
         return f'<figure class="{cls_str}" id="{html.escape(str(fig_node.get("figure_id") or ""))}">{img_html}{cap_html}</figure>'
 
-    sec_nodes = list(sec.get("nodes") or [])
-    n_idx = 0
-    while n_idx < len(sec_nodes):
-        node = sec_nodes[n_idx]
+    def render_body_node(self, node: dict[str, Any]) -> str:
         kind = node.get("kind")
-
-        if kind == "list_item":
-            li_html: list[str] = []
-            list_margins: list[dict[str, Any]] = []
-            while n_idx < len(sec_nodes) and sec_nodes[n_idx].get("kind") == "list_item":
-                lnode = sec_nodes[n_idx]
-                list_margins.extend(lnode.get("margin_notes") or [])
-                li_inner = _resolve_inline_markers_html(
-                    str(lnode.get("tagged_text") or ""),
-                    archive_id=archive_id,
-                    emitted_ref_ids=emitted_ref_ids,
-                    seen_page_ids=seen_page_ids,
-                )
-                li_html.append(f"<li>{li_inner}</li>")
-                n_idx += 1
-            body_parts.append(
-                f'<div class="prose-unit">{_margins(list_margins)}<ul class="editorial-list">{"".join(li_html)}</ul></div>'
-            )
-            continue
-
         if kind == "page_anchor":
             pnum = int(node["page_number"])
             folio = html.escape(str(node.get("printed_folio") or pnum))
-            scan = _scan_url_for_page(archive_id, pnum)
+            scan = _scan_url_for_page(self.archive_id, pnum)
             id_attr = ""
-            if pnum not in seen_page_ids:
-                seen_page_ids.add(pnum)
+            if pnum not in self.seen_page_ids:
+                self.seen_page_ids.add(pnum)
                 id_attr = f' id="page-{pnum}"'
-            if scan:
-                marker_el = (
-                    f'<button type="button" class="folio-trigger" data-page="{pnum}" data-folio="{folio}" '
-                    f'data-scan="{html.escape(scan)}" aria-label="Inspect scan for page {folio}">[p. {folio}]</button>'
-                )
-            else:
-                marker_el = f'<span class="folio-turn">[p. {folio}]</span>'
-            body_parts.append(f'<div class="page-rail-marker"{id_attr}>{marker_el}</div>')
-        elif kind == "missing_page_banner":
+            marker_el = (
+                f'<button type="button" class="folio-trigger" data-page="{pnum}" data-folio="{folio}" '
+                f'data-scan="{html.escape(scan)}" aria-label="Inspect scan for page {folio}">[p. {folio}]</button>'
+                if scan
+                else f'<span class="folio-turn">[p. {folio}]</span>'
+            )
+            return f'<div class="page-rail-marker"{id_attr}>{marker_el}</div>'
+        if kind == "missing_page_banner":
             pnum = int(node["page_number"])
             id_attr = ""
-            if pnum not in seen_page_ids:
-                seen_page_ids.add(pnum)
+            if pnum not in self.seen_page_ids:
+                self.seen_page_ids.add(pnum)
                 id_attr = f' id="page-{pnum}"'
             links: list[str] = []
-            if archive_id:
-                ia_link = f"https://archive.org/details/{archive_id}/page/n{max(0, pnum - 1)}/mode/1up"
+            if self.archive_id:
+                ia_link = f"https://archive.org/details/{self.archive_id}/page/n{max(0, pnum - 1)}/mode/1up"
                 links.append(
                     f'<a href="{html.escape(ia_link)}" target="_blank" rel="noopener">Inspect on Archive.org ↗</a>'
                 )
-            proof_link = format_proofing_href(proof_base_url, book_id=book_id, page_number=pnum)
+            proof_link = format_proofing_href(self.proof_base_url, book_id=self.book_id, page_number=pnum)
             links.append(
                 f'<a href="{html.escape(proof_link)}" target="_blank" rel="noopener">Transcribe from Scan →</a>'
             )
-            body_parts.append(
+            return (
                 f'<aside class="missing-page-alert" role="alert"{id_attr}>'
                 f"<strong>Archival Gap · Leaf {pnum}:</strong> {html.escape(str(node.get('message') or 'Page unavailable'))} "
-                f"{' · '.join(links)}"
-                f"</aside>"
+                f"{' · '.join(links)}</aside>"
             )
-        elif kind == "heading":
+        if kind == "heading":
             lvl = max(1, min(3, int(node.get("level") or 2)))
             tag = f"h{lvl + 1}"
-            sidenotes_html = _margins(node.get("margin_notes") or [])
-            inner = _inline(str(node.get("tagged_text") or ""))
-            en_id, en_back = _en_target_attrs(node)
+            sidenotes_html = self.margins(node.get("margin_notes") or [])
+            inner = self.inline(str(node.get("tagged_text") or ""), with_book_links=True)
+            en_id, en_back = self.en_target_attrs(node)
             h_el = f'<{tag}{en_id} class="sec-h{lvl}">{inner}{en_back}</{tag}>'
-            body_parts.append(f'<div class="prose-unit">{sidenotes_html}{h_el}</div>' if sidenotes_html else h_el)
-        elif kind in {"paragraph", "blockquote", "imprint"}:
-            sidenotes_html = _margins(node.get("margin_notes") or [])
-            inner = _inline(str(node.get("tagged_text") or ""))
-            en_id, en_back = _en_target_attrs(node)
+            return f'<div class="prose-unit">{sidenotes_html}{h_el}</div>' if sidenotes_html else h_el
+        if kind in {"paragraph", "blockquote", "imprint"}:
+            sidenotes_html = self.margins(node.get("margin_notes") or [])
+            inner = self.inline(str(node.get("tagged_text") or ""), with_book_links=True)
+            en_id, en_back = self.en_target_attrs(node)
             if kind == "blockquote":
-                body_parts.append(
-                    f'<div class="prose-unit">{sidenotes_html}<blockquote{en_id}><p>{inner}{en_back}</p></blockquote></div>'
-                )
-            else:
-                cls = "imprint-line" if kind == "imprint" else "prose-p"
-                body_parts.append(
-                    f'<div class="prose-unit">{sidenotes_html}<p{en_id} class="{cls}">{inner}{en_back}</p></div>'
-                )
-        elif kind in {"verse", "epigraph"}:
-            sidenotes_html = _margins(node.get("margin_notes") or [])
-            line_htmls = [_inline(ln) for ln in split_tagged_lines(str(node.get("tagged_text") or "")) if ln.strip()]
-            lines_html = "<br>\n".join(line_htmls)
-            if kind == "verse":
-                lines_html = verse_inner_html(line_htmls, stanza_label=node.get("stanza_label"))
+                return f'<div class="prose-unit">{sidenotes_html}<blockquote{en_id}><p>{inner}{en_back}</p></blockquote></div>'
+            cls = "imprint-line" if kind == "imprint" else "prose-p"
+            return f'<div class="prose-unit">{sidenotes_html}<p{en_id} class="{cls}">{inner}{en_back}</p></div>'
+        if kind in {"verse", "epigraph"}:
+            sidenotes_html = self.margins(node.get("margin_notes") or [])
+            line_htmls = [
+                self.inline(ln, with_book_links=True)
+                for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
+                if ln.strip()
+            ]
             if kind == "epigraph":
-                body_parts.append(
-                    f'<div class="prose-unit">{sidenotes_html}<blockquote class="epigraph-block"><p>{lines_html}</p></blockquote></div>'
-                )
-            else:
-                body_parts.append(
-                    f'<div class="prose-unit">{sidenotes_html}<div class="verse-stanza">{lines_html}</div></div>'
-                )
-        elif kind == "toc_entry":
-            inner = _resolve_inline_markers_html(
-                str(node.get("tagged_text") or ""),
-                archive_id=archive_id,
-                emitted_ref_ids=emitted_ref_ids,
-                seen_page_ids=seen_page_ids,
+                joined_ep = "<br>\n".join(line_htmls)
+                return f'<div class="prose-unit">{sidenotes_html}<blockquote class="epigraph-block"><p>{joined_ep}</p></blockquote></div>'
+            v_html = verse_inner_html(line_htmls, stanza_label=node.get("stanza_label"))
+            return f'<div class="prose-unit">{sidenotes_html}<div class="verse-stanza">{v_html}</div></div>'
+        if kind == "toc_entry":
+            return f'<p class="printed-toc-line">{self.inline(str(node.get("tagged_text") or ""))}</p>'
+        if kind == "index_entry":
+            return render_index_entry_html(
+                node,
+                inline_fn=self.inline,
+                folio_targets=self.folio_targets,
+                build_href=lambda t_slug, t_pnum: (
+                    f"#page-{t_pnum}"
+                    if t_slug == self.cur_file_slug
+                    else f"/books/{self.book_id}/chapters/{t_slug}/#page-{t_pnum}"
+                ),
+                book_volume=self.book_volume,
+                web_block=True,
             )
-            body_parts.append(f'<p class="printed-toc-line">{inner}</p>')
-        elif kind == "index_entry":
-            body_parts.append(
-                render_index_entry_html(
-                    node,
-                    inline_fn=lambda ln: _resolve_inline_markers_html(
-                        ln, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids
-                    ),
-                    folio_targets=folio_targets,
-                    build_href=lambda t_slug, t_pnum: (
-                        f"#page-{t_pnum}"
-                        if t_slug == cur_file_slug
-                        else f"/books/{book_id}/chapters/{t_slug}/#page-{t_pnum}"
-                    ),
-                    book_volume=book_volume,
-                    web_block=True,
-                )
+        if kind == "margin_note":
+            return f'<div class="prose-unit">{self.margins([node])}</div>'
+        if kind == "figure":
+            sidenotes_html = self.margins(node.get("margin_notes") or [])
+            fig_el = self.render_figure_block(node)
+            return f'<div class="prose-unit">{sidenotes_html}{fig_el}</div>' if sidenotes_html else fig_el
+        if kind == "table":
+            sidenotes_html = self.margins(node.get("margin_notes") or [])
+            tbl_el = self.render_table_block(node)
+            return f'<div class="prose-unit">{sidenotes_html}{tbl_el}</div>' if sidenotes_html else tbl_el
+        return ""
+
+    def render_fn_child_node(self, cn: dict[str, Any]) -> str:
+        ck = cn.get("kind")
+        if ck == "table":
+            return self.render_table_block(cn)
+        if ck == "figure":
+            return self.render_figure_block(cn, extra_cls="fn-plate")
+        if ck == "heading":
+            return f'<p class="fn-subhead">{self.inline(str(cn.get("tagged_text") or ""))}</p>'
+        if ck == "verse":
+            vl_html = verse_inner_html(
+                [self.inline(ln) for ln in split_tagged_lines(str(cn.get("tagged_text") or "")) if ln.strip()],
+                stanza_label=cn.get("stanza_label"),
             )
-        elif kind == "margin_note":
-            body_parts.append(f'<div class="prose-unit">{_margins([node])}</div>')
-        elif kind == "figure":
-            sidenotes_html = _margins(node.get("margin_notes") or [])
-            fig_el = _render_figure_block(node)
-            body_parts.append(f'<div class="prose-unit">{sidenotes_html}{fig_el}</div>' if sidenotes_html else fig_el)
-        elif kind == "table":
-            sidenotes_html = _margins(node.get("margin_notes") or [])
-            table_block = _render_table_block(node)
-            body_parts.append(
-                f'<div class="prose-unit">{sidenotes_html}{table_block}</div>' if sidenotes_html else table_block
-            )
+            return f'<div class="verse-stanza fn-verse">{vl_html}</div>'
+        if ck == "blockquote":
+            return f'<blockquote class="fn-quote"><p>{self.inline(str(cn.get("tagged_text") or ""))}</p></blockquote>'
+        if str(cn.get("tagged_text") or "").strip():
+            return f'<p class="fn-para">{self.inline(str(cn.get("tagged_text") or ""))}</p>'
+        return ""
 
-        n_idx += 1
-
-    sec_start = int(sec.get("start_page") or 0)
-    if sec_start > 0 and sec_start not in seen_page_ids:
-        seen_page_ids.add(sec_start)
-        body_parts.insert(0, f'<span id="page-{sec_start}" class="sec-page-anchor" aria-hidden="true"></span>')
-
-    footnotes = sec.get("footnotes") or []
-    footnotes_html = ""
-    if footnotes:
+    def render_footnotes_zone(self, footnotes: list[dict[str, Any]]) -> str:
+        if not footnotes:
+            return ""
         fn_items = []
         for fn in footnotes:
             raw_nid = str(fn["note_id"])
@@ -527,8 +461,8 @@ def _render_hugo_section_body_html(
             lbl = html.escape(str(fn.get("label") or "*"))
             fol_esc = html.escape(str(fn.get("printed_folio") or fn.get("page_number") or ""))
             lbl_disp = lbl if str(fn.get("label") or "").startswith("[") else f"{lbl}."
-            if raw_nid in emitted_ref_ids:
-                target_ref = html.escape(emitted_ref_ids[raw_nid])
+            if raw_nid in self.emitted_ref_ids:
+                target_ref = html.escape(self.emitted_ref_ids[raw_nid])
                 back_html = f'<a class="fn-backlink" href="#{target_ref}" aria-label="Return to text">{lbl_disp}</a>'
             elif fn.get("is_unlinked"):
                 lbl_prefix = f"{lbl} · " if fn.get("label") not in {"Unmarked", "Note"} else ""
@@ -539,61 +473,76 @@ def _render_hugo_section_body_html(
                 back_html = f'<strong class="fn-backlink">{lbl_disp}</strong>'
             raw_fn_lead = str(fn.get("tagged_text") or "")
             fn_body_span = (
-                f' <span class="fn-body">{note_breaks_html(_resolve_inline_markers_html(raw_fn_lead, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids))}</span>'
+                f' <span class="fn-body">{note_breaks_html(self.inline(raw_fn_lead))}</span>'
                 if raw_fn_lead.strip()
                 else ""
             )
             fn_side_html = "".join(
-                f'<aside class="fn-sidenote">{_resolve_inline_markers_html(str(m.get("tagged_text") or ""), archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</aside>'
+                f'<aside class="fn-sidenote">{self.inline(str(m.get("tagged_text") or ""))}</aside>'
                 for m in fn.get("margin_notes") or []
             )
-            fn_child_parts: list[str] = []
-            for cn in fn.get("nodes") or []:
-                ck = cn.get("kind")
-                if ck == "table":
-                    fn_child_parts.append(_render_table_block(cn))
-                elif ck == "figure":
-                    fn_child_parts.append(_render_figure_block(cn, extra_cls="fn-plate"))
-                elif ck == "heading":
-                    fn_child_parts.append(
-                        f'<p class="fn-subhead">{_resolve_inline_markers_html(str(cn.get("tagged_text") or ""), archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p>'
-                    )
-                elif ck == "verse":
-                    vl_html = verse_inner_html(
-                        [
-                            _resolve_inline_markers_html(
-                                ln,
-                                archive_id=archive_id,
-                                emitted_ref_ids=emitted_ref_ids,
-                                seen_page_ids=seen_page_ids,
-                            )
-                            for ln in split_tagged_lines(str(cn.get("tagged_text") or ""))
-                            if ln.strip()
-                        ],
-                        stanza_label=cn.get("stanza_label"),
-                    )
-                    fn_child_parts.append(f'<div class="verse-stanza fn-verse">{vl_html}</div>')
-                elif ck == "blockquote":
-                    fn_child_parts.append(
-                        f'<blockquote class="fn-quote"><p>{_resolve_inline_markers_html(str(cn.get("tagged_text") or ""), archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p></blockquote>'
-                    )
-                elif str(cn.get("tagged_text") or "").strip():
-                    fn_child_parts.append(
-                        f'<p class="fn-para">{_resolve_inline_markers_html(str(cn.get("tagged_text") or ""), archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p>'
-                    )
+            fn_child_parts = [p for cn in (fn.get("nodes") or []) if (p := self.render_fn_child_node(cn))]
             fn_children_wrap = f'<div class="fn-children">{"".join(fn_child_parts)}</div>' if fn_child_parts else ""
             fn_items.append(
                 f'<li id="{nid}" class="apparatus-item" role="doc-endnote">{fn_side_html}{back_html}{fn_body_span}{fn_children_wrap}</li>'
             )
-        footnotes_html = (
+        return (
             '<section class="apparatus-zone" aria-label="Footnotes">'
             '<h2 class="apparatus-heading">Critical Apparatus &amp; Notes</h2>'
-            f'<ol class="apparatus-list">{"".join(fn_items)}</ol>'
-            "</section>"
+            f'<ol class="apparatus-list">{"".join(fn_items)}</ol></section>'
         )
 
-    raw_out = "".join(body_parts) + footnotes_html
-    return re.sub(r"\n{2,}", "\n", raw_out), len(footnotes), table_count
+
+def _render_hugo_section_body_html(
+    ast_doc: dict[str, Any],
+    sec: dict[str, Any],
+    *,
+    cur_file_slug: str,
+    folio_targets: dict[str, tuple[str, int]],
+    table_csv_map: dict[str, tuple[str, str]],
+    proof_base_url: str,
+    slug_to_file_slug: dict[str, str] | None = None,
+) -> tuple[str, int, int]:
+    ctx = _HugoSectionCtx(
+        book_id=str(ast_doc["book_id"]),
+        book_volume=infer_book_volume(ast_doc),
+        archive_id=(ast_doc.get("metadata") or {}).get("archive_id"),
+        cur_file_slug=cur_file_slug,
+        folio_targets=folio_targets,
+        table_csv_map=table_csv_map,
+        proof_base_url=proof_base_url,
+        slug_to_file_slug=slug_to_file_slug,
+    )
+    body_parts: list[str] = []
+    sec_nodes = list(sec.get("nodes") or [])
+    n_idx = 0
+    while n_idx < len(sec_nodes):
+        node = sec_nodes[n_idx]
+        if node.get("kind") == "list_item":
+            li_html: list[str] = []
+            list_margins: list[dict[str, Any]] = []
+            while n_idx < len(sec_nodes) and sec_nodes[n_idx].get("kind") == "list_item":
+                lnode = sec_nodes[n_idx]
+                list_margins.extend(lnode.get("margin_notes") or [])
+                li_html.append(f"<li>{ctx.inline(str(lnode.get('tagged_text') or ''))}</li>")
+                n_idx += 1
+            body_parts.append(
+                f'<div class="prose-unit">{ctx.margins(list_margins)}<ul class="editorial-list">{"".join(li_html)}</ul></div>'
+            )
+            continue
+        rendered_node = ctx.render_body_node(node)
+        if rendered_node:
+            body_parts.append(rendered_node)
+        n_idx += 1
+
+    sec_start = int(sec.get("start_page") or 0)
+    if sec_start > 0 and sec_start not in ctx.seen_page_ids:
+        ctx.seen_page_ids.add(sec_start)
+        body_parts.insert(0, f'<span id="page-{sec_start}" class="sec-page-anchor" aria-hidden="true"></span>')
+
+    footnotes = sec.get("footnotes") or []
+    raw_out = "".join(body_parts) + ctx.render_footnotes_zone(footnotes)
+    return re.sub(r"\n{2,}", "\n", raw_out), len(footnotes), ctx.table_count
 
 
 def _infer_edition_date(ast_doc: dict[str, Any]) -> str:

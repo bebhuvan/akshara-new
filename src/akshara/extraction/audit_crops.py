@@ -50,6 +50,101 @@ def flagged_tokens_for_block(blk: dict[str, Any], reasons: list[str], messages: 
     return flagged
 
 
+def _queue_apparatus_jobs(
+    open_reviews: list[dict[str, Any]],
+    ast_doc: dict[str, Any],
+    by_page: dict[int, list[dict[str, Any]]],
+    locked_pages: set[int],
+    locked_blocks: set[str],
+    seen: set[tuple[Any, ...]],
+    jobs: list[dict[str, Any]],
+) -> None:
+    app_pages: dict[int, list[dict[str, Any]]] = {}
+    for it in open_reviews:
+        pnum = int(it["page_number"])
+        if it.get("category") in {"footnote_marker_mismatch", "unlabelled_footnote"} and pnum not in locked_pages:
+            app_pages.setdefault(pnum, []).append(it)
+    for sec in ast_doc.get("sections") or []:
+        for fn in sec.get("footnotes") or []:
+            fp = int(fn.get("page_number") or 0)
+            if fn.get("is_unlinked") and fp and fp not in locked_pages:
+                app_pages.setdefault(fp, []).append(
+                    {
+                        "category": "unlinked_ast_footnote",
+                        "page_number": fp,
+                        "block_id": (fn.get("source_block_ids") or [None])[0],
+                        "label": fn.get("label"),
+                    }
+                )
+    for pnum, app_items in sorted(app_pages.items()):
+        fn_blks = [b for b in by_page.get(pnum, []) if b.get("type") == "footnote"]
+        if (
+            fn_blks
+            and not all(str(b["block_id"]) in locked_blocks for b in fn_blks)
+            and ("apparatus_pair", pnum) not in seen
+        ):
+            seen.add(("apparatus_pair", pnum))
+            jobs.append({"mode": "apparatus_pair", "page_number": pnum, "items": app_items})
+
+
+def _queue_escalation_jobs(
+    escalations: list[dict[str, Any]],
+    by_bid: dict[str, dict[str, Any]],
+    by_page: dict[int, list[dict[str, Any]]],
+    grp_by_bid: dict[str, list[dict[str, Any]]],
+    locked_pages: set[int],
+    locked_blocks: set[str],
+    seen: set[tuple[Any, ...]],
+    jobs: list[dict[str, Any]],
+) -> None:
+    for esc in escalations:
+        pnum, bid, mode = (
+            int(esc.get("page_number") or 0),
+            str(esc.get("block_id") or ""),
+            str(esc.get("mode") or "layout_seam"),
+        )
+        if not pnum or pnum in locked_pages or (bid and bid in locked_blocks):
+            continue
+        if mode == "token_glyph" and bid in by_bid and ("token_glyph", pnum, bid) not in seen:
+            seen.add(("token_glyph", pnum, bid))
+            jobs.append(
+                {
+                    "mode": "token_glyph",
+                    "page_number": pnum,
+                    "block_id": bid,
+                    "reasons": ["unclear_ink_span"],
+                    "messages": [str(esc.get("rationale") or "")],
+                }
+            )
+        elif mode == "apparatus_pair":
+            if ("apparatus_pair", pnum) not in seen and any(b.get("type") == "footnote" for b in by_page.get(pnum, [])):
+                seen.add(("apparatus_pair", pnum))
+                jobs.append({"mode": "apparatus_pair", "page_number": pnum, "items": [esc]})
+            continue
+        elif mode == "table_reconstruct" and bid in grp_by_bid and ("table_reconstruct", pnum, bid) not in seen:
+            seen.add(("table_reconstruct", pnum, bid))
+            jobs.append(
+                {
+                    "mode": "table_reconstruct",
+                    "page_number": pnum,
+                    "block_id": bid,
+                    "category": "table_ragged_columns",
+                    "group": grp_by_bid[bid],
+                }
+            )
+        elif bid in by_bid and ("layout_seam", pnum, bid) not in seen:
+            seen.add(("layout_seam", pnum, bid))
+            jobs.append(
+                {
+                    "mode": "layout_seam",
+                    "page_number": pnum,
+                    "block_id": bid,
+                    "category": "pass_a_escalation",
+                    "rationale": str(esc.get("rationale") or ""),
+                }
+            )
+
+
 def build_pass_b_queue(
     pages: list[dict[str, Any]],
     blocks: list[dict[str, Any]],
@@ -146,32 +241,7 @@ def build_pass_b_queue(
         seen.add(("token_glyph", *tg_k))
         jobs.append(tg_grouped[tg_k])
 
-    app_pages: dict[int, list[dict[str, Any]]] = {}
-    for it in open_reviews:
-        pnum = int(it["page_number"])
-        if it.get("category") in {"footnote_marker_mismatch", "unlabelled_footnote"} and pnum not in locked_pages:
-            app_pages.setdefault(pnum, []).append(it)
-    for sec in ast_doc.get("sections") or []:
-        for fn in sec.get("footnotes") or []:
-            fp = int(fn.get("page_number") or 0)
-            if fn.get("is_unlinked") and fp and fp not in locked_pages:
-                app_pages.setdefault(fp, []).append(
-                    {
-                        "category": "unlinked_ast_footnote",
-                        "page_number": fp,
-                        "block_id": (fn.get("source_block_ids") or [None])[0],
-                        "label": fn.get("label"),
-                    }
-                )
-    for pnum, app_items in sorted(app_pages.items()):
-        fn_blks = [b for b in by_page.get(pnum, []) if b.get("type") == "footnote"]
-        if (
-            fn_blks
-            and not all(str(b["block_id"]) in locked_blocks for b in fn_blks)
-            and ("apparatus_pair", pnum) not in seen
-        ):
-            seen.add(("apparatus_pair", pnum))
-            jobs.append({"mode": "apparatus_pair", "page_number": pnum, "items": app_items})
+    _queue_apparatus_jobs(open_reviews, ast_doc, by_page, locked_pages, locked_blocks, seen, jobs)
 
     for it in open_reviews:
         cat, pnum, bid = str(it.get("category") or ""), int(it["page_number"]), str(it.get("block_id") or "")
@@ -185,52 +255,7 @@ def build_pass_b_queue(
                 seen.add(k)
                 jobs.append({"mode": "layout_seam", "page_number": pnum, "block_id": bid or None, "category": cat})
 
-    for esc in escalations:
-        pnum, bid, mode = (
-            int(esc.get("page_number") or 0),
-            str(esc.get("block_id") or ""),
-            str(esc.get("mode") or "layout_seam"),
-        )
-        if not pnum or pnum in locked_pages or (bid and bid in locked_blocks):
-            continue
-        if mode == "token_glyph" and bid in by_bid and ("token_glyph", pnum, bid) not in seen:
-            seen.add(("token_glyph", pnum, bid))
-            jobs.append(
-                {
-                    "mode": "token_glyph",
-                    "page_number": pnum,
-                    "block_id": bid,
-                    "reasons": ["unclear_ink_span"],
-                    "messages": [str(esc.get("rationale") or "")],
-                }
-            )
-        elif mode == "apparatus_pair":
-            if ("apparatus_pair", pnum) not in seen and any(b.get("type") == "footnote" for b in by_page.get(pnum, [])):
-                seen.add(("apparatus_pair", pnum))
-                jobs.append({"mode": "apparatus_pair", "page_number": pnum, "items": [esc]})
-            continue
-        elif mode == "table_reconstruct" and bid in grp_by_bid and ("table_reconstruct", pnum, bid) not in seen:
-            seen.add(("table_reconstruct", pnum, bid))
-            jobs.append(
-                {
-                    "mode": "table_reconstruct",
-                    "page_number": pnum,
-                    "block_id": bid,
-                    "category": "table_ragged_columns",
-                    "group": grp_by_bid[bid],
-                }
-            )
-        elif bid in by_bid and ("layout_seam", pnum, bid) not in seen:
-            seen.add(("layout_seam", pnum, bid))
-            jobs.append(
-                {
-                    "mode": "layout_seam",
-                    "page_number": pnum,
-                    "block_id": bid,
-                    "category": "pass_a_escalation",
-                    "rationale": str(esc.get("rationale") or ""),
-                }
-            )
+    _queue_escalation_jobs(escalations, by_bid, by_page, grp_by_bid, locked_pages, locked_blocks, seen, jobs)
 
     return jobs, open_reviews
 

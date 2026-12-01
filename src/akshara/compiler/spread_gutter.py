@@ -98,6 +98,128 @@ def _strip_last_alpha_char(tagged: str) -> str:
     return tagged
 
 
+def _dedupe_straddling_gutter_char(
+    lt: str,
+    rt: str,
+    l_p: str,
+    *,
+    l_tok: str,
+    r_tok: str,
+    l_hit_gutter: bool,
+    r_hit_gutter: bool,
+    has_vocab: bool,
+    vocab: set[str],
+    r_hyphen_stem: bool,
+    allow_left_hyphen_suffix: bool,
+    prev_hyphen_prefix: str,
+) -> tuple[str, str, str, str | None]:
+    if not (l_hit_gutter and r_hit_gutter and l_tok and r_tok and l_tok[-1].lower() == r_tok[0].lower()):
+        return lt, rt, l_p, None
+    if len(l_tok) == 1 and len(r_tok) >= 2 and (len(l_p) == 1 or l_p[-2].isspace()):
+        lt_new = re.sub(r"\s+(</(?:i|b|sc)>)$", r"\1", _strip_last_alpha_char(lt)).rstrip()
+        l_p_new = l_p[:-1].rstrip()
+        return lt_new, rt, l_p_new, (" " if l_p_new else "")
+    dedup_w = (prev_hyphen_prefix.lower() + l_tok + r_tok[1:]) if prev_hyphen_prefix else (l_tok + r_tok[1:])
+    raw_w = (prev_hyphen_prefix.lower() + l_tok + r_tok) if prev_hyphen_prefix else (l_tok + r_tok)
+    dedup_ok = (
+        (
+            _vocab_attests_token(
+                dedup_w,
+                vocab,
+                allow_prefix=r_hyphen_stem,
+                allow_suffix=(allow_left_hyphen_suffix and not prev_hyphen_prefix),
+            )
+            and raw_w.lower() not in vocab
+        )
+        if has_vocab
+        else (l_tok[-1].lower() in "ywvkqxzj" or (r_hyphen_stem and len(dedup_w) >= 4))
+    )
+    if dedup_ok:
+        return lt, _strip_first_alpha_char(rt), l_p, ""
+    return lt, rt, l_p, None
+
+
+def _select_gutter_separator(
+    l_p: str,
+    r_p: str,
+    *,
+    l_tok: str,
+    r_tok: str,
+    l_hit_gutter: bool,
+    r_hit_gutter: bool,
+    has_vocab: bool,
+    vocab: set[str],
+    mid_word_case: bool,
+    r_hyphen_stem: bool,
+    allow_right_hyphen_prefix: bool,
+    allow_left_hyphen_suffix: bool,
+    prev_hyphen_prefix: str,
+) -> str:
+    lw = l_tok.lower()
+    rw = r_tok.lower()
+    combined_tok = (prev_hyphen_prefix.lower() + l_tok + r_tok) if prev_hyphen_prefix else (l_tok + r_tok)
+    if (
+        allow_right_hyphen_prefix
+        and has_vocab
+        and l_hit_gutter
+        and r_hit_gutter
+        and l_tok
+        and r_tok
+        and _vocab_attests_token(
+            combined_tok,
+            vocab,
+            allow_prefix=r_hyphen_stem,
+            allow_suffix=(allow_left_hyphen_suffix and not prev_hyphen_prefix),
+        )
+    ):
+        return ""
+    if prev_hyphen_prefix and has_vocab and l_hit_gutter and r_hit_gutter and l_tok and r_tok:
+        return "[…]"
+    if l_p.endswith(("-", "‐")):
+        if has_vocab and l_hit_gutter and r_hit_gutter and r_tok and not _vocab_attests_token(r_tok, vocab):
+            return "[…]"
+        return ""
+    if r_p[:1] in ",.;:)]":
+        return ""
+    if l_p[-1:] in ".,;:)]":
+        return " […]" if l_hit_gutter and r_hit_gutter and r_p.count(")") > r_p.count("(") else " "
+    if r_p[:1] in "([":
+        return " "
+    if l_hit_gutter and r_hit_gutter and lw == "an" and l_tok.isupper() and r_tok and rw[0] not in "aeiouh":
+        return "[…] "
+    if lw in _STOPWORDS_BEFORE_SPACE:
+        r_short_clipped = len(r_tok) <= 2 and r_tok.isupper()
+        if (
+            has_vocab
+            and l_hit_gutter
+            and r_hit_gutter
+            and r_tok
+            and (r_short_clipped or not _vocab_attests_token(r_tok, vocab, allow_prefix=r_hyphen_stem))
+        ):
+            return " […]"
+        return " "
+    if (
+        rw in _STOPWORDS_BEFORE_SPACE
+        and not r_hyphen_stem
+        and (not has_vocab or not l_tok or _vocab_attests_token(l_tok, vocab))
+    ):
+        return " "
+    if l_hit_gutter and r_hit_gutter and l_tok and r_tok:
+        if not has_vocab:
+            return "" if mid_word_case else " "
+        if _vocab_attests_token(l_tok + r_tok, vocab, allow_prefix=r_hyphen_stem):
+            return ""
+        if (
+            len(l_tok) >= 3
+            and len(r_tok) >= 3
+            and _vocab_attests_token(l_tok, vocab)
+            and _vocab_attests_token(r_tok, vocab)
+        ):
+            return " "
+        return "[…]"
+    return " "
+
+
 def join_gutter_text(
     l_tagged: str,
     r_tagged: str,
@@ -145,112 +267,44 @@ def join_gutter_text(
     first_words = re.findall(r"^[A-Za-z]+", r_p)
     l_tok = last_words[-1] if last_words else ""
     r_tok = first_words[0] if first_words else ""
-    lw = l_tok.lower()
-    rw = r_tok.lower()
     mid_word_case = bool(
         l_tok and r_tok and ((l_tok.isupper() and r_tok.isupper()) or (l_tok[-1].islower() and r_tok.islower()))
     )
     r_hyphen_stem = allow_right_hyphen_prefix and bool(re.match(r"^[A-Za-z]+-", r_p))
 
-    # 1. Deduplicate a single letter straddling the binding gutter (`SUMMARY OF M` | `MEASUREMENTS.`, `INDO-ARY` | `YAN`).
-    straddle_deduped = False
-    if l_hit_gutter and r_hit_gutter and l_tok and r_tok and l_tok[-1].lower() == r_tok[0].lower():
-        if len(l_tok) == 1 and len(r_tok) >= 2 and (len(l_p) == 1 or l_p[-2].isspace()):
-            lt = re.sub(r"\s+(</(?:i|b|sc)>)$", r"\1", _strip_last_alpha_char(lt)).rstrip()
-            l_p = l_p[:-1].rstrip()
-            straddle_deduped = True
-            sep = " " if l_p else ""
-        else:
-            dedup_w = (prev_hyphen_prefix.lower() + l_tok + r_tok[1:]) if prev_hyphen_prefix else (l_tok + r_tok[1:])
-            raw_w = (prev_hyphen_prefix.lower() + l_tok + r_tok) if prev_hyphen_prefix else (l_tok + r_tok)
-            dedup_ok = (
-                (
-                    _vocab_attests_token(
-                        dedup_w,
-                        vocab,
-                        allow_prefix=r_hyphen_stem,
-                        allow_suffix=(allow_left_hyphen_suffix and not prev_hyphen_prefix),
-                    )
-                    and raw_w.lower() not in vocab
-                )
-                if has_vocab
-                else (l_tok[-1].lower() in "ywvkqxzj" or (r_hyphen_stem and len(dedup_w) >= 4))
-            )
-            if dedup_ok:
-                rt = _strip_first_alpha_char(rt)
-                straddle_deduped = True
-                sep = ""
-
-    # 2. Decide separator (clean join vs word space vs diplomatic `[…]` lacuna mark)
-    if not straddle_deduped:
-        # In stacked header cells (`In` + `DEX.` -> `InDEX.`), prefer an attested direct join over stopword spacing.
-        # When continuing a previous hyphenated line (`PROPOR-` + `TI` | `NS`), validate the full stem (`proportins`).
-        combined_tok = (prev_hyphen_prefix.lower() + l_tok + r_tok) if prev_hyphen_prefix else (l_tok + r_tok)
-        if (
-            allow_right_hyphen_prefix
-            and has_vocab
-            and l_hit_gutter
-            and r_hit_gutter
-            and l_tok
-            and r_tok
-            and _vocab_attests_token(
-                combined_tok,
-                vocab,
-                allow_prefix=r_hyphen_stem,
-                allow_suffix=(allow_left_hyphen_suffix and not prev_hyphen_prefix),
-            )
-        ):
-            sep = ""
-        elif prev_hyphen_prefix and has_vocab and l_hit_gutter and r_hit_gutter and l_tok and r_tok:
-            sep = "[…]"
-        elif l_p.endswith(("-", "‐")):
-            if has_vocab and l_hit_gutter and r_hit_gutter and r_tok and not _vocab_attests_token(r_tok, vocab):
-                sep = "[…]"
-            else:
-                sep = ""
-        elif r_p[:1] in ",.;:)]":
-            sep = ""
-        elif l_p[-1:] in ".,;:)]":
-            sep = " […]" if l_hit_gutter and r_hit_gutter and r_p.count(")") > r_p.count("(") else " "
-        elif r_p[:1] in "([":
-            sep = " "
-        elif l_hit_gutter and r_hit_gutter and lw == "an" and l_tok.isupper() and r_tok and rw[0] not in "aeiouh":
-            sep = "[…] "
-        elif lw in _STOPWORDS_BEFORE_SPACE:
-            r_short_clipped = len(r_tok) <= 2 and r_tok.isupper()
-            if (
-                has_vocab
-                and l_hit_gutter
-                and r_hit_gutter
-                and r_tok
-                and (r_short_clipped or not _vocab_attests_token(r_tok, vocab, allow_prefix=r_hyphen_stem))
-            ):
-                sep = " […]"
-            else:
-                sep = " "
-        elif (
-            rw in _STOPWORDS_BEFORE_SPACE
-            and not r_hyphen_stem
-            and (not has_vocab or not l_tok or _vocab_attests_token(l_tok, vocab))
-        ):
-            sep = " "
-        elif l_hit_gutter and r_hit_gutter and l_tok and r_tok:
-            if has_vocab:
-                if _vocab_attests_token(l_tok + r_tok, vocab, allow_prefix=r_hyphen_stem):
-                    sep = ""
-                elif (
-                    len(l_tok) >= 3
-                    and len(r_tok) >= 3
-                    and _vocab_attests_token(l_tok, vocab)
-                    and _vocab_attests_token(r_tok, vocab)
-                ):
-                    sep = " "
-                else:
-                    sep = "[…]"
-            else:
-                sep = "" if mid_word_case else " "
-        else:
-            sep = " "
+    lt, rt, l_p, dedup_sep = _dedupe_straddling_gutter_char(
+        lt,
+        rt,
+        l_p,
+        l_tok=l_tok,
+        r_tok=r_tok,
+        l_hit_gutter=l_hit_gutter,
+        r_hit_gutter=r_hit_gutter,
+        has_vocab=has_vocab,
+        vocab=vocab,
+        r_hyphen_stem=r_hyphen_stem,
+        allow_left_hyphen_suffix=allow_left_hyphen_suffix,
+        prev_hyphen_prefix=prev_hyphen_prefix,
+    )
+    sep = (
+        dedup_sep
+        if dedup_sep is not None
+        else _select_gutter_separator(
+            l_p,
+            r_p,
+            l_tok=l_tok,
+            r_tok=r_tok,
+            l_hit_gutter=l_hit_gutter,
+            r_hit_gutter=r_hit_gutter,
+            has_vocab=has_vocab,
+            vocab=vocab,
+            mid_word_case=mid_word_case,
+            r_hyphen_stem=r_hyphen_stem,
+            allow_right_hyphen_prefix=allow_right_hyphen_prefix,
+            allow_left_hyphen_suffix=allow_left_hyphen_suffix,
+            prev_hyphen_prefix=prev_hyphen_prefix,
+        )
+    )
 
     # Merge adjacent identical inline tags across the seam (`<i>SUMMARY OF</i>` + `<i>MEASUREMENTS.</i>`)
     for tag in ("i", "b", "sc"):

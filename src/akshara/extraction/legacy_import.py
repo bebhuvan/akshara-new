@@ -58,6 +58,122 @@ def _upgrade_unicode_superscripts(tagged: str) -> str:
     return _UNICODE_SUP_RUN_RE.sub(lambda m: f"<sup>{m.group(1).translate(_UNICODE_SUPERSCRIPTS)}</sup>", tagged)
 
 
+def _normalize_legacy_block(
+    raw: dict[str, Any],
+    *,
+    pnum: int,
+    order_idx: int,
+    page_count: int,
+    first_footnote_on_page: bool,
+    prev_page_had_open_footnote: bool,
+    printed_folios: dict[int, str],
+) -> tuple[dict[str, Any], bool, bool]:
+    raw_btype = str(raw.get("type") or "body").strip()
+    btype = LEGACY_TYPE_MAP.get(raw_btype, raw_btype)
+    plain_raw = nfc_text(str(raw.get("text") or ""))
+    legacy_spans = _convert_legacy_spans(raw.get("style_spans") or [], plain_raw)
+    reconstructed_tagged = _upgrade_unicode_superscripts(serialize_tagged_text(plain_raw, legacy_spans))
+    canonical_tagged, plain_text, parsed_spans = parse_tagged_text(reconstructed_tagged)
+
+    if btype in {"illustration", "caption", "body", "imprint"} and is_library_or_scanner_residue(
+        plain_text, pnum, page_count
+    ):
+        btype = "scanner_residue"
+
+    if btype == "folio" and plain_text.strip() and pnum not in printed_folios:
+        printed_folios[pnum] = plain_text.strip()
+
+    cells = _normalize_cells(raw.get("cells"), canonical_tagged, btype)
+    table_role = raw.get("table_role") if btype == "table_row" else None
+    if btype == "table_row" and not table_role and cells:
+        first_non_empty = next((c["plain_text"] for c in cells if c.get("plain_text", "").strip()), "")
+        if re.match(r"^\s*(?:grand\s+totals?\b|totals?\s*[.…–—\-]*\s*$)", first_non_empty, re.IGNORECASE):
+            table_role = "total"
+        elif re.match(r"^\s*(?:sub-?totals?\b|totals?\s+\w+)", first_non_empty, re.IGNORECASE):
+            table_role = "subtotal"
+        else:
+            table_role = "data"
+
+    if btype == "heading":
+        if raw.get("heading_level") in {1, 2, 3, 4}:
+            heading_level = int(raw["heading_level"])
+        elif raw_btype in {"letter_heading", "letter_number"} or (
+            raw_btype == "heading"
+            and re.match(
+                r"^\s*(?:CHAPTER|BOOK|PART|LETTER|APPENDIX|PREFACE|INTRODUCTION|CONTENTS|INDEX)\b",
+                plain_text,
+                re.IGNORECASE,
+            )
+        ):
+            heading_level = 1
+        else:
+            heading_level = 2
+    else:
+        heading_level = None
+
+    continues_from_prev = bool(raw.get("continues_from_prev", False))
+    continues_to_next = bool(raw.get("continues_to_next", False))
+    note_label = str(raw["note_label"]).strip() if raw.get("note_label") is not None else None
+    last_footnote_open: bool | None = None
+
+    if btype == "footnote":
+        if note_label is None and not continues_from_prev:
+            m = LEADING_NOTE_MARKER_RE.match(canonical_tagged)
+            if m:
+                inferred = (m.group(1) or m.group(2) or "").rstrip(".)").strip()
+                note_label = inferred or None
+            else:
+                m_num = re.match(r"^\s*(\d{1,2})\s+(?=[\"'“‘A-Z])", plain_text)
+                if m_num:
+                    note_label = m_num.group(1)
+                elif first_footnote_on_page and (
+                    prev_page_had_open_footnote
+                    or (plain_text.strip() and (plain_text.strip()[0].islower() or plain_text.strip()[0] in "—–,;)]"))
+                ):
+                    continues_from_prev = True
+        first_footnote_on_page = False
+        stripped_fn = plain_text.rstrip()
+        last_footnote_open = bool(stripped_fn) and stripped_fn[-1] not in ".;!?\"'”’)"
+
+    block_rec = {
+        "block_id": str(raw.get("block_id") or f"p{pnum:04d}-b{order_idx:04d}"),
+        "page_number": pnum,
+        "reading_order": order_idx,
+        "type": btype,
+        "bbox": _normalize_bbox(raw.get("bbox")),
+        "tagged_text": canonical_tagged,
+        "plain_text": plain_text,
+        "style_spans": [s.to_dict() for s in parsed_spans],
+        "heading_level": heading_level,
+        "note_label": note_label,
+        "continues_from_prev": continues_from_prev,
+        "continues_to_next": continues_to_next,
+        "table_role": table_role,
+        "cells": cells,
+    }
+    return block_rec, first_footnote_on_page, bool(last_footnote_open) if last_footnote_open is not None else False
+
+
+def _read_legacy_spent_usd(src_run: Path) -> float:
+    src_ledger = src_run / "cost_ledger.json"
+    if not src_ledger.is_file():
+        return 0.0
+    try:
+        raw_led = json.loads(src_ledger.read_text(encoding="utf-8"))
+        if isinstance(raw_led, dict):
+            return float(
+                raw_led.get("total_spent_usd")
+                or raw_led.get("total_usd")
+                or sum(
+                    float(e.get("estimated_cost_usd") or e.get("cost_usd") or 0.0)
+                    for e in (raw_led.get("entries") or [])
+                )
+            )
+    except Exception:
+        return 0.0
+    return 0.0
+
+
 def import_legacy_run(
     book_id: str,
     legacy_run_dir: str | Path,
@@ -104,93 +220,18 @@ def import_legacy_run(
         last_footnote_open_on_page = False
 
         for order_idx, raw in enumerate(p_raw_blocks, start=1):
-            raw_btype = str(raw.get("type") or "body").strip()
-            btype = LEGACY_TYPE_MAP.get(raw_btype, raw_btype)
-            plain_raw = nfc_text(str(raw.get("text") or ""))
-            legacy_spans = _convert_legacy_spans(raw.get("style_spans") or [], plain_raw)
-            reconstructed_tagged = _upgrade_unicode_superscripts(serialize_tagged_text(plain_raw, legacy_spans))
-            canonical_tagged, plain_text, parsed_spans = parse_tagged_text(reconstructed_tagged)
-
-            if btype in {"illustration", "caption", "body", "imprint"} and is_library_or_scanner_residue(
-                plain_text, pnum, page_count
-            ):
-                btype = "scanner_residue"
-
-            if btype == "folio" and plain_text.strip() and pnum not in printed_folios:
-                printed_folios[pnum] = plain_text.strip()
-
-            cells = _normalize_cells(raw.get("cells"), canonical_tagged, btype)
-            table_role = raw.get("table_role") if btype == "table_row" else None
-            if btype == "table_row" and not table_role and cells:
-                first_non_empty = next((c["plain_text"] for c in cells if c.get("plain_text", "").strip()), "")
-                if re.match(r"^\s*(?:grand\s+totals?\b|totals?\s*[.…–—\-]*\s*$)", first_non_empty, re.IGNORECASE):
-                    table_role = "total"
-                elif re.match(r"^\s*(?:sub-?totals?\b|totals?\s+\w+)", first_non_empty, re.IGNORECASE):
-                    table_role = "subtotal"
-                else:
-                    table_role = "data"
-
-            if btype == "heading":
-                if raw.get("heading_level") in {1, 2, 3, 4}:
-                    heading_level = int(raw["heading_level"])
-                elif raw_btype in {"letter_heading", "letter_number"} or (
-                    raw_btype == "heading"
-                    and re.match(
-                        r"^\s*(?:CHAPTER|BOOK|PART|LETTER|APPENDIX|PREFACE|INTRODUCTION|CONTENTS|INDEX)\b",
-                        plain_text,
-                        re.IGNORECASE,
-                    )
-                ):
-                    heading_level = 1
-                else:
-                    heading_level = 2
-            else:
-                heading_level = None
-
-            continues_from_prev = bool(raw.get("continues_from_prev", False))
-            continues_to_next = bool(raw.get("continues_to_next", False))
-            note_label = str(raw["note_label"]).strip() if raw.get("note_label") is not None else None
-
-            if btype == "footnote":
-                if note_label is None and not continues_from_prev:
-                    m = LEADING_NOTE_MARKER_RE.match(canonical_tagged)
-                    if m:
-                        inferred = (m.group(1) or m.group(2) or "").rstrip(".)").strip()
-                        note_label = inferred or None
-                    else:
-                        m_num = re.match(r"^\s*(\d{1,2})\s+(?=[\"'“‘A-Z])", plain_text)
-                        if m_num:
-                            note_label = m_num.group(1)
-                        elif first_footnote_on_page and (
-                            prev_page_had_open_footnote
-                            or (
-                                plain_text.strip()
-                                and (plain_text.strip()[0].islower() or plain_text.strip()[0] in "—–,;)]")
-                            )
-                        ):
-                            continues_from_prev = True
-                first_footnote_on_page = False
-                stripped_fn = plain_text.rstrip()
-                last_footnote_open_on_page = bool(stripped_fn) and stripped_fn[-1] not in ".;!?\"'”’)"
-
-            normalized_blocks.append(
-                {
-                    "block_id": str(raw.get("block_id") or f"p{pnum:04d}-b{order_idx:04d}"),
-                    "page_number": pnum,
-                    "reading_order": order_idx,
-                    "type": btype,
-                    "bbox": _normalize_bbox(raw.get("bbox")),
-                    "tagged_text": canonical_tagged,
-                    "plain_text": plain_text,
-                    "style_spans": [s.to_dict() for s in parsed_spans],
-                    "heading_level": heading_level,
-                    "note_label": note_label,
-                    "continues_from_prev": continues_from_prev,
-                    "continues_to_next": continues_to_next,
-                    "table_role": table_role,
-                    "cells": cells,
-                }
+            block_rec, first_footnote_on_page, fn_open = _normalize_legacy_block(
+                raw,
+                pnum=pnum,
+                order_idx=order_idx,
+                page_count=page_count,
+                first_footnote_on_page=first_footnote_on_page,
+                prev_page_had_open_footnote=prev_page_had_open_footnote,
+                printed_folios=printed_folios,
             )
+            if block_rec["type"] == "footnote":
+                last_footnote_open_on_page = fn_open
+            normalized_blocks.append(block_rec)
 
         prev_page_had_open_footnote = last_footnote_open_on_page
 
@@ -239,22 +280,7 @@ def import_legacy_run(
     atomic_write_json(dst_run / "ir" / "blocks.json", envelope)
 
     # Preserve legacy cost telemetry if present and write canonical `run_summary.json`
-    legacy_spent = 0.0
-    src_ledger = src_run / "cost_ledger.json"
-    if src_ledger.is_file():
-        try:
-            raw_led = json.loads(src_ledger.read_text(encoding="utf-8"))
-            if isinstance(raw_led, dict):
-                legacy_spent = float(
-                    raw_led.get("total_spent_usd")
-                    or raw_led.get("total_usd")
-                    or sum(
-                        float(e.get("estimated_cost_usd") or e.get("cost_usd") or 0.0)
-                        for e in (raw_led.get("entries") or [])
-                    )
-                )
-        except Exception:
-            legacy_spent = 0.0
+    legacy_spent = _read_legacy_spent_usd(src_run)
 
     atomic_write_json(
         dst_run / "run_summary.json",

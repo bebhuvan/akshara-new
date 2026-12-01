@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from dataclasses import dataclass, field
 from typing import Any
 
 from akshara.core.tags import extract_inline_markers
@@ -34,12 +35,413 @@ from akshara.ir.wire_text import CONTROL_CHARS_WARNING
 _CLEAN_ALPHA_WORD_RE = re.compile(
     r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF\U00011600-\U0001165F]{3,}"
 )
+_ALPHA_CALLOUT_RE = re.compile(r"(?:\(\s*<i>\s*([a-z])\s*</i>\s*\)|<i>\s*\(\s*([a-z])\s*\)\s*</i>|\(\s*([a-z])\s*\))")
+_LEADING_MARGIN_CLAUSE_RE = re.compile(r"^\s*<sup>\s*(\d{1,2})\s*</sup>\s+[A-Z]")
+_LEADING_SUP_RE = re.compile(r"^\s*<sup>[^<]*</sup>")
+_BIBLIO_NOTE_PREFIX_RE = re.compile(r"^\s*notes?\b\s*[.:—–\-]", re.IGNORECASE)
+_PROSE_OR_TABLE_TYPES = frozenset(
+    {"body", "footnote", "table_row", "list_item", "toc_entry", "index_entry", "verse", "blockquote"}
+)
+_SCANNER_BOILERPLATE_MARKERS = (
+    "digital copy of a book",
+    "google book search",
+    "books.google.com",
+    "usage guidelines",
+    "digitized by",
+    "internet archive",
+    "library",
+)
+
+
+@dataclass
+class _UnitApparatusScan:
+    prose_callouts: list[str] = field(default_factory=list)
+    table_callouts: list[str] = field(default_factory=list)
+    callout_carrier_by_marker: dict[str, str] = field(default_factory=dict)
+    labelled_footnotes: list[dict[str, Any]] = field(default_factory=list)
+    orphan_footnotes: list[dict[str, Any]] = field(default_factory=list)
+    biblio_candidates: list[dict[str, Any]] = field(default_factory=list)
+    verso_has_biblio_note: bool = False
 
 
 def _count_clean_alpha_chars(text: str) -> int:
     if not text:
         return 0
     return sum(len(m) for m in _CLEAN_ALPHA_WORD_RE.findall(text))
+
+
+def _is_pure_scanner_boilerplate(p_blks: list[dict[str, Any]], has_prose_or_table: bool) -> bool:
+    if not p_blks or has_prose_or_table:
+        return False
+    if not all(b.get("type") in {"scanner_residue", "noise"} for b in p_blks):
+        return False
+    lowered = " ".join(str(b.get("plain_text") or "") for b in p_blks).lower()
+    return any(m in lowered for m in _SCANNER_BOILERPLATE_MARKERS)
+
+
+def _check_witness_coverage(
+    pnum: int,
+    p_blks: list[dict[str, Any]],
+    witness_alpha: int,
+    has_illus: bool,
+) -> ReviewItem | None:
+    ext_parts: list[str] = []
+    for b in p_blks:
+        if b.get("type") in {"scanner_residue", "noise"}:
+            continue
+        ext_parts.append(str(b.get("plain_text") or ""))
+        for cell in b.get("cells") or []:
+            ext_parts.append(str(cell.get("plain_text") or cell.get("text") or ""))
+    ext_alpha = _count_clean_alpha_chars(" ".join(ext_parts))
+    min_ratio = 0.45 if has_illus else 0.58
+    if ext_alpha >= int(witness_alpha * min_ratio):
+        return None
+    anchor_id = str(p_blks[-1]["block_id"]) if p_blks else None
+    return ReviewItem(
+        page_number=pnum,
+        severity="review",
+        category="suspected_text_omission",
+        message=(
+            f"Page {pnum} extracted {ext_alpha} alphabetic chars vs. {witness_alpha} "
+            f"in the embedded OCR witness ({round(ext_alpha * 100.0 / max(1, witness_alpha))}%)."
+        ),
+        expected_action="Compare page transcription against scan to ensure no paragraph or column was dropped.",
+        validator="witness_coverage",
+        block_id=anchor_id,
+    )
+
+
+def _audit_page_integrity(page: dict[str, Any], p_blks: list[dict[str, Any]]) -> list[ReviewItem]:
+    pnum = int(page["page_number"])
+    status = page.get("status")
+    if status == "fail_closed":
+        reason = (page.get("provenance") or {}).get("reason", "extraction failed")
+        return [
+            ReviewItem(
+                page_number=pnum,
+                severity="critical",
+                category="fail_closed_page",
+                message=f"Page {pnum} failed closed ({reason}) and has no verified transcription.",
+                expected_action="Re-extract page or supply manual transcription correction before publication.",
+                validator="page_integrity",
+            )
+        ]
+    if status != "extracted":
+        return []
+
+    out: list[ReviewItem] = []
+    prov = page.get("provenance") or {}
+    witness_alpha = int(prov.get("witness_alpha_chars") or 0)
+    warnings = set(page.get("warning_codes") or [])
+    if CONTROL_CHARS_WARNING in warnings:
+        out.append(
+            ReviewItem(
+                page_number=pnum,
+                severity="review",
+                category=CONTROL_CHARS_WARNING,
+                message=f"Page {pnum}: the reader's output held invisible control characters, which were removed.",
+                expected_action="Compare the page with the scan in case a letter was lost where they stood.",
+                validator="page_integrity",
+            )
+        )
+    has_illus = any(b.get("type") == "illustration" for b in p_blks)
+    has_prose_or_table = any(b.get("type") in _PROSE_OR_TABLE_TYPES for b in p_blks)
+    is_pure_plate_or_map = has_illus and not has_prose_or_table
+    if (
+        witness_alpha >= 250
+        and "illegible_region" not in warnings
+        and not is_pure_plate_or_map
+        and not _is_pure_scanner_boilerplate(p_blks, has_prose_or_table)
+    ):
+        omission = _check_witness_coverage(pnum, p_blks, witness_alpha, has_illus)
+        if omission is not None:
+            out.append(omission)
+    return out
+
+
+def _check_page_editorial_blocks(pnum: int, p_blocks: list[dict[str, Any]]) -> list[ReviewItem]:
+    out: list[ReviewItem] = []
+    for blk in p_blocks:
+        if blk.get("type") in {"scanner_residue", "noise"}:
+            continue
+        if blk.get("type") == "heading":
+            h_plain = str(blk.get("plain_text") or "").strip()
+            if len(h_plain) > 220 and h_plain.count(". ") >= 2:
+                out.append(
+                    ReviewItem(
+                        page_number=pnum,
+                        severity="informational",
+                        category="overlong_heading",
+                        message=(
+                            f"Block {blk['block_id']} is classified as a heading ({len(h_plain)} chars) "
+                            "but contains multi-sentence body prose; compiler will demote to paragraph."
+                        ),
+                        expected_action="Confirm whether block is a bold-lead paragraph rather than a display heading.",
+                        validator="layout_order",
+                        block_id=str(blk["block_id"]),
+                    )
+                )
+        for sp in blk.get("style_spans") or []:
+            if sp.get("style") == "unclear":
+                out.append(
+                    ReviewItem(
+                        page_number=pnum,
+                        severity="review",
+                        category="unclear_ink_span",
+                        message=f"Uncertain glyph reading marked <unclear>{sp.get('text')}</unclear>.",
+                        expected_action="Check scan crop in Proofing UI and confirm or replace.",
+                        validator="unclear_detector",
+                        block_id=str(blk["block_id"]),
+                    )
+                )
+    return out
+
+
+def _collect_unit_note_labels(
+    unit_pages: list[int],
+    by_page: dict[int, list[dict[str, Any]]],
+) -> set[str]:
+    labels: set[str] = set()
+    for up in unit_pages:
+        for blk in by_page.get(up, []):
+            if blk.get("type") == "footnote" and blk.get("note_label") is not None:
+                raw_nl = str(blk.get("note_label"))
+                for m in split_note_label_markers(raw_nl) or (raw_nl,):
+                    cleaned_nl = m.strip("().")
+                    if cleaned_nl:
+                        labels.add(cleaned_nl)
+    return labels
+
+
+def _collect_carrier_callouts(
+    blk: dict[str, Any],
+    unit_note_labels: set[str],
+    scan: _UnitApparatusScan,
+) -> None:
+    btype = blk.get("type")
+    blk_tt = str(blk.get("tagged_text") or "")
+    skip_leading_clause: str | None = None
+    if btype == "margin_note":
+        m_lead = _LEADING_MARGIN_CLAUSE_RE.match(blk_tt)
+        if m_lead and m_lead.group(1) not in unit_note_labels:
+            skip_leading_clause = m_lead.group(1)
+    for marker in extract_inline_markers(blk_tt):
+        if skip_leading_clause is not None and marker == skip_leading_clause:
+            skip_leading_clause = None
+            continue
+        if _looks_like_note_marker(marker):
+            scan.callout_carrier_by_marker.setdefault(marker, str(blk["block_id"]))
+            if btype == "table_row":
+                scan.table_callouts.append(marker)
+            else:
+                scan.prose_callouts.append(marker)
+
+
+def _classify_footnote_block(
+    blk: dict[str, Any],
+    up: int,
+    unit_pages: list[int],
+    unit_note_labels: set[str],
+    prev_non_trivial_type: str | None,
+    prev_was_footnote: bool,
+    scan: _UnitApparatusScan,
+) -> None:
+    # A symbol printed inside a note that labels another note on the page is a sub-note callout
+    # (D71; pp. 114-115, 153). Raised digits and letters are not.
+    own_tt = _LEADING_SUP_RE.sub("", str(blk.get("tagged_text") or ""))
+    own_labels = {m.strip("().") for m in split_note_label_markers(str(blk.get("note_label") or ""))}
+    for marker in extract_inline_markers(own_tt):
+        if marker in VALID_SYMBOL_MARKERS and marker in unit_note_labels and marker not in own_labels:
+            scan.callout_carrier_by_marker.setdefault(marker, str(blk["block_id"]))
+            scan.prose_callouts.append(marker)
+    plain = str(blk.get("plain_text") or "").strip()
+    nlabel = blk.get("note_label")
+    if blk.get("continues_from_prev") and nlabel is None:
+        return
+    # Gutter-split continuation of verso `Note.—` misread with leading `*;`
+    if (
+        len(unit_pages) == 2
+        and up == unit_pages[1]
+        and scan.verso_has_biblio_note
+        and nlabel == "*"
+        and plain.startswith("*;")
+    ):
+        return
+    if nlabel is not None:
+        scan.labelled_footnotes.append(blk)
+    elif is_unnumbered_bibliographic_note(plain, prev_non_trivial_type):
+        if up == unit_pages[0]:
+            scan.verso_has_biblio_note = True
+        scan.biblio_candidates.append(blk)
+    elif not prev_was_footnote:
+        scan.orphan_footnotes.append(blk)
+
+
+def _scan_unit_apparatus(
+    unit_pages: list[int],
+    by_page: dict[int, list[dict[str, Any]]],
+    unit_note_labels: set[str],
+) -> _UnitApparatusScan:
+    scan = _UnitApparatusScan()
+    for up in unit_pages:
+        up_blocks = order_two_column_page_footnotes(by_page.get(up, []))
+        prev_non_trivial_type: str | None = None
+        prev_was_footnote = False
+        for blk in up_blocks:
+            btype = blk.get("type")
+            if btype in FOOTNOTE_CALLOUT_CARRIERS:
+                _collect_carrier_callouts(blk, unit_note_labels, scan)
+            if btype == "footnote":
+                _classify_footnote_block(
+                    blk,
+                    up,
+                    unit_pages,
+                    unit_note_labels,
+                    prev_non_trivial_type,
+                    prev_was_footnote,
+                    scan,
+                )
+                prev_was_footnote = True
+            elif btype not in {"running_header", "folio", "scanner_residue", "noise"}:
+                prev_non_trivial_type = str(btype)
+                if btype != "table_row":
+                    prev_was_footnote = False
+    return scan
+
+
+def _collect_inline_alpha_callouts(
+    unit_pages: list[int],
+    by_page: dict[int, list[dict[str, Any]]],
+    alpha_note_set: set[str],
+    scan: _UnitApparatusScan,
+) -> None:
+    # Recognize inline baseline `(<i>a</i>)` / `<i>(a)</i>` in any carrier and plain `(a)` in tables/captions
+    for up in unit_pages:
+        for blk in by_page.get(up, []):
+            btype = blk.get("type")
+            if btype not in FOOTNOTE_CALLOUT_CARRIERS:
+                continue
+            tt = str(blk.get("tagged_text") or "")
+            if "(" not in tt:
+                continue
+            for cm in _ALPHA_CALLOUT_RE.finditer(tt):
+                letter = (cm.group(1) or cm.group(2) or cm.group(3) or "").strip()
+                if letter.lower() not in alpha_note_set:
+                    continue
+                is_italic = bool(cm.group(1) or cm.group(2))
+                if not is_italic and btype not in {"table_row", "table_caption", "caption"}:
+                    continue
+                if not is_italic and letter in scan.prose_callouts + scan.table_callouts:
+                    continue
+                scan.callout_carrier_by_marker.setdefault(letter, str(blk["block_id"]))
+                if btype == "table_row":
+                    scan.table_callouts.append(letter)
+                else:
+                    scan.prose_callouts.append(letter)
+
+
+def _resolve_mismatch_anchor(
+    unit_pages: list[int],
+    extra_notes: list[str],
+    missing_notes: list[str],
+    scan: _UnitApparatusScan,
+) -> tuple[int, str | None]:
+    rep_page = unit_pages[0]
+    if extra_notes:
+        target_lbl = extra_notes[0]
+        for fn_blk in scan.labelled_footnotes:
+            fn_markers = split_note_label_markers(str(fn_blk.get("note_label"))) or (str(fn_blk.get("note_label")),)
+            if target_lbl in fn_markers:
+                return int(fn_blk["page_number"]), str(fn_blk["block_id"])
+        return rep_page, None
+    if missing_notes:
+        return rep_page, scan.callout_carrier_by_marker.get(missing_notes[0])
+    if scan.labelled_footnotes:
+        last_fn = scan.labelled_footnotes[-1]
+        return int(last_fn["page_number"]), str(last_fn["block_id"])
+    if scan.callout_carrier_by_marker:
+        return rep_page, next(iter(scan.callout_carrier_by_marker.values()))
+    return rep_page, None
+
+
+def _check_unit_apparatus_parity(
+    unit_pages: list[int],
+    by_page: dict[int, list[dict[str, Any]]],
+) -> list[ReviewItem]:
+    unit_note_labels = _collect_unit_note_labels(unit_pages, by_page)
+    scan = _scan_unit_apparatus(unit_pages, by_page, unit_note_labels)
+    note_labels = [
+        m.strip("().")
+        for n in scan.labelled_footnotes
+        for m in (split_note_label_markers(str(n.get("note_label"))) or (str(n.get("note_label")),))
+        if m.strip("().")
+    ]
+    alpha_note_set = {lbl.lower() for lbl in note_labels if len(lbl) == 1 and lbl.isalpha()}
+    if alpha_note_set:
+        _collect_inline_alpha_callouts(unit_pages, by_page, alpha_note_set, scan)
+
+    # A single raised letter is a callout only where the page labels notes with letters; otherwise it is an
+    # abbreviation or ordinal printed raised (`Vāᵒ` for Vāsishṭhīputra, `2ᵈ`).
+    if not any(lbl.isalpha() for lbl in note_labels):
+        scan.prose_callouts = [c for c in scan.prose_callouts if not c.isalpha()]
+        scan.table_callouts = [c for c in scan.table_callouts if not c.isalpha()]
+    all_callouts = scan.prose_callouts + scan.table_callouts
+    distinct_callouts = list(dict.fromkeys(all_callouts))
+    distinct_note_labels = list(dict.fromkeys(note_labels))
+
+    # 1-to-1 single unclaimed inline callout + single unlabelled footnote on the same page
+    # (including short citation notes like `Report, p. 330.` whose superscript `1` was dropped by OCR)
+    unclaimed_callouts = [c for c in distinct_callouts if c not in distinct_note_labels]
+    orphan_footnotes = list(scan.orphan_footnotes)
+    if len(unclaimed_callouts) == 1 and len(orphan_footnotes) == 1:
+        distinct_note_labels.append(unclaimed_callouts[0])
+        note_labels.append(unclaimed_callouts[0])
+        orphan_footnotes = []
+    elif len(unclaimed_callouts) == 1 and not orphan_footnotes and len(scan.biblio_candidates) == 1:
+        plain_b = str(scan.biblio_candidates[0].get("plain_text") or "").strip()
+        if not _BIBLIO_NOTE_PREFIX_RE.match(plain_b):
+            distinct_note_labels.append(unclaimed_callouts[0])
+            note_labels.append(unclaimed_callouts[0])
+
+    out: list[ReviewItem] = [
+        ReviewItem(
+            page_number=int(orphan["page_number"]),
+            severity="review",
+            category="unlabelled_footnote",
+            message="Footnote has no note_label and is not marked continues_from_prev.",
+            expected_action="Check whether this note continues from the previous page or missed its symbol.",
+            validator="apparatus_parity",
+            block_id=str(orphan["block_id"]),
+        )
+        for orphan in orphan_footnotes
+    ]
+
+    # Many-to-one table callouts (`*` repeated across several cells) satisfy a single `*` table footnote;
+    # prose callouts require exact count parity unless explained by distinct symbol sets.
+    missing_notes = [c for c in distinct_callouts if c not in distinct_note_labels]
+    extra_notes = [nl for nl in distinct_note_labels if nl not in distinct_callouts]
+    prose_count_mismatch = (
+        not scan.table_callouts
+        and len(scan.prose_callouts) != len(note_labels)
+        and not (len(scan.prose_callouts) > len(note_labels) and set(distinct_callouts) == set(distinct_note_labels))
+        and bool(scan.prose_callouts or note_labels)
+    )
+    if missing_notes or extra_notes or prose_count_mismatch:
+        rep_page, mismatch_block_id = _resolve_mismatch_anchor(unit_pages, extra_notes, missing_notes, scan)
+        out.append(
+            ReviewItem(
+                page_number=rep_page,
+                severity="review",
+                category="footnote_marker_mismatch",
+                message=(
+                    f"Page {rep_page} has inline note callout(s) {all_callouts} vs. labelled footnote(s) {note_labels}."
+                ),
+                expected_action="Verify inline superscript marker and footnote label on the page scan.",
+                validator="apparatus_parity",
+                block_id=mismatch_block_id,
+            )
+        )
+    return out
 
 
 def validate_apparatus_and_integrity(
@@ -59,134 +461,12 @@ def validate_apparatus_and_integrity(
     for blk in upgraded_blocks:
         by_page.setdefault(int(blk["page_number"]), []).append(blk)
 
-    # 1. Fail-closed page audit + $0 Secondary OCR Witness partial-omission check
     for page in pages:
-        pnum = int(page["page_number"])
-        if page.get("status") == "fail_closed":
-            reason = (page.get("provenance") or {}).get("reason", "extraction failed")
-            items.append(
-                ReviewItem(
-                    page_number=pnum,
-                    severity="critical",
-                    category="fail_closed_page",
-                    message=f"Page {pnum} failed closed ({reason}) and has no verified transcription.",
-                    expected_action="Re-extract page or supply manual transcription correction before publication.",
-                    validator="page_integrity",
-                )
-            )
-            continue
-
-        if page.get("status") == "extracted":
-            prov = page.get("provenance") or {}
-            witness_alpha = int(prov.get("witness_alpha_chars") or 0)
-            warnings = set(page.get("warning_codes") or [])
-            p_blks = by_page.get(pnum, [])
-            if CONTROL_CHARS_WARNING in warnings:
-                items.append(
-                    ReviewItem(
-                        page_number=pnum,
-                        severity="review",
-                        category=CONTROL_CHARS_WARNING,
-                        message=f"Page {pnum}: the reader's output held invisible control characters, which were removed.",
-                        expected_action="Compare the page with the scan in case a letter was lost where they stood.",
-                        validator="page_integrity",
-                    )
-                )
-            has_illus = any(b.get("type") == "illustration" for b in p_blks)
-            has_prose_or_table = any(
-                b.get("type")
-                in {"body", "footnote", "table_row", "list_item", "toc_entry", "index_entry", "verse", "blockquote"}
-                for b in p_blks
-            )
-            is_pure_plate_or_map = has_illus and not has_prose_or_table
-            is_pure_scanner_boilerplate = (
-                bool(p_blks)
-                and not has_prose_or_table
-                and all(b.get("type") in {"scanner_residue", "noise"} for b in p_blks)
-                and any(
-                    m in " ".join(str(b.get("plain_text") or "") for b in p_blks).lower()
-                    for m in (
-                        "digital copy of a book",
-                        "google book search",
-                        "books.google.com",
-                        "usage guidelines",
-                        "digitized by",
-                        "internet archive",
-                        "library",
-                    )
-                )
-            )
-            if (
-                witness_alpha >= 250
-                and "illegible_region" not in warnings
-                and not is_pure_plate_or_map
-                and not is_pure_scanner_boilerplate
-            ):
-                ext_parts: list[str] = []
-                for b in p_blks:
-                    if b.get("type") in {"scanner_residue", "noise"}:
-                        continue
-                    ext_parts.append(str(b.get("plain_text") or ""))
-                    for cell in b.get("cells") or []:
-                        ext_parts.append(str(cell.get("plain_text") or cell.get("text") or ""))
-                ext_alpha = _count_clean_alpha_chars(" ".join(ext_parts))
-                min_ratio = 0.45 if has_illus else 0.58
-                if ext_alpha < int(witness_alpha * min_ratio):
-                    anchor_id = str(p_blks[-1]["block_id"]) if p_blks else None
-                    items.append(
-                        ReviewItem(
-                            page_number=pnum,
-                            severity="review",
-                            category="suspected_text_omission",
-                            message=(
-                                f"Page {pnum} extracted {ext_alpha} alphabetic chars vs. {witness_alpha} "
-                                f"in the embedded OCR witness ({round(ext_alpha * 100.0 / max(1, witness_alpha))}%)."
-                            ),
-                            expected_action="Compare page transcription against scan to ensure no paragraph or column was dropped.",
-                            validator="witness_coverage",
-                            block_id=anchor_id,
-                        )
-                    )
+        items.extend(_audit_page_integrity(page, by_page.get(int(page["page_number"]), [])))
 
     handled_spreads: set[tuple[int, int]] = set()
-
     for pnum, p_blocks in sorted(by_page.items()):
-        # 2. Surface <unclear> spans on editorial blocks & overlong body paragraphs misclassified as headings
-        for blk in p_blocks:
-            if blk.get("type") in {"scanner_residue", "noise"}:
-                continue
-            if blk.get("type") == "heading":
-                h_plain = str(blk.get("plain_text") or "").strip()
-                if len(h_plain) > 220 and h_plain.count(". ") >= 2:
-                    items.append(
-                        ReviewItem(
-                            page_number=pnum,
-                            severity="informational",
-                            category="overlong_heading",
-                            message=(
-                                f"Block {blk['block_id']} is classified as a heading ({len(h_plain)} chars) "
-                                "but contains multi-sentence body prose; compiler will demote to paragraph."
-                            ),
-                            expected_action="Confirm whether block is a bold-lead paragraph rather than a display heading.",
-                            validator="layout_order",
-                            block_id=str(blk["block_id"]),
-                        )
-                    )
-            for sp in blk.get("style_spans") or []:
-                if sp.get("style") == "unclear":
-                    items.append(
-                        ReviewItem(
-                            page_number=pnum,
-                            severity="review",
-                            category="unclear_ink_span",
-                            message=f"Uncertain glyph reading marked <unclear>{sp.get('text')}</unclear>.",
-                            expected_action="Check scan crop in Proofing UI and confirm or replace.",
-                            validator="unclear_detector",
-                            block_id=str(blk["block_id"]),
-                        )
-                    )
-
-        # 3. Multi-column horizontal zig-zag reading order check
+        items.extend(_check_page_editorial_blocks(pnum, p_blocks))
         if _has_column_zigzag(p_blocks):
             items.append(
                 ReviewItem(
@@ -198,8 +478,6 @@ def validate_apparatus_and_integrity(
                     validator="layout_order",
                 )
             )
-
-        # 4. Footnote callout-to-note parity (per page, or pooled across 2-page horizontal table spreads)
         if pnum in spread_partner:
             sp_pair = spread_partner[pnum]
             if sp_pair in handled_spreads:
@@ -208,205 +486,7 @@ def validate_apparatus_and_integrity(
             unit_pages = [sp_pair[0], sp_pair[1]]
         else:
             unit_pages = [pnum]
-
-        prose_callouts: list[str] = []
-        table_callouts: list[str] = []
-        callout_carrier_by_marker: dict[str, str] = {}
-        labelled_footnotes: list[dict[str, Any]] = []
-        orphan_footnotes: list[dict[str, Any]] = []
-        biblio_candidates: list[dict[str, Any]] = []
-        verso_has_biblio_note = False
-
-        unit_note_labels: set[str] = set()
-        for up in unit_pages:
-            for blk in by_page.get(up, []):
-                if blk.get("type") == "footnote" and blk.get("note_label") is not None:
-                    raw_nl = str(blk.get("note_label"))
-                    for m in split_note_label_markers(raw_nl) or (raw_nl,):
-                        cleaned_nl = m.strip("().")
-                        if cleaned_nl:
-                            unit_note_labels.add(cleaned_nl)
-
-        for up in unit_pages:
-            up_blocks = order_two_column_page_footnotes(by_page.get(up, []))
-            prev_non_trivial_type: str | None = None
-            prev_was_footnote = False
-            for blk in up_blocks:
-                btype = blk.get("type")
-                if btype in FOOTNOTE_CALLOUT_CARRIERS:
-                    blk_tt = str(blk.get("tagged_text") or "")
-                    skip_leading_clause: str | None = None
-                    if btype == "margin_note":
-                        m_lead = re.match(r"^\s*<sup>\s*(\d{1,2})\s*</sup>\s+[A-Z]", blk_tt)
-                        if m_lead and m_lead.group(1) not in unit_note_labels:
-                            skip_leading_clause = m_lead.group(1)
-                    for marker in extract_inline_markers(blk_tt):
-                        if skip_leading_clause is not None and marker == skip_leading_clause:
-                            skip_leading_clause = None
-                            continue
-                        if _looks_like_note_marker(marker):
-                            callout_carrier_by_marker.setdefault(marker, str(blk["block_id"]))
-                            if btype == "table_row":
-                                table_callouts.append(marker)
-                            else:
-                                prose_callouts.append(marker)
-                if btype == "footnote":
-                    # A symbol printed inside a note that labels another note on the page is a sub-note callout
-                    # (D71; india-what-can-it-teach-us pp. 114-115, 153). Raised digits and letters are not.
-                    own_tt = re.sub(r"^\s*<sup>[^<]*</sup>", "", str(blk.get("tagged_text") or ""))
-                    own_labels = {m.strip("().") for m in split_note_label_markers(str(blk.get("note_label") or ""))}
-                    for marker in extract_inline_markers(own_tt):
-                        if marker in VALID_SYMBOL_MARKERS and marker in unit_note_labels and marker not in own_labels:
-                            callout_carrier_by_marker.setdefault(marker, str(blk["block_id"]))
-                            prose_callouts.append(marker)
-                    plain = str(blk.get("plain_text") or "").strip()
-                    nlabel = blk.get("note_label")
-                    if blk.get("continues_from_prev") and nlabel is None:
-                        prev_was_footnote = True
-                        continue
-                    # Gutter-split continuation of verso `Note.—` misread with leading `*;`
-                    if (
-                        len(unit_pages) == 2
-                        and up == unit_pages[1]
-                        and verso_has_biblio_note
-                        and nlabel == "*"
-                        and plain.startswith("*;")
-                    ):
-                        prev_was_footnote = True
-                        continue
-                    if nlabel is not None:
-                        labelled_footnotes.append(blk)
-                        prev_was_footnote = True
-                    else:
-                        if is_unnumbered_bibliographic_note(plain, prev_non_trivial_type):
-                            if up == unit_pages[0]:
-                                verso_has_biblio_note = True
-                            biblio_candidates.append(blk)
-                            prev_was_footnote = True
-                        elif prev_was_footnote:
-                            # Same-page multi-paragraph footnote continuation
-                            prev_was_footnote = True
-                        else:
-                            orphan_footnotes.append(blk)
-                            prev_was_footnote = True
-                elif btype not in {"running_header", "folio", "scanner_residue", "noise"}:
-                    prev_non_trivial_type = str(btype)
-                    if btype != "table_row":
-                        prev_was_footnote = False
-
-        note_labels = [
-            m.strip("().")
-            for n in labelled_footnotes
-            for m in (split_note_label_markers(str(n.get("note_label"))) or (str(n.get("note_label")),))
-            if m.strip("().")
-        ]
-        # Recognize inline baseline `(<i>a</i>)` / `<i>(a)</i>` in any carrier and plain `(a)` in tables/captions
-        alpha_note_set = {lbl.lower() for lbl in note_labels if len(lbl) == 1 and lbl.isalpha()}
-        if alpha_note_set:
-            alpha_callout_re = re.compile(
-                r"(?:\(\s*<i>\s*([a-z])\s*</i>\s*\)|<i>\s*\(\s*([a-z])\s*\)\s*</i>|\(\s*([a-z])\s*\))"
-            )
-            for up in unit_pages:
-                for blk in by_page.get(up, []):
-                    btype = blk.get("type")
-                    if btype not in FOOTNOTE_CALLOUT_CARRIERS:
-                        continue
-                    tt = str(blk.get("tagged_text") or "")
-                    if "(" not in tt:
-                        continue
-                    for cm in alpha_callout_re.finditer(tt):
-                        letter = (cm.group(1) or cm.group(2) or cm.group(3) or "").strip()
-                        if letter.lower() not in alpha_note_set:
-                            continue
-                        is_italic = bool(cm.group(1) or cm.group(2))
-                        if not is_italic and btype not in {"table_row", "table_caption", "caption"}:
-                            continue
-                        if not is_italic and letter in prose_callouts + table_callouts:
-                            continue
-                        callout_carrier_by_marker.setdefault(letter, str(blk["block_id"]))
-                        if btype == "table_row":
-                            table_callouts.append(letter)
-                        else:
-                            prose_callouts.append(letter)
-        # A single raised letter is a callout only where the page labels notes with letters; otherwise it is an
-        # abbreviation or ordinal printed raised (`Vāᵒ` for Vāsishṭhīputra, `2ᵈ`).
-        if not any(lbl.isalpha() for lbl in note_labels):
-            prose_callouts = [c for c in prose_callouts if not c.isalpha()]
-            table_callouts = [c for c in table_callouts if not c.isalpha()]
-        all_callouts = prose_callouts + table_callouts
-        distinct_callouts = list(dict.fromkeys(all_callouts))
-        distinct_note_labels = list(dict.fromkeys(note_labels))
-
-        # 1-to-1 single unclaimed inline callout + single unlabelled footnote on the same page
-        # (including short citation notes like `Report, p. 330.` whose superscript `1` was dropped by OCR)
-        unclaimed_callouts = [c for c in distinct_callouts if c not in distinct_note_labels]
-        if len(unclaimed_callouts) == 1 and len(orphan_footnotes) == 1:
-            distinct_note_labels.append(unclaimed_callouts[0])
-            note_labels.append(unclaimed_callouts[0])
-            orphan_footnotes = []
-        elif len(unclaimed_callouts) == 1 and not orphan_footnotes and len(biblio_candidates) == 1:
-            plain_b = str(biblio_candidates[0].get("plain_text") or "").strip()
-            if not re.match(r"^\s*notes?\b\s*[.:—–\-]", plain_b, re.IGNORECASE):
-                distinct_note_labels.append(unclaimed_callouts[0])
-                note_labels.append(unclaimed_callouts[0])
-
-        for orphan in orphan_footnotes:
-            items.append(
-                ReviewItem(
-                    page_number=int(orphan["page_number"]),
-                    severity="review",
-                    category="unlabelled_footnote",
-                    message="Footnote has no note_label and is not marked continues_from_prev.",
-                    expected_action="Check whether this note continues from the previous page or missed its symbol.",
-                    validator="apparatus_parity",
-                    block_id=str(orphan["block_id"]),
-                )
-            )
-
-        # Many-to-one table callouts (`*` repeated across several cells) satisfy a single `*` table footnote;
-        # prose callouts require exact count parity unless explained by distinct symbol sets.
-        missing_notes = [c for c in distinct_callouts if c not in distinct_note_labels]
-        extra_notes = [nl for nl in distinct_note_labels if nl not in distinct_callouts]
-        prose_count_mismatch = (
-            not table_callouts
-            and len(prose_callouts) != len(note_labels)
-            and not (len(prose_callouts) > len(note_labels) and set(distinct_callouts) == set(distinct_note_labels))
-            and (prose_callouts or note_labels)
-        )
-        if missing_notes or extra_notes or prose_count_mismatch:
-            rep_page = unit_pages[0]
-            mismatch_block_id: str | None = None
-            if extra_notes:
-                target_lbl = extra_notes[0]
-                for fn_blk in labelled_footnotes:
-                    fn_markers = split_note_label_markers(str(fn_blk.get("note_label"))) or (
-                        str(fn_blk.get("note_label")),
-                    )
-                    if target_lbl in fn_markers:
-                        mismatch_block_id = str(fn_blk["block_id"])
-                        rep_page = int(fn_blk["page_number"])
-                        break
-            elif missing_notes:
-                mismatch_block_id = callout_carrier_by_marker.get(missing_notes[0])
-            elif labelled_footnotes:
-                mismatch_block_id = str(labelled_footnotes[-1]["block_id"])
-                rep_page = int(labelled_footnotes[-1]["page_number"])
-            elif callout_carrier_by_marker:
-                mismatch_block_id = next(iter(callout_carrier_by_marker.values()))
-            items.append(
-                ReviewItem(
-                    page_number=rep_page,
-                    severity="review",
-                    category="footnote_marker_mismatch",
-                    message=(
-                        f"Page {rep_page} has inline note callout(s) {all_callouts} "
-                        f"vs. labelled footnote(s) {note_labels}."
-                    ),
-                    expected_action="Verify inline superscript marker and footnote label on the page scan.",
-                    validator="apparatus_parity",
-                    block_id=mismatch_block_id,
-                )
-            )
+        items.extend(_check_unit_apparatus_parity(unit_pages, by_page))
 
     return items
 

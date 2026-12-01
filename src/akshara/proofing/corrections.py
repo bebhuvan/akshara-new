@@ -62,6 +62,126 @@ def save_book_corrections(
     return atomic_write_json(target, payload)
 
 
+def _normalize_replacement_cells(raw_cells: list[Any]) -> list[dict[str, Any]]:
+    norm_cells: list[dict[str, Any]] = []
+    for cell in raw_cells:
+        txt_str = cell.get("text", "") if isinstance(cell, dict) else str(cell)
+        ct, cp, _ = parse_tagged_text(str(txt_str))
+        norm_cells.append(
+            {
+                "text": ct,
+                "plain_text": cp,
+                "colspan": int(cell.get("colspan", 1)) if isinstance(cell, dict) else 1,
+                "rowspan": int(cell.get("rowspan", 1)) if isinstance(cell, dict) else 1,
+            }
+        )
+    return norm_cells
+
+
+def _apply_common_block_overrides(target: dict[str, Any], corr: dict[str, Any]) -> None:
+    if "replacement_note_label" in corr:
+        target["note_label"] = corr["replacement_note_label"]
+    if corr.get("replacement_bbox"):
+        target["bbox"] = [int(v) for v in corr["replacement_bbox"]]
+        target["figure_bbox_is_override"] = True
+    if corr.get("replacement_orientation"):
+        target["figure_orientation"] = str(corr["replacement_orientation"])
+        target["figure_orientation_is_override"] = True
+    if "replacement_continues_from_prev" in corr:
+        target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
+    if corr.get("replacement_keeps_lines"):
+        target["keeps_lines"] = True
+
+
+def _apply_set_text_op(target: dict[str, Any], corr: dict[str, Any]) -> dict[str, Any]:
+    new_tagged, new_plain, new_spans = parse_tagged_text(str(corr.get("replacement_tagged_text") or ""))
+    target["tagged_text"] = new_tagged
+    target["plain_text"] = new_plain
+    target["style_spans"] = [s.to_dict() for s in new_spans]
+    if corr.get("replacement_type"):
+        target["type"] = str(corr["replacement_type"])
+    if target.get("cells"):
+        if target.get("type") == "table_row":
+            raise ValueError(
+                f"Correction {corr['correction_id']} uses op='set_text' on cells[]-bearing "
+                f"table_row {target['block_id']}; use op='set_cells' so published cells stay in sync."
+            )
+        target.pop("cells", None)
+    _apply_common_block_overrides(target, corr)
+    return target
+
+
+def _apply_split_block_op(target: dict[str, Any], corr: dict[str, Any]) -> list[dict[str, Any]]:
+    parts = corr.get("split_blocks") or []
+    replacement_list: list[dict[str, Any]] = []
+    for s_idx, spec in enumerate(parts, start=1):
+        sub = dict(target)
+        sub["block_id"] = f"{target['block_id']}-s{s_idx}"
+        sub["type"] = str(spec.get("type") or target["type"])
+        if "table_role" in spec:
+            sub["table_role"] = spec["table_role"]
+        if isinstance(spec.get("cells"), list):
+            norm_cells = _normalize_replacement_cells(spec["cells"])
+            sub["cells"] = norm_cells
+            st, sp_plain, sp_spans = parse_tagged_text(" | ".join(c["text"] for c in norm_cells))
+        else:
+            st, sp_plain, sp_spans = parse_tagged_text(str(spec.get("tagged_text") or spec.get("text") or ""))
+        sub["tagged_text"] = st
+        sub["plain_text"] = sp_plain
+        sub["style_spans"] = [s.to_dict() for s in sp_spans]
+        if "note_label" in spec:
+            sub["note_label"] = spec["note_label"]
+        if spec.get("unlinked_note"):
+            sub["unlinked_note"] = True
+        replacement_list.append(sub)
+    return replacement_list
+
+
+def _apply_single_correction_op(
+    page_blocks: list[dict[str, Any]],
+    idx: int,
+    corr: dict[str, Any],
+) -> Any:
+    op = corr["op"]
+    target = dict(page_blocks[idx])
+    matched_id = target["block_id"]
+
+    if op == "set_text":
+        page_blocks[idx] = _apply_set_text_op(target, corr)
+    elif op == "set_type":
+        target["type"] = str(corr.get("replacement_type") or target["type"])
+        _apply_common_block_overrides(target, corr)
+        if corr.get("replacement_join_hyphen"):
+            target["join_hyphen_override"] = f"confirmed_{corr['replacement_join_hyphen']}"
+        page_blocks[idx] = target
+    elif op == "set_cells":
+        norm_cells = _normalize_replacement_cells(corr.get("replacement_cells") or [])
+        target["cells"] = norm_cells
+        ct, cp, sp = parse_tagged_text(" | ".join(c["text"] for c in norm_cells))
+        target["tagged_text"] = ct
+        target["plain_text"] = cp
+        target["style_spans"] = [s.to_dict() for s in sp]
+        page_blocks[idx] = target
+    elif op == "drop_residue":
+        target["type"] = "scanner_residue"
+        page_blocks[idx] = target
+    elif op == "split_block":
+        replacement_list = _apply_split_block_op(target, corr)
+        if replacement_list:
+            page_blocks[idx : idx + 1] = replacement_list
+    elif op == "merge_with_next" and idx + 1 < len(page_blocks):
+        nxt = page_blocks[idx + 1]
+        mt, mp, ms = parse_tagged_text(f"{target['tagged_text']} {nxt['tagged_text']}".strip())
+        target["tagged_text"] = mt
+        target["plain_text"] = mp
+        target["style_spans"] = [s.to_dict() for s in ms]
+        page_blocks[idx : idx + 2] = [target]
+
+    for order_i, b in enumerate(page_blocks, start=1):
+        b["reading_order"] = order_i
+    return matched_id
+
+
 def apply_book_corrections(
     blocks: list[dict[str, Any]],
     corrections: list[dict[str, Any]],
@@ -92,134 +212,14 @@ def apply_book_corrections(
             details.append({"correction_id": corr["correction_id"], "status": "unmatched_anchor"})
             continue
 
-        op = corr["op"]
-        target = dict(page_blocks[idx])
-
-        if op == "set_text":
-            new_tagged, new_plain, new_spans = parse_tagged_text(str(corr.get("replacement_tagged_text") or ""))
-            target["tagged_text"] = new_tagged
-            target["plain_text"] = new_plain
-            target["style_spans"] = [s.to_dict() for s in new_spans]
-            if corr.get("replacement_type"):
-                target["type"] = str(corr["replacement_type"])
-            if target.get("cells"):
-                if target.get("type") == "table_row":
-                    raise ValueError(
-                        f"Correction {corr['correction_id']} uses op='set_text' on cells[]-bearing "
-                        f"table_row {target['block_id']}; use op='set_cells' so published cells stay in sync."
-                    )
-                target.pop("cells", None)
-            if "replacement_note_label" in corr:
-                target["note_label"] = corr["replacement_note_label"]
-            if corr.get("replacement_bbox"):
-                target["bbox"] = [int(v) for v in corr["replacement_bbox"]]
-                target["figure_bbox_is_override"] = True
-            if corr.get("replacement_orientation"):
-                target["figure_orientation"] = str(corr["replacement_orientation"])
-                target["figure_orientation_is_override"] = True
-            if "replacement_continues_from_prev" in corr:
-                target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
-            if corr.get("replacement_keeps_lines"):
-                target["keeps_lines"] = True
-            page_blocks[idx] = target
-        elif op == "set_type":
-            target["type"] = str(corr.get("replacement_type") or target["type"])
-            if "replacement_note_label" in corr:
-                target["note_label"] = corr["replacement_note_label"]
-            if corr.get("replacement_bbox"):
-                target["bbox"] = [int(v) for v in corr["replacement_bbox"]]
-                target["figure_bbox_is_override"] = True
-            if corr.get("replacement_orientation"):
-                target["figure_orientation"] = str(corr["replacement_orientation"])
-                target["figure_orientation_is_override"] = True
-            if "replacement_continues_from_prev" in corr:
-                target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
-            if corr.get("replacement_join_hyphen"):
-                target["join_hyphen_override"] = f"confirmed_{corr['replacement_join_hyphen']}"
-            if corr.get("replacement_keeps_lines"):
-                target["keeps_lines"] = True
-            page_blocks[idx] = target
-        elif op == "set_cells":
-            raw_cells = corr.get("replacement_cells") or []
-            norm_cells = []
-            for cell in raw_cells:
-                txt_str = cell.get("text", "") if isinstance(cell, dict) else str(cell)
-                ct, cp, _ = parse_tagged_text(str(txt_str))
-                norm_cells.append(
-                    {
-                        "text": ct,
-                        "plain_text": cp,
-                        "colspan": int(cell.get("colspan", 1)) if isinstance(cell, dict) else 1,
-                        "rowspan": int(cell.get("rowspan", 1)) if isinstance(cell, dict) else 1,
-                    }
-                )
-            target["cells"] = norm_cells
-            joined = " | ".join(c["text"] for c in norm_cells)
-            ct, cp, sp = parse_tagged_text(joined)
-            target["tagged_text"] = ct
-            target["plain_text"] = cp
-            target["style_spans"] = [s.to_dict() for s in sp]
-            page_blocks[idx] = target
-        elif op == "drop_residue":
-            target["type"] = "scanner_residue"
-            page_blocks[idx] = target
-        elif op == "split_block":
-            parts = corr.get("split_blocks") or []
-            replacement_list: list[dict[str, Any]] = []
-            for s_idx, spec in enumerate(parts, start=1):
-                sub = dict(target)
-                sub["block_id"] = f"{target['block_id']}-s{s_idx}"
-                sub["type"] = str(spec.get("type") or target["type"])
-                if "table_role" in spec:
-                    sub["table_role"] = spec["table_role"]
-                if isinstance(spec.get("cells"), list):
-                    norm_cells = []
-                    for cell in spec["cells"]:
-                        txt_str = cell.get("text", "") if isinstance(cell, dict) else str(cell)
-                        ct, cp, _ = parse_tagged_text(str(txt_str))
-                        norm_cells.append(
-                            {
-                                "text": ct,
-                                "plain_text": cp,
-                                "colspan": int(cell.get("colspan", 1)) if isinstance(cell, dict) else 1,
-                                "rowspan": int(cell.get("rowspan", 1)) if isinstance(cell, dict) else 1,
-                            }
-                        )
-                    sub["cells"] = norm_cells
-                    joined = " | ".join(c["text"] for c in norm_cells)
-                    st, sp_plain, sp_spans = parse_tagged_text(joined)
-                else:
-                    st, sp_plain, sp_spans = parse_tagged_text(str(spec.get("tagged_text") or spec.get("text") or ""))
-                sub["tagged_text"] = st
-                sub["plain_text"] = sp_plain
-                sub["style_spans"] = [s.to_dict() for s in sp_spans]
-                if "note_label" in spec:
-                    sub["note_label"] = spec["note_label"]
-                if spec.get("unlinked_note"):
-                    sub["unlinked_note"] = True
-                replacement_list.append(sub)
-            if replacement_list:
-                page_blocks[idx : idx + 1] = replacement_list
-        elif op == "merge_with_next" and idx + 1 < len(page_blocks):
-            nxt = page_blocks[idx + 1]
-            merged_raw = f"{target['tagged_text']} {nxt['tagged_text']}".strip()
-            mt, mp, ms = parse_tagged_text(merged_raw)
-            target["tagged_text"] = mt
-            target["plain_text"] = mp
-            target["style_spans"] = [s.to_dict() for s in ms]
-            page_blocks[idx : idx + 2] = [target]
-
-        # Renumber reading_order cleanly on this page
-        for order_i, b in enumerate(page_blocks, start=1):
-            b["reading_order"] = order_i
-
+        matched_id = _apply_single_correction_op(page_blocks, idx, corr)
         applied += 1
         details.append(
             {
                 "correction_id": corr["correction_id"],
                 "page_number": pnum,
-                "matched_block_id": target["block_id"],
-                "op": op,
+                "matched_block_id": matched_id,
+                "op": corr["op"],
                 "status": "applied",
             }
         )

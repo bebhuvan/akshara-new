@@ -257,8 +257,6 @@ class GeminiProvider:
 
         return last_err or ProviderError(ProviderErrorKind.UNKNOWN, "Exhausted Gemini retries")
 
-    # --- Explicit Context Caching (client.caches) ---
-
     def create_context_cache(
         self,
         *,
@@ -302,8 +300,6 @@ class GeminiProvider:
             self._get_client(genai).caches.delete(name=cache_name)
         except Exception:
             pass
-
-    # --- Gemini Batch API (50% Flat Token Discount via client.batches) ---
 
     # Safe per-file cap well under Gemini Files API's 2 GiB (2,147,483,648-byte) hard upload limit
     MAX_BATCH_SHARD_BYTES: int = 450 * 1024 * 1024
@@ -555,6 +551,37 @@ class GeminiProvider:
                         merged[k] = v
         return merged
 
+    def _parse_batch_jsonl(
+        self, lines_text: str, items_by_key: dict[str, ProviderRequest], started: float
+    ) -> dict[str, ProviderResult]:
+        parsed: dict[str, ProviderResult] = {}
+        for line in lines_text.splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            key = str(row.get("key") or "")
+            req = items_by_key.get(key)
+            if req is None:
+                continue
+            if row.get("error"):
+                parsed[key] = ProviderError(ProviderErrorKind.UNKNOWN, json.dumps(row["error"]))
+            else:
+                parsed[key] = self._parse_raw_dict_response(req, row.get("response") or {}, started, is_batch=True)
+        return parsed
+
+    def _poll_batch_once(self, client: Any, job_name: str) -> tuple[Any | None, Exception | None]:
+        last_poll_exc: Exception | None = None
+        for poll_try in range(5):
+            try:
+                return client.batches.get(name=job_name), None
+            except Exception as exc:
+                last_poll_exc = exc
+                if int(getattr(exc, "code", 0) or 0) in {401, 403, 404}:
+                    break
+                if poll_try < 4:
+                    time.sleep(min(30.0, self.base_backoff_s * (2**poll_try) + random.uniform(0.1, 0.8)))
+        return None, last_poll_exc
+
     def wait_and_collect_batch(
         self,
         job_name: str,
@@ -567,30 +594,12 @@ class GeminiProvider:
     ) -> dict[str, ProviderResult]:
         """Poll a Gemini Batch job with transient network/5xx backoff and clean up remote Files API quota."""
         started = time.time()
-
-        def _parse_jsonl(lines_text: str) -> dict[str, ProviderResult]:
-            parsed: dict[str, ProviderResult] = {}
-            for line in lines_text.splitlines():
-                if not line.strip():
-                    continue
-                row = json.loads(line)
-                key = str(row.get("key") or "")
-                req = items_by_key.get(key)
-                if req is None:
-                    continue
-                if row.get("error"):
-                    parsed[key] = ProviderError(ProviderErrorKind.UNKNOWN, json.dumps(row["error"]))
-                else:
-                    raw_resp = row.get("response") or {}
-                    parsed[key] = self._parse_raw_dict_response(req, raw_resp, started, is_batch=True)
-            return parsed
-
         cache_path: Path | None = None
         if raw_output_dir is not None:
             safe_job = re.sub(r"[^A-Za-z0-9_.-]+", "_", job_name)
             cache_path = Path(raw_output_dir) / f"{safe_job}.response.jsonl"
             if cache_path.is_file():
-                return _parse_jsonl(cache_path.read_text(encoding="utf-8"))
+                return self._parse_batch_jsonl(cache_path.read_text(encoding="utf-8"), items_by_key, started)
 
         from google import genai
 
@@ -603,27 +612,11 @@ class GeminiProvider:
                         client.files.delete(name=nm)
 
         while True:
-            job = None
-            last_poll_exc: Exception | None = None
-            for poll_try in range(5):
-                try:
-                    job = client.batches.get(name=job_name)
-                    break
-                except Exception as exc:
-                    last_poll_exc = exc
-                    code = int(getattr(exc, "code", 0) or 0)
-                    if code in {401, 403, 404}:
-                        break
-                    if poll_try < 4:
-                        time.sleep(min(30.0, self.base_backoff_s * (2**poll_try) + random.uniform(0.1, 0.8)))
+            job, last_poll_exc = self._poll_batch_once(client, job_name)
             if job is None:
-                return {
-                    key: ProviderError(
-                        ProviderErrorKind.PROVIDER_UNAVAILABLE,
-                        f"Batch poll failed for {job_name}: {_safe_message(last_poll_exc) if last_poll_exc else 'unknown'}",
-                    )
-                    for key in items_by_key
-                }
+                msg = _safe_message(last_poll_exc) if last_poll_exc else "unknown"
+                err = ProviderError(ProviderErrorKind.PROVIDER_UNAVAILABLE, f"Batch poll failed for {job_name}: {msg}")
+                return dict.fromkeys(items_by_key, err)
 
             state_name = str(getattr(job.state, "name", job.state) or "")
             if state_name in {"JOB_STATE_SUCCEEDED", "SUCCEEDED"}:
@@ -632,22 +625,17 @@ class GeminiProvider:
                 src_ref = getattr(job, "src", None)
                 src_file = src_ref if isinstance(src_ref, str) and src_ref.startswith("files/") else uploaded_file_name
                 _cleanup_remote_files(src_file)
-                return {
-                    key: ProviderError(
-                        ProviderErrorKind.PROVIDER_UNAVAILABLE, f"Batch job {job_name} ended in {state_name}"
-                    )
-                    for key in items_by_key
-                }
+                err = ProviderError(
+                    ProviderErrorKind.PROVIDER_UNAVAILABLE, f"Batch job {job_name} ended in {state_name}"
+                )
+                return dict.fromkeys(items_by_key, err)
             if (time.time() - started) > timeout_s:
-                return {
-                    key: ProviderError(ProviderErrorKind.TIMEOUT, f"Batch job {job_name} timed out after {timeout_s}s")
-                    for key in items_by_key
-                }
+                err = ProviderError(ProviderErrorKind.TIMEOUT, f"Batch job {job_name} timed out after {timeout_s}s")
+                return dict.fromkeys(items_by_key, err)
             time.sleep(poll_interval_s)
 
         results: dict[str, ProviderResult] = {}
-        dest = getattr(job, "dest", None)
-        file_name = getattr(dest, "file_name", None)
+        file_name = getattr(getattr(job, "dest", None), "file_name", None)
         src_ref = getattr(job, "src", None)
         src_file = src_ref if isinstance(src_ref, str) and src_ref.startswith("files/") else uploaded_file_name
         if file_name:
@@ -661,13 +649,11 @@ class GeminiProvider:
                         raise
                     time.sleep(self.base_backoff_s * (2**dl_try))
             lines_text = raw_bytes.decode("utf-8") if isinstance(raw_bytes, bytes) else str(raw_bytes)
-            results = _parse_jsonl(lines_text)
+            results = self._parse_batch_jsonl(lines_text, items_by_key, started)
             if cache_path is not None:
                 atomic_write_text(cache_path, lines_text)
             _cleanup_remote_files(file_name, src_file)
         return results
-
-    # --- Whole-PDF BookMap via Files API (up to 2 GB) ---
 
     def generate_from_pdf_file(self, pdf_path: str | Path, request: ProviderRequest) -> ProviderResult:
         """Upload a PDF up to 2 GB via Gemini Files API and run a global pass (e.g. book_map)."""
@@ -715,8 +701,6 @@ class GeminiProvider:
             if uploaded is not None:
                 with contextlib.suppress(Exception):
                     client.files.delete(name=uploaded.name)
-
-    # --- Internal Helpers ---
 
     def _get_client(self, genai: Any) -> Any:
         client = getattr(self._thread_clients, "client", None)
