@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import html
-import os
 from typing import Any
 
 from akshara.compiler.taxonomy import build_edition_taxonomy
@@ -20,7 +19,7 @@ def format_proofing_href(
     from_chapters_subdir: bool = False,
 ) -> str:
     """Build external Proofing Studio desk/book link or relative proofing link (`D44`)."""
-    eff = (proof_base_url or "").strip() or os.environ.get("AKSHARA_PROOFING_URL", DEFAULT_PROOFING_APP_URL).strip()
+    eff = (proof_base_url or "").strip() or DEFAULT_PROOFING_APP_URL
     if eff.startswith(("http://", "https://")):
         base = eff.rstrip("/")
         if page_number is not None:

@@ -7,7 +7,6 @@ import html
 import json
 import re
 import shutil
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -591,6 +590,18 @@ def _render_hugo_section_body_html(
     return re.sub(r"\n{2,}", "\n", raw_out), len(footnotes), table_count
 
 
+def _infer_edition_date(ast_doc: dict[str, Any]) -> str:
+    """Derive a deterministic ISO date from `run_id` (`YYYYMMDD...`) without wall-clock `datetime.now()`."""
+    run_id = str(ast_doc.get("run_id") or "")
+    m = re.match(
+        r"^(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\b|^(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-_T]", run_id
+    )
+    if m:
+        y, mo, d = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (m.group(4), m.group(5), m.group(6))
+        return f"{y}-{mo}-{d}"
+    return "1970-01-01"
+
+
 def render_hugo_edition(
     ast_doc: dict[str, Any],
     out_hugo_dir: str | Path,
@@ -766,7 +777,7 @@ def render_hugo_edition(
     desc_text = _build_book_description(ast_doc)
     quote_text = _extract_featured_quote(ast_doc)
     pages_total = int(meta.get("page_count") or readiness.get("extracted_page_count") or 0)
-    pub_date = edition_date or datetime.now(timezone.utc).date().isoformat()
+    pub_date = edition_date or _infer_edition_date(ast_doc)
 
     book_fm: dict[str, Any] = {
         "title": title,

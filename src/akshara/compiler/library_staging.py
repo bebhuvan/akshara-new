@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -21,6 +22,7 @@ from akshara.compiler.render_tei import render_tei_xml
 from akshara.compiler.render_typst import render_typst_pdf
 from akshara.compiler.render_web import render_web_edition
 from akshara.compiler.reports import generate_edition_reports
+from akshara.compiler.web_helpers import DEFAULT_PROOFING_APP_URL
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths
@@ -134,12 +136,16 @@ def compile_all_formats(
     else:
         shutil.rmtree(edition_root / "datasets", ignore_errors=True)
 
+    resolved_proof_url = (
+        os.environ.get("AKSHARA_PROOFING_URL", DEFAULT_PROOFING_APP_URL).strip() or DEFAULT_PROOFING_APP_URL
+    )
     web_info = render_web_edition(
         reading_doc,
         edition_root / "web",
         has_pdf=bool(print_info.get("pdf_path")),
         has_datasets=bool(datasets_info),
         has_tei=True,
+        proof_base_url=resolved_proof_url,
     )
 
     rubric_report = score_edition_rubric(ast_doc)
@@ -166,6 +172,7 @@ def compile_all_formats(
         tables_manifest=datasets_info,
         cover_info=cover_info,
         figures_dir=figures_dir,
+        proof_base_url=resolved_proof_url,
     )
 
     post_val = validate_compiled_edition(edition_root, require_shelf_and_proofing=False)
@@ -200,6 +207,7 @@ def compile_all_formats(
             tables_manifest=datasets_info,
             cover_info=cover_info,
             figures_dir=figures_dir,
+            proof_base_url=resolved_proof_url,
         )
 
     def _rel(p: str | Path | None) -> str | None:

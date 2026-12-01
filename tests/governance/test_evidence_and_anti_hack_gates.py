@@ -486,3 +486,90 @@ def test_sibling_repo_public_api_contracts() -> None:
     for mod_name, attr in contracts:
         mod = importlib.import_module(mod_name)
         assert callable(getattr(mod, attr, None)), f"Broken sibling-repo contract: {mod_name}.{attr}"
+
+
+def test_functional_core_zero_io_and_clock() -> None:
+    """Enforce zero disk/PDF/image I/O in pure IR/validator/compiler passes and zero clock/env in Zone A transforms."""
+    src = RepoPaths.from_root().root / "src" / "akshara"
+    pure_files = [
+        *sorted((src / "ir").glob("*.py")),
+        src / "validation" / "__init__.py",
+        src / "validation" / "apparatus_and_integrity.py",
+        src / "validation" / "colonial_numbers.py",
+        src / "validation" / "rare_characters.py",
+        src / "validation" / "scripts_and_orthography.py",
+        src / "compiler" / "ast_note_linking.py",
+        src / "compiler" / "ast_tables.py",
+        src / "compiler" / "endnote_links.py",
+        src / "compiler" / "figure_orientation.py",
+        src / "compiler" / "footnote_containers.py",
+        src / "compiler" / "heading_levels.py",
+        src / "compiler" / "hugo_frontmatter.py",
+        src / "compiler" / "index_links.py",
+        src / "compiler" / "index_tree.py",
+        src / "compiler" / "inline_markers.py",
+        src / "compiler" / "margin_notes.py",
+        src / "compiler" / "page_furniture.py",
+        src / "compiler" / "portal_assets.py",
+        src / "compiler" / "portal_views.py",
+        src / "compiler" / "prose_seams.py",
+        src / "compiler" / "reading_edition.py",
+        src / "compiler" / "reading_html.py",
+        src / "compiler" / "section_assembler.py",
+        src / "compiler" / "section_notes.py",
+        src / "compiler" / "section_slicing.py",
+        src / "compiler" / "spread_gutter.py",
+        src / "compiler" / "spread_tables.py",
+        src / "compiler" / "taxonomy.py",
+        src / "compiler" / "typst_template.py",
+        src / "compiler" / "web_helpers.py",
+    ]
+    io_attrs = {
+        "read_text",
+        "read_bytes",
+        "write_text",
+        "write_bytes",
+        "is_file",
+        "is_dir",
+        "glob",
+        "rglob",
+        "mkdir",
+        "iterdir",
+        "unlink",
+        "stat",
+    }
+    banned_imports = {"pymupdf", "fitz", "PIL", "subprocess", "requests", "fcntl", "shutil", "zipfile"}
+    violations: list[str] = []
+
+    for py in pure_files:
+        tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
+        rel = py.relative_to(src)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    if a.name.split(".")[0] in banned_imports or a.name == "akshara.core.atomic":
+                        violations.append(f"{rel}:{node.lineno} imports {a.name}")
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                if node.module.split(".")[0] in banned_imports or node.module == "akshara.core.atomic":
+                    violations.append(f"{rel}:{node.lineno} imports {node.module}")
+            elif isinstance(node, ast.Call):
+                if isinstance(node.func, ast.Name) and node.func.id == "open":
+                    violations.append(f"{rel}:{node.lineno} calls open()")
+                elif isinstance(node.func, ast.Attribute) and node.func.attr in io_attrs:
+                    violations.append(f"{rel}:{node.lineno} calls .{node.func.attr}()")
+
+    # Across ALL of ir/, validation/, and compiler/, forbid wall-clock now()/today() and os.environ (except library_staging shell)
+    for pkg in ("ir", "validation", "compiler"):
+        for py in sorted((src / pkg).glob("*.py")):
+            rel = py.relative_to(src)
+            tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                    if node.func.attr in {"now", "today"}:
+                        violations.append(f"{rel}:{node.lineno} calls wall-clock .{node.func.attr}()")
+                    if node.func.attr == "getenv" and py.name != "library_staging.py":
+                        violations.append(f"{rel}:{node.lineno} calls os.getenv()")
+                elif isinstance(node, ast.Attribute) and node.attr == "environ" and py.name != "library_staging.py":
+                    violations.append(f"{rel}:{node.lineno} reads os.environ")
+
+    assert violations == [], f"Functional core purity violations: {violations}"
