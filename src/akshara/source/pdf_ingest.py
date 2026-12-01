@@ -854,49 +854,6 @@ def preflight_page(doc: Any, page_number: int, *, dpi: int = 110) -> PagePreflig
     )
 
 
-def export_scans_webp(
-    pdf_path: str | Path,
-    out_dir: str | Path,
-    *,
-    dpi: int = 140,
-    quality: int = 76,
-    max_width: int = 1500,
-) -> dict[int, Path]:
-    """Render all pages of `pdf_path` directly to WebP scans for the static proofing UI."""
-    import pymupdf as fitz
-
-    out_root = Path(out_dir)
-    out_root.mkdir(parents=True, exist_ok=True)
-    exported: dict[int, Path] = {}
-    zoom = dpi / 72.0
-    with fitz.open(pdf_path) as doc:
-        for idx in range(doc.page_count):
-            pnum = idx + 1
-            out_webp = out_root / f"page_{pnum:04d}.webp"
-            if not out_webp.is_file():
-                pix = doc[idx].get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
-                img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-                if img.width > max_width:
-                    ratio = max_width / float(img.width)
-                    img = img.resize((max_width, int(img.height * ratio)), Image.Resampling.LANCZOS)
-                img.save(out_webp, format="WEBP", quality=quality, method=4)
-            exported[pnum] = out_webp
-    return exported
-
-
-def render_page_webp(source_png: str | Path, out_webp: str | Path, *, max_width: int = 1600, quality: int = 80) -> Path:
-    """Create a fast-loading WebP page scan for the web reader drawer and static proofing UI."""
-    out_webp = Path(out_webp)
-    out_webp.parent.mkdir(parents=True, exist_ok=True)
-    with Image.open(source_png) as img:
-        rgb = img.convert("RGB")
-        if rgb.width > max_width:
-            ratio = max_width / float(rgb.width)
-            rgb = rgb.resize((max_width, int(rgb.height * ratio)), Image.Resampling.LANCZOS)
-        rgb.save(out_webp, format="WEBP", quality=quality, method=4)
-    return out_webp
-
-
 def pdf_page_count(pdf_path: str | Path) -> int:
     import pymupdf as fitz
 

@@ -1,4 +1,8 @@
-"""Scholarly Markdown exporter (re-exporting the dataset exporter). The print edition is `render_typst`."""
+"""Scholarly Markdown exporter (`BookAST -> GFM + Footnotes`).
+
+Zone A leaf renderer (`AGENTS.md` §D3, `D86`): consumes master `BookAST` directly without
+importing any sibling `render_*` module.
+"""
 
 from __future__ import annotations
 
@@ -6,22 +10,26 @@ import re
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.ast_tables import resolve_composite_headers as _resolve_composite_headers
 from akshara.compiler.index_tree import render_index_entry_markdown
-from akshara.compiler.render_datasets import (
-    _resolve_composite_headers as _resolve_composite_headers,
+from akshara.compiler.inline_markers import (
+    ANY_FOLIO_PLACEHOLDER_RE as FOLIO_PLACEHOLDER_MD_RE,
 )
-from akshara.compiler.render_datasets import (
-    export_table_datasets as export_table_datasets,
+from akshara.compiler.inline_markers import (
+    BARE_ENDNOTE_PLACEHOLDER_RE as BARE_ENDNOTE_PLACEHOLDER_MD_RE,
+)
+from akshara.compiler.inline_markers import (
+    BARE_NOTE_PLACEHOLDER_RE as BARE_NOTE_PLACEHOLDER_MD_RE,
+)
+from akshara.compiler.inline_markers import (
+    ENDNOTE_PLACEHOLDER_SUP_RE as ENDNOTE_PLACEHOLDER_MD_RE,
+)
+from akshara.compiler.inline_markers import (
+    NOTE_PLACEHOLDER_SUP_RE as NOTE_PLACEHOLDER_MD_RE,
 )
 from akshara.core.atomic import atomic_write_text
 from akshara.core.tags import render_tagged_to_markdown, split_tagged_lines
 from akshara.validation.tables import expand_table_grid_2d
-
-NOTE_PLACEHOLDER_MD_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
-BARE_NOTE_PLACEHOLDER_MD_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
-ENDNOTE_PLACEHOLDER_MD_RE = re.compile(r"<sup>\[\[ENDNOTE:[^:\]]+:([^:\]]+):(\d+):([^\]]+)\]\]</sup>")
-BARE_ENDNOTE_PLACEHOLDER_MD_RE = re.compile(r"\[\[ENDNOTE:[^:\]]+:([^:\]]+):(\d+):([^\]]+)\]\]")
-FOLIO_PLACEHOLDER_MD_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 
 
 _LEADING_OL_MARKER_RE = re.compile(r"^(\d+)\.(\s)")
@@ -218,8 +226,8 @@ def _md_note_body(tagged: str) -> str:
 def _md_notes(tagged: str) -> str:
     cleaned = NOTE_PLACEHOLDER_MD_RE.sub(r"[^\1]", tagged)
     cleaned = BARE_NOTE_PLACEHOLDER_MD_RE.sub(r"[^\1]", cleaned)
-    cleaned = ENDNOTE_PLACEHOLDER_MD_RE.sub(r"<sup>[\3](#\1)</sup>", cleaned)
-    cleaned = BARE_ENDNOTE_PLACEHOLDER_MD_RE.sub(r"[\3](#\1)", cleaned)
+    cleaned = ENDNOTE_PLACEHOLDER_MD_RE.sub(r"<sup>[\4](#\2)</sup>", cleaned)
+    cleaned = BARE_ENDNOTE_PLACEHOLDER_MD_RE.sub(r"[\4](#\2)", cleaned)
     cleaned = _PURE_EMPH_FN_RE.sub(r"\2", cleaned)
     cleaned = FOLIO_PLACEHOLDER_MD_RE.sub(r"[p. \2]", cleaned)
     return render_tagged_to_markdown(cleaned)

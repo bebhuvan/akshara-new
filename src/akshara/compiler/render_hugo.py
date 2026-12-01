@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import html
 import json
-import os
 import re
 import shutil
 from datetime import datetime, timezone
@@ -21,45 +20,39 @@ from akshara.compiler.index_links import (
     linkify_index_folios_html as linkify_index_folios_html,
 )
 from akshara.compiler.index_tree import render_index_entry_html
+from akshara.compiler.inline_markers import (
+    BARE_ENDNOTE_PLACEHOLDER_RE as _BARE_ENDNOTE_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.inline_markers import (
+    BARE_NOTE_PLACEHOLDER_RE as _BARE_NOTE_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.inline_markers import (
+    ENDNOTE_PLACEHOLDER_SUP_RE as _ENDNOTE_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.inline_markers import (
+    FNFOLIO_PLACEHOLDER_RE as _FNFOLIO_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.inline_markers import (
+    FOLIO_PLACEHOLDER_RE as _FOLIO_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.inline_markers import (
+    NOTE_PLACEHOLDER_SUP_RE as _NOTE_PLACEHOLDER_HTML_RE,
+)
 from akshara.compiler.reading_edition import verse_inner_html
+from akshara.compiler.web_helpers import (
+    DEFAULT_PROOFING_APP_URL as DEFAULT_PROOFING_APP_URL,
+    format_proofing_href as format_proofing_href,
+)
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import note_breaks_html, render_tagged_to_html, split_tagged_lines
 
-DEFAULT_PROOFING_APP_URL = "https://proof.akshara.ink"
-
 _SECRET_OR_LOCAL_PATH_RE = re.compile(r"(?:AIza[0-9A-Za-z\-_]{30,}|sk-[0-9A-Za-z\-_]{20,}|/home/[A-Za-z0-9._\-]+/)")
-_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
-_BARE_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
-_ENDNOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]+)\]\]</sup>")
-_BARE_ENDNOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]+)\]\]")
-_FOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
-_FNFOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
 _HONORIFIC_RE = re.compile(r"^(?:sir|dr\.?|prof\.?|rev\.?)\s+", re.IGNORECASE)
 
 
 def scrub_local_paths(text: str) -> str:
     """Redact local `/home/<user>/` paths and API token patterns from public text."""
     return _SECRET_OR_LOCAL_PATH_RE.sub("[REDACTED_LOCAL]", text)
-
-
-def format_proofing_href(
-    proof_base_url: str,
-    *,
-    book_id: str,
-    page_number: int | None = None,
-    from_chapters_subdir: bool = False,
-) -> str:
-    """Build external Worker desk/book link or relative proofing link."""
-    eff = (proof_base_url or "").strip() or os.environ.get("AKSHARA_PROOFING_URL", DEFAULT_PROOFING_APP_URL).strip()
-    if eff.startswith(("http://", "https://")):
-        base = eff.rstrip("/")
-        if page_number is not None:
-            return f"{base}/#desk/{book_id}/{page_number}"
-        return f"{base}/#book/{book_id}"
-    prefix = f"../{eff}" if from_chapters_subdir else eff
-    if page_number is not None:
-        return f"{prefix}#page-{page_number}"
-    return prefix
 
 
 def _slugify_author(name: str) -> str:
@@ -160,28 +153,6 @@ def _section_file_slug(sec: dict[str, Any], idx: int) -> str:
 
 def _collect_folio_targets(sections: list[dict[str, Any]]) -> dict[str, tuple[str, int]]:
     return collect_folio_targets(sections, slug_fn=_section_file_slug)
-
-
-def _linkify_index_folios_html(
-    rendered_html: str,
-    *,
-    book_id: str,
-    cur_file_slug: str,
-    folio_targets: dict[str, tuple[str, int]],
-    allow_leading_locator: bool = False,
-    book_volume: int | None = None,
-    entry_volume_state: list[int | None] | None = None,
-) -> str:
-    return linkify_index_folios_html(
-        rendered_html,
-        folio_targets=folio_targets,
-        build_href=lambda t_slug, t_pnum: (
-            f"#page-{t_pnum}" if t_slug == cur_file_slug else f"/books/{book_id}/chapters/{t_slug}/#page-{t_pnum}"
-        ),
-        allow_leading_locator=allow_leading_locator,
-        book_volume=book_volume,
-        entry_volume_state=entry_volume_state,
-    )
 
 
 def _format_section_badge(sec: dict[str, Any], idx: int) -> str:

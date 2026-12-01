@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import json
 import re
 from pathlib import Path
@@ -321,3 +322,26 @@ def test_books_discovery_query_cli_and_doctor_sprawl_guards(tmp_path: Path, caps
     assert "Unexpected subdirectories in `docs/`" in msgs
     assert "`src/`" in msgs
     assert "`tests/`" in msgs
+
+
+def test_zero_cross_renderer_coupling() -> None:
+    """Leaf format renderers (`compiler/render_*.py`) must never import one another."""
+    root = RepoPaths.from_root().root
+    compiler_dir = root / "src" / "akshara" / "compiler"
+    violations: list[str] = []
+    for py in sorted(compiler_dir.glob("render_*.py")):
+        own_mod = f"akshara.compiler.{py.stem}"
+        tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
+        for node in ast.walk(tree):
+            targets: list[str] = []
+            if isinstance(node, ast.Import):
+                targets = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                if node.level == 1:
+                    targets = [f"akshara.compiler.{node.module}"]
+                elif node.level == 0:
+                    targets = [node.module]
+            for target in targets:
+                if target.startswith("akshara.compiler.render_") and target != own_mod:
+                    violations.append(f"{py.name}:{node.lineno} imports sibling renderer {target}")
+    assert violations == [], f"Cross-renderer imports forbidden: {violations}"

@@ -10,8 +10,9 @@ from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.reading_edition import build_reading_edition
 from akshara.compiler.render_datasets import export_table_datasets
 from akshara.compiler.render_epub import render_epub3
+from akshara.compiler.render_hugo import render_hugo_edition
+from akshara.compiler.render_markdown import render_scholarly_markdown
 from akshara.compiler.render_onepage import render_onepage_html
-from akshara.compiler.render_print_and_data import render_scholarly_markdown
 from akshara.compiler.render_tei import render_tei_xml
 from akshara.compiler.render_typst import render_typst_pdf
 from akshara.compiler.render_web import render_web_edition
@@ -248,6 +249,7 @@ def test_four_panel_horizontal_foldout_caption_footnotes_and_all_renderers(tmp_p
     reading_doc = build_reading_edition(ast_doc)
     export_table_datasets(ast_doc, ed_root / "datasets")
     render_web_edition(ast_doc, ed_root / "web", has_pdf=True, has_datasets=True, has_epub=True, has_tei=True)
+    render_hugo_edition(ast_doc, ed_root / "web" / "hugo")
     render_onepage_html(reading_doc, ed_root / "html" / "synthetic-d2-test.html")
     render_epub3(reading_doc, ed_root / "epub" / "synthetic-d2-test.epub")
     typ = render_typst_pdf(reading_doc, ed_root / "print")

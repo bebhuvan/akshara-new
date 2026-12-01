@@ -779,9 +779,3 @@ def generate_series_cover_assets(
         out_webp=Path(out_webp) if out_webp is not None else None,
         out_png=Path(out_png) if out_png is not None else None,
     )
-
-
-def generate_series_cover_svg(ast_doc: dict[str, Any], out_svg: str | Path) -> Path:
-    """Generate the canonical SVG cover for an edition and return its Path."""
-    info = generate_series_cover_assets(ast_doc, out_svg)
-    return Path(info["svg"])

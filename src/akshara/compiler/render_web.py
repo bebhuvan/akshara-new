@@ -1,10 +1,8 @@
-"""High-End Editorial + Modern Digital Art Web Reader & Hugo Content Exporter.
+"""Standalone Editorial Web Reader (`ReadingAST -> web/`).
 
-Adheres strictly to:
-- Architectural typographic grids (rag-paper surface, hairline rules, outer marginalia column)
-- Native top-layer `<dialog>` glassmorphic facsimile scan drawer (per modern-web-guidance)
-- Tabular lining numerals for colonial economic tables
-- Organic SVG ornaments and zero SaaS card clichés
+Zone A leaf renderer (`AGENTS.md` §D3, §D8): renders architectural typographic HTML,
+native `<dialog>` facsimile scan drawers, and diacritic-folded `search_index.json` without
+coupling to any sibling `render_*` module.
 """
 
 from __future__ import annotations
@@ -15,36 +13,40 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from akshara.core import licence
-from akshara.compiler.index_links import (
-    collect_folio_targets,
-    infer_book_volume,
-    linkify_index_folios_html,
-)
+from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
 from akshara.compiler.index_tree import index_entry_plain_text, render_index_entry_html
-from akshara.compiler.reading_edition import verse_inner_html
-from akshara.compiler.render_hugo import (
-    DEFAULT_PROOFING_APP_URL,
-    format_proofing_href,
-    render_hugo_edition,
+from akshara.compiler.inline_markers import (
+    BARE_ENDNOTE_PLACEHOLDER_RE as BARE_ENDNOTE_PLACEHOLDER_HTML_RE,
 )
+from akshara.compiler.inline_markers import (
+    BARE_NOTE_PLACEHOLDER_RE as BARE_NOTE_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.inline_markers import (
+    ENDNOTE_PLACEHOLDER_SUP_RE as ENDNOTE_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.inline_markers import (
+    FNFOLIO_PLACEHOLDER_RE as FNFOLIO_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.inline_markers import (
+    FOLIO_PLACEHOLDER_RE as FOLIO_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.inline_markers import (
+    NOTE_PLACEHOLDER_SUP_RE as NOTE_PLACEHOLDER_HTML_RE,
+)
+from akshara.compiler.reading_edition import verse_inner_html
 from akshara.compiler.web_assets import EDITORIAL_CSS, READER_JS, _SEARCH_MODAL_HTML
 from akshara.compiler.web_helpers import (
+    DEFAULT_PROOFING_APP_URL,
     _render_taxonomy_ledger_html as _render_taxonomy_ledger_html,
     _tier_badge_label as _tier_badge_label,
     build_download_shelf_items,
+    format_proofing_href,
 )
+from akshara.core import licence
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import note_breaks_html, parse_tagged_text, render_tagged_to_html, split_tagged_lines
 
 _format_proofing_href = format_proofing_href
-
-NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
-BARE_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
-ENDNOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]+)\]\]</sup>")
-BARE_ENDNOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]+)\]\]")
-FOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
-FNFOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
 
 
 def _scan_urls_for_page(page_number: int, *, archive_id: str | None, scans_rel_prefix: str) -> tuple[str, str]:
@@ -67,13 +69,10 @@ def render_web_edition(
     has_epub: bool | None = None,
     has_tei: bool | None = None,
     has_ast_json: bool | None = None,
-    render_hugo: bool = True,
 ) -> dict[str, Any]:
     out = Path(out_dir)
     chapters_dir = out / "chapters"
-    hugo_dir = out / "hugo"
     shutil.rmtree(chapters_dir, ignore_errors=True)
-    shutil.rmtree(hugo_dir, ignore_errors=True)
     chapters_dir.mkdir(parents=True, exist_ok=True)
 
     atomic_write_text(out / "editorial.css", EDITORIAL_CSS)
@@ -91,7 +90,6 @@ def render_web_edition(
         else ""
     )
 
-    # Render standalone chapter HTML pages
     for idx, sec in enumerate(sections):
         prev_sec = sections[idx - 1] if idx > 0 else None
         next_sec = sections[idx + 1] if idx + 1 < len(sections) else None
@@ -105,9 +103,6 @@ def render_web_edition(
             folio_targets=folio_targets,
         )
         atomic_write_text(chapters_dir / f"{sec['slug']}.html", chap_html)
-
-    if render_hugo:
-        render_hugo_edition(ast_doc, hugo_dir, proof_base_url=proof_base_url)
 
     book_id = str(ast_doc["book_id"])
     resolved_has_pdf = has_pdf if has_pdf is not None else (out.parent / "print" / f"{book_id}.pdf").is_file()
@@ -130,7 +125,6 @@ def render_web_edition(
     return {
         "web_index": str(out / "index.html"),
         "chapter_count": len(sections),
-        "hugo_dir": str(hugo_dir),
     }
 
 
@@ -139,26 +133,6 @@ def _collect_emitted_folio_targets(sections: list[dict[str, Any]]) -> dict[str, 
     that emit `id="page-{pnum}"` in their rendered chapter HTML.
     """
     return collect_folio_targets(sections)
-
-
-def _linkify_index_folios_html(
-    rendered_html: str,
-    *,
-    cur_slug: str,
-    folio_targets: dict[str, tuple[str, int]] | None,
-    allow_leading_locator: bool = False,
-    book_volume: int | None = None,
-    entry_volume_state: list[int | None] | None = None,
-) -> str:
-    """Turn printed folio locators inside an index entry (`Akbar, 14, 28–30`) into verified chapter `#page-N` links."""
-    return linkify_index_folios_html(
-        rendered_html,
-        folio_targets=folio_targets,
-        build_href=lambda t_slug, t_pnum: f"#page-{t_pnum}" if t_slug == cur_slug else f"{t_slug}.html#page-{t_pnum}",
-        allow_leading_locator=allow_leading_locator,
-        book_volume=book_volume,
-        entry_volume_state=entry_volume_state,
-    )
 
 
 def _build_book_search_records(sections: list[dict[str, Any]]) -> list[dict[str, Any]]:

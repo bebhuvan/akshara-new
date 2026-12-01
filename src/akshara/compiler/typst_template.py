@@ -10,9 +10,15 @@ import math
 import re
 from typing import Any
 
-_NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
-_FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
-_IDXLINK_RE = re.compile(r"\[\[IDXLINK:(\d+):([^\]]*)\]\]")
+from akshara.compiler.inline_markers import (
+    FOLIO_TOKEN_RE as _FOLIO_RE,
+)
+from akshara.compiler.inline_markers import (
+    IDXLINK_TOKEN_RE as _IDXLINK_RE,
+)
+from akshara.compiler.inline_markers import (
+    NOTE_TOKEN_RE as _NOTE_RE,
+)
 
 _WIDE_CHARS = frozenset("MW—…ÆŒ%&@")
 _WIDE_LOWER = frozenset("mwæœ")

@@ -3,10 +3,33 @@
 from __future__ import annotations
 
 import html
+import os
 from typing import Any
 
 from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core import licence
+
+DEFAULT_PROOFING_APP_URL = "https://proof.akshara.ink"
+
+
+def format_proofing_href(
+    proof_base_url: str,
+    *,
+    book_id: str,
+    page_number: int | None = None,
+    from_chapters_subdir: bool = False,
+) -> str:
+    """Build external Proofing Studio desk/book link or relative proofing link (`D44`)."""
+    eff = (proof_base_url or "").strip() or os.environ.get("AKSHARA_PROOFING_URL", DEFAULT_PROOFING_APP_URL).strip()
+    if eff.startswith(("http://", "https://")):
+        base = eff.rstrip("/")
+        if page_number is not None:
+            return f"{base}/#desk/{book_id}/{page_number}"
+        return f"{base}/#book/{book_id}"
+    prefix = f"../{eff}" if from_chapters_subdir else eff
+    if page_number is not None:
+        return f"{prefix}#page-{page_number}"
+    return prefix
 
 
 def build_download_shelf_items(

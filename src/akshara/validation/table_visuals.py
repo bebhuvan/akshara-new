@@ -141,34 +141,6 @@ def _render_upright_page_image(src_path: Path, page_number: int, dpi: int, trans
     return img
 
 
-def draw_column_anchor_badges(
-    page_png: str | Path,
-    table_bbox: list[int],
-    col_bounds_norm: list[int],
-    out_png: str | Path,
-) -> Path:
-    """Overlay `C01..Cnn` Set-of-Mark column badges across `table_bbox` onto `out_png` for wide ruled tables."""
-    from PIL import Image, ImageDraw
-
-    out_path = Path(out_png)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with Image.open(page_png) as raw:
-        canvas = raw.convert("RGB")
-    w, h = canvas.size
-    draw = ImageDraw.Draw(canvas)
-    y_norm = max(0, min(980, int(table_bbox[1]) - 18))
-    by0 = int(h * y_norm / 1000.0)
-    by1 = min(h, by0 + 24)
-    for idx in range(len(col_bounds_norm) - 1):
-        cx = int(w * ((col_bounds_norm[idx] + col_bounds_norm[idx + 1]) / 2.0) / 1000.0)
-        bx0 = max(0, cx - 18)
-        bx1 = min(w, cx + 18)
-        draw.rectangle((bx0, by0, bx1, by1), fill=(26, 24, 22))
-        draw.text((bx0 + 5, by0 + 6), f"C{idx + 1:02d}", fill=(255, 255, 255))
-    canvas.save(out_path, format="PNG")
-    return out_path
-
-
 def render_stitched_column_strip_crop(
     pdf_or_png_path: str | Path,
     *,

@@ -17,7 +17,7 @@ from akshara.compiler.covers import (
 from akshara.compiler.render_hugo import dump_hugo_frontmatter_md, render_hugo_edition
 from akshara.compiler.reading_edition import build_reading_edition
 from akshara.compiler.render_onepage import render_onepage_html
-from akshara.compiler.render_print_and_data import render_scholarly_markdown
+from akshara.compiler.render_markdown import render_scholarly_markdown
 from akshara.compiler.render_web import render_web_edition
 from akshara.core.config import BookConfig, RepoPaths
 from akshara.validation.compiled_edition import validate_compiled_edition
@@ -453,7 +453,7 @@ def test_render_hugo_edition_full_feature_surface(tmp_path: Path) -> None:
 def test_render_web_edition_missing_page_banner_and_render_hugo_flag(tmp_path: Path) -> None:
     ast_doc = _make_sample_ast()
     web_dir = tmp_path / "web"
-    render_web_edition(ast_doc, web_dir, render_hugo=False)
+    render_web_edition(ast_doc, web_dir)
     assert not (web_dir / "hugo").exists()
     ch1_html = (web_dir / "chapters" / "chapter-01-ports.html").read_text(encoding="utf-8")
     assert "https://proof.akshara.ink/#desk/sample-ledger-work/2" in ch1_html
@@ -476,7 +476,6 @@ def test_validate_compiled_edition_hugo_pass_and_failure_cases(tmp_path: Path) -
         has_datasets=False,
         has_epub=False,
         has_ast_json=False,
-        render_hugo=False,
     )
     render_hugo_edition(ast_doc, ed_root / "web" / "hugo")
 
@@ -559,7 +558,7 @@ def test_midpage_section_emits_start_page_anchor_in_hugo_and_web(tmp_path: Path)
     assert hugo_app.count('id="page-7"') == 1
 
     web_dir = tmp_path / "web"
-    render_web_edition(ast_doc, web_dir, render_hugo=False)
+    render_web_edition(ast_doc, web_dir)
     web_app = (web_dir / "chapters" / "appendix-midpage.html").read_text(encoding="utf-8")
     assert web_app.count('id="page-7"') == 1
 
@@ -784,7 +783,8 @@ def test_index_folio_linkifier_colons_spans_continuations_and_printed_end_folio(
     }
     ast_doc = build_book_ast(cfg, env)
     web_dir = tmp_path / "web"
-    render_web_edition(ast_doc, web_dir, render_hugo=True)
+    render_web_edition(ast_doc, web_dir)
+    render_hugo_edition(ast_doc, web_dir / "hugo")
 
     web_chap = (web_dir / "chapters" / "01-chapter-i.html").read_text(encoding="utf-8")
     web_idx = (web_dir / "chapters" / "02-index.html").read_text(encoding="utf-8")

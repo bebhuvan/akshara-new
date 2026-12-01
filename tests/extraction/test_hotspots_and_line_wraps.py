@@ -673,7 +673,7 @@ def test_hmso_bluebook_apparatus_fractions_and_table_self_consistency() -> None:
 
 def test_multiline_table_cells_dehyphenate_and_never_split_gfm_markdown(tmp_path: Path) -> None:
     from akshara.compiler.book_ast import _build_ast_table_cells
-    from akshara.compiler.render_print_and_data import _table_to_markdown
+    from akshara.compiler.render_markdown import _table_to_markdown
     from akshara.extraction.line_wraps import count_corpus_usage
 
     prose_blocks = [

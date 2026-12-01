@@ -259,7 +259,6 @@ _COMPOUND_NOUN_HEADS = frozenset(
         "cultivator",
         "cultivators",
         "lender",
-        "lenders",
         "lending",
         "stricken",
         "keepers",

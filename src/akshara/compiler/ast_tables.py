@@ -8,11 +8,13 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from akshara.compiler.inline_markers import OPT_SUP_NOTE_PLACEHOLDER_RE
 from akshara.compiler.spread_tables import (
     stitch_section_horizontal_spreads as stitch_section_horizontal_spreads,
 )
 from akshara.validation.tables import (
     align_header_cells_sequence,
+    expand_table_grid_2d,
     prune_redundant_rowspan_shadow_cells,
 )
 
@@ -214,3 +216,31 @@ def collect_dropped_table_headers(cont_map: dict[str, Any]) -> set[str]:
         if tcont.get("continues_table"):
             dropped.update(str(bid) for bid in (tcont.get("drop_repeated_header_ids") or []))
     return dropped
+
+
+def resolve_composite_headers(
+    header_rows: list[dict[str, Any]], width: int, *, preserve_tagged: bool = False
+) -> list[str]:
+    """Expand multi-row headers in 2D (`colspan` + `rowspan`) and join distinct hierarchy levels with ` :: `."""
+    if not header_rows:
+        return ["Item"] + [f"Column {i + 1}" for i in range(1, width)]
+
+    grid, _, _ = expand_table_grid_2d(
+        header_rows,
+        target_width=width,
+        repeat_colspan_text=True,
+        repeat_rowspan_text=False,
+        preserve_tagged=preserve_tagged,
+    )
+    out: list[str] = []
+    for col in range(width):
+        parts: list[str] = []
+        seen_norm: list[str] = []
+        for r in range(len(grid)):
+            seg = re.sub(r"\s+", " ", grid[r][col]).strip()
+            norm = OPT_SUP_NOTE_PLACEHOLDER_RE.sub("", seg).strip().lower()
+            if seg and (not seen_norm or seen_norm[-1] != norm):
+                parts.append(seg)
+                seen_norm.append(norm)
+        out.append(" :: ".join(parts) if parts else ("Item" if col == 0 else f"Column {col + 1}"))
+    return out

@@ -19,11 +19,23 @@ from PIL import Image, ImageStat
 from akshara.compiler.house_type import house_font_dir
 from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
 from akshara.compiler.index_tree import render_index_entry_typst
+from akshara.compiler.inline_markers import (
+    EDITORIAL_NOTE_PREFIX_RE as _EDITORIAL_NOTE_PREFIX_RE,
+)
+from akshara.compiler.inline_markers import (
+    ENDNOTE_TOKEN_RE as _ENDNOTE_RE,
+)
+from akshara.compiler.inline_markers import (
+    FOLIO_TOKEN_RE as _FOLIO_RE,
+)
+from akshara.compiler.inline_markers import (
+    IDXLINK_TOKEN_RE as _IDXLINK_RE,
+)
+from akshara.compiler.inline_markers import (
+    NOTE_TOKEN_RE as _NOTE_RE,
+)
 from akshara.compiler.reading_edition import with_opening_small_caps
 from akshara.compiler.typst_template import (
-    _FOLIO_RE,
-    _IDXLINK_RE,
-    _NOTE_RE,
     _TEMPLATE,
     _measure_table_columns as _measure_table_columns,
     _plan_fn_table_layout,
@@ -33,9 +45,7 @@ from akshara.compiler.typst_template import (
 _TOKEN_RE = re.compile(
     r"(\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO|IDXLINK):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)"
 )
-_ENDNOTE_RE = re.compile(r"\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]*)\]\]")
 _TYPST_PAGE_LINK_RE = re.compile(r"#link\(<page-(\d+)>\)\[([^\]]*)\]")
-_EDITORIAL_NOTE_PREFIX_RE = re.compile(r"^\s*(?:notes?\b|n\.?\s*b\.?\b)", re.IGNORECASE)
 # Brackets too: "#h(1em)(" would otherwise read as a second call.
 _SPECIAL = set("\\#*_`$<>@[]~/-+='\".:(){};")
 _OPEN = {

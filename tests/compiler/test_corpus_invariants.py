@@ -690,8 +690,9 @@ def test_split_tagged_lines_c01_fail_closed_and_honest_table_badges(tmp_path: Pa
     import json
     import zipfile
 
+    from akshara.compiler.render_datasets import export_table_datasets
     from akshara.compiler.render_epub import render_epub3
-    from akshara.compiler.render_print_and_data import export_table_datasets, render_scholarly_markdown
+    from akshara.compiler.render_markdown import render_scholarly_markdown
     from akshara.compiler.render_tei import render_tei_xml
     from akshara.compiler.render_web import render_web_edition
     from akshara.compiler.reports import generate_edition_reports

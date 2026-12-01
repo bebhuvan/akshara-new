@@ -343,7 +343,7 @@ def test_d47_book_ast_margin_notes_bridging_markdown_and_print_css(tmp_path: Pat
     from akshara.compiler.book_ast import build_book_ast
     from akshara.compiler.margin_notes import classify_margin_note_role
     from akshara.compiler.reading_edition import build_reading_edition
-    from akshara.compiler.render_print_and_data import render_scholarly_markdown
+    from akshara.compiler.render_markdown import render_scholarly_markdown
     from akshara.compiler.render_typst import render_typst_pdf
     from akshara.compiler.render_tei import render_tei_xml
     from akshara.core.config import BookConfig

@@ -12,10 +12,11 @@ from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.collection_portal import build_library_portals
 from akshara.compiler.covers import generate_series_cover_assets
 from akshara.compiler.reading_edition import build_reading_edition
+from akshara.compiler.render_datasets import export_table_datasets
 from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_hugo import render_hugo_edition
+from akshara.compiler.render_markdown import render_scholarly_markdown
 from akshara.compiler.render_onepage import render_onepage_html
-from akshara.compiler.render_print_and_data import export_table_datasets, render_scholarly_markdown
 from akshara.compiler.render_tei import render_tei_xml
 from akshara.compiler.render_typst import render_typst_pdf
 from akshara.compiler.render_web import render_web_edition
@@ -139,7 +140,6 @@ def compile_all_formats(
         has_pdf=bool(print_info.get("pdf_path")),
         has_datasets=bool(datasets_info),
         has_tei=True,
-        render_hugo=False,
     )
 
     rubric_report = score_edition_rubric(ast_doc)

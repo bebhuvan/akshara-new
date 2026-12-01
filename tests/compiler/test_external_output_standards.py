@@ -21,11 +21,9 @@ from pathlib import Path
 from PIL import Image
 
 from akshara.compiler.reading_edition import build_reading_edition
-from akshara.compiler.render_onepage import render_onepage_html
 from akshara.compiler.render_epub import _invert_author_file_as, render_epub3
-from akshara.compiler.render_print_and_data import (
-    render_scholarly_markdown,
-)
+from akshara.compiler.render_markdown import render_scholarly_markdown
+from akshara.compiler.render_onepage import render_onepage_html
 from akshara.compiler.render_tei import render_tei_xml
 from akshara.compiler.render_web import render_web_edition
 from akshara.core.paths import RepoPaths

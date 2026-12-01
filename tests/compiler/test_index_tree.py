@@ -10,8 +10,9 @@ from typing import Any
 from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.reading_edition import build_reading_edition
 from akshara.compiler.render_epub import render_epub3
+from akshara.compiler.render_hugo import render_hugo_edition
+from akshara.compiler.render_markdown import render_scholarly_markdown
 from akshara.compiler.render_onepage import render_onepage_html
-from akshara.compiler.render_print_and_data import render_scholarly_markdown
 from akshara.compiler.render_tei import render_tei_xml
 from akshara.compiler.render_typst import render_typst_pdf
 from akshara.compiler.render_web import render_web_edition
@@ -143,7 +144,8 @@ def test_hierarchical_index_tree_dash_ditto_and_all_renderers(tmp_path: Path) ->
     (ed_root / "book_ast.json").write_text(json.dumps(ast_doc), encoding="utf-8")
     (ed_root / "EDITORIAL_NOTE.md").write_text("# Note\n", encoding="utf-8")
     reading_doc = build_reading_edition(ast_doc)
-    render_web_edition(ast_doc, ed_root / "web", render_hugo=True, has_pdf=True, has_epub=True, has_tei=True)
+    render_web_edition(ast_doc, ed_root / "web", has_pdf=True, has_epub=True, has_tei=True)
+    render_hugo_edition(ast_doc, ed_root / "web" / "hugo")
     op_p = ed_root / "html" / "synthetic-d3-index.html"
     render_onepage_html(reading_doc, op_p)
     ep_p = ed_root / "epub" / "synthetic-d3-index.epub"

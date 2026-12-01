@@ -14,14 +14,22 @@ from collections.abc import Callable
 from typing import Any
 
 from akshara.compiler.index_tree import render_index_entry_html
+from akshara.compiler.inline_markers import (
+    EDITORIAL_NOTE_PREFIX_RE as _EDITORIAL_NOTE_PREFIX_RE,
+)
+from akshara.compiler.inline_markers import (
+    ENDNOTE_TOKEN_RE as _ENDNOTE_RE,
+)
+from akshara.compiler.inline_markers import (
+    FOLIO_TOKEN_RE as _FOLIO_RE,
+)
+from akshara.compiler.inline_markers import (
+    NOTE_TOKEN_RE as _NOTE_RE,
+)
 from akshara.compiler.reading_edition import verse_inner_html, with_opening_small_caps
 from akshara.core.tags import split_tagged_lines
 
 _TOKEN_RE = re.compile(r"(\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
-_NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
-_ENDNOTE_RE = re.compile(r"\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]*)\]\]")
-_FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
-_EDITORIAL_NOTE_PREFIX_RE = re.compile(r"^\s*(?:notes?\b|n\.?\s*b\.?\b)", re.IGNORECASE)
 _RTL_RUN_RE = re.compile(
     r"[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF]"
     r"(?:[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF\u0300-\u036F\s\-]*[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF])?"

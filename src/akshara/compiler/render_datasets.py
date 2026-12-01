@@ -9,11 +9,11 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.ast_tables import resolve_composite_headers as _resolve_composite_headers
 from akshara.core import licence
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.validation.tables import expand_table_grid_2d, parse_colonial_number
 
-_NOTE_PLACEHOLDER_RE = re.compile(r"(?:<sup>)?\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\](?:</sup>)?")
 _LEADER_ONLY_RE = re.compile(r"^[\s.–—\-…·*†‡§‖¶]*$")
 _ZERO_WORD_RE = re.compile(r"^\s*(?:nil|none)\.?\s*$", re.IGNORECASE)
 _STANDALONE_DITTO_RE = re.compile(r'^\s*(?:do\.?|[„"”\'\u201c\u201d\u201e]{1,2})\s*$', re.IGNORECASE)
@@ -486,34 +486,6 @@ def _unpivot_panel(
                 }
             )
     return observations
-
-
-def _resolve_composite_headers(
-    header_rows: list[dict[str, Any]], width: int, *, preserve_tagged: bool = False
-) -> list[str]:
-    """Expand multi-row headers in 2D (`colspan` + `rowspan`) and join distinct hierarchy levels with ` :: `."""
-    if not header_rows:
-        return ["Item"] + [f"Column {i + 1}" for i in range(1, width)]
-
-    grid, _, _ = expand_table_grid_2d(
-        header_rows,
-        target_width=width,
-        repeat_colspan_text=True,
-        repeat_rowspan_text=False,
-        preserve_tagged=preserve_tagged,
-    )
-    out: list[str] = []
-    for col in range(width):
-        parts: list[str] = []
-        seen_norm: list[str] = []
-        for r in range(len(grid)):
-            seg = re.sub(r"\s+", " ", grid[r][col]).strip()
-            norm = _NOTE_PLACEHOLDER_RE.sub("", seg).strip().lower()
-            if seg and (not seen_norm or seen_norm[-1] != norm):
-                parts.append(seg)
-                seen_norm.append(norm)
-        out.append(" :: ".join(parts) if parts else ("Item" if col == 0 else f"Column {col + 1}"))
-    return out
 
 
 def _infer_column_unit(col_header: str, caption: str) -> str:

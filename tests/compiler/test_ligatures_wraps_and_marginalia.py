@@ -9,8 +9,8 @@ from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.margin_notes import map_margin_notes
 from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.reading_edition import build_reading_edition
+from akshara.compiler.render_markdown import render_scholarly_markdown
 from akshara.compiler.render_onepage import render_onepage_html
-from akshara.compiler.render_print_and_data import render_scholarly_markdown
 from akshara.compiler.render_tei import render_tei_xml
 from akshara.compiler.render_web import render_web_edition
 from akshara.core.config import BookConfig

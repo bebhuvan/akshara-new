@@ -25,13 +25,13 @@ try:
 except ImportError:  # pragma: no cover
     fcntl = None  # type: ignore[assignment]
 
-from akshara.core import licence
-from akshara.compiler.render_web import DEFAULT_PROOFING_APP_URL
 from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.compiler.web_helpers import (
+    DEFAULT_PROOFING_APP_URL,
     _render_portal_tax_chips_html as _render_portal_tax_chips_html,
     _tier_badge_info as _tier_badge_info,
 )
+from akshara.core import licence
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths

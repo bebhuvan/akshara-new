@@ -930,7 +930,7 @@ def test_commit_2d_bold_rtl_epub_subset_plate_cap_pm_collapse_ellipsis_web_link_
         assert ep_check["ok"] is True, ep_check["messages"]
 
     # 3. Web index exposes One-Page HTML alongside Typst PDF when has_pdf=True
-    render_web_edition(rd, ed / "web", has_pdf=True, has_datasets=False, has_tei=False, render_hugo=False)
+    render_web_edition(rd, ed / "web", has_pdf=True, has_datasets=False, has_tei=False)
     web_idx = (ed / "web" / "index.html").read_text(encoding="utf-8")
     assert "../print/determ-2d.pdf" in web_idx
     assert "../html/determ-2d.html" in web_idx

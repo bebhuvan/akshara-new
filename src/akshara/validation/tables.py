@@ -31,9 +31,6 @@ from akshara.validation.table_visuals import (
     detect_table_column_bounds_norm as detect_table_column_bounds_norm,
 )
 from akshara.validation.table_visuals import (
-    draw_column_anchor_badges as draw_column_anchor_badges,
-)
-from akshara.validation.table_visuals import (
     render_stitched_column_strip_crop as render_stitched_column_strip_crop,
 )
 
