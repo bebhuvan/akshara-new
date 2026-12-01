@@ -22,7 +22,7 @@ from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.tags import render_tagged_to_html
-from akshara.extraction.normalize import solve_monotonic_folios
+from akshara.ir.folios import solve_monotonic_folios
 from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
 from akshara.proofing.ledger import (
     compute_page_text_sha256,
@@ -32,7 +32,7 @@ from akshara.proofing.ledger import (
 )
 from akshara.source.sideways_table import infer_page_crop_plan
 from akshara.validation import run_all_validators
-from akshara.validation.tables import group_table_blocks
+from akshara.ir.table_grid import group_table_blocks
 
 _MULTI_DIGIT_RE = re.compile(r"\b\d[\d,]{2,}\b")
 _QUOTED_TOKEN_RE = re.compile(r"'([^']{1,48})'")

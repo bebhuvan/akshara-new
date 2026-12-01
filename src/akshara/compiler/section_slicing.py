@@ -15,7 +15,7 @@ from akshara.compiler.page_furniture import (
     pull_back_preceding_part_divider,
 )
 from akshara.compiler.prose_seams import is_syntactic_prose_continuation
-from akshara.extraction.normalize import roman_to_int
+from akshara.ir.folios import roman_to_int
 
 POST_TOC_LANDMARK_RE = re.compile(
     r"^\s*(?:ADDENDUM\b|POSTSCRIPT\b|(?:GENERAL\s+)?INDEX\b|GLOSSARY\b|ERRATA\b)",

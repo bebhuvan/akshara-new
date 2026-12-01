@@ -40,7 +40,7 @@ from urllib.parse import unquote
 
 import pymupdf as fitz
 
-from akshara.compiler.index_tree import iter_index_node_and_subentries
+from akshara.ir.ast_shapes import iter_index_node_and_subentries
 from akshara.core.paths import RepoPaths
 
 _RAW_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE|ENDNOTE):")

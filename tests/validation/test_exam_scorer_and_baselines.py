@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from akshara.core.paths import RepoPaths
-from akshara.validation.exam import (
+from akshara.qa.exam import (
     HARD_CLASSES,
     find_regressions,
     load_exam,
@@ -289,7 +289,7 @@ def test_cell_layout_is_not_charged_again_as_character_errors():
 
 
 def test_scorer_measures_headwords_symbols_and_ignores_typist_quote_style():
-    from akshara.validation.exam import _extract_masked, _is_special, _styled_words
+    from akshara.qa.exam import _extract_masked, _is_special, _styled_words
 
     # Italic headwords glued to a dash or a superscript callout used to drop out of the markup metric.
     assert _styled_words("<sup>*</sup><i>Krori</i>—the <i>Mushrif</i>—an examiner") == [
@@ -305,7 +305,7 @@ def test_scorer_measures_headwords_symbols_and_ignores_typist_quote_style():
 
 
 def test_alternative_layout_cannot_hide_a_transposed_figure():
-    from akshara.validation.exam_layouts import layout_problems
+    from akshara.qa.exam_layouts import layout_problems
 
     def row(a: str, b: str) -> dict:
         return {"type": "table_row", "text": f"{a} | {b}", "cells": [{"text": a}, {"text": b}]}

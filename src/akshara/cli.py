@@ -73,10 +73,10 @@ from akshara.proofing import (
 from akshara.proofing.plate_sheet import build_plate_sheet
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
-from akshara.validation.assembly_key import evaluate_assembly_key
-from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
-from akshara.validation.corpus_replay import diff_corpus_snapshots, evaluate_corpus_evidence
-from akshara.validation.exam_runner import import_exam_run, run_exam_command
+from akshara.qa.assembly_key import evaluate_assembly_key
+from akshara.qa.benchmarks import diff_runs, score_table_ground_truth
+from akshara.qa.corpus_replay import diff_corpus_snapshots, evaluate_corpus_evidence
+from akshara.qa.exam_runner import import_exam_run, run_exam_command
 from akshara.validation.compiled_edition import (
     validate_compiled_edition,
     validate_epubcheck_batch,

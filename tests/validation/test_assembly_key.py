@@ -8,7 +8,7 @@ import pytest
 from akshara.cli import main as cli_main
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
-from akshara.validation.assembly_key import (
+from akshara.qa.assembly_key import (
     ASSEMBLY_KEY_VERSION,
     VALID_ASSERTION_TYPES,
     evaluate_assembly_key,

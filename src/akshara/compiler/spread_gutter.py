@@ -10,7 +10,7 @@ import re
 from typing import Any
 
 from akshara.core.tags import parse_tagged_text
-from akshara.validation.tables import expand_row_cells
+from akshara.ir.table_grid import expand_row_cells
 
 _STOPWORDS_BEFORE_SPACE = frozenset(
     {

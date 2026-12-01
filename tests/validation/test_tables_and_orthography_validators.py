@@ -8,7 +8,7 @@ import json
 
 from akshara.core.paths import RepoPaths
 from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
-from akshara.validation.benchmarks import score_table_ground_truth
+from akshara.qa.benchmarks import score_table_ground_truth
 from akshara.validation.scripts_and_orthography import (
     should_veto_rescue_diacritic_loss,
     validate_scripts_and_orthography,

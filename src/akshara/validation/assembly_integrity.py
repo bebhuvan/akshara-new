@@ -18,7 +18,7 @@ import statistics
 from pathlib import Path
 from typing import Any
 
-from akshara.compiler.page_furniture import BARE_SECTION_HEAD_RE
+from akshara.ir.ast_shapes import BARE_SECTION_HEAD_RE
 from akshara.core.hashes import count_escaped_newlines
 from akshara.source.pdf_ingest import compose_orientations
 

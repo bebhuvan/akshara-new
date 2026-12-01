@@ -11,7 +11,7 @@ from typing import Any
 from akshara.compiler.figure_orientation import resolve_figure_crop_plan
 from akshara.compiler.prose_seams import is_plate_apparatus_block, is_plate_only_leaf
 from akshara.core.tags import strip_footnote_callouts_plain
-from akshara.extraction.line_wraps import normalize_multiline_cell_tagged
+from akshara.ir.line_wraps import normalize_multiline_cell_tagged
 from akshara.source.pdf_ingest import crop_normalized_bbox, resolve_page_prerotation
 
 _ILLUS_WRAPPER_RE = re.compile(r"^\s*\[\s*illustration(?:\s*:\s*([^\]]*))?\s*\]\s*", re.IGNORECASE)

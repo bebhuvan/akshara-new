@@ -17,7 +17,7 @@ from akshara.core.scripts import (
     normalize_declared_scripts,
     script_of_codepoint,
 )
-from akshara.validation import ReviewItem
+from akshara.ir.types import ReviewItem
 
 SUSPICIOUS_LATIN_CODEPOINTS = frozenset("ŖŗṖṗŁșɂɔ")
 

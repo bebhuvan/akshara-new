@@ -8,7 +8,7 @@ from pathlib import Path
 from akshara.cli import main as cli_main
 from akshara.core.paths import RepoPaths
 from akshara.maintenance import build_catalog_status, query_books_catalog, run_repo_doctor
-from akshara.validation.corpus_replay import diff_corpus_snapshots, evaluate_corpus_evidence
+from akshara.qa.corpus_replay import diff_corpus_snapshots, evaluate_corpus_evidence
 from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
 
 
@@ -231,7 +231,7 @@ def test_clean_repository_test_and_package_topology() -> None:
     top_src = {p.name for p in (root / "src" / "akshara").glob("*.py")}
     assert top_src <= {"__init__.py", "cli.py", "maintenance.py", "rubric.py", "size_budget.py"}
     src_pkgs = {d.name for d in (root / "src" / "akshara").iterdir() if d.is_dir() and not d.name.startswith("__")}
-    assert src_pkgs == {"core", "source", "providers", "extraction", "validation", "compiler", "proofing"}
+    assert src_pkgs == {"core", "ir", "source", "providers", "extraction", "validation", "compiler", "proofing", "qa"}
 
     assert {p.name for p in root.glob("*.md")} == {"README.md", "AGENTS.md", "DECISIONS.md", "CATALOG_STATUS.md"}
     assert len(list((root / "docs").glob("*.md"))) == 7
@@ -345,3 +345,142 @@ def test_zero_cross_renderer_coupling() -> None:
                 if target.startswith("akshara.compiler.render_") and target != own_mod:
                     violations.append(f"{py.name}:{node.lineno} imports sibling renderer {target}")
     assert violations == [], f"Cross-renderer imports forbidden: {violations}"
+
+
+def test_complete_acyclic_import_dag() -> None:
+    """Enforce zero module-level SCC cycles, strict package rank DAG, and Zone A isolation (D38)."""
+    src = RepoPaths.from_root().root / "src" / "akshara"
+    ranks = {
+        "size_budget": 0,
+        "core": 1,
+        "ir": 2,
+        "source": 3,
+        "providers": 3,
+        "validation": 4,
+        "rubric": 5,
+        "proofing": 6,
+        "compiler": 7,
+        "extraction": 8,
+        "qa": 9,
+        "maintenance": 10,
+        "cli": 11,
+    }
+    zone_a = {"size_budget", "core", "ir", "source", "validation", "rubric", "proofing", "compiler", "maintenance"}
+
+    modules: dict[str, tuple[Path, str]] = {}
+    for py in sorted(src.rglob("*.py")):
+        rel = py.relative_to(src)
+        parts = list(rel.with_suffix("").parts)
+        if parts == ["__init__"]:
+            mod, pkg = "akshara", "root"
+        elif parts[-1] == "__init__":
+            mod, pkg = "akshara." + ".".join(parts[:-1]), parts[0]
+        else:
+            mod, pkg = "akshara." + ".".join(parts), parts[0]
+        modules[mod] = (py, pkg)
+
+    def _resolve_target(name: str) -> str | None:
+        cur = name
+        while cur:
+            if cur in modules:
+                return cur
+            if "." not in cur:
+                return None
+            cur = cur.rsplit(".", 1)[0]
+        return None
+
+    adj: dict[str, set[str]] = {m: set() for m in modules if m != "akshara"}
+    pkg_violations: list[str] = []
+    zone_a_violations: list[str] = []
+
+    for mod, (py, pkg) in modules.items():
+        if mod == "akshara":
+            continue
+        assert pkg in ranks, f"Unranked package/module {pkg!r} for {py}"
+        tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
+        for node in ast.walk(tree):
+            cands: list[str] = []
+            if isinstance(node, ast.Import):
+                cands.extend(a.name for a in node.names if a.name.startswith("akshara"))
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                if node.level == 0 and node.module.startswith("akshara"):
+                    cands.append(node.module)
+                    cands.extend(f"{node.module}.{a.name}" for a in node.names)
+                elif node.level > 0:
+                    pkg_violations.append(f"{py.relative_to(src)}:{node.lineno} uses relative import")
+            for cand in cands:
+                tmod = _resolve_target(cand)
+                if not tmod or tmod in {mod, "akshara"}:
+                    continue
+                adj[mod].add(tmod)
+                _, tpkg = modules[tmod]
+                if pkg != tpkg:
+                    if pkg in zone_a and tpkg in {"providers", "extraction"}:
+                        zone_a_violations.append(
+                            f"{py.relative_to(src)}:{node.lineno} Zone A {pkg} imports Zone B {tmod}"
+                        )
+                    if ranks[pkg] <= ranks[tpkg]:
+                        pkg_violations.append(
+                            f"{py.relative_to(src)}:{node.lineno} {pkg}(r={ranks[pkg]}) -> {tpkg}(r={ranks[tpkg]}) via {tmod}"
+                        )
+
+    index = 0
+    indices: dict[str, int] = {}
+    lowlink: dict[str, int] = {}
+    stack: list[str] = []
+    on_stack: set[str] = set()
+    sccs: list[list[str]] = []
+
+    def _strongconnect(v: str) -> None:
+        nonlocal index
+        indices[v] = index
+        lowlink[v] = index
+        index += 1
+        stack.append(v)
+        on_stack.add(v)
+        for w in sorted(adj[v]):
+            if w not in indices:
+                _strongconnect(w)
+                lowlink[v] = min(lowlink[v], lowlink[w])
+            elif w in on_stack:
+                lowlink[v] = min(lowlink[v], indices[w])
+        if lowlink[v] == indices[v]:
+            scc: list[str] = []
+            while True:
+                w = stack.pop()
+                on_stack.remove(w)
+                scc.append(w)
+                if w == v:
+                    break
+            if len(scc) > 1:
+                sccs.append(sorted(scc))
+
+    for m in sorted(adj):
+        if m not in indices:
+            _strongconnect(m)
+
+    assert zone_a_violations == [], f"Zone A isolation violations: {zone_a_violations}"
+    assert pkg_violations == [], f"Package rank DAG violations: {pkg_violations}"
+    assert sccs == [], f"Module import cycles detected: {sccs}"
+
+
+def test_sibling_repo_public_api_contracts() -> None:
+    """Guard public entrypoints imported by `akshara_proofing`, `akshara_site_v2`, and `build_gold.py`."""
+    import importlib
+
+    contracts = [
+        ("akshara.core.paths", "RepoPaths"),
+        ("akshara.maintenance", "build_catalog_status"),
+        ("akshara.proofing", "load_book_corrections"),
+        ("akshara.proofing", "prepare_post_correction_blocks"),
+        ("akshara.proofing.corrections", "compute_page_text_sha256"),
+        ("akshara.proofing.human_pages", "load_human_pages"),
+        ("akshara.proofing.proofing_shards", "export_proofing_shards"),
+        ("akshara.compiler.covers", "generate_cover_assets"),
+        ("akshara.compiler.reading_edition", "build_reading_edition"),
+        ("akshara.compiler.render_hugo", "dump_hugo_frontmatter_md"),
+        ("akshara.compiler.render_hugo", "scrub_local_paths"),
+    ]
+    for mod_name, attr in contracts:
+        mod = importlib.import_module(mod_name)
+        assert callable(getattr(mod, attr, None)), f"Broken sibling-repo contract: {mod_name}.{attr}"

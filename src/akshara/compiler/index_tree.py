@@ -15,7 +15,7 @@ hyperlinks and keeps `count_fragmented_index_blocks == 0`.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from typing import Any
 
 from akshara.compiler.index_links import (
@@ -24,6 +24,11 @@ from akshara.compiler.index_links import (
     linkify_index_folios_tagged,
 )
 from akshara.core.tags import parse_tagged_text, split_tagged_lines
+from akshara.ir.ast_shapes import (
+    index_entry_plain_text as index_entry_plain_text,
+    iter_index_node_and_subentries as iter_index_node_and_subentries,
+    iter_index_subentries as iter_index_subentries,
+)
 
 _FOLIO_LEAD_RE = re.compile(r"^\s*((?:\[\[(?:FN)?FOLIO:[^\]]*\]\]\s*)+)")
 _DASH_SUB_RE = re.compile(r"^([—–]+(?:\s+[—–]+)*)(?=\s|$|[,.;:])")
@@ -31,32 +36,6 @@ _DITTO_SUB_RE = re.compile(r"^(„(?:\s*„)*)(?=\s|$|[,.;:—–-])")
 _TRAILING_HYPHEN_RANGE_RE = re.compile(r"\d[–—-]\s*$")
 _LEADING_DIGIT_RE = re.compile(r"^\d")
 _INLINE_PLACEHOLDER_RE = re.compile(r"\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO):[^\]]*\]\]")
-
-
-def iter_index_subentries(node: dict[str, Any]) -> Iterator[dict[str, Any]]:
-    """Yield every nested subentry dict under `node['subentries']` in preorder."""
-    for sub in node.get("subentries") or []:
-        yield sub
-        yield from iter_index_subentries(sub)
-
-
-def iter_index_node_and_subentries(node: dict[str, Any]) -> Iterator[dict[str, Any]]:
-    """Yield `node` followed by all nested subentries in preorder."""
-    yield node
-    yield from iter_index_subentries(node)
-
-
-def index_entry_plain_text(node: dict[str, Any]) -> str:
-    """Join plain text of an `index_entry` and all nested `subentries` for search and integrity checks."""
-    parts: list[str] = []
-    for item in iter_index_node_and_subentries(node):
-        raw = str(item.get("plain_text") or "")
-        if not raw:
-            _, raw, _ = parse_tagged_text(_INLINE_PLACEHOLDER_RE.sub(" ", str(item.get("tagged_text") or "")))
-        cleaned = re.sub(r"\s+", " ", raw).strip()
-        if cleaned:
-            parts.append(cleaned)
-    return " ".join(parts)
 
 
 def _strip_lead_meta(line_tagged: str) -> tuple[str, str]:

@@ -12,7 +12,8 @@ from typing import Any
 from akshara.compiler.ast_tables import resolve_composite_headers as _resolve_composite_headers
 from akshara.core import licence
 from akshara.core.atomic import atomic_write_json, atomic_write_text
-from akshara.validation.tables import expand_table_grid_2d, parse_colonial_number
+from akshara.ir.colonial_numbers import parse_colonial_number
+from akshara.ir.table_grid import expand_table_grid_2d
 
 _LEADER_ONLY_RE = re.compile(r"^[\s.–—\-…·*†‡§‖¶]*$")
 _ZERO_WORD_RE = re.compile(r"^\s*(?:nil|none)\.?\s*$", re.IGNORECASE)

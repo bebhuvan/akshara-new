@@ -23,10 +23,10 @@ from akshara.compiler.spread_gutter import (
     should_merge_gutter_header_cells as _should_merge_gutter_header_cells,
 )
 from akshara.core.tags import parse_tagged_text
-from akshara.validation.tables import (
+from akshara.ir.colonial_numbers import parse_colonial_number
+from akshara.ir.table_grid import (
     expand_row_cells,
     normalize_table_header_colspans,
-    parse_colonial_number,
 )
 
 _EMPTY_OR_LEADER_RE = re.compile(r"^[\s.…·\-–—:;,\"”'„]*$")

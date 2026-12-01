@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from akshara.validation.scripts_and_orthography import count_latin_diacritics_nfd
-from akshara.validation.tables import expand_row_cells
+from akshara.ir.table_grid import expand_row_cells
 
 
 def score_table_ground_truth(

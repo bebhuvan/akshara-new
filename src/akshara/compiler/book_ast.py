@@ -76,13 +76,13 @@ from akshara.core.tags import (
     split_tagged_lines,
     strip_footnote_callouts_plain,
 )
-from akshara.extraction.hyphen_policy import join_boundary_tagged_pair
-from akshara.extraction.line_wraps import (
+from akshara.ir.hyphen_policy import join_boundary_tagged_pair
+from akshara.ir.line_wraps import (
     count_corpus_usage,
     merge_hyphenated_tagged_pair,
     normalize_multiline_cell_tagged,
 )
-from akshara.extraction.normalize import (
+from akshara.ir.folios import (
     is_bottom_volume_signature,
     solve_monotonic_folios,
 )
@@ -92,7 +92,7 @@ from akshara.validation import ReviewItem, run_all_validators
 from akshara.validation.apparatus_and_integrity import (
     evaluate_edition_readiness,
 )
-from akshara.validation.tables import parse_colonial_number
+from akshara.ir.colonial_numbers import parse_colonial_number
 
 
 INLINE_CALLOUT_SUP_RE = re.compile(

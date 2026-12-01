@@ -15,6 +15,15 @@ from akshara.core.atomic import atomic_write_json
 from akshara.core.cost import CostCeilingExceeded, CostLedger, release_error_or_record
 from akshara.core.run_log import RunLogger
 from akshara.extraction.normalize import make_fail_closed_page_record, normalize_wire_page
+from akshara.extraction.page_requests import (
+    build_page_request,
+    effective_page_png,
+    fix_upside_down_prerotated_page,
+    is_expired_or_invalid_cache_error,
+    join_hints,
+    wire_plain_text,
+)
+from akshara.extraction.page_rescue import rescue_failed_page
 from akshara.extraction.wire_vetoes import _strip_csx_mojibake, _veto_corrupted_wire_page
 from akshara.providers import GeminiProvider, ProviderError, ProviderErrorKind, ProviderSuccess
 from akshara.providers.gemini import gemini_supports_explicit_cache
@@ -66,8 +75,9 @@ def run_concurrent_live_primary(
     tertiary_fallback: Any = None,
     declared_scripts: frozenset[str] = frozenset(),
     logger: RunLogger | None = None,
+    rescue_fn: Callable[..., tuple[int, dict[str, Any], list[dict[str, Any]]]] | None = None,
 ) -> None:
-    from akshara.extraction import pipeline as _pipeline
+    eff_rescue = rescue_fn if rescue_fn is not None else rescue_failed_page
 
     service_tier = settings.get("service_tier")
     primary_max_tokens = int(settings.get("max_output_tokens") or 65536)
@@ -78,10 +88,10 @@ def run_concurrent_live_primary(
     def _extract_one(pnum: int) -> tuple[int, dict[str, Any], list[dict[str, Any]], float]:
         t0 = time.monotonic()
         pf = preflights[pnum]
-        png_path = _pipeline._effective_page_png(renders_dir, pnum, rotated_pages)
+        png_path = effective_page_png(renders_dir, pnum, rotated_pages)
         eff_cache = cache_name
-        hint_text = _pipeline._join_hints(book_glossary_hint, page_hint(pnum) if page_hint else "")
-        req = _pipeline._build_page_request(
+        hint_text = join_hints(book_glossary_hint, page_hint(pnum) if page_hint else "")
+        req = build_page_request(
             png_path=png_path,
             page_number=pnum,
             total_pages=total_pdf_pages,
@@ -95,13 +105,13 @@ def run_concurrent_live_primary(
             req.settings["timeout_ms"] = int(eff_settings["timeout_ms"])
         with ledger.slot() as reserved:
             result = primary_provider.generate(req)
-            if eff_cache and _pipeline._is_expired_or_invalid_cache_error(result):
+            if eff_cache and is_expired_or_invalid_cache_error(result):
                 release_error_or_record(
                     ledger, reserved, "page_extract_failed", primary_provider, result, page_number=pnum
                 )
                 eff_cache = None
                 reserved.renew()
-                req_uncached = _pipeline._build_page_request(
+                req_uncached = build_page_request(
                     png_path=png_path,
                     page_number=pnum,
                     total_pages=total_pdf_pages,
@@ -141,7 +151,7 @@ def run_concurrent_live_primary(
                     source_page_sha256=pf.source_page_sha256,
                     provenance=prov,
                 )
-                _pipeline._fix_upside_down_prerotated_page(
+                fix_upside_down_prerotated_page(
                     pnum,
                     p_rec,
                     p_blocks,
@@ -162,7 +172,7 @@ def run_concurrent_live_primary(
                     provenance=failed_prov,
                 )
                 fail_status = str(veto_reason or "quality_veto")
-                raw_plain = _pipeline._wire_plain_text(result.data)
+                raw_plain = wire_plain_text(result.data)
                 primary_baseline = _strip_csx_mojibake(raw_plain) if veto_reason == "csx_mojibake_veto" else raw_plain
             else:
                 failed_prov = result.provenance or {}
@@ -181,7 +191,7 @@ def run_concurrent_live_primary(
                 thoughts_tokens=int(failed_prov.get("thoughts_tokens") or 0),
                 status=fail_status,
             )
-        rp, p_rec, p_blocks = _pipeline._rescue_failed_page(
+        rp, p_rec, p_blocks = eff_rescue(
             pnum=pnum,
             err=err_for_rescue,
             png_path=png_path,
@@ -200,7 +210,7 @@ def run_concurrent_live_primary(
             primary_max_output_tokens=primary_max_tokens,
             declared_scripts=declared_scripts,
         )
-        _pipeline._fix_upside_down_prerotated_page(
+        fix_upside_down_prerotated_page(
             rp,
             p_rec,
             p_blocks,

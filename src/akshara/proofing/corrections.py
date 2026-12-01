@@ -23,7 +23,12 @@ from akshara.core.atomic import atomic_write_json
 from akshara.core.paths import RepoPaths
 from akshara.core.schema import validate_data
 from akshara.core.tags import _FUSED_ABBREV_CALLOUT_SUP_RE, parse_tagged_text
+from akshara.ir.apparatus_order import is_unnumbered_bibliographic_note, order_two_column_page_footnotes
+from akshara.ir.block_upgrades import upgrade_colonial_table_blocks
+from akshara.ir.ledger_hashes import compute_page_text_sha256 as compute_page_text_sha256
+from akshara.ir.line_wraps import resolve_book_line_wraps
 from akshara.proofing.ledger import record_page_proof
+from akshara.source.witness_io import load_witness_counts_from_dir
 
 
 def load_book_corrections(book_id: str, *, paths: RepoPaths | None = None) -> list[dict[str, Any]]:
@@ -305,8 +310,6 @@ _PAGE_FURNITURE_TYPES = frozenset({"running_header", "folio", "scanner_residue",
 
 def _footnotes_of_previous_text_page(by_page: dict[int, list[dict[str, Any]]], pnum: int) -> list[dict[str, Any]]:
     """Footnotes of the nearest earlier page that holds text, skipping blank leaves and plates (at most 4 back)."""
-    from akshara.validation.apparatus_and_integrity import order_two_column_page_footnotes
-
     for back in range(1, 5):
         blocks = by_page.get(pnum - back) or []
         if any(b.get("type") not in _NON_TEXT_TYPES for b in blocks):
@@ -324,11 +327,6 @@ def _propagate_footnote_continuations(
     from Stage 4 `continuation_decisions` and deterministic mid-sentence continuation syntax,
     ensuring validator parity matches `BookAST` global footnote stitching.
     """
-    from akshara.validation.apparatus_and_integrity import (
-        is_unnumbered_bibliographic_note,
-        order_two_column_page_footnotes,
-    )
-
     parent_ids: set[str] = set()
     cont_ids: set[str] = set()
     for pair_data in (continuation_decisions or {}).values():
@@ -598,8 +596,6 @@ def prepare_post_correction_blocks(
     `build_static_proofing_site`, and `intake_community_proposal` so `page_text_sha256` and dehyphenation
     never drift across tools, and `human_pages/pNNNN.json` overrides model text when scan hashes match (#9).
     """
-    from akshara.extraction.line_wraps import resolve_book_line_wraps
-    from akshara.extraction.normalize import upgrade_colonial_table_blocks
     from akshara.proofing.human_pages import load_human_pages
 
     active_human: dict[int, dict[str, Any]] = {}
@@ -663,9 +659,10 @@ def prepare_post_correction_blocks(
         for d in (corr_report.get("details") or [])
         if d.get("op") == "set_text" and d.get("status") == "applied" and d.get("matched_block_id")
     }
+    ocr_witness = load_witness_counts_from_dir(witness_dir) if witness_dir is not None else None
     resolved, _ = resolve_book_line_wraps(
         shielded_upgraded,
-        witness_dir=witness_dir,
+        ocr_witness_counts=ocr_witness,
         prior_wrap_sites=filtered_prior_sites,
         locked_text_block_ids=set_text_bids or None,
     )

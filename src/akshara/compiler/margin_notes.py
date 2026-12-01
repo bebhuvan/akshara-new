@@ -5,29 +5,11 @@ Split out of `book_ast.py` (DECISIONS.md D52 size ratchet) so the attachment rul
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 
-MARGIN_LOCUS_RE = re.compile(
-    r"^\s*(?:"
-    r"\[?\s*(?:(?:fols?|ff?|pp?|ll?|mss?|vol|bk|ch)(?:\.\s*|\s+)|[§¶]\s*)(?:[0-9]+[abrv]?|[ivxlcdm]+)\b[\w.,:;–—\-/\s\]]*$"
-    r"|\[\s*[0-9ivxlcdm]+[ab]?\s*\]$"
-    r"|(?:a\.?\s*d\.?|b\.?\s*c\.?|a\.?\s*h\.?|samvat|śaka|saka)\s*[0-9–—\-/\s.]+$"
-    r"|[0-9]{3,4}(?:\s*[–—\-/]\s*[0-9]{1,4})?\s*(?:a\.?\s*d\.?|b\.?\s*c\.?|a\.?\s*h\.?)?\.?$"
-    r")",
-    re.IGNORECASE,
-)
-
-
-def classify_margin_note_role(plain_text: str) -> str:
-    """Distinguish concise manuscript/folio/chronological locus indicators (`locus`) from topical glosses (`gloss`)."""
-    cleaned = (plain_text or "").replace("\n", " ").strip()
-    if not cleaned:
-        return "gloss"
-    if len(cleaned) <= 36 and MARGIN_LOCUS_RE.match(cleaned):
-        return "locus"
-    return "gloss"
+from akshara.ir.ast_shapes import MARGIN_LOCUS_RE as MARGIN_LOCUS_RE
+from akshara.ir.ast_shapes import classify_margin_note_role as classify_margin_note_role
 
 
 def margin_vertical_distance(m_bbox: list[int], c_bbox: list[int]) -> tuple[float, float]:

@@ -15,8 +15,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from typing import Any
 
-from akshara.compiler.index_tree import iter_index_node_and_subentries
-from akshara.compiler.margin_notes import classify_margin_note_role
+from akshara.ir.ast_shapes import classify_margin_note_role, iter_index_node_and_subentries
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks

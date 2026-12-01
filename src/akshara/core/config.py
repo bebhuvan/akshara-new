@@ -10,6 +10,7 @@ from typing import Any
 
 from akshara.core.atomic import atomic_write_text
 from akshara.core.paths import RepoPaths
+from akshara.core.reader_profiles import profile_settings
 
 
 @dataclass
@@ -106,8 +107,6 @@ class BookConfig:
 
     def resolved_extraction_settings(self, paths: RepoPaths | None = None) -> dict[str, Any]:
         """Collection defaults, then the declared `reader_profile`, then the book's explicit settings."""
-        from akshara.extraction.reader_profiles import profile_settings
-
         coll = CollectionConfig.load(self.collection, paths=paths)
         merged = {**coll.source_prep, **coll.extraction}
         profile = self.extraction_overrides.get("reader_profile") or merged.get("reader_profile")

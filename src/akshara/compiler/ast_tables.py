@@ -12,7 +12,7 @@ from akshara.compiler.inline_markers import OPT_SUP_NOTE_PLACEHOLDER_RE
 from akshara.compiler.spread_tables import (
     stitch_section_horizontal_spreads as stitch_section_horizontal_spreads,
 )
-from akshara.validation.tables import (
+from akshara.ir.table_grid import (
     align_header_cells_sequence,
     expand_table_grid_2d,
     prune_redundant_rowspan_shadow_cells,

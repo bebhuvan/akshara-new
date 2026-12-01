@@ -7,7 +7,7 @@ from pathlib import Path
 
 from akshara.core.atomic import atomic_write_json
 from akshara.core.paths import RepoPaths
-from akshara.validation.exam import METRICS, find_regressions, score_candidate
+from akshara.qa.exam import METRICS, find_regressions, score_candidate
 
 
 def exam_paths(repo: RepoPaths, candidate: str) -> tuple[Path, Path, Path]:

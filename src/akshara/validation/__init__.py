@@ -4,30 +4,19 @@ intra-book orthographic drift, apparatus parity, benchmarks, and two-tier editio
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import Any
 
-
-@dataclass(frozen=True)
-class ReviewItem:
-    page_number: int
-    severity: str  # "critical" | "review" | "informational"
-    category: str
-    message: str
-    expected_action: str
-    validator: str
-    block_id: str | None = None
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "page_number": self.page_number,
-            "severity": self.severity,
-            "category": self.category,
-            "message": self.message,
-            "expected_action": self.expected_action,
-            "validator": self.validator,
-            "block_id": self.block_id,
-        }
+from akshara.ir.ledger_hashes import compute_page_text_sha256, is_human_verified_record, is_reread_record
+from akshara.ir.types import ReviewCategory as ReviewCategory
+from akshara.ir.types import ReviewItem as ReviewItem
+from akshara.ir.types import ReviewSeverity as ReviewSeverity
+from akshara.validation.apparatus_and_integrity import (
+    evaluate_edition_readiness,
+    validate_apparatus_and_integrity,
+)
+from akshara.validation.rare_characters import validate_rare_characters
+from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
+from akshara.validation.tables import validate_tables
 
 
 def run_all_validators(
@@ -37,15 +26,6 @@ def run_all_validators(
     blind_totals_findings: list[dict[str, Any]] | None = None,
     proof_ledger: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    from akshara.proofing.ledger import compute_page_text_sha256, is_human_verified_record, is_reread_record
-    from akshara.validation.apparatus_and_integrity import (
-        evaluate_edition_readiness,
-        validate_apparatus_and_integrity,
-    )
-    from akshara.validation.rare_characters import validate_rare_characters
-    from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
-    from akshara.validation.tables import validate_tables
-
     blocks = list(envelope.get("blocks") or [])
     pages = list(envelope.get("pages") or [])
 

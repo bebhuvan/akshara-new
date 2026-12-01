@@ -66,7 +66,7 @@ def export_proofing_shards(
     """Export self-contained lossless per-page proofing shards + book manifest directly from
     `prepare_post_correction_blocks` with exact `source_page_sha256` and `page_text_sha256`.
     """
-    from akshara.compiler.book_ast import solve_monotonic_folios
+    from akshara.ir.folios import solve_monotonic_folios
     from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
     from akshara.proofing.ledger import SIGNOFF_HUMAN, compute_page_text_sha256, load_proof_ledger
 
@@ -368,7 +368,7 @@ def signoff_page_local(
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
     """Record a local solo-maintainer scan sign-off (`D37`) into `books/<book_id>/human_pages/` + `proof_ledger.json`."""
-    from akshara.compiler.book_ast import solve_monotonic_folios
+    from akshara.ir.folios import solve_monotonic_folios
     from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
     from akshara.proofing.ledger import (
         GENERIC_HUMAN_HANDLES,

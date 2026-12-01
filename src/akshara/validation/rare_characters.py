@@ -12,7 +12,7 @@ from collections import Counter
 from typing import Any
 
 from akshara.core.tags import strip_footnote_callouts_plain
-from akshara.validation import ReviewItem
+from akshara.ir.types import ReviewItem
 
 MAX_OCCURRENCES = 2
 _SKIP_TYPES = frozenset({"running_header", "folio", "noise", "scanner_residue", "illustration"})

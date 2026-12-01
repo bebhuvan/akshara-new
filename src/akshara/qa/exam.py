@@ -24,7 +24,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from akshara.validation.exam_layouts import best_layout_scores, layout_problems
+from akshara.qa.exam_layouts import best_layout_scores, layout_problems
 from akshara.core.tags import extract_inline_markers, parse_tagged_text
 from akshara.extraction.normalize import normalize_wire_page
 

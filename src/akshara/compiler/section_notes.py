@@ -9,9 +9,9 @@ from typing import Any
 
 from akshara.compiler.prose_seams import ends_sentence_stop
 from akshara.core.tags import extract_inline_markers, parse_tagged_text
-from akshara.extraction.hyphen_policy import join_boundary_tagged_pair
-from akshara.extraction.normalize import split_note_label_markers
-from akshara.validation.apparatus_and_integrity import (
+from akshara.ir.hyphen_policy import join_boundary_tagged_pair
+from akshara.ir.block_upgrades import split_note_label_markers
+from akshara.ir.apparatus_order import (
     FOOTNOTE_CALLOUT_CARRIERS,
     is_unnumbered_bibliographic_note,
     order_two_column_page_footnotes,

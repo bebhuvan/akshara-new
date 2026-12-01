@@ -8,19 +8,9 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from akshara.extraction.normalize import roman_to_int
-
-CHAPTER_HEAD_RE = re.compile(
-    r"^\s*(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH)\s+)?"
-    r"(?:CHAPTER|CHAP\.?|BOOK|PART|LETTERS?|APPENDIX|LECTURE|ESSAY|SECTION)\b|"
-    r"^\s*(?:PREFACE|FOREWORD|INTRODUCTION|CONTENTS|DEDICATION|INDEX|GLOSSARY|ADDENDUM)\b",
-    re.IGNORECASE,
-)
-
-BARE_SECTION_HEAD_RE = re.compile(
-    r"^\s*(?:(?:APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+|INTRODUCTION|PREFACE|FOREWORD|INDEX|GLOSSARY)\.?$",
-    re.IGNORECASE,
-)
+from akshara.ir.ast_shapes import BARE_SECTION_HEAD_RE as BARE_SECTION_HEAD_RE
+from akshara.ir.ast_shapes import CHAPTER_HEAD_RE as CHAPTER_HEAD_RE
+from akshara.ir.folios import roman_to_int
 
 
 def collect_running_header_context(blocks: list[dict[str, Any]]) -> tuple[frozenset[str], frozenset[int]]:

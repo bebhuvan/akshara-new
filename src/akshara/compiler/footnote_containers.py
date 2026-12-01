@@ -27,8 +27,8 @@ from akshara.core.tags import (
     split_tagged_lines,
     strip_footnote_callouts_plain,
 )
-from akshara.extraction.hyphen_policy import join_boundary_tagged_pair
-from akshara.validation.apparatus_and_integrity import FOOTNOTE_CALLOUT_CARRIERS
+from akshara.ir.hyphen_policy import join_boundary_tagged_pair
+from akshara.ir.apparatus_order import FOOTNOTE_CALLOUT_CARRIERS
 
 _MAJOR_HEAD_RE = re.compile(
     r"^\s*(?:CHAPTER|PART|BOOK|SECTION|APPENDIX|LECTURE|TABLE|STATEMENT|SCHEDULE|MAP|PLATE)\b",
