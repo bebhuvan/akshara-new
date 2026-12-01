@@ -1,0 +1,68 @@
+{
+  "retrieved_at": "2026-11-29T12:15:06Z",
+  "retrieved_from": "https://archive.org/metadata/gokhaleeconomicr00kaleuoft/metadata",
+  "metadata": {
+    "title": "Gokhale and economic reforms : a brief account of the patient and persistent agitation for economic reforms carried on by the late Hon'ble, Mr. G.K. Gokhale, in the Viceroy's Legislative Council and outside being a thirty years' review of the financial and economic development of India",
+    "creator": "Kale, Vaman Govind",
+    "subject": [
+      "Gokhale, Gopal Krishna, 1866-1915",
+      "India -- Economic conditions"
+    ],
+    "description": [
+      "Includes bibliographical references and index",
+      "26"
+    ],
+    "publisher": "Poona : Aryabhushan Press",
+    "date": "1916",
+    "language": "eng",
+    "copyright-evidence-operator": "scanner-liz-ridolfo",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by scanner-liz-ridolfo for item gokhaleeconomicr00kaleuoft on August 22, 2007: no visible notice of copyright; stated date is 1917.",
+    "copyright-evidence-date": "20070822131314",
+    "sponsor": "MSN",
+    "contributor": "Robarts - University of Toronto",
+    "scanningcenter": "uoft",
+    "mediatype": "texts",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "call_number": "ADE-3892",
+    "updatedate": "2007-08-22 13:13:17",
+    "updater": "scanner-liz-ridolfo",
+    "identifier": "gokhaleeconomicr00kaleuoft",
+    "uploader": "liz@archive.org",
+    "addeddate": "2007-08-22 13:13:20",
+    "publicdate": "2007-08-22 13:13:26",
+    "imagecount": "266",
+    "ppi": "500",
+    "lcamid": "330835",
+    "rcamid": "332491",
+    "camera": "1Ds",
+    "operator": "scanner-joshua-boyle@archive.org",
+    "scanner": "ias5",
+    "scandate": "20070824011755",
+    "identifier-access": "http://www.archive.org/details/gokhaleeconomicr00kaleuoft",
+    "identifier-ark": "ark:/13960/t05x27r1n",
+    "bookplateleaf": "0004",
+    "curation": "[curator]marcus@archive.org[/curator][date]20070904040859[/date][state]approved[/state]",
+    "sponsordate": "20070831",
+    "filesxml": [
+      "Thu Mar 18 0:13:53 UTC 2010",
+      "Thu Dec 24 11:08:35 UTC 2020"
+    ],
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "backup_location": "ia903601_6",
+    "openlibrary_edition": "OL7248016M",
+    "openlibrary_work": "OL1772289W",
+    "external-identifier": "urn:oclc:record:697773695",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "100",
+    "page_number_module_version": "1.0.3",
+    "pdf_module_version": "0.0.23"
+  }
+}

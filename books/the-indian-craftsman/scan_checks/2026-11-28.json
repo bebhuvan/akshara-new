@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "the-indian-craftsman",
+  "check_id": "scan-check-2026-11-28",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:verify-2026-11-28",
+  "checked_at": "2026-11-28T11:55:00+00:00",
+  "method": "Direct 300-DPI scan render inspection against sources/the-indian-craftsman.originals.pdf leaf 84 (printed p. 62).",
+  "checks": [
+    {
+      "page_number": 84,
+      "block_id": "p0084-b0003",
+      "token": "as it is now is.",
+      "verdict": "printed_as_read",
+      "note": "Diplomatic fidelity (AGENTS.md §D4): 1909 print literally reads 'when the trade was not free, as it is now is.' on PDF leaf 84 (printed p. 62). Reverted earlier mistaken correction craftsman-p0084-b0003-dup-is."
+    }
+  ]
+}

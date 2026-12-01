@@ -8,11 +8,12 @@ imprint = "London: P. S. King & Son"
 collection = "indian-economic-history"
 language = "en"
 declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
 
 [source]
 archive_id = "reconstructingin00visvrich"
-source_pdf = ""
-source_pdf_sha256 = ""
+source_pdf = "sources/reconstructing-india-visvesvaraya-1920.originals.pdf"
+source_pdf_sha256 = "ea499346f2ff7007b744891fde0f0aad02976660fc4549e0e372e8c6b1ed4a58"
 
 [taxonomy]
 period_covered = "1900-1920"

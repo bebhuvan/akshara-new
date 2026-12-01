@@ -141,6 +141,7 @@ uv run python benchmarks/exam/levers/reread.py LEVER --set tuning --cap-usd N
 | E9 | 11-14 | Do Claude models (Haiku/Sonnet/Opus 5.5) read the exam better? | $11.49 | No: all behind Hydrogen and Flash on letters and accents; they omit text rather than modernise; native strips hurt | D27 |
 | E10 | 11-19 | Do Gemini 4 Neon and Gemini Decision 1 help on Akshara vision tasks? | $5.26 | Neon halves char (0.58->0.38%) & markup (17.6->10.1%) errors at 2.2x Hydrogen cost, ties on diacritics/tables; Decision 1 aces tables (100%) but fails orientation (67.5%) & micro-glyphs (54.8%) | D36 |
 | E11 | 11-29 | Flash low/medium/prompt vs Hydrogen vs Flash+H Audit vs NVIDIA OCR/VL (32 pp.) | $2.44 | Hydrogen cuts S0+S1 84% (25->4, ZWEP 90.6%); Flash+H Audit wins quirky prose at 96.3% prec ($0.0086/p prod); Flash med (0% held-out gain) & prompt addendum rejected | D89 |
+| E12 | 11-29 | Do single-page Claude Haiku/Sonnet/Opus 5.5 beat Flash on clean Modern English books (12 pp.)? | $1.77 | 0 omissions in single-page mode: Opus low leads fidelity (100% ZWEP, 91.7% ZDEP, $0.0229/p Batch); Sonnet 100% ZWEP but margin-hyphen bug; Haiku (58.3%) unfit; default routing unchanged | — |
 
 ---
 
@@ -255,6 +256,21 @@ Isolated 32-page stress panel (`16` tuning / `16` held-out; `12,413` gold words 
 
 Also rejected on the `16`-page `tuning` split (`$0.0928`, `$0.00580/p`): `Flash low` + 4-rule precision prompt addendum, which over-inserted long-`ſ` (`1.566x` gold), hallucinated `h̄`, broke table alignment, and still modernized `dispeeded -> speeded`.
 
+### 6.10 Claude Single-Page Modern English Books Bake-Off (E12; 2026-11-29)
+
+Isolated 12-page Modern English panel across 6 volumes (`1891–1925`, `~3,627` words; `5` pure prose + `7` apparatus-rich; `$1.7698` across 60 Anthropic single-page lossless WebP calls using cached `13,512`-token prompts, `0` errors; `$0.00` Gemini spend reusing canonical Flash IR; `100%` visually checked against 300-DPI scans; full report in `workspace/experiments/_bakeoff_claude_modern_english_20261129/REPORT.md`):
+
+| Arm (12 Modern English pp.) | Omissions | S0 | S1 | S0+S1 | S2 | S0–S2 | S3 | ZWEP% | ZDEP% | Batch `$/p` *(proj.)* | 300-p Book |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `gemini-3.8-flash` (`low`, canonical) | 0 | 1 | 0 | **1** | 4 | **5** | 11 | 91.7% | 66.7% | `$0.0031` | `$0.93` |
+| `claude-haiku-5-5` (`low`, single-page) | 0 | 2 | 3 | **5** | 3 | **8** | 10 | 58.3% | 41.7% | `$0.0006` | `$0.18` |
+| `claude-sonnet-5-5` (`low`, single-page) | 0 | **0** | **0** | **0** | 3 | **3** | 6 | **100.0%** | 83.3% | `$0.0114` | `$3.43` |
+| `claude-sonnet-5-5` (`medium`* , single-page) | 0 | 0 | 1 | **1** | 3 | **4** | 5 | 91.7% | 75.0% | `$0.0115` | `$3.44` |
+| **`claude-opus-5-5` (`low`, single-page)** | **0** | **0** | **0** | **0** | **1** | **1** | **2** | **100.0%** | **91.7%** | `$0.0229` | `$6.87` |
+| `claude-opus-5-5` (`medium`* , single-page) | 0 | 0 | 0 | **0** | 2 | **2** | 2 | 100.0% | 83.3% | `$0.0230` | `$6.90` |
+
+*\*Technical note:* `AnthropicProvider` (`src/akshara/providers/anthropic.py`) sends `output_config.effort` without `thinking: {type: "adaptive"}`, so `thoughts_tokens=0` on both `medium` runs. Single-page images eliminated E9's omissions (`0/60`); `opus_low` caught Flash's silent `deligations -> delegations` fix, `POST-SCRIPTUM` running-header leak, `north-west -> northwest` dehyphenation, and `dutt_p0034` despatches, while Sonnet/Opus collapsed numeric en-dashes (`1780-96`) and Sonnet hallucinated 5–7 right-margin hyphens (`be-`, `make-`) on `naidu_p0026`. Default `english_prose` stays on `gemini-3.8-flash` (`7.4x` cheaper than Opus Batch); Opus single-page suits optional credit-funded modern English reads or cross-family audits.
+
 ---
 
 ## 7. Open questions and next experiments
@@ -295,3 +311,4 @@ Also rejected on the `16`-page `tuning` split (`$0.0928`, `$0.00580/p`): `Flash 
 - 2026-11-14: E9 Claude bake-off run ($11.49) and recorded (§6.7); D27.
 - 2026-11-19: E10 Gemini 4 Neon full 54-page exam ($5.24) and Gemini Decision 1 probe ($0.015) recorded (§6.8); D36.
 - 2026-11-29: E11 32-page Flash (`low`/`medium`/prompt) vs Hydrogen vs Flash+Hydrogen Diff-Audit vs NVIDIA OCR/VL stress bake-off ($2.44) recorded (§6.9); 3-bucket `reader_profile` routing (`english_prose`, `english_prose_audited`, `historic_print`) codified in D89.
+- 2026-11-29: E12 12-page Claude single-page Modern English Books bake-off ($1.77) recorded (§6.10); 0 omissions in single-page mode, Opus `low` led fidelity (91.7% ZDEP, $0.0229/p Batch), default Flash routing kept.

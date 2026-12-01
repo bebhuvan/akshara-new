@@ -100,7 +100,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional Gemini synchronous service tier (e.g. flex for 50%% off)",
     )
-    p_ext.add_argument("--batch", action="store_true", help="Use Gemini Batch API (50%% discount)")
+    p_ext.add_argument("--batch", action="store_true", help="Use Batch API (Gemini or Anthropic, 50%% discount)")
     p_ext.add_argument("--book-map", action="store_true", help="Run global PDF BookMap survey via Gemini Files API")
     p_ext.add_argument("--max-workers", type=int, default=None)
     p_ext.add_argument("--cost-ceiling-usd", type=float, default=None)

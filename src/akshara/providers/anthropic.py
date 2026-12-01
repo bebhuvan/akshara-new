@@ -13,17 +13,22 @@ How a page is shown to Claude (D26, D27):
 - Output is grammar-constrained to ``page_extract_wire`` (structured outputs) and then validated against
   the full schema, since the API cannot enforce numeric bounds or exact array lengths.
 - The static system prompt and extraction prompt are cached (a 0.05x read price on later pages).
+- Message Batches API (``--batch``) submits byte-bounded request shards to ``/v1/messages/batches`` for
+  a 50% flat discount stacked with ephemeral prompt caching.
 - No server-side refusal fallback: a different model must never read a page in a bake-off (D9).
 """
 
 from __future__ import annotations
 
 import base64
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 import copy
 import io
 import json
 import math
 import os
+from pathlib import Path
 import random
 import time
 from dataclasses import dataclass
@@ -38,6 +43,7 @@ from akshara.core.hashes import sha256_json
 from akshara.core.pricing import estimate_cost_usd
 from akshara.core.schema import SchemaValidationError, load_schema, validate_data
 from akshara.providers.base import (
+    BatchItemRequest,
     ProviderError,
     ProviderErrorKind,
     ProviderRequest,
@@ -46,7 +52,10 @@ from akshara.providers.base import (
 )
 
 API_URL = "https://api.anthropic.com/v1/messages"
+BATCH_API_URL = "https://api.anthropic.com/v1/messages/batches"
 API_VERSION = "2026-10-21"
+MAX_BATCH_SHARD_BYTES = 180 * 1024 * 1024
+MAX_BATCH_ITEMS = 10_000
 
 # High-resolution tier (Claude 4.7 and later, which includes every 5.5 model): docs "Vision", checked 2026-11-14.
 MAX_EDGE_PX = 2576
@@ -80,6 +89,15 @@ _STOP_ERRORS = {
     "stop_sequence": ProviderErrorKind.UNKNOWN,
 }
 _RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504, 529}
+_BATCH_ERROR_KINDS = {
+    "authentication_error": ProviderErrorKind.AUTH,
+    "permission_error": ProviderErrorKind.AUTH,
+    "rate_limit_error": ProviderErrorKind.RATE_LIMITED,
+    "overloaded_error": ProviderErrorKind.PROVIDER_UNAVAILABLE,
+    "api_error": ProviderErrorKind.PROVIDER_UNAVAILABLE,
+    "timeout_error": ProviderErrorKind.TIMEOUT,
+    "request_timeout": ProviderErrorKind.TIMEOUT,
+}
 
 
 @dataclass(frozen=True)
@@ -313,6 +331,8 @@ def build_page_content(image_path: str, mode: str) -> tuple[list[dict[str, Any]]
 class AnthropicProvider:
     name = "anthropic"
     pricing_family = "anthropic"
+    MAX_BATCH_SHARD_BYTES = MAX_BATCH_SHARD_BYTES
+    MAX_BATCH_ITEMS = MAX_BATCH_ITEMS
 
     def __init__(
         self,
@@ -330,6 +350,54 @@ class AnthropicProvider:
         self.max_retries = max_retries
         self.base_backoff_s = base_backoff_s
         self._session = session or requests
+        self._batch_meta_by_key: dict[str, dict[str, Any]] = {}
+
+    def _headers(self, *, json_content: bool = True) -> dict[str, str]:
+        headers = {
+            "x-api-key": self.api_key or "",
+            "anthropic-version": API_VERSION,
+        }
+        if json_content:
+            headers["content-type"] = "application/json"
+        return headers
+
+    def _fallback_meta(self, request: ProviderRequest) -> dict[str, Any]:
+        effort = resolve_effort(request.settings.get("thinking_level"))
+        output_cap = int(request.settings.get("max_output_tokens") or 16384)
+        return {"effort": effort, "max_tokens": output_cap + _THINKING_HEADROOM[effort], "images": []}
+
+    def _request_with_retry(
+        self,
+        method: str,
+        url: str,
+        *,
+        json_body: dict[str, Any] | None = None,
+        timeout_s: float = 120.0,
+    ) -> Any:
+        headers = self._headers(json_content=json_body is not None)
+        last_msg = "Exhausted Claude batch retries"
+        for attempt in range(self.max_retries + 1):
+            resp_headers = None
+            try:
+                if method == "POST":
+                    resp = self._session.post(url, headers=headers, json=json_body, timeout=timeout_s)
+                else:
+                    resp = self._session.get(url, headers=headers, timeout=timeout_s)
+            except requests.Timeout:
+                last_msg = "Claude request timed out"
+            except requests.RequestException as exc:
+                last_msg = self._redact(str(exc))
+            else:
+                if resp.status_code == 200:
+                    return resp
+                err = self._http_error(resp)
+                last_msg = err.message
+                if resp.status_code not in _RETRYABLE_STATUS:
+                    raise RuntimeError(last_msg)
+                resp_headers = resp.headers
+            if attempt < self.max_retries:
+                time.sleep(self._backoff(attempt, resp_headers))
+        raise RuntimeError(last_msg)
 
     def build_payload(self, request: ProviderRequest) -> tuple[dict[str, Any], dict[str, Any]]:
         effort = resolve_effort(request.settings.get("thinking_level"))
@@ -427,9 +495,15 @@ class AnthropicProvider:
         return text.replace(self.api_key, "[REDACTED]") if self.api_key else text
 
     def _parse_response(
-        self, request: ProviderRequest, raw: dict[str, Any], started: float, meta: dict[str, Any]
+        self,
+        request: ProviderRequest,
+        raw: dict[str, Any],
+        started: float,
+        meta: dict[str, Any],
+        *,
+        is_batch: bool = False,
     ) -> ProviderResult:
-        prov = self._provenance(raw, started, meta)
+        prov = self._provenance(raw, started, meta, is_batch=is_batch)
         stop = raw.get("stop_reason")
         if stop != "end_turn":
             details = raw.get("stop_details") or {}
@@ -461,7 +535,9 @@ class AnthropicProvider:
                 )
         return ProviderSuccess(data=data, raw_response=raw, provenance=prov)
 
-    def _provenance(self, raw: dict[str, Any], started: float, meta: dict[str, Any]) -> dict[str, Any]:
+    def _provenance(
+        self, raw: dict[str, Any], started: float, meta: dict[str, Any], *, is_batch: bool = False
+    ) -> dict[str, Any]:
         usage = raw.get("usage") or {}
         uncached_in = int(usage.get("input_tokens") or 0)
         cache_read = int(usage.get("cache_read_input_tokens") or 0)
@@ -478,8 +554,9 @@ class AnthropicProvider:
             thinking,
             cached_input_tokens=cache_read,
             cache_write_input_tokens=cache_write,
+            is_batch=is_batch,
         )
-        return {
+        prov: dict[str, Any] = {
             "provider": self.name,
             "model": self.api_model,
             "image_mode": self.image_mode,
@@ -497,3 +574,160 @@ class AnthropicProvider:
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "response_hash": sha256_json(raw),
         }
+        if is_batch:
+            prov["is_batch"] = True
+        return prov
+
+    # --- Anthropic Message Batches API (50% Discount + Ephemeral Prompt Caching) ---
+
+    def submit_batch_jobs(
+        self,
+        items: list[BatchItemRequest],
+        jsonl_staging_path: str | Path,
+        *,
+        display_name: str = "akshara-batch",
+        max_shard_bytes: int | None = None,
+        existing_shards: list[dict[str, Any]] | None = None,
+        on_shard_submitted: Callable[[list[dict[str, Any]]], None] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Pack requests into byte-bounded shards and submit 50%-off Anthropic Message Batch jobs."""
+        del jsonl_staging_path, display_name
+        if not self.api_key:
+            raise RuntimeError("ANTHROPIC_API_KEY is not set")
+
+        shard_cap = int(max_shard_bytes or self.MAX_BATCH_SHARD_BYTES)
+        shards_reqs: list[list[dict[str, Any]]] = []
+        cur_reqs: list[dict[str, Any]] = []
+        cur_bytes = 0
+
+        for item in items:
+            body, meta = self.build_payload(item.request)
+            self._batch_meta_by_key[item.key] = meta
+            req_entry = {"custom_id": item.key, "params": body}
+            entry_bytes = len(json.dumps(req_entry, ensure_ascii=False).encode("utf-8"))
+            if cur_reqs and ((cur_bytes + entry_bytes) > shard_cap or len(cur_reqs) >= self.MAX_BATCH_ITEMS):
+                shards_reqs.append(cur_reqs)
+                cur_reqs = []
+                cur_bytes = 0
+            cur_reqs.append(req_entry)
+            cur_bytes += entry_bytes
+        if cur_reqs:
+            shards_reqs.append(cur_reqs)
+
+        prior_by_idx: dict[int, dict[str, Any]] = {
+            int(s["shard_index"]): dict(s) for s in (existing_shards or []) if s.get("job_name") and "shard_index" in s
+        }
+        submitted: list[dict[str, Any]] = []
+        for idx, s_reqs in enumerate(shards_reqs):
+            if idx in prior_by_idx:
+                submitted.append(prior_by_idx[idx])
+                continue
+            resp = self._request_with_retry("POST", BATCH_API_URL, json_body={"requests": s_reqs})
+            batch_id = str((resp.json() or {}).get("id") or "")
+            if not batch_id:
+                raise RuntimeError("Anthropic Message Batches response missing batch id")
+            entry = {"shard_index": idx, "job_name": batch_id, "item_count": len(s_reqs)}
+            submitted.append(entry)
+            if on_shard_submitted is not None:
+                on_shard_submitted(list(submitted))
+        return submitted
+
+    def wait_and_collect_batches(
+        self,
+        job_names: list[str],
+        items_by_key: dict[str, ProviderRequest],
+        *,
+        poll_interval_s: float = 10.0,
+        timeout_s: float = 86400.0,
+        uploaded_files_by_job: dict[str, str] | None = None,
+        raw_output_dir: str | Path | None = None,
+    ) -> dict[str, ProviderResult]:
+        """Poll one or more Anthropic Message Batch shards concurrently and merge keyed results."""
+        del uploaded_files_by_job
+        if len(job_names) == 1:
+            return self.wait_and_collect_batch(
+                job_names[0],
+                items_by_key,
+                poll_interval_s=poll_interval_s,
+                timeout_s=timeout_s,
+                raw_output_dir=raw_output_dir,
+            )
+        merged: dict[str, ProviderResult] = {}
+        with ThreadPoolExecutor(max_workers=min(8, max(1, len(job_names)))) as pool:
+            futs = [
+                pool.submit(
+                    self.wait_and_collect_batch,
+                    jname,
+                    items_by_key,
+                    poll_interval_s=poll_interval_s,
+                    timeout_s=timeout_s,
+                    raw_output_dir=raw_output_dir,
+                )
+                for jname in job_names
+            ]
+            for fut in futs:
+                part = fut.result()
+                for k, v in part.items():
+                    if k not in merged or isinstance(v, ProviderSuccess):
+                        merged[k] = v
+        return merged
+
+    def wait_and_collect_batch(
+        self,
+        job_name: str,
+        items_by_key: dict[str, ProviderRequest],
+        *,
+        poll_interval_s: float = 10.0,
+        timeout_s: float = 86400.0,
+        raw_output_dir: str | Path | None = None,
+    ) -> dict[str, ProviderResult]:
+        """Poll an Anthropic Message Batch job until ended, download results JSONL, and parse responses."""
+        started = time.time()
+        status_url = f"{BATCH_API_URL}/{job_name}"
+        while True:
+            status = self._request_with_retry("GET", status_url).json() or {}
+            if status.get("processing_status") == "ended":
+                break
+            if (time.time() - started) > timeout_s:
+                raise TimeoutError(f"Anthropic batch {job_name} timed out after {timeout_s}s")
+            time.sleep(poll_interval_s)
+
+        results_url = str(status.get("results_url") or f"{status_url}/results")
+        raw_jsonl = str(self._request_with_retry("GET", results_url, timeout_s=300.0).text or "")
+        if raw_output_dir is not None:
+            out_dir = Path(raw_output_dir)
+            out_dir.mkdir(parents=True, exist_ok=True)
+            safe_name = "".join(c if c.isalnum() or c in "-_." else "_" for c in str(job_name))
+            (out_dir / f"{safe_name}.jsonl").write_text(raw_jsonl, encoding="utf-8")
+
+        parsed: dict[str, ProviderResult] = {}
+        for line in raw_jsonl.splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            key = str(row.get("custom_id") or "")
+            result = row.get("result") or {}
+            rtype = str(result.get("type") or "")
+            if rtype == "succeeded":
+                req = items_by_key.get(key) or ProviderRequest(prompt="")
+                meta = self._batch_meta_by_key.get(key) or self._fallback_meta(req)
+                parsed[key] = self._parse_response(req, result.get("message") or {}, started, meta, is_batch=True)
+            elif rtype == "errored":
+                err_obj = result.get("error") or {}
+                inner = err_obj.get("error") if isinstance(err_obj.get("error"), dict) else err_obj
+                err_type = str(inner.get("type") or err_obj.get("type") or "")
+                err_msg = str(inner.get("message") or err_obj.get("message") or "Batch item errored")
+                kind = _BATCH_ERROR_KINDS.get(err_type, ProviderErrorKind.UNKNOWN)
+                detail = f"Claude batch {err_type}: {err_msg}" if err_type else err_msg
+                parsed[key] = ProviderError(kind, self._redact(detail), raw_response=row)
+            elif rtype == "expired":
+                parsed[key] = ProviderError(ProviderErrorKind.TIMEOUT, "Claude batch request expired", raw_response=row)
+            elif rtype == "canceled":
+                parsed[key] = ProviderError(
+                    ProviderErrorKind.UNKNOWN, "Claude batch request canceled", raw_response=row
+                )
+            else:
+                parsed[key] = ProviderError(
+                    ProviderErrorKind.UNKNOWN, f"Unknown Claude batch result type: {rtype}", raw_response=row
+                )
+        return parsed

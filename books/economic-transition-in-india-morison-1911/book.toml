@@ -8,11 +8,12 @@ imprint = "London: John Murray"
 collection = "indian-economic-history"
 language = "en"
 declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
 
 [source]
 archive_id = "economictransiti00moriuoft"
-source_pdf = ""
-source_pdf_sha256 = ""
+source_pdf = "sources/economic-transition-in-india-morison-1911.originals.pdf"
+source_pdf_sha256 = "961351666c18f701de0d64097ff5d16e65c1485fa5bf46bd7a4e4502a33ae069"
 
 [taxonomy]
 period_covered = "1800-1911"

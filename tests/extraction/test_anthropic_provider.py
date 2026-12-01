@@ -33,13 +33,15 @@ GOOD_PAGE = {
 
 
 class FakeResponse:
-    def __init__(self, status: int, body: dict[str, Any], headers: dict[str, str] | None = None) -> None:
+    def __init__(self, status: int, body: dict[str, Any] | str, headers: dict[str, str] | None = None) -> None:
         self.status_code = status
         self._body = body
         self.headers = headers or {}
-        self.text = json.dumps(body)
+        self.text = body if isinstance(body, str) else json.dumps(body)
 
     def json(self) -> dict[str, Any]:
+        if isinstance(self._body, str):
+            return json.loads(self._body)
         return self._body
 
 
@@ -49,7 +51,11 @@ class FakeSession:
         self.calls: list[dict[str, Any]] = []
 
     def post(self, url: str, *, headers: dict[str, str], json: dict[str, Any], timeout: float) -> FakeResponse:
-        self.calls.append({"url": url, "headers": headers, "json": json, "timeout": timeout})
+        self.calls.append({"method": "POST", "url": url, "headers": headers, "json": json, "timeout": timeout})
+        return self.responses.pop(0)
+
+    def get(self, url: str, *, headers: dict[str, str], timeout: float) -> FakeResponse:
+        self.calls.append({"method": "GET", "url": url, "headers": headers, "timeout": timeout})
         return self.responses.pop(0)
 
 
@@ -450,3 +456,264 @@ def test_pipeline_reads_a_page_with_the_claude_reader(tmp_path):
     stored = json.loads((run_dir / "evidence" / "raw_pages" / "page_0001.json").read_text(encoding="utf-8"))
     assert stored["provenance"]["provider"] == "anthropic"
     assert stored["provenance"]["cost_estimate_usd"] > 0
+
+
+def test_anthropic_batch_submit_shards_and_resumes(tmp_path):
+    from akshara.providers import BatchItemRequest
+    from akshara.providers.anthropic import BATCH_API_URL
+
+    img = _page_png(tmp_path, (800, 1200))
+    items = [BatchItemRequest(key=f"page_{i:04d}", request=_request(img)) for i in range(1, 3)]
+
+    no_key_provider = AnthropicProvider(model="claude-sonnet-5-5", api_key="", session=FakeSession())
+    with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
+        no_key_provider.submit_batch_jobs(items, tmp_path / "batch_requests.jsonl")
+
+    sess = FakeSession(
+        FakeResponse(200, {"id": "msgbatch_shard_0", "processing_status": "in_progress"}),
+        FakeResponse(200, {"id": "msgbatch_shard_1", "processing_status": "in_progress"}),
+    )
+    callbacks: list[list[dict[str, Any]]] = []
+    provider = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test-batch", session=sess)
+    shards = provider.submit_batch_jobs(
+        items,
+        tmp_path / "batch_requests.jsonl",
+        max_shard_bytes=100,
+        on_shard_submitted=lambda cur: callbacks.append(cur),
+    )
+
+    assert len(shards) == 2
+    assert [s["job_name"] for s in shards] == ["msgbatch_shard_0", "msgbatch_shard_1"]
+    assert len(callbacks) == 2 and len(callbacks[0]) == 1 and len(callbacks[1]) == 2
+    assert len(sess.calls) == 2
+    for idx, call in enumerate(sess.calls):
+        assert call["method"] == "POST"
+        assert call["url"] == BATCH_API_URL
+        assert call["headers"]["x-api-key"] == "sk-test-batch"
+        assert call["headers"]["anthropic-version"] == API_VERSION
+        reqs = call["json"]["requests"]
+        assert len(reqs) == 1
+        assert reqs[0]["custom_id"] == f"page_{idx + 1:04d}"
+        assert reqs[0]["params"]["messages"][0]["content"][0]["cache_control"] == {"type": "ephemeral"}
+
+    # Resuming with shard 0 already recorded must skip posting shard 0 and only post shard 1.
+    resume_sess = FakeSession(FakeResponse(200, {"id": "msgbatch_shard_1_resumed", "processing_status": "in_progress"}))
+    resumed_provider = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test-batch", session=resume_sess)
+    resumed = resumed_provider.submit_batch_jobs(
+        items,
+        tmp_path / "batch_requests.jsonl",
+        max_shard_bytes=100,
+        existing_shards=[shards[0]],
+    )
+    assert len(resume_sess.calls) == 1
+    assert [s["job_name"] for s in resumed] == ["msgbatch_shard_0", "msgbatch_shard_1_resumed"]
+
+
+def test_anthropic_batch_wait_and_collect_results_and_discount(tmp_path):
+    from akshara.providers import ProviderError
+    from akshara.providers.anthropic import BATCH_API_URL
+
+    img = _page_png(tmp_path, (800, 1200))
+    items_by_key = {f"page_{i:04d}": _request(img) for i in range(1, 5)}
+    usage = {
+        "input_tokens": 2000,
+        "cache_read_input_tokens": 12000,
+        "cache_creation_input_tokens": 1000,
+        "output_tokens": 2500,
+        "output_tokens_details": {"thinking_tokens": 500},
+    }
+    results_url = f"{BATCH_API_URL}/msgbatch_1/results"
+    jsonl_body = "\n".join(
+        [
+            json.dumps(
+                {
+                    "custom_id": "page_0001",
+                    "result": {"type": "succeeded", "message": _message(usage=usage)},
+                }
+            ),
+            json.dumps(
+                {
+                    "custom_id": "page_0002",
+                    "result": {
+                        "type": "errored",
+                        "error": {"type": "error", "error": {"type": "rate_limit_error", "message": "slow down"}},
+                    },
+                }
+            ),
+            json.dumps({"custom_id": "page_0003", "result": {"type": "expired"}}),
+            json.dumps({"custom_id": "page_0004", "result": {"type": "canceled"}}),
+        ]
+    )
+    sess = FakeSession(
+        FakeResponse(200, {"id": "msgbatch_1", "processing_status": "in_progress"}),
+        FakeResponse(200, {"id": "msgbatch_1", "processing_status": "ended", "results_url": results_url}),
+        FakeResponse(200, jsonl_body),
+    )
+    provider = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test-batch", session=sess)
+    raw_out = tmp_path / "batch_outputs"
+    results = provider.wait_and_collect_batches(
+        ["msgbatch_1"], items_by_key, poll_interval_s=0.0, raw_output_dir=raw_out
+    )
+
+    assert len(sess.calls) == 3
+    assert sess.calls[0]["url"] == f"{BATCH_API_URL}/msgbatch_1"
+    assert sess.calls[2]["url"] == results_url
+    assert (raw_out / "msgbatch_1.jsonl").read_text(encoding="utf-8") == jsonl_body
+
+    ok = results["page_0001"]
+    assert isinstance(ok, ProviderSuccess)
+    assert ok.provenance["is_batch"] is True
+    expected_cost = estimate_cost_usd(
+        "anthropic",
+        "claude-sonnet-5-5",
+        15000,
+        2000,
+        500,
+        cached_input_tokens=12000,
+        cache_write_input_tokens=1000,
+        is_batch=True,
+    )
+    live_cost = estimate_cost_usd(
+        "anthropic",
+        "claude-sonnet-5-5",
+        15000,
+        2000,
+        500,
+        cached_input_tokens=12000,
+        cache_write_input_tokens=1000,
+        is_batch=False,
+    )
+    assert ok.provenance["cost_estimate_usd"] == expected_cost
+    assert ok.provenance["cost_estimate_usd"] == pytest.approx(live_cost * 0.5)
+
+    assert isinstance(results["page_0002"], ProviderError)
+    assert results["page_0002"].kind == ProviderErrorKind.RATE_LIMITED
+    assert "slow down" in results["page_0002"].message
+    assert isinstance(results["page_0003"], ProviderError)
+    assert results["page_0003"].kind == ProviderErrorKind.TIMEOUT
+    assert isinstance(results["page_0004"], ProviderError)
+    assert results["page_0004"].kind == ProviderErrorKind.UNKNOWN
+
+
+def test_pipeline_runs_anthropic_batch_primary_and_respects_ceiling(tmp_path):
+    import shutil
+
+    import pymupdf as fitz
+
+    from akshara.core.config import BookConfig
+    from akshara.core.paths import RepoPaths
+    from akshara.extraction.pipeline import run_extraction_pipeline
+    from akshara.providers.anthropic import BATCH_API_URL
+
+    src_root = RepoPaths.from_root().root
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(src_root / sub, tmp_path / sub)
+    repo = RepoPaths.from_root(tmp_path)
+
+    pdf_path = tmp_path / "two_pages.pdf"
+    doc = fitz.open()
+    lines = [
+        "First page of modern Indian economic commentary on tariffs and industry.",
+        "Second page continuing the discussion of Bombay textile mills and railways.",
+    ]
+    for txt in lines:
+        doc.new_page(width=595, height=842).insert_text((72, 120), txt)
+    doc.save(pdf_path)
+    doc.close()
+
+    cfg = BookConfig(
+        book_id="claude-batch-probe",
+        title="Claude Batch Probe",
+        authors=["Test"],
+        publication_year=1916,
+        collection="indian-economic-history",
+        source_pdf=str(pdf_path),
+        extraction_overrides={
+            "primary_provider": "anthropic",
+            "primary_model": "claude-sonnet-5-5",
+            "allow_fallback_models": False,
+            "dual_witness_on_tables": False,
+            "blind_totals_strip_on_tables": False,
+            "enable_continuation_arbiter": False,
+            "enable_context_cache": False,
+        },
+    )
+    cfg.save(paths=repo)
+
+    # 1. Pre-batch ceiling guard halts cleanly before posting any batch request.
+    blocked_sess = FakeSession()
+    blocked_reader = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test-batch", session=blocked_sess)
+    blocked_dir = repo.run_dir("claude-batch-probe", "batch-blocked", kind="experiment")
+    blocked_env = run_extraction_pipeline(
+        cfg,
+        pdf_path,
+        blocked_dir,
+        use_batch=True,
+        cost_ceiling_usd=0.001,
+        primary_provider_override=blocked_reader,
+        paths=repo,
+    )
+    assert blocked_sess.calls == []
+    assert all(p["status"] == "fail_closed" for p in blocked_env["pages"])
+    assert all("halted_by_pre_batch_ceiling" in p["provenance"]["reason"] for p in blocked_env["pages"])
+
+    # 2. Normal --batch run posts once, polls, archives raw JSONL, and writes 50%-off ledger entries.
+    results_url = f"{BATCH_API_URL}/msgbatch_pipe_1/results"
+    jsonl_body = "\n".join(
+        [
+            json.dumps(
+                {
+                    "custom_id": f"page_{idx:04d}",
+                    "result": {
+                        "type": "succeeded",
+                        "message": _message(
+                            text=json.dumps(
+                                {
+                                    "printed_folio": str(idx),
+                                    "page_orientation": "upright",
+                                    "warning_codes": [],
+                                    "blocks": [{"type": "body", "bbox": [120, 130, 880, 160], "text": lines[idx - 1]}],
+                                }
+                            )
+                        ),
+                    },
+                }
+            )
+            for idx in (1, 2)
+        ]
+    )
+    ok_sess = FakeSession(
+        FakeResponse(200, {"id": "msgbatch_pipe_1", "processing_status": "in_progress"}),
+        FakeResponse(200, {"id": "msgbatch_pipe_1", "processing_status": "ended", "results_url": results_url}),
+        FakeResponse(200, jsonl_body),
+    )
+    ok_reader = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test-batch", session=ok_sess)
+    ok_dir = repo.run_dir("claude-batch-probe", "batch-ok", kind="experiment")
+    orig_wait = AnthropicProvider.wait_and_collect_batches
+    try:
+        AnthropicProvider.wait_and_collect_batches = lambda self, job_names, items_by_key, **kw: orig_wait(
+            self, job_names, items_by_key, poll_interval_s=0.0, **kw
+        )
+        ok_env = run_extraction_pipeline(
+            cfg,
+            pdf_path,
+            ok_dir,
+            use_batch=True,
+            cost_ceiling_usd=1.0,
+            primary_provider_override=ok_reader,
+            paths=repo,
+        )
+    finally:
+        AnthropicProvider.wait_and_collect_batches = orig_wait
+
+    assert [p["status"] for p in ok_env["pages"]] == ["extracted", "extracted"]
+    batch_meta = json.loads((ok_dir / "evidence" / "batch_job.json").read_text(encoding="utf-8"))
+    assert batch_meta["model"] == "claude-sonnet-5-5"
+    assert batch_meta["job_names"] == ["msgbatch_pipe_1"]
+    assert (ok_dir / "evidence" / "batch_outputs" / "msgbatch_pipe_1.jsonl").is_file()
+    ledger = json.loads((ok_dir / "cost_ledger.json").read_text(encoding="utf-8"))
+    entries = ledger.get("entries") or []
+    assert len(entries) == 2
+    assert all(e["stage"] == "page_extract_batch" and e["provider"] == "anthropic" and e["is_batch"] for e in entries)
+    ir_blocks = json.loads((ok_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))
+    assert len(ir_blocks["pages"]) == 2

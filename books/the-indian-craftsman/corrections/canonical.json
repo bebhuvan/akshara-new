@@ -103,17 +103,6 @@
       "created_at": "2026-11-27T07:12:00+00:00"
     },
     {
-      "correction_id": "craftsman-p0084-b0003-dup-is",
-      "page_number": 84,
-      "block_id_hint": "p0084-b0003",
-      "anchor_text": "when the trade was not free, as it is now is.",
-      "op": "set_text",
-      "replacement_tagged_text": "To this day the citizens of Srinagar lament the prosperous days of old, when the trade was not free, as it is now.",
-      "reviewer": "scan-check:audit-2026-11-27",
-      "note": "Remove duplicated word 'is' from 'as it is now.' (verified against p. 84 scan).",
-      "created_at": "2026-11-27T07:12:00+00:00"
-    },
-    {
       "correction_id": "craftsman-p0086-b0005-italic-span",
       "page_number": 86,
       "block_id_hint": "p0086-b0005",

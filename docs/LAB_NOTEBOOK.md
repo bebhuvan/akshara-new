@@ -8,6 +8,54 @@
 
 ---
 
+## 2026-11-30 — 4-Book `gemini-4-hydrogen --batch` Re-Run (`g4-hydrogen-batch-v1`, 1,002 Extracted pp., `$14.8352` Gemini)
+- **Question**: After verifying all 4 Archive.org JP2 `.originals.pdf` witnesses (`triage-pdf` clean, `C2`, `400.0–500.9` DPI, `0` MRC derivatives, `0` missing leaves) and catching silent Sonnet folio/digit slips, how do clean `gemini-4-hydrogen --batch` (`low`) canonical runs compare against `sonnet55-batch-v1`?
+- **Setup & Run ID (`g4-hydrogen-batch-v1`, `--set-active`)**: `0` failures, `0` fallbacks (`100%` `gemini-4-hydrogen`), `0` blind-totals disagreements on Gokhale/Morison/Visvesvaraya (`1` on Lees-Smith), `validate-edition --all --strict-shelf` `76/76` OK, `akshara doctor` `ok: true`:
+  - `reconstructing-india-visvesvaraya-1920` (`342/352`, `$4.7178`, `3.1%` cached): **Rubric `100.0`** (`machine_checked` / **`SHIP`**, vs Sonnet `98.8`, `2` hotspots).
+  - `gokhale-and-economic-reforms-kale-1916` (`255/262`, `$3.7512`, `5.0%` cached): **Rubric `92.0`** (`community` / `HOLD`, vs Sonnet `83.0`; fixed `p.36` `21->24` & `p.52` `49->40` folios).
+  - `india-and-the-tariff-problem-lees-smith-1909` (`140/150`, `$2.0256`, `3.5%` cached): **Rubric `91.0`** (`community` / `HOLD`, vs Sonnet `90.0`).
+  - `economic-transition-in-india-morison-1911` (`265/268`, `$4.3406`, `1.4%` cached): **Rubric `79.8`** (`community` / `HOLD`, vs Sonnet `59.0` / rescued `68.0`; fixed `p.43` `81->31` folio, `p.186`/`187` broadsides `43`/`41` blocks natively, `p.242` WA `1,394,425` exact).
+- **Decision**: Promoted `g4-hydrogen-batch-v1` as canonical `active_run_id` across all 4 books (`$14.8352` = `$0.0148/p`); prefer `gemini-4-hydrogen --batch` over `claude-sonnet-5-5` for Indian works (~`1.37x` Sonnet's `$10.86` wave spend for cleaner metrics and zero Sonnet folio/digit/broadside blind spots).
+
+---
+
+## 2026-11-29 — Morison Broadside Rescue (`sonnet55-h4-broadside-v1`, `$0.3057` Gemini 4 Hydrogen)
+- **Question**: Does re-extracting only rotated broadside leaves `186` & `187` via `gemini-4-hydrogen` (resuming `263` clean Sonnet pages from `sonnet55-batch-v1`) recover the omitted table rows and clean up Morison?
+- **Setup & Result (`$0.3057 <= $0.35` cap)**: Resumed `263` Sonnet pages + extracted `p. 186` (`$0.1440`, `41` blocks) & `p. 187` (`$0.1511`, `40` blocks) on `gemini-4-hydrogen` + arbiter (`$0.0106`), raising total blocks `1,961 -> 2,029`, footnotes `83 -> 86`, tables `15 -> 16`, and Rubric **`59.0 -> 68.0`** (`suspected_text_omission` `1 -> 0`, `footnote_marker_mismatch` `2 -> 0`). Visual scan checks confirmed `p. 186`/`187` recovered all 6 sections + all 4 footnotes (minor `p. 187` `4 75,059` space), `p. 243` `Total` & `Grand total` 100% exact (validator double-counts subtotals), and `p. 242` `[b15]` Western Australia `1,391,425` vs printed `1,394,425` (`1`-digit slip).
+- **Decision**: Locked `sonnet55-h4-broadside-v1` as `active_run_id` (`HOLD` at Rubric `68.0` until `p. 242` Western Australia digit fix + `p. 233`/`242`/`243` scan checks land).
+
+---
+
+## 2026-11-29 — 4-Book Canonical `claude-sonnet-5-5 --batch` Wave (`sonnet55-batch-v1`, 1,002 Extracted pp., `$10.5523` Anthropic)
+- **Question**: How do full-book canonical `claude-sonnet-5-5` (`low`, `--batch`) runs perform at scale across four modern Indian economic history books (`1909–1920`)?
+- **Setup & Run ID (`sonnet55-batch-v1`, `--set-active`)**: Extracted (`0` failures, `0` Gemini fallbacks), compiled, passported, and validated (`validate-edition --all --strict-shelf` `76/76` OK, `akshara doctor` `ok: true`, `0` glued-word or inline-hyphen suspects across all 4 `BookAST`s):
+  - `reconstructing-india-visvesvaraya-1920` (London 1920, `500.9` DPI): `342/352` extracted (`10` blank), `10` shards (`msgbatch_01Hj4DdMBFv8NRxBFW9mwURf..`), `$3.3241` (`74.0%` cached), **Rubric `98.8`** (`community`, `6` open hotspots).
+  - `india-and-the-tariff-problem-lees-smith-1909` (London 1909, `500.3` DPI): `140/150` extracted (`10` blank), `3` shards (`msgbatch_01USFqXdTk5aKm49ygV8yuDj..`), `$1.4545` (`73.4%` cached), **Rubric `90.0`** (`community`, `8` open hotspots).
+  - `gokhale-and-economic-reforms-kale-1916` (Poona 1916, `500.0` DPI): `255/262` extracted (`7` blank), `7` shards (`msgbatch_01SwD2ber6isf5puN241p8hJ..`), `$2.8721` (`73.6%` cached), **Rubric `83.0`** (`community`, `278` open hotspots, `3/3` tables checked; `p. 240` scan check confirmed `Governoı-in-Council`, `cipital`, `characterastic` literal in print).
+  - `economic-transition-in-india-morison-1911` (London 1911, `400.0` DPI): `265/268` extracted (`3` blank), `7` shards (`msgbatch_018fo9Y4mEZUyJPCr4PXEXie..`), `$2.9015` (`73.9%` cached), **Rubric `59.0`** (`blocked_draft` / `QUARANTINE_FOR_LOOP_2`, `64` open hotspots). Scan checks: `p. 40`, `p. 220`, `p. 233` (`Rs. As. P.` balance sheet) 100% accurate (strip crop misaligned + decimal validator double-counts stacked totals/subtotals on `p. 233`/`242`/`243`), **but** rotated broadside table `p. 186` (printed `174`) omitted ~32 of 35 rows (`Cotton Mills` only; `suspected_text_omission` caught it).
+- **Decision**: **`SHIP` / clean community release** for `reconstructing-india` (`98.8`), `tariff-problem` (`90.0`), and `gokhale` (`83.0`); **`HOLD`** `morison` (`59.0`) pending a `gemini-4-hydrogen` re-read of broadside `p. 186` + table review of `pp. 242–243`. Also note: `pipeline.py` pre-batch ceiling guard assumes `0` cache for Anthropic (`$0.0180/p`), requiring `~$6.50` cap headroom on 342-p books even though actual cached spend was `$3.32`.
+
+---
+
+## 2026-11-29 — Live `D91` Anthropic Message Batches Canary (`canary-sonnet55-batch-v1`, 15 pp. / 3 Books, `$0.1975` Anthropic)
+- **Question**: Does `claude-sonnet-5-5` (`low`, `--batch`) run cleanly end-to-end on live Anthropic Message Batches (`D91`) and avoid phantom right-margin hyphens across Indian-press and London-press modern English books (`1909–1920`)?
+- **Setup & Run IDs**: `canary-sonnet55-batch-v1` (`--model anthropic/claude-sonnet-5-5 --thinking-level low --batch --cost-ceiling-usd 0.20`, `0` Gemini fallbacks):
+  - `gokhale-and-economic-reforms-kale-1916` (Poona 1916, `500.0` DPI): `pp. 11,46,138,210,251` (`msgbatch_01W9cQtqmV3FviQLEm7v3VCq`, `$0.061033`)
+  - `reconstructing-india-visvesvaraya-1920` (London 1920, `500.9` DPI): `pp. 13,32,95,185,339` (`msgbatch_01Wu1gaMJ56AfyccEERYiw38`, `$0.051718`)
+  - `india-and-the-tariff-problem-lees-smith-1909` (London 1909, `500.3` DPI): `pp. 17,72,106,115,131` (`msgbatch_01MgzC8Qoi1Z9ehE4s994vKy`, `$0.084700` incl. `$0.013578` live `blind_totals_strip` on `p. 106`)
+- **Quantitative Result & Spend (`$0.197451` total)**: `15/15` extracted (`0` failed/vetoed); prompt caching stacked cleanly (`14/15` pages hit `13,512` cached tokens = `73.9%`–`74.0%` cached input on Gokhale & Reconstructing, `59.2%` on Tariff; steady-state Batch rate `$0.0086–$0.0179/p`, avg `$0.0123/p` Batch across all 15 pp.). Visual scan checks across 9 pages (`Gokhale` `11,46,210,251`; `Reconstructing` `32,95`; `Tariff` `106,115,131`) confirmed **`0` phantom right-margin hyphens**, `0` omissions, exact raised decimal dots (`38·2`), exact table totals (`£8,004,000¹`, `0` strip disagreements), and faithful `blockquote` / `<sc>` / printer-typo preservation (`treasuray`, `Gekwar`). Minor `S2/S3` slips on `Gokhale`: `p. 11` `b01` bleed-through `<unclear>CONTENTS</unclear>` as `running_header`; `p. 251` `b04` stray comma `Gokhale, takes` and `b11`/`b24`/`b25`/`b26` en-dash-to-hyphen collapse.
+- **Decision**: **`GO` for `claude-sonnet-5-5 --batch`** on all three modern English books (`~$1.85–$2.15` Tariff, `~$3.20` Gokhale, `~$3.65` Reconstructing India projected at observed steady-state Batch rates).
+
+---
+
+## 2026-11-29 — Claude Single-Page Modern English Books Bake-Off (`_bakeoff_claude_modern_english_20261129`, `$1.7698` Anthropic)
+- **Question**: When given single full-page lossless WebP images (no strips), are `claude-haiku-5-5`, `claude-sonnet-5-5`, or `claude-opus-5-5` (`low`/`medium`) competitive with `gemini-3.8-flash` (`low`) on clean 1891–1925 English books?
+- **Setup & Run**: `workspace/experiments/_bakeoff_claude_modern_english_20261129` (`$4.50` cap, `$1.7698` across `60` Anthropic calls, `0` errors, `$0.00` Gemini spend reusing canonical Flash IR), `12` pages (`6` books, 1891–1925, `~3,627` words), `100%` crop-verified (`REPORT.md`, `scorecard.json`). Prompt caching hit `100%` on pp. 2–12 (`13,512` tok). Note: `AnthropicProvider` passes `output_config.effort` without `thinking: {type: "adaptive"}`, so `thoughts_tokens=0` on both `medium` arms.
+- **Quantitative Result**: **`0/60` omissions** in single-page mode (`E9` strip omissions vanished): `opus_low` **`100.0%` ZWEP / `91.7%` ZDEP** (`0 S0+S1, 1 S2, 2 S3`, `$0.0229/p` Batch = `$6.87`/300 pp.) beat `flash_low` (`91.7%` ZWEP / `66.7%` ZDEP, `$0.0031/p` = `$0.93`/300 pp., fixed `deligations->delegations` & leaked `POST-SCRIPTUM`); `sonnet_low` **`100.0%` ZWEP / `83.3%` ZDEP** (`$0.0114/p` Batch) hallucinated `7` margin hyphens (`be-`, `make-`, `the-`) on `naidu_p0026`; `sonnet_med` added phantom `be,`; `haiku_low` (`58.3%` ZWEP, `$0.0006/p`) merged paragraphs and hallucinated `illustration`/`Tothis`/`her ceforward` — unfit.
+- **Decision**: Keep default Flash/Hydrogen routing unchanged; reserve single-page Opus 5.5 (`low`) for optional credit-funded primary reads on clean Modern English prose (no tables/diacritics) or cross-family second-opinion audits.
+
+---
+
 ## 2026-11-29 — Witness Supersession (`in.ernet.dli.2015.210931`, 434 Leaves) & `gemini-4-hydrogen` Batch Run of *English Factories Vol. 2* (`g4-hydrogen-batch-v1`, `$10.4809`)
 - **Question**: Does replacing the corrupted 430-leaf bitonal TDL copy with the 600-PPI Rashtrapati Bhavan scan (`in.ernet.dli.2015.210931`, 434 leaves) + running full `gemini-4-hydrogen --batch` eliminate scan-damage `<unclear>` gaps and produce a clean canonical edition under `$12.00`?
 - **Setup & Run ID**: Replaced witness (`min_match=0.9992`, `600.2` median optical DPI, `0` missing/duplicate leaves, `0` JBIG2, `C1` triage), reset TDL corrections/ledger, ran `g4-hydrogen-batch-v1` (`--batch`, `--cost-ceiling-usd 12.00`, `--set-active`), added 7-section `chapter_map.json`, and compiled + generated Book Passport (`workspace/builds/passports/english-factories-india-1622-1623-vol-02.html`).

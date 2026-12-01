@@ -300,6 +300,30 @@
           ]
         }
       }
+    },
+    "84": {
+      "page_number": 84,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d9d68b5a008af66149f502798895831d35cbe038d990e15586194b1ca51bdbfc",
+      "page_text_sha256": "f3bc48fdfffb8c9a79052f88fef81948db69fa90b450a470f274b1411aacfb34",
+      "reviewer": "scan-check:verify-2026-11-28",
+      "verified_at": "2026-11-28T11:55:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "f37b302fb860c19a317b5f512845ae9a3776649a5b1cf5c4abb8c22d66c30e77",
+        "reread_block_ids": [
+          "p0084-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0084-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
     }
   }
 }

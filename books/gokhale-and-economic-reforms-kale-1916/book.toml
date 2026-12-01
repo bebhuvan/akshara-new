@@ -8,11 +8,12 @@ imprint = "Poona: Aryabhushan Press"
 collection = "indian-economic-history"
 language = "en"
 declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
 
 [source]
 archive_id = "gokhaleeconomicr00kaleuoft"
-source_pdf = ""
-source_pdf_sha256 = ""
+source_pdf = "sources/gokhale-and-economic-reforms-kale-1916.originals.pdf"
+source_pdf_sha256 = "7e9cf266fa98def923eaad5549f4c09f4ebe6727b0c9ff866dca98d89c60630f"
 
 [taxonomy]
 period_covered = "1885-1915"

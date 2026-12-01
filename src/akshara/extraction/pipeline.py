@@ -53,6 +53,7 @@ from akshara.extraction.normalize import (
     normalize_wire_page,
 )
 from akshara.providers import (
+    AnthropicProvider,
     BatchItemRequest,
     GeminiProvider,
     ProviderError,
@@ -544,7 +545,7 @@ def _run_extraction_pipeline_locked(
     adjudications: list[dict[str, Any]] = []
     witness_diffs: list[dict[str, Any]] = []
     batch_primary_mode = bool(
-        use_batch and isinstance(primary_provider, GeminiProvider) and len(extract_candidates) >= 2
+        use_batch and isinstance(primary_provider, (GeminiProvider, AnthropicProvider)) and len(extract_candidates) >= 2
     )
     batch_primary_completed = not batch_primary_mode
     try:
@@ -1313,7 +1314,7 @@ def _generate_page_extract_with_cache(
 
 def _run_gemini_batch_primary(
     *,
-    primary_provider: GeminiProvider,
+    primary_provider: GeminiProvider | AnthropicProvider,
     candidates: list[int],
     renders_dir: Path,
     rotated_pages: set[int] | None = None,
@@ -1445,7 +1446,7 @@ def _run_gemini_batch_primary(
         job_label = job_names[0] if len(job_names) == 1 else f"{len(job_names)} shards ({job_names[0]}..)"
         logger.info(
             "Stage 2/5 Batch",
-            f"polling Gemini Batch {job_label} ({len(candidates)} pages @ 50% discount)...",
+            f"polling {primary_provider.name.title()} Batch {job_label} ({len(candidates)} pages @ 50% discount)...",
             job_names=job_names,
             candidate_count=len(candidates),
         )
@@ -1455,7 +1456,10 @@ def _run_gemini_batch_primary(
         if s.get("job_name") and s.get("uploaded_file_name")
     }
     collect_kw: dict[str, Any] = {"uploaded_files_by_job": uploaded_files_by_job or None}
-    if type(primary_provider).wait_and_collect_batches is GeminiProvider.wait_and_collect_batches:
+    if type(primary_provider).wait_and_collect_batches in (
+        GeminiProvider.wait_and_collect_batches,
+        AnthropicProvider.wait_and_collect_batches,
+    ):
         collect_kw["raw_output_dir"] = run_root / "evidence" / "batch_outputs"
     batch_results = primary_provider.wait_and_collect_batches(job_names, req_by_key, **collect_kw)
     for pnum in candidates:
@@ -1472,7 +1476,7 @@ def _run_gemini_batch_primary(
             ledger.release_and_record(
                 0.0,
                 stage="page_extract_batch",
-                provider=prov.get("provider", "gemini"),
+                provider=prov.get("provider", primary_provider.name),
                 model=prov.get("model", primary_provider.model),
                 cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                 page_number=pnum,
@@ -1508,7 +1512,7 @@ def _run_gemini_batch_primary(
                 ledger.release_and_record(
                     0.0,
                     stage="page_extract_batch_vetoed",
-                    provider=prov.get("provider", "gemini"),
+                    provider=prov.get("provider", primary_provider.name),
                     model=prov.get("model", primary_provider.model),
                     cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                     page_number=pnum,

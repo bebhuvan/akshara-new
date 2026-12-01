@@ -1859,3 +1859,16 @@ README is written by the site's sync script) still say CC0 and must be changed w
 2. **Default Flex for live Batch rescues (`_run_gemini_batch_primary`):** When `--batch` leaves `service_tier` unset, default live fallback/rescue calls inside `_run_gemini_batch_primary` to `"flex"` (50% token discount with existing automatic fallback to `"standard"` on 503/timeout in `providers/gemini.py`), while honoring explicit `"standard"` or `"priority"` overrides.
 
 **Rejected:** Dropping `MEDIA_RESOLUTION_ULTRA_HIGH` (`2,240` tok/pg) to `HIGH` (saves only `~$0.34`/book on Hydrogen Batch while risking 6pt numerals/diacritics per `HARD_WON_LESSONS.md` §4 line 49); trimming `null`/`false` wire schema defaults (`< 15` output tok/p measured across 252 raw blocks of `efi-02`); removing `[L01]` scanline prefixes (load-bearing against prose `RECITATION`); keeping `gemini-4-neon` in the `RECITATION` rescue chain.
+
+---
+
+## D91 — Anthropic Message Batches API (`--batch`, 50% Discount + Ephemeral Prompt Caching) (2026-11-29)
+
+**Context:** After `E12` showed `claude-opus-5-5` (`low`) and `claude-sonnet-5-5` (`low`) single-page WebP reads achieved `100.0%` ZWEP on clean 1891–1925 English prose, `akshara extract --batch` still gated Stage 2 batching exclusively to `GeminiProvider`, forcing Anthropic runs onto synchronous live pricing (`2×` Batch rate).
+
+**Decided:**
+1. **`AnthropicProvider` Message Batches support (`src/akshara/providers/anthropic.py`):** Implement `submit_batch_jobs`, `wait_and_collect_batches`, and `wait_and_collect_batch` against `POST /v1/messages/batches` (`MAX_BATCH_SHARD_BYTES = 180 MiB`, `MAX_BATCH_ITEMS = 10_000`), preserving `cache_control: {"type": "ephemeral"}` on the shared prompt prefix so the 50% Batch discount stacks with prompt caching. Supports shard-level resume via `existing_shards` / `on_shard_submitted`, retry/backoff on transient HTTP/network failures, secret redaction, raw `.jsonl` archival under `evidence/batch_outputs/`, and `is_batch=True` pricing in `_provenance()`.
+2. **Pipeline & CLI wiring (`src/akshara/extraction/pipeline.py`, `src/akshara/core/cli_parser.py`):** Allow `(GeminiProvider, AnthropicProvider)` in `batch_primary_mode`, pass `raw_output_dir` and `primary_provider.name` to `CostLedger` batch entries, keep `pipeline.py` at `3,007` LOC (`<= 3,010` ratchet), and update `extract --batch` help text.
+3. **Offline tests & D74 review (`tests/extraction/test_anthropic_provider.py`):** Added unit + pipeline tests for sharding, resume, 50%-off + cache-token accounting, error mapping, raw JSONL archival, and pre-batch ceiling enforcement; verified clean by `./verify` (`683 passed`) and an independent D74 second-reader review.
+
+**Rejected:** Writing an Anthropic-specific duplicate of `_run_gemini_batch_primary` (would bloat `pipeline.py` past the `3,010`-line size ratchet); synchronous live-only Anthropic execution (`2×` cost).
