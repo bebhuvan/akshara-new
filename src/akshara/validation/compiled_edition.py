@@ -28,6 +28,7 @@ import subprocess
 import tempfile
 import zipfile
 from collections import Counter
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -361,7 +362,7 @@ def count_ast_section_note_callouts(ast_doc: dict[str, Any]) -> Counter[str]:
 
 
 def validate_tei_relaxng(
-    tei_files: list[str | Path],
+    tei_files: Sequence[str | Path],
     rng_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Validate one or more TEI P5 XML files in a single `/usr/bin/xmllint --relaxng` pass."""
@@ -406,7 +407,7 @@ def _find_java_and_epubcheck(repo: RepoPaths) -> tuple[str | None, Path | None]:
     return None, None
 
 
-def validate_epubcheck_batch(epub_files: list[str | Path], *, paths: RepoPaths | None = None) -> dict[str, Any]:
+def validate_epubcheck_batch(epub_files: Sequence[str | Path], *, paths: RepoPaths | None = None) -> dict[str, Any]:
     """Run official W3C EPUBCheck when `epubcheck.jar` and Java are available locally."""
     repo = paths or RepoPaths.from_root()
     targets = [Path(p) for p in epub_files if Path(p).is_file()]

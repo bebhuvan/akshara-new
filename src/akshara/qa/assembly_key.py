@@ -54,7 +54,7 @@ _WS_RE = re.compile(r"\s+")
 _BLOCK_PAGE_RE = re.compile(r"^p(\d+)-")
 
 
-@dataclass
+@dataclass(slots=True)
 class BookAssemblyContext:
     """In-memory assembled views for one book, cached across spreads."""
 

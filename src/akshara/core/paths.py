@@ -12,7 +12,7 @@ def repo_root(override: str | Path | None = None) -> Path:
     return Path(__file__).resolve().parents[3]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class RepoPaths:
     root: Path
 

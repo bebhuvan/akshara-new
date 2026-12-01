@@ -552,7 +552,7 @@ def _match_blocks(
         if not r_text and r["type"] != "illustration":
             continue
         r_len = len(r_text)
-        r_bag = Counter(r_text) if r["type"] != "illustration" else None
+        r_bag: Counter[str] = Counter(r_text) if r["type"] != "illustration" else Counter()
         best, best_cov = None, 0.0
         for c, c_text, c_bag in cand_texts:
             if r["type"] == "illustration":
@@ -564,7 +564,7 @@ def _match_blocks(
                 if len(c_text) < r_len * threshold:
                     continue
                 # Any common subsequence is bounded above by multiset character intersection.
-                shared = sum(cnt if cnt <= c_bag[ch] else c_bag[ch] for ch, cnt in r_bag.items())  # type: ignore[union-attr]
+                shared = sum(cnt if cnt <= c_bag[ch] else c_bag[ch] for ch, cnt in r_bag.items())
                 if shared < r_len * threshold:
                     continue
                 cov = _coverage(r_text, c_text)

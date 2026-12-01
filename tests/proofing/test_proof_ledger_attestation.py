@@ -9,6 +9,7 @@ import hashlib
 import json
 import shutil
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 
@@ -96,7 +97,7 @@ def test_load_refuses_a_ledger_with_an_unattested_human_signoff(tmp_path: Path):
 def test_record_page_proof_requires_attestation(tmp_path: Path):
     repo = _mini_repo(tmp_path)
     with pytest.raises(TypeError):
-        record_page_proof(  # type: ignore[call-arg]
+        cast(Any, record_page_proof)(
             "bk", page_number=1, source_page_sha256="a" * 64, page_blocks=[], reviewer="x", paths=repo
         )
     with pytest.raises(ValueError):

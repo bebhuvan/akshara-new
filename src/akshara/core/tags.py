@@ -116,7 +116,7 @@ _MARKUP_ANGLE_ENT_RE = re.compile(r"&(?:lt|gt|#0*60|#0*62|#x0*3c|#x0*3e);", re.I
 _LITERAL_TAG_LOOKALIKE_RE = re.compile(r"<(?=[a-zA-Z/!?])")
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class StyleSpan:
     style: str
     start: int

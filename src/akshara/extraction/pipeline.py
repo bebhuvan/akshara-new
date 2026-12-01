@@ -38,6 +38,9 @@ from akshara.extraction.book_map_and_witness import (
     _run_or_load_book_map,
 )
 from akshara.extraction.continuation_arbiter import (
+    _build_arbiter_request as _build_arbiter_request,
+)
+from akshara.extraction.continuation_arbiter import (
     _deterministic_boundary_decision as _deterministic_boundary_decision,
 )
 from akshara.extraction.continuation_arbiter import (
@@ -820,7 +823,7 @@ def _run_extraction_pipeline_locked(
         table_retry = (
             pages_read_as_tables(note_plan, blocks_by_page, set(extract_candidates)) if note_plan is not None else []
         )
-        if table_retry and not ledger.cancelled_event.is_set():
+        if note_plan is not None and table_retry and not ledger.cancelled_event.is_set():
             note_plan.skip_pages.update(table_retry)
             atomic_write_json(ev_dir / "spelling_note.json", note_plan.to_json())
             logger.info(
@@ -939,6 +942,7 @@ def _run_gemini_batch_primary(**kwargs: Any) -> None:
 
 __all__ = [
     "_backup_page_matches_primary",
+    "_build_arbiter_request",
     "_count_page_unclear_spans",
     "_deterministic_boundary_decision",
     "_effective_page_png",

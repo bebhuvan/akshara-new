@@ -13,7 +13,14 @@ from PIL import Image
 
 from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
 from akshara.core.schema import load_schema
-from akshara.providers import AnthropicProvider, ProviderErrorKind, ProviderRequest, ProviderSuccess, build_provider
+from akshara.providers import (
+    AnthropicProvider,
+    ProviderError,
+    ProviderErrorKind,
+    ProviderRequest,
+    ProviderSuccess,
+    build_provider,
+)
 from akshara.providers.anthropic import (
     API_VERSION,
     MAX_VISUAL_TOKENS,
@@ -25,7 +32,7 @@ from akshara.providers.anthropic import (
     visual_tokens,
 )
 
-GOOD_PAGE = {
+GOOD_PAGE: dict[str, Any] = {
     "printed_folio": "12",
     "page_orientation": "upright",
     "warning_codes": [],
@@ -239,6 +246,7 @@ def test_default_sends_one_downscaled_image_and_says_so(tmp_path):
     # D27: strips made Opus omit more text on the exam, so one reduced image is the default.
     session = FakeSession(FakeResponse(200, _message()))
     result = _provider(session).generate(_request(_page_png(tmp_path, (2384, 4120))))
+    assert isinstance(result, ProviderSuccess)
     body = session.calls[0]["json"]
     assert body["model"] == "claude-opus-5-5"
     assert len([b for b in body["messages"][0]["content"] if b["type"] == "image"]) == 1
@@ -249,6 +257,7 @@ def test_default_sends_one_downscaled_image_and_says_so(tmp_path):
 def test_small_page_is_one_native_image(tmp_path):
     session = FakeSession(FakeResponse(200, _message()))
     result = _provider(session).generate(_request(_page_png(tmp_path, (1500, 2400))))
+    assert isinstance(result, ProviderSuccess)
     content = session.calls[0]["json"]["messages"][0]["content"]
     assert [b["type"] for b in content] == ["text", "image", "text"]
     assert result.provenance["images"][0]["sent"] == [[1500, 2400]]
@@ -269,6 +278,7 @@ def test_unknown_settings_fail_loudly(tmp_path):
     with pytest.raises(ValueError):
         AnthropicProvider(model="claude-opus-5-5:zoom", api_key="x")
     result = _provider(FakeSession()).generate(_request(_page_png(tmp_path, (800, 1200)), thinking_level="extreme"))
+    assert isinstance(result, ProviderError)
     assert result.kind == ProviderErrorKind.UNKNOWN
 
 
@@ -287,6 +297,8 @@ def test_unknown_settings_fail_loudly(tmp_path):
 def test_stop_reasons_map_to_error_kinds(tmp_path, stop, kind):
     session = FakeSession(FakeResponse(200, _message(stop=stop, text='{"blocks": [')))
     result = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200))))
+    assert isinstance(result, ProviderError)
+    assert result.provenance is not None
     assert result.kind == kind
     assert result.provenance["finish_reason"] == stop
     if stop == "refusal":
@@ -309,18 +321,21 @@ def test_other_bounds_the_api_cannot_enforce_are_checked_locally(tmp_path):
     bad["blocks"][0]["heading_level"] = 9
     session = FakeSession(FakeResponse(200, _message(text=json.dumps(bad))))
     result = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200))))
+    assert isinstance(result, ProviderError)
     assert result.kind == ProviderErrorKind.SCHEMA_INVALID
 
 
 def test_non_json_text_is_schema_invalid(tmp_path):
     session = FakeSession(FakeResponse(200, _message(text="Here is the page:")))
     result = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200))))
+    assert isinstance(result, ProviderError)
     assert result.kind == ProviderErrorKind.SCHEMA_INVALID
 
 
 def test_success_keeps_text_exactly_as_returned(tmp_path):
     session = FakeSession(FakeResponse(200, _message()))
     result = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200))))
+    assert isinstance(result, ProviderSuccess)
     assert result.data == GOOD_PAGE
 
 
@@ -336,7 +351,9 @@ def test_cost_counts_cache_reads_writes_thinking_and_answer(tmp_path):
         "output_tokens_details": {"thinking_tokens": 1000},
     }
     session = FakeSession(FakeResponse(200, _message(usage=usage)))
-    prov = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200)))).provenance
+    result = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200))))
+    assert isinstance(result, ProviderSuccess)
+    prov = result.provenance
     assert prov["input_tokens"] == 20500
     assert prov["cached_input_tokens"] == 6000
     assert prov["output_tokens"] == 2000 and prov["thoughts_tokens"] == 1000
@@ -369,13 +386,15 @@ def test_missing_key_never_calls_the_api(tmp_path, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     session = FakeSession()
     provider = AnthropicProvider(model="claude-opus-5-5", api_key="", session=session)
-    assert provider.generate(_request(_page_png(tmp_path, (800, 1200)))).kind == ProviderErrorKind.AUTH
+    result = provider.generate(_request(_page_png(tmp_path, (800, 1200))))
+    assert isinstance(result, ProviderError) and result.kind == ProviderErrorKind.AUTH
     assert session.calls == []
 
 
 def test_auth_error_is_not_retried_and_key_is_redacted(tmp_path):
     session = FakeSession(FakeResponse(401, {"error": {"message": "invalid x-api-key sk-test-not-real"}}))
     result = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200))))
+    assert isinstance(result, ProviderError)
     assert result.kind == ProviderErrorKind.AUTH
     assert "sk-test-not-real" not in result.message
     assert len(session.calls) == 1
@@ -393,6 +412,7 @@ def test_overloaded_is_retried_then_succeeds(tmp_path):
 def test_bad_request_is_returned_without_retry(tmp_path):
     session = FakeSession(FakeResponse(400, {"error": {"message": "output_config.format: bad schema"}}))
     result = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200))))
+    assert isinstance(result, ProviderError)
     assert result.kind == ProviderErrorKind.UNKNOWN and "bad schema" in result.message
     assert len(session.calls) == 1
 

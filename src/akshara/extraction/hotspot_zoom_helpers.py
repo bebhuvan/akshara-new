@@ -23,7 +23,7 @@ from akshara.source.pdf_ingest import compose_orientations, crop_normalized_bbox
 from akshara.validation.tables import render_stitched_column_strip_crop
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class HotspotRunContext:
     provider: Any
     prov_name: str

@@ -14,7 +14,7 @@ from __future__ import annotations
 import csv
 import io
 import json
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -40,7 +40,7 @@ from akshara.core.paths import RepoPaths
 
 
 @contextmanager
-def _portal_build_lock(library_dir: Path) -> Iterator[None]:
+def _portal_build_lock(library_dir: Path) -> Generator[None, None, None]:
     library_dir.mkdir(parents=True, exist_ok=True)
     lock_path = library_dir / ".portal.lock"
     if fcntl is None:

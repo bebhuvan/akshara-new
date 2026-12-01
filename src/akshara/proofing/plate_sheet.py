@@ -36,7 +36,7 @@ _THUMB_PX = 520
 _SCAN_PX = 420
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class RotatedPlate:
     book_id: str
     page_number: int

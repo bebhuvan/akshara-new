@@ -52,7 +52,7 @@ def table_pages(blocks: list[dict[str, Any]]) -> set[int]:
     return {int(b["page_number"]) for b in blocks if b.get("type") == "table_row"}
 
 
-@dataclass
+@dataclass(slots=True)
 class SpellingNotePlan:
     note: str
     source_run: str

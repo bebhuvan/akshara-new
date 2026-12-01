@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import shutil
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -186,7 +187,7 @@ def _setup_synthetic_book(tmp_path: Path) -> tuple[RepoPaths, dict]:
             "plain_text": "Total | 1,600,000 | 900,000",
         },
     ]
-    envelope = {
+    envelope: dict[str, Any] = {
         "version": "block-ir-v2",
         "book_id": "dutt-sample",
         "run_id": "run-v1",
@@ -409,7 +410,7 @@ def test_intake_proofing_export_and_reextraction_survival_decision_9(tmp_path: P
             "plain_text": "COMPLETELY DIFFERENT CORRUPTED MODEL READ ON RE-EXTRACTION.",
         }
     ]
-    reextracted_env = {**envelope, "run_id": "run-v2", "blocks": reextracted_blocks}
+    reextracted_env: dict[str, Any] = {**envelope, "run_id": "run-v2", "blocks": reextracted_blocks}
     atomic_write_json(repo.run_dir("dutt-sample", "run-v2", kind="canonical") / "ir" / "blocks.json", reextracted_env)
 
     diffs = compute_reextraction_diffs_against_human_pages(

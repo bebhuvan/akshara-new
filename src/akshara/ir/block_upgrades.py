@@ -359,14 +359,15 @@ def _split_folded_stub_subheaders(blocks: list[dict[str, Any]]) -> list[dict[str
                     and not str((out[pos - 1].get("cells") or [{}])[0].get("plain_text") or "").strip()
                 )
                 if has_colspan or (padded_header_in_run and follows_empty_stub):
-                    cells = [{"text": "", "plain_text": "", "colspan": 1, "rowspan": 1}, *cells]
+                    pad_cell: dict[str, Any] = {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1}
+                    cells = [pad_cell, *cells]
                     changed = True
                     padded_header_in_run = True
             elif modal_w >= 3 and b.get("table_role") == "subheader" and len(cells) == 1 and curr_w == 1:
-                cells = [
-                    cells[0],
-                    *({"text": "", "plain_text": "", "colspan": 1, "rowspan": 1} for _ in range(modal_w - 1)),
+                pad_cells: list[dict[str, Any]] = [
+                    {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1} for _ in range(modal_w - 1)
                 ]
+                cells = [cells[0], *pad_cells]
                 changed = True
             if changed:
                 joined_c = " | ".join(c["text"] for c in cells)

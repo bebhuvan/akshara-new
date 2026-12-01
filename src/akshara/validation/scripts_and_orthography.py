@@ -408,8 +408,7 @@ def _validate_latin_homoglyphs(blocks: list[dict[str, Any]]) -> list[ReviewItem]
         for token in _WORD_RE.findall(txt):
             if "ḿ" in token or "Ḿ" in token:
                 acute_m_occurrences.append((pnum, bid, token))
-            scripts = {script_of_codepoint(ord(ch)) for ch in token if ch.isalpha()}
-            scripts.discard(None)
+            scripts = {s for ch in token if ch.isalpha() if (s := script_of_codepoint(ord(ch))) is not None}
             if "latin" in scripts and len(scripts) > 1:
                 items.append(
                     ReviewItem(

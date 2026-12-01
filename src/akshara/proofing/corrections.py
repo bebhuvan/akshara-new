@@ -619,11 +619,12 @@ def prepare_post_correction_blocks(
 
     corrected, corr_report = apply_book_corrections(eff_raw, eff_corrs)
     if active_human or stale_human:
-        corr_report = {
+        merged_report: dict[str, Any] = {
             **corr_report,
             "human_pages_applied": sorted(active_human),
             "stale_human_pages": sorted(stale_human),
         }
+        corr_report = merged_report
     corrected = repair_transposed_upright_page_bboxes(corrected, pages)
     normalized = _normalize_ir_block_orthography(corrected)
     upgraded = upgrade_colonial_table_blocks(normalized)

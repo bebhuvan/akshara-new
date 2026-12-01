@@ -37,7 +37,8 @@ def _upright_broadside_score(candidate: Image.Image) -> float:
     cropped = candidate.crop((mx, my, max(mx + 1, w0 - mx), max(my + 1, h0 - my)))
     gray = cropped.convert("L").resize((300, 220), Image.Resampling.BOX)
     bg = gray.filter(ImageFilter.MaxFilter(9))
-    px, bpx = gray.load(), bg.load()
+    px: Any = gray.load()
+    bpx: Any = bg.load()
     w, h = gray.size
 
     def _is_ink(x: int, y: int) -> bool:
@@ -104,7 +105,7 @@ def orient_sideways_page(
 def _has_vertical_split_corridor(upright_broadside: Image.Image) -> bool:
     """Detect if two independent tables sit left-and-right on a rotated broadside leaf."""
     gray = ImageOps.autocontrast(upright_broadside.convert("L").resize((300, 200), Image.Resampling.BOX), cutoff=1)
-    px = gray.load()
+    px: Any = gray.load()
     w, h = gray.size
     # Inspect central 35%..65% band for a clean vertical whitespace gutter with ink on both sides
     left_ink = sum(1 for x in range(25, int(w * 0.35)) for y in range(25, h - 25) if px[x, y] < 170)
@@ -200,7 +201,8 @@ def infer_page_crop_plan(
                 )
                 bg = im.filter(ImageFilter.MaxFilter(5))
                 w, h = im.size
-                px, bpx = im.load(), bg.load()
+                px: Any = im.load()
+                bpx: Any = bg.load()
                 xb_all = [[1000 - b[2], b[1], 1000 - b[0], b[3]] if flip_x else b for b in valid_boxes]
                 xb_probe = [[1000 - b[2], b[1], 1000 - b[0], b[3]] if flip_x else b for b in probe_boxes]
                 sc_all = [

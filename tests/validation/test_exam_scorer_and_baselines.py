@@ -9,6 +9,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -70,7 +71,7 @@ def test_each_hard_failure_shows_up_in_its_own_metric():
 
 
 def test_regression_guard_flags_a_worse_candidate():
-    base = {
+    base: dict[str, Any] = {
         "candidate": "x",
         "by_page": {"a": {}},
         "by_class": {"footnotes": {"metrics": {"character_error_rate": {"rate": 0.01}}}},

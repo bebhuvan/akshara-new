@@ -381,7 +381,7 @@ class GeminiProvider:
         display_name: str = "akshara-batch",
         max_shard_bytes: int | None = None,
         existing_shards: list[dict[str, Any]] | None = None,
-        on_shard_submitted: Callable[[list[dict[str, Any]]], None] | None = None,
+        on_shard_submitted: Callable[[list[dict[str, Any]]], Any] | None = None,
     ) -> list[dict[str, Any]]:
         """Serialize JSONL requests into <=450 MiB shards, upload each via Files API, and submit
         50%-off Gemini Batch job(s) without ever hitting the 2 GiB Files API upload ceiling.

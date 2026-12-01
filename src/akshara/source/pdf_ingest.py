@@ -17,7 +17,7 @@ BLANK_GLOBAL_INK_MAX = 0.0025
 BLANK_LOCAL_TILE_MAX = 0.035
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class PagePreflight:
     page_number: int
     width_pt: float
@@ -879,7 +879,7 @@ def _detect_sideways_hint(image: Image.Image, witness_text: str, *, global_ink: 
     dark_cutoff = _paper_dark_cutoff(inner)
     # MinFilter preserves thin 1-2px printed rules through downsampling
     eroded = gray.filter(ImageFilter.MinFilter(3)).resize((240, 360), Image.Resampling.BILINEAR)
-    px = eroded.load()
+    px: Any = eroded.load()
     w, h = eroded.size
     interior_vert_clusters = 0
     prev_vert = False

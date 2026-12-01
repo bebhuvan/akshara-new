@@ -186,8 +186,8 @@ def export_table_datasets(ast_doc: dict[str, Any], out_datasets_dir: str | Path)
             atomic_write_json(out_dir / tidy_json_rel, tidy_rows)
 
             try:
-                import pyarrow as pa  # type: ignore[import-not-found]
-                import pyarrow.parquet as pq  # type: ignore[import-not-found]
+                import pyarrow as pa  # type: ignore
+                import pyarrow.parquet as pq  # type: ignore
 
                 pq_path = tidy_dir / f"{stem}.tidy.parquet"
                 pq.write_table(pa.Table.from_pylist(tidy_rows), pq_path)

@@ -200,8 +200,10 @@ def inline(
             continue
         m = _NOTE_RE.fullmatch(part)
         if m:
+            if notes is None:
+                continue
             nid = m.group(1)
-            fn = notes.by_id.get(nid) if notes else None
+            fn = notes.by_id.get(nid)
             if fn is None:
                 continue
             notes.used.add(nid)

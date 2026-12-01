@@ -530,8 +530,9 @@ def _make_fake_gemini_class():
             self.created_caches += 1
             return self._cache_name_to_return
 
-        def delete_context_cache(self, cache_name: str) -> None:
-            self.deleted_caches.append(cache_name)
+        def delete_context_cache(self, cache_name: str | None) -> None:
+            if cache_name is not None:
+                self.deleted_caches.append(cache_name)
 
         def generate(self, request: ProviderRequest):
             m = re.search(r"leaf (\d+) of", request.dynamic_suffix or "")

@@ -1403,7 +1403,12 @@ def test_gate3_bisect_rollback_proof_hash_parity_dry_run_and_cli(
     assert not (repo.experiments_dir / "demo-audit-vol").exists()
 
     # Pure unit test for _bisect_non_regressing
-    assert _bisect_non_regressing(["g1", "bad", "g2", "g3"], lambda xs: "bad" not in xs) == ["g1", "g2", "g3"]
+    bisect_items: list[dict[str, Any]] = [{"id": "g1"}, {"id": "bad"}, {"id": "g2"}, {"id": "g3"}]
+    assert _bisect_non_regressing(bisect_items, lambda xs: all(x["id"] != "bad" for x in xs)) == [
+        {"id": "g1"},
+        {"id": "g2"},
+        {"id": "g3"},
+    ]
 
     # Gate 3 transactional bisect: 3 valid corrections + 1 unmatched/regressing correction -> drops ONLY bad one
     base_ast = json.loads(
@@ -1621,7 +1626,7 @@ def test_audit_batch_resume_replay_does_not_double_bill_failed_rows(tmp_path: Pa
 
     provider = GeminiProvider(model="gemini-3.8-flash", api_key="fake-key")
     fake_client = SimpleNamespace(files=_FakeFiles(), batches=_FakeBatches())
-    provider._get_client = lambda _genai=None: fake_client  # type: ignore[method-assign]
+    provider._get_client = lambda genai: fake_client
     audit_root = tmp_path / "audit_n1"
     raw_dir = audit_root / "raw_responses"
     ledger_path = audit_root / "cost_ledger.json"

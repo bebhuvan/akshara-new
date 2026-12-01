@@ -40,7 +40,8 @@ def detect_table_column_bounds_norm(image: Any, table_bbox: list[int], col_count
     ch = min(raw_crop.height, 260)
     crop = ImageOps.autocontrast(raw_crop.resize((cw, ch)), cutoff=1)
     bg = crop.filter(ImageFilter.MaxFilter(9))
-    cpx, bpx = crop.load(), bg.load()
+    cpx: Any = crop.load()
+    bpx: Any = bg.load()
     min_rule_ink = max(6, int(ch * 0.42))
 
     rule_scores: list[tuple[int, int]] = []

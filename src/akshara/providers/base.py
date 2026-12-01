@@ -20,7 +20,7 @@ class ProviderErrorKind(StrEnum):
     UNKNOWN = "unknown"
 
 
-@dataclass
+@dataclass(slots=True)
 class ProviderRequest:
     prompt: str
     schema_name: str | None = None
@@ -29,20 +29,20 @@ class ProviderRequest:
     settings: dict[str, Any] = field(default_factory=dict)
 
 
-@dataclass
+@dataclass(slots=True)
 class BatchItemRequest:
     key: str
     request: ProviderRequest
 
 
-@dataclass
+@dataclass(slots=True)
 class ProviderSuccess:
     data: dict[str, Any]
     raw_response: dict[str, Any]
     provenance: dict[str, Any]
 
 
-@dataclass
+@dataclass(slots=True)
 class ProviderError:
     kind: ProviderErrorKind
     message: str

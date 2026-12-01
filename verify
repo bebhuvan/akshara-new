@@ -12,6 +12,9 @@ uv run --frozen ruff format --check .
 step "Lint (ruff check)"
 uv run --frozen ruff check .
 
+step "Static type check (ty check)"
+uv run --frozen ty check src tests
+
 step "Tests (pytest, offline)"
 uv run --frozen pytest -q
 

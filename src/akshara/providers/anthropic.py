@@ -100,7 +100,7 @@ _BATCH_ERROR_KINDS = {
 }
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Tile:
     """A region of the page in source pixels: left, top, right, bottom (right/bottom exclusive)."""
 
@@ -413,17 +413,18 @@ class AnthropicProvider:
             image_records.append(record)
         if request.dynamic_suffix:
             content.append({"type": "text", "text": request.dynamic_suffix})
+        output_config: dict[str, Any] = {"effort": effort}
         body: dict[str, Any] = {
             "model": self.api_model,
             "max_tokens": output_cap + _THINKING_HEADROOM[effort],
             "messages": [{"role": "user", "content": content}],
-            "output_config": {"effort": effort},
+            "output_config": output_config,
         }
         system = request.settings.get("system_instruction")
         if system:
             body["system"] = [{"type": "text", "text": str(system)}]
         if request.schema_name:
-            body["output_config"]["format"] = {
+            output_config["format"] = {
                 "type": "json_schema",
                 "schema": claude_output_schema(load_schema(request.schema_name)),
             }
@@ -711,8 +712,9 @@ class AnthropicProvider:
                 meta = self._batch_meta_by_key.get(key) or self._fallback_meta(req)
                 parsed[key] = self._parse_response(req, result.get("message") or {}, started, meta, is_batch=True)
             elif rtype == "errored":
-                err_obj = result.get("error") or {}
-                inner = err_obj.get("error") if isinstance(err_obj.get("error"), dict) else err_obj
+                err_obj: dict[str, Any] = result.get("error") or {}
+                raw_inner = err_obj.get("error")
+                inner: dict[str, Any] = raw_inner if isinstance(raw_inner, dict) else err_obj
                 err_type = str(inner.get("type") or err_obj.get("type") or "")
                 err_msg = str(inner.get("message") or err_obj.get("message") or "Batch item errored")
                 kind = _BATCH_ERROR_KINDS.get(err_type, ProviderErrorKind.UNKNOWN)

@@ -19,12 +19,14 @@ dependencies = [
 dev = [
   "pytest>=8.0",
   "ruff>=0.8",
+  "ty>=0.0.115",
 ]
 
 [dependency-groups]
 dev = [
   "pytest>=8.0",
   "ruff>=0.8",
+  "ty>=0.0.115",
 ]
 
 [project.scripts]

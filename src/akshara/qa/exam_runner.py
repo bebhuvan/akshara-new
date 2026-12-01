@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from akshara.core.atomic import atomic_write_json
 from akshara.core.paths import RepoPaths
@@ -73,7 +74,11 @@ def import_exam_run(repo: RepoPaths, run_id: str, candidate: str, *, book_id: st
             continue
         else:
             failed.append(page["id"])
-            doc = {"wire": {"blocks": []}, "provenance": {"fail_closed": rec.get("provenance") or "no output"}}
+            fail_doc: dict[str, Any] = {
+                "wire": {"blocks": []},
+                "provenance": {"fail_closed": rec.get("provenance") or "no output"},
+            }
+            doc = fail_doc
         doc.setdefault("provenance", {})["exam_copied_from"] = f"{book_id}/{run_id}/page_{n:04d}"
         atomic_write_json(out_dir / f"{page['id']}.json", doc)
     return {"candidate": candidate, "pages": len(manifest["pages"]), "failed_pages": failed, "not_run_pages": not_run}

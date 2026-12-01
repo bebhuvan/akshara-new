@@ -42,7 +42,7 @@ _RICH_CHILD_TYPES = frozenset({"table_row", "illustration", "verse"})
 _BODY_CARRIER_TYPES = frozenset({"body", "blockquote", "verse", "epigraph", "list_item", "table_row"})
 
 
-@dataclass
+@dataclass(slots=True)
 class FootnoteContainerPlan:
     """Blocks claimed by footnote containers so main-body assembly excludes them."""
 
@@ -463,8 +463,8 @@ def _materialize_footnote_rem_children(
     pages_by_num: dict[int, dict[str, Any]],
     attach_note_refs_fn: Any,
     build_table_cells_fn: Any,
-    cell_joined_counts: Counter[str] | None,
-    cell_hyphen_counts: Counter[str] | None,
+    cell_joined_counts: Counter[str],
+    cell_hyphen_counts: Counter[str],
     source_pdf_path: str | Path | None,
     figures_out_dir: str | Path | None,
     resolved_run_dir: Path | None,
@@ -553,7 +553,7 @@ def _materialize_footnote_rem_children(
             row_cells = build_table_cells_fn(blk)
             role = str(blk.get("table_role") or "data")
             if open_table is None:
-                open_table = {
+                tbl: dict[str, Any] = {
                     "kind": "table",
                     "caption": " — ".join(t["plain"] for t in pending_table_caps) or None,
                     "caption_tagged": " — ".join(t["tagged"] for t in pending_table_caps) or None,
@@ -565,18 +565,20 @@ def _materialize_footnote_rem_children(
                     "body_rows": [],
                     "margin_notes": [],
                 }
+                open_table = tbl
                 pending_table_caps.clear()
             else:
-                open_table["end_page"] = max(int(open_table["end_page"]), pnum)
-                open_table["column_count"] = max(
-                    open_table["column_count"],
+                tbl = open_table
+                tbl["end_page"] = max(int(tbl["end_page"]), pnum)
+                tbl["column_count"] = max(
+                    tbl["column_count"],
                     sum(int(c.get("colspan") or 1) for c in row_cells),
                 )
             row_obj = {"block_id": bid, "page_number": pnum, "role": role, "cells": row_cells}
-            if role in {"header", "subheader"} and not open_table["body_rows"]:
-                open_table["header_rows"].append(row_obj)
+            if role in {"header", "subheader"} and not tbl["body_rows"]:
+                tbl["header_rows"].append(row_obj)
             else:
-                open_table["body_rows"].append(row_obj)
+                tbl["body_rows"].append(row_obj)
             continue
 
         _flush_table()

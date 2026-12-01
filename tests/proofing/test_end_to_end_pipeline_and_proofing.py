@@ -65,12 +65,13 @@ class _DummyBatchGeminiProvider(GeminiProvider):
     def submit_batch_job(
         self,
         items: list[BatchItemRequest],
-        requests_jsonl_path: Path,
+        jsonl_staging_path: str | Path,
         *,
         display_name: str = "akshara-test-batch",
     ) -> str:
-        requests_jsonl_path.parent.mkdir(parents=True, exist_ok=True)
-        requests_jsonl_path.write_text(
+        staging_path = Path(jsonl_staging_path)
+        staging_path.parent.mkdir(parents=True, exist_ok=True)
+        staging_path.write_text(
             "\n".join(json.dumps({"key": it.key}) for it in items) + "\n",
             encoding="utf-8",
         )
@@ -81,13 +82,15 @@ class _DummyBatchGeminiProvider(GeminiProvider):
     def wait_and_collect_batch(
         self,
         job_name: str,
-        requests_by_key: dict[str, ProviderRequest],
+        items_by_key: dict[str, ProviderRequest],
         *,
-        poll_seconds: float = 0.01,
-        timeout_seconds: float = 5.0,
+        poll_interval_s: float = 0.01,
+        timeout_s: float = 5.0,
+        uploaded_file_name: str | None = None,
+        raw_output_dir: str | Path | None = None,
     ) -> dict[str, ProviderResult]:
         out: dict[str, ProviderResult] = {}
-        for key, req in requests_by_key.items():
+        for key, req in items_by_key.items():
             payload = self._batch_responder(key, req)
             if isinstance(payload, ProviderSuccess):
                 out[key] = payload

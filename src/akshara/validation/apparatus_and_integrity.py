@@ -53,7 +53,7 @@ _SCANNER_BOILERPLATE_MARKERS = (
 )
 
 
-@dataclass
+@dataclass(slots=True)
 class _UnitApparatusScan:
     prose_callouts: list[str] = field(default_factory=list)
     table_callouts: list[str] = field(default_factory=list)

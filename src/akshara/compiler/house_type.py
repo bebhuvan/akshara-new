@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 from pathlib import Path
+from typing import Any, cast
 
 HOUSE_FAMILY = "EB Garamond"
 # Scripts EB Garamond lacks (Devanagari, Bengali, Perso-Arabic and the rest) fall through to Noto Serif.
@@ -51,7 +52,7 @@ def subset_woff2(text: str) -> dict[str, bytes]:
         opts = subset.Options()
         opts.flavor = "woff2"
         opts.layout_features = LAYOUT_FEATURES
-        opts.name_IDs = ["*"]
+        opts.name_IDs = cast(Any, ["*"])
         opts.notdef_outline = True
         font = subset.load_font(str(path), opts)
         subsetter = subset.Subsetter(opts)

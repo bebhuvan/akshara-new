@@ -12,6 +12,7 @@ import shutil
 import threading
 import time
 import zipfile
+from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from io import BytesIO
 from pathlib import Path
@@ -32,7 +33,15 @@ from akshara.extraction.hotspot_verifier import (
     _resolve_unclear_spans_from_zoom,
     verify_existing_run_hotspots,
 )
-from akshara.providers.base import MockProvider, ProviderError, ProviderErrorKind, ProviderSuccess
+from akshara.providers.base import (
+    BatchItemRequest,
+    MockProvider,
+    ProviderError,
+    ProviderErrorKind,
+    ProviderRequest,
+    ProviderResult,
+    ProviderSuccess,
+)
 from akshara.providers.gemini import GeminiProvider
 from akshara.source.archive_originals import (
     _is_valid_archive_member,
@@ -92,8 +101,9 @@ class _FakeGemini(GeminiProvider):
         self.created_caches.append({"cache_name": name, "ttl_seconds": ttl_seconds, "display_name": display_name})
         return name
 
-    def delete_context_cache(self, cache_name: str) -> None:
-        self.deleted_caches.append(cache_name)
+    def delete_context_cache(self, cache_name: str | None) -> None:
+        if cache_name is not None:
+            self.deleted_caches.append(cache_name)
 
     def generate(self, request):
         self.calls.append(request)
@@ -134,13 +144,14 @@ class _FakeGemini(GeminiProvider):
 
     def submit_batch_jobs(
         self,
-        items,
-        requests_jsonl_path,
+        items: list[BatchItemRequest],
+        jsonl_staging_path: str | Path,
         *,
-        display_name: str = "akshara",
-        existing_shards=None,
-        on_shard_submitted=None,
-    ):
+        display_name: str = "akshara-batch",
+        max_shard_bytes: int | None = None,
+        existing_shards: list[dict[str, Any]] | None = None,
+        on_shard_submitted: Callable[[list[dict[str, Any]]], None] | None = None,
+    ) -> list[dict[str, Any]]:
         keys = [it.key for it in items]
         self.batch_submissions.append(keys)
         shard = [{"job_name": f"batches/fake-{len(self.batch_submissions)}", "uploaded_file_name": "files/fake-1"}]
@@ -148,9 +159,18 @@ class _FakeGemini(GeminiProvider):
             on_shard_submitted(shard)
         return shard
 
-    def wait_and_collect_batches(self, job_names, req_by_key, *, uploaded_files_by_job=None, poll_interval_s=0.0):
-        out: dict[str, Any] = {}
-        for k, req in req_by_key.items():
+    def wait_and_collect_batches(
+        self,
+        job_names: list[str],
+        items_by_key: dict[str, ProviderRequest],
+        *,
+        poll_interval_s: float = 10.0,
+        timeout_s: float = 86400.0,
+        uploaded_files_by_job: dict[str, str] | None = None,
+        raw_output_dir: str | Path | None = None,
+    ) -> dict[str, ProviderResult]:
+        out: dict[str, ProviderResult] = {}
+        for k, req in items_by_key.items():
             if self._batch_responder is not None:
                 res = self._batch_responder(k, req)
             elif self._responder is not None:
@@ -1135,7 +1155,7 @@ def test_crash_concurrency_resume_d36_and_two_column_split(tmp_path: Path):
         likely_sideways=False,
         source_page_sha256="c" * 64,
     )
-    _, _, merged_blocks = pipeline._rescue_recitation_split_bands(
+    rescued_bands = pipeline._rescue_recitation_split_bands(
         pnum=1,
         png_path=two_col_png,
         pf=pf_2col,
@@ -1148,6 +1168,8 @@ def test_crash_concurrency_resume_d36_and_two_column_split(tmp_path: Path):
         cache_name="cachedContents/band-1",
         extract_prompt="EXT",
     )
+    assert rescued_bands is not None
+    _, _, merged_blocks = rescued_bands
     assert any("left column" in s for s in band_reqs) and any("right column" in s for s in band_reqs)
     assert len(merged_blocks) == 1
     assert "continued to\nexpand" in merged_blocks[0]["plain_text"]

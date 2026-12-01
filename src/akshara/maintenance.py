@@ -109,11 +109,8 @@ def _inspect_run_folder(run_dir: Path, book_id: str, kind: str) -> dict[str, Any
     summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else {}
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else {}
 
-    spent = float(
-        ledger.get("total_spent_usd")
-        if ledger.get("total_spent_usd") is not None
-        else (summary.get("total_spent_usd") or 0.0)
-    )
+    raw_spent = ledger.get("total_spent_usd")
+    spent = float(raw_spent if raw_spent is not None else (summary.get("total_spent_usd") or 0.0))
     if ledger_jsonl_path.is_file():
         try:
             jsonl_sum = 0.0

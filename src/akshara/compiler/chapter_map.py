@@ -36,8 +36,11 @@ def _anchor_index(
     if str(block_id) in idx_by_bid:
         return idx_by_bid[str(block_id)]
     key = _order_key(str(block_id))
-    keys = [_order_key(str(b["block_id"])) for b in clean_blocks]
-    if key is None or any(k is None for k in keys) or keys != sorted(keys):
+    raw_keys = [_order_key(str(b["block_id"])) for b in clean_blocks]
+    if key is None or any(k is None for k in raw_keys):
+        return None
+    keys = [k for k in raw_keys if k is not None]
+    if keys != sorted(keys):
         return None
     pos = bisect.bisect_right(keys, key) - 1 if end else bisect.bisect_left(keys, key)
     return pos if 0 <= pos < len(clean_blocks) else None

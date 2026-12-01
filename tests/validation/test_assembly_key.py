@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -184,7 +185,7 @@ def test_all_assertion_primitives_pass_and_fail_offline() -> None:
     ctx = make_book_context(book_id="demo-book", ast_doc=ast_doc, pages=pages, corrected_blocks=corrected_blocks)
 
     covered: set[str] = set()
-    cases = [
+    cases: list[tuple[dict[str, Any], bool]] = [
         ({"type": "figure_caption_contains", "page": 1, "contains_all": ["Fig 1"], "excludes_any": ["Fig 2"]}, True),
         ({"type": "figure_caption_contains", "page": 1, "contains_all": ["Fig 1"], "excludes_any": ["Alpha"]}, False),
         ({"type": "page_figures_all_captioned", "page": 1, "min_figures": 1, "max_empty_captions": 0}, True),

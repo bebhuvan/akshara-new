@@ -13,7 +13,7 @@ from akshara.core.paths import RepoPaths
 from akshara.core.reader_profiles import profile_settings
 
 
-@dataclass
+@dataclass(slots=True)
 class CollectionConfig:
     slug: str
     title: str
@@ -43,7 +43,7 @@ class CollectionConfig:
         )
 
 
-@dataclass
+@dataclass(slots=True)
 class BookConfig:
     book_id: str
     title: str

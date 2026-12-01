@@ -445,7 +445,7 @@ def _find_horizontal_whitespace_cut_norm(png_path: Path) -> int:
     with Image.open(png_path) as img:
         gray = ImageOps.autocontrast(img.convert("L"), cutoff=1)
         w, h = gray.size
-        px = gray.load()
+        px: Any = gray.load()
         y_lo = int(h * 0.44)
         y_hi = int(h * 0.56)
         best_y = int(h * 0.50)
@@ -469,7 +469,7 @@ def _detect_two_column_vertical_gutter_norm(png_path: Path) -> int | None:
         w, h = gray.size
         if w < 80 or h < 80:
             return None
-        px = gray.load()
+        px: Any = gray.load()
         ys = list(range(int(h * 0.16), max(int(h * 0.16) + 1, int(h * 0.84)), max(1, h // 250)))
         if not ys:
             return None

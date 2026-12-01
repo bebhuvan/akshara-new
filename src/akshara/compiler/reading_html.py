@@ -138,7 +138,8 @@ class Chapter:
                 grp = self.fn_index.get(raw_nid)
                 if grp is None:
                     fn_idx = len(self.fn_groups) + 1
-                    grp = {"id": f"{self.sid}-n{fn_idx}", "mark": mark, "fn": fn, "backlinks": []}
+                    new_grp: dict[str, Any] = {"id": f"{self.sid}-n{fn_idx}", "mark": mark, "fn": fn, "backlinks": []}
+                    grp = new_grp
                     self.fn_index[raw_nid] = grp
                     if self.sub_note_at is None:
                         self.fn_groups.append(grp)

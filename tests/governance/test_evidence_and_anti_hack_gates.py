@@ -233,7 +233,9 @@ def test_clean_repository_test_and_package_topology() -> None:
     src_pkgs = {d.name for d in (root / "src" / "akshara").iterdir() if d.is_dir() and not d.name.startswith("__")}
     assert src_pkgs == {"core", "ir", "source", "providers", "extraction", "validation", "compiler", "proofing", "qa"}
     assert json.loads((root / "config" / "size_ratchet.json").read_text(encoding="utf-8")) == {}
-    assert "size-budget --fail" in (root / "verify").read_text(encoding="utf-8")
+    verify_script = (root / "verify").read_text(encoding="utf-8")
+    assert "size-budget --fail" in verify_script
+    assert "ty check" in verify_script
 
     assert {p.name for p in root.glob("*.md")} == {"README.md", "AGENTS.md", "DECISIONS.md", "CATALOG_STATUS.md"}
     assert len(list((root / "docs").glob("*.md"))) == 7
@@ -335,7 +337,6 @@ def test_zero_cross_renderer_coupling() -> None:
         own_mod = f"akshara.compiler.{py.stem}"
         tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
         for node in ast.walk(tree):
-            targets: list[str] = []
             if isinstance(node, ast.Import):
                 targets = [a.name for a in node.names]
             elif isinstance(node, ast.ImportFrom) and node.module:
@@ -343,6 +344,10 @@ def test_zero_cross_renderer_coupling() -> None:
                     targets = [f"akshara.compiler.{node.module}"]
                 elif node.level == 0:
                     targets = [node.module]
+                else:
+                    continue
+            else:
+                continue
             for target in targets:
                 if target.startswith("akshara.compiler.render_") and target != own_mod:
                     violations.append(f"{py.name}:{node.lineno} imports sibling renderer {target}")
@@ -460,6 +465,8 @@ def test_complete_acyclic_import_dag() -> None:
         rel_py = py.relative_to(src)
         tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
         for node in ast.walk(tree):
+            if not isinstance(node, (ast.Import, ast.ImportFrom)):
+                continue
             for cand in _extract_akshara_import_candidates(node, rel_py, pkg_violations):
                 tmod = _resolve_akshara_target(cand, modules)
                 if not tmod or tmod in {mod, "akshara"}:
@@ -479,6 +486,44 @@ def test_complete_acyclic_import_dag() -> None:
     assert zone_a_violations == [], f"Zone A isolation violations: {zone_a_violations}"
     assert pkg_violations == [], f"Package rank DAG violations: {pkg_violations}"
     assert sccs == [], f"Module import cycles detected: {sccs}"
+
+
+def _is_dataclass_decorator(dec: ast.expr) -> bool:
+    target = dec.func if isinstance(dec, ast.Call) else dec
+    return (isinstance(target, ast.Name) and target.id == "dataclass") or (
+        isinstance(target, ast.Attribute) and target.attr == "dataclass"
+    )
+
+
+def _has_slots_true(dec: ast.expr) -> bool:
+    if not isinstance(dec, ast.Call):
+        return False
+    return any(
+        kw.arg == "slots" and isinstance(kw.value, ast.Constant) and kw.value.value is True for kw in dec.keywords
+    )
+
+
+def test_all_dataclasses_use_slots() -> None:
+    """Enforce `slots=True` on every `@dataclass` in `src/akshara/` and `ty check` in `./verify`."""
+    root = RepoPaths.from_root().root
+    assert "ty check" in (root / "verify").read_text(encoding="utf-8")
+
+    src = root / "src" / "akshara"
+    missing_slots: list[str] = []
+    dataclass_count = 0
+    for py in sorted(src.rglob("*.py")):
+        rel = py.relative_to(src)
+        tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.ClassDef):
+                continue
+            for dec in node.decorator_list:
+                if _is_dataclass_decorator(dec):
+                    dataclass_count += 1
+                    if not _has_slots_true(dec):
+                        missing_slots.append(f"{rel}:{node.lineno} {node.name}")
+    assert dataclass_count > 0
+    assert missing_slots == [], f"Dataclasses missing slots=True: {missing_slots}"
 
 
 def test_sibling_repo_public_api_contracts() -> None:

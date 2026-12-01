@@ -109,7 +109,7 @@ def _load_optional_json(path: Path) -> Any:
 
 
 def _load_cost_telemetry(run_dir: Path, run_summary: dict[str, Any]) -> dict[str, Any]:
-    cost_ledger = _load_optional_json(run_dir / "cost_ledger.json") or {}
+    cost_ledger: dict[str, Any] = _load_optional_json(run_dir / "cost_ledger.json") or {}
     if not cost_ledger.get("entries") and (run_dir / "cost_ledger.jsonl").is_file():
         jsonl_entries: list[dict[str, Any]] = []
         for raw_ln in (run_dir / "cost_ledger.jsonl").read_text(encoding="utf-8", errors="replace").splitlines():
@@ -120,16 +120,14 @@ def _load_cost_telemetry(run_dir: Path, run_summary: dict[str, Any]) -> dict[str
                 except Exception:
                     continue
         if jsonl_entries:
-            cost_ledger = {
+            fallback_ledger: dict[str, Any] = {
                 "entries": jsonl_entries,
                 "total_spent_usd": round(sum(float(e.get("cost_usd") or 0.0) for e in jsonl_entries), 6),
             }
+            cost_ledger = fallback_ledger
     ledger_entries = list(cost_ledger.get("entries") or [])
-    total_spent_usd = float(
-        cost_ledger.get("total_spent_usd")
-        if cost_ledger.get("total_spent_usd") is not None
-        else (run_summary.get("total_spent_usd") or 0.0)
-    )
+    raw_spent = cost_ledger.get("total_spent_usd")
+    total_spent_usd = float(raw_spent if raw_spent is not None else (run_summary.get("total_spent_usd") or 0.0))
     spend_by_stage: dict[str, float] = {}
     calls_by_stage: Counter[str] = Counter()
     spend_by_model: dict[str, float] = {}
@@ -628,7 +626,8 @@ def _render_operator_edition_report_md(ctx: dict[str, Any]) -> str:
         ("tabular_accuracy", "3. Tabular & Numerical Accuracy"),
         ("orthographic_fidelity", "4. Orthographic, Script & Diacritics"),
     ]:
-        p = pillars.get(key) or {"score": 0, "max": 25, "deductions": []}
+        default_pillar: dict[str, Any] = {"score": 0, "max": 25, "deductions": []}
+        p: dict[str, Any] = pillars.get(key) or default_pillar
         deds = "; ".join(p.get("deductions") or []) or "Clean (0 deductions)"
         lines.append(f"| **{label}** | **{p['score']} / {p['max']}** | {deds} |")
 

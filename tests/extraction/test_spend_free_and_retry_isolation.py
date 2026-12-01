@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import shutil
 from pathlib import Path
+from typing import Any
 
 import pymupdf
 import pytest
@@ -243,7 +244,7 @@ def test_blind_totals_strip_reading_is_saved_and_never_paid_for_twice(tmp_path: 
             ],
         }
 
-    kwargs = dict(
+    kwargs: dict[str, Any] = dict(
         provider=MockProvider(responder=reader),
         pdf_path=pdf,
         renders_dir=tmp_path,

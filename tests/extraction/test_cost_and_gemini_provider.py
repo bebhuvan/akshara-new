@@ -14,7 +14,7 @@ from akshara.core.cost import CostCeilingExceeded, CostLedger
 from akshara.core.paths import RepoPaths
 from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
 from akshara.core.schema import load_prompt
-from akshara.providers.base import ProviderRequest
+from akshara.providers.base import ProviderRequest, ProviderSuccess
 from akshara.providers.gemini import (
     GeminiProvider,
     _extract_text,
@@ -401,7 +401,7 @@ def test_wait_and_collect_batch_preserves_remote_files_on_download_failure(tmp_p
 
     client, calls = _make_fake_batch_client(download_fn=_fail_download, deleted=deleted)
     prov = GeminiProvider(model="gemini-3.8-flash", api_key="dummy", base_backoff_s=0.0)
-    prov._get_client = lambda _genai: client  # type: ignore[method-assign]
+    prov._get_client = lambda genai: client
     req = ProviderRequest(prompt="extract")
 
     with pytest.raises(ConnectionError, match="transient network drop"):
@@ -424,7 +424,7 @@ def test_wait_and_collect_batch_preserves_remote_files_on_parse_failure(tmp_path
         deleted=deleted,
     )
     prov = GeminiProvider(model="gemini-3.8-flash", api_key="dummy", base_backoff_s=0.0)
-    prov._get_client = lambda _genai: client  # type: ignore[method-assign]
+    prov._get_client = lambda genai: client
     req = ProviderRequest(prompt="extract")
 
     with pytest.raises(ValueError):
@@ -472,7 +472,7 @@ def test_wait_and_collect_batch_persists_before_cleanup_and_replays_from_disk(tm
     client.files.delete = _checking_delete
 
     prov = GeminiProvider(model="gemini-3.8-flash", api_key="dummy", base_backoff_s=0.0)
-    prov._get_client = lambda _genai: client  # type: ignore[method-assign]
+    prov._get_client = lambda genai: client
     req = ProviderRequest(prompt="extract")
 
     res = prov.wait_and_collect_batch(
@@ -482,7 +482,9 @@ def test_wait_and_collect_batch_persists_before_cleanup_and_replays_from_disk(tm
         raw_output_dir=out_dir,
     )
     assert "page_0001" in res
-    assert res["page_0001"].data["printed_folio"] == "1"
+    page_res = res["page_0001"]
+    assert isinstance(page_res, ProviderSuccess)
+    assert page_res.data["printed_folio"] == "1"
     assert deleted == ["files/batch-out-1", "files/batch-in-1"]
     assert persisted_before_delete == [True, True]
 
@@ -493,7 +495,9 @@ def test_wait_and_collect_batch_persists_before_cleanup_and_replays_from_disk(tm
         poll_interval_s=0.0,
         raw_output_dir=out_dir,
     )
-    assert replayed["page_0001"].data["printed_folio"] == "1"
+    replayed_page = replayed["page_0001"]
+    assert isinstance(replayed_page, ProviderSuccess)
+    assert replayed_page.data["printed_folio"] == "1"
     assert calls["get"] == 1
     assert calls["download"] == 1
 
@@ -522,7 +526,7 @@ def test_wait_and_collect_batch_preserves_remote_files_when_persist_fails(
     ).encode("utf-8")
     client, _ = _make_fake_batch_client(download_fn=lambda _f: payload, deleted=deleted)
     prov = GeminiProvider(model="gemini-3.8-flash", api_key="dummy", base_backoff_s=0.0)
-    prov._get_client = lambda _genai: client  # type: ignore[method-assign]
+    prov._get_client = lambda genai: client
     req = ProviderRequest(prompt="extract")
 
     def _boom(*_args, **_kwargs):
@@ -543,7 +547,7 @@ def test_wait_and_collect_batch_preserves_remote_files_when_persist_fails(
         download_fn=lambda _f: (_ for _ in ()).throw(ConnectionError("drop")),
         deleted=deleted,
     )
-    prov._get_client = lambda _genai: client_dl  # type: ignore[method-assign]
+    prov._get_client = lambda genai: client_dl
     with pytest.raises(ConnectionError, match="drop"):
         prov.wait_and_collect_batch("batches/job-no-dir-fail", {"page_0001": req}, poll_interval_s=0.0)
     assert deleted == []

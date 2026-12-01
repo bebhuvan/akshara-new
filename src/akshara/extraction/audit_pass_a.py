@@ -120,7 +120,7 @@ def build_ast_structural_digest(
     frontmatter_toc: list[dict[str, Any]] = []
     heading_tree: list[dict[str, Any]] = []
     suspicious_blocks: list[dict[str, Any]] = []
-    paragraph_seams: list[dict[str, Any]] = []
+    paragraph_seams: list[str] = []
 
     for b in blocks:
         pnum, bid, btype = int(b["page_number"]), str(b["block_id"]), str(b.get("type") or "body")

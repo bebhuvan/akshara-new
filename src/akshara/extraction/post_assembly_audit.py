@@ -20,7 +20,7 @@ from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.library_staging import compile_all_formats
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
-from akshara.core.cost import CostCeilingExceeded, CostLedger, release_error_or_record
+from akshara.core.cost import CostCeilingExceeded, CostLedger, CostSlot, release_error_or_record
 from akshara.core.paths import RepoPaths
 from akshara.core.pricing import conservative_call_reservation_usd, ensure_priced_routes, estimate_cost_usd
 from akshara.core.schema import load_prompt, validate_data
@@ -178,7 +178,7 @@ def _execute_provider_requests(
     if not pending:
         return results
 
-    def _record_success(key: str, res: ProviderSuccess, reserved: float, *, is_batch: bool) -> None:
+    def _record_success(key: str, res: ProviderSuccess, reserved: float | CostSlot, *, is_batch: bool) -> None:
         prov = res.provenance
         ledger.release_and_record(
             reserved,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import pymupdf
 import pytest
@@ -31,7 +32,7 @@ def _figure_block(block_id: str, page: int, **extra: object) -> dict[str, object
     }
 
 
-def _synthetic_repo(root: Path, *, corrections: list[dict[str, object]] | None = None) -> RepoPaths:
+def _synthetic_repo(root: Path, *, corrections: list[dict[str, Any]] | None = None) -> RepoPaths:
     """Two pages: p.1 printed sideways with one plate, p.2 upright with one plate."""
     bdir = root / "books" / BOOK
     bdir.mkdir(parents=True)
@@ -94,7 +95,7 @@ def test_sheet_lists_the_sideways_plate_and_not_the_upright_one(tmp_path: Path) 
 
 
 def test_a_correction_that_turns_an_upright_page_plate_sideways_is_listed_and_flagged(tmp_path: Path) -> None:
-    corr = {
+    corr: dict[str, Any] = {
         "correction_id": "c1",
         "page_number": 2,
         "block_id_hint": "p0002-b0001",
@@ -202,7 +203,7 @@ def test_a_retyped_block_on_a_sideways_page_is_listed_even_if_a_correction_sets_
 def test_a_correction_that_sets_only_the_box_is_shown(tmp_path: Path) -> None:
     """A box override is cropped from the raw scan even without an orientation (people-of-india p. 406
     before D68), so the sheet must say a correction set the box."""
-    corr = {
+    corr: dict[str, Any] = {
         "correction_id": "c1",
         "page_number": 1,
         "block_id_hint": "p0001-b0001",

@@ -70,9 +70,12 @@ def test_archive_scandata_variants_and_metadata_selectors():
         {"name": "item_jp2.zip", "size": "30000000"},
         {"name": "scandata.zip", "size": "12000"},
     ]
-    assert _select_derivative_pdf("item", files)["name"] == "item.pdf"
-    assert _select_jp2_zip("item", files)["name"] == "item_jp2.zip"
-    assert _select_scandata_entry("item", files)["name"] == "scandata.zip"
+    deriv_entry = _select_derivative_pdf("item", files)
+    jp2_entry = _select_jp2_zip("item", files)
+    scandata_entry = _select_scandata_entry("item", files)
+    assert deriv_entry is not None and deriv_entry["name"] == "item.pdf"
+    assert jp2_entry is not None and jp2_entry["name"] == "item_jp2.zip"
+    assert scandata_entry is not None and scandata_entry["name"] == "scandata.zip"
 
 
 def test_native_pixel_adaptive_zoom_and_mrc_optical_triage(tmp_path: Path):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import functools
 import json
+from collections.abc import Sequence
 from datetime import date
 from typing import Any
 
@@ -21,7 +22,7 @@ def lookup_rates(table: dict[str, Any], provider: str, model: str) -> dict[str, 
     return table.get(f"{provider}/{clean_model}") or table.get(f"{provider}/{clean_model.split(':')[0]}")
 
 
-def ensure_priced_routes(routes: list[tuple[str, str | None]], *, root: str | None = None) -> None:
+def ensure_priced_routes(routes: Sequence[tuple[str, str | None]], *, root: str | None = None) -> None:
     """Fail closed before spending a single token if any configured route is missing from pricing.json."""
     table = load_pricing(root)
     missing: list[str] = []

@@ -7,6 +7,7 @@ import json
 from typing import Any
 
 import jsonschema
+from jsonschema.protocols import Validator
 
 from akshara.core.paths import RepoPaths
 
@@ -47,7 +48,7 @@ def gemini_clean_schema(schema: dict[str, Any]) -> dict[str, Any]:
 
 
 @functools.lru_cache(maxsize=32)
-def _get_validator(schema_name: str) -> jsonschema.Draft202012Validator:
+def _get_validator(schema_name: str) -> Validator:
     return jsonschema.Draft202012Validator(load_schema(schema_name))
 
 

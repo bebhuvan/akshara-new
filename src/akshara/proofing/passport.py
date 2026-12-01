@@ -262,6 +262,6 @@ def build_book_passport(
             doc.close()
     target.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_text(target, html_doc)
-    res = {"book_id": book_id, "run_id": eff_run_id, "out_path": str(target), "verdict": verdict}
+    res: dict[str, Any] = {"book_id": book_id, "run_id": eff_run_id, "out_path": str(target), "verdict": verdict}
     res |= {"edition_tier": tier, "rubric_score": score, "hotspot_count": n_hot, "crops_embedded": crops}
     return res | {"source_pdf_present": doc is not None}

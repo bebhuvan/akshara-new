@@ -1468,7 +1468,7 @@ def test_sideways_portrait_figure_crop_disables_landscape_bbox_heuristic(tmp_pat
     with Image.open(out_webp) as cropped:
         # Must crop portrait lower band first, then rotate 90° CW -> tall portrait crop, predominantly green (not sliced across blue+green).
         assert cropped.height > cropped.width
-        center_rgb = cropped.convert("RGB").getpixel((cropped.width // 2, cropped.height // 2))
+        center_rgb = _rgb_at(cropped, cropped.width // 2, cropped.height // 2)
         assert center_rgb[1] > center_rgb[2] + 40
 
 
@@ -1526,10 +1526,16 @@ def test_non_upright_page_orientation_preserved_with_left_vertical_caption(tmp_p
     with Image.open(figs[0]) as cropped:
         rgb = cropped.convert("RGB")
         # Rotated 90° CW -> blue sky is on TOP (y=25%), green ground on BOTTOM (y=75%).
-        top_rgb = rgb.getpixel((rgb.width // 2, rgb.height // 4))
-        bot_rgb = rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))
+        top_rgb = _rgb_at(rgb, rgb.width // 2, rgb.height // 4)
+        bot_rgb = _rgb_at(rgb, rgb.width // 2, (rgb.height * 3) // 4)
         assert top_rgb[2] > top_rgb[1] + 40
         assert bot_rgb[1] > bot_rgb[2] + 40
+
+
+def _rgb_at(im: Image.Image, x: int, y: int) -> tuple[int, int, int]:
+    px = im.convert("RGB").getpixel((x, y))
+    assert isinstance(px, tuple) and len(px) == 3
+    return px
 
 
 def test_crop_normalized_bbox_preserves_inverse_orientation_on_falsely_prerotated_page(tmp_path: Path) -> None:
@@ -1563,13 +1569,10 @@ def test_crop_normalized_bbox_preserves_inverse_orientation_on_falsely_prerotate
     with Image.open(out_cw) as im:
         rgb = im.convert("RGB")
         assert rgb.height > rgb.width
-        assert (
-            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
-        )
-        assert (
-            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
-            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
-        )
+        top_px = _rgb_at(rgb, rgb.width // 2, rgb.height // 4)
+        bot_px = _rgb_at(rgb, rgb.width // 2, (rgb.height * 3) // 4)
+        assert top_px[2] > top_px[1] + 40
+        assert bot_px[1] > bot_px[2] + 40
 
     # Case 2: Stage 1 pre-rotated ccw_90 (90 CW) and Gemini returned rotated_cw_90 (rotate 90 CCW to restore).
     out_ccw = tmp_path / "out_ccw.webp"
@@ -1586,13 +1589,10 @@ def test_crop_normalized_bbox_preserves_inverse_orientation_on_falsely_prerotate
     with Image.open(out_ccw) as im:
         rgb = im.convert("RGB")
         assert rgb.height > rgb.width
-        assert (
-            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
-        )
-        assert (
-            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
-            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
-        )
+        top_px = _rgb_at(rgb, rgb.width // 2, rgb.height // 4)
+        bot_px = _rgb_at(rgb, rgb.width // 2, (rgb.height * 3) // 4)
+        assert top_px[2] > top_px[1] + 40
+        assert bot_px[1] > bot_px[2] + 40
 
     # Case 3: Truly sideways leaf (sky drawn on left side of portrait leaf -> ccw_90 pre-rot [ROTATE_270 = 90 CW] puts left on top) + upright stays upright.
     side_pdf = tmp_path / "sideways_leaf.pdf"
@@ -1621,13 +1621,10 @@ def test_crop_normalized_bbox_preserves_inverse_orientation_on_falsely_prerotate
     with Image.open(out_up) as im:
         rgb = im.convert("RGB")
         assert rgb.width > rgb.height
-        assert (
-            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
-        )
-        assert (
-            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
-            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
-        )
+        top_px = _rgb_at(rgb, rgb.width // 2, rgb.height // 4)
+        bot_px = _rgb_at(rgb, rgb.width // 2, (rgb.height * 3) // 4)
+        assert top_px[2] > top_px[1] + 40
+        assert bot_px[1] > bot_px[2] + 40
 
 
 def test_crop_coord_frame_and_absolute_override_handles_raw_and_pre_rotated_figures(tmp_path: Path) -> None:
@@ -1665,13 +1662,10 @@ def test_crop_coord_frame_and_absolute_override_handles_raw_and_pre_rotated_figu
     with Image.open(out_raw) as im:
         rgb = im.convert("RGB")
         assert rgb.width > rgb.height
-        assert (
-            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
-        )
-        assert (
-            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
-            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
-        )
+        top_px = _rgb_at(rgb, rgb.width // 2, rgb.height // 4)
+        bot_px = _rgb_at(rgb, rgb.width // 2, (rgb.height * 3) // 4)
+        assert top_px[2] > top_px[1] + 40
+        assert bot_px[1] > bot_px[2] + 40
 
     # Case B: `crop_coord_frame="rotated_cw_90"` + `is_absolute_override=True` + `transpose_orientation="rotated_ccw_90"`
     # must pre-rotate cw_90 (putting green at y:600..750 and blue at y:750..900), crop [100, 600, 900, 900], then rotate delta 180 -> blue on top!
@@ -1691,13 +1685,10 @@ def test_crop_coord_frame_and_absolute_override_handles_raw_and_pre_rotated_figu
     with Image.open(out_delta) as im:
         rgb = im.convert("RGB")
         assert rgb.width > rgb.height
-        assert (
-            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
-        )
-        assert (
-            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
-            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
-        )
+        top_px = _rgb_at(rgb, rgb.width // 2, rgb.height // 4)
+        bot_px = _rgb_at(rgb, rgb.width // 2, (rgb.height * 3) // 4)
+        assert top_px[2] > top_px[1] + 40
+        assert bot_px[1] > bot_px[2] + 40
 
     # Case C: `resolve_figure_crop_plan` distinguishes horizontal-caption sideways plates (palas pp.109/113)
     # from vertical-caption sideways plates (modern-religious pp.138/417) and raw bbox overrides (palas pp.101/103).

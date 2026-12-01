@@ -924,7 +924,12 @@ def test_sharded_batch_upload_cream_preflight_and_sideways_figure_upright(tmp_pa
             self,
             job_name: str,
             items_by_key: dict[str, ProviderRequest],
-        ) -> dict[str, Any]:
+            *,
+            poll_interval_s: float = 10.0,
+            timeout_s: float = 86400.0,
+            uploaded_file_name: str | None = None,
+            raw_output_dir: str | Path | None = None,
+        ) -> dict[str, ProviderResult]:
             shard_idx = 0 if job_name.endswith("-p01") else 1
             target_key = f"page_000{shard_idx + 1}"
             return {

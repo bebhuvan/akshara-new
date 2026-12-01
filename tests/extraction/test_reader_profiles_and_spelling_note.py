@@ -145,7 +145,9 @@ def _book_with_first_pass(tmp_path: Path, profile: str) -> tuple[RepoPaths, Book
 
 def _capturing_reader(calls: list[tuple[int, str]], table_pages: set[int]):
     def respond(req):
-        leaf = int(re.search(r"leaf (\d+) of", req.dynamic_suffix or "").group(1))
+        m = re.search(r"leaf (\d+) of", req.dynamic_suffix or "")
+        assert m is not None
+        leaf = int(m.group(1))
         calls.append((leaf, req.dynamic_suffix or ""))
         if leaf in table_pages:
             rows = [

@@ -9,6 +9,7 @@ import json
 import shutil
 import time
 from pathlib import Path
+from typing import Any
 
 import pymupdf as fitz
 import pytest
@@ -108,7 +109,7 @@ def test_reports_verification_context_experiment_isolation_and_missions_dialog(t
     )
     cfg.save(paths=repo)
 
-    base_envelope = {
+    base_envelope: dict[str, Any] = {
         "version": "block-ir-v2",
         "book_id": "dutt-verify",
         "run_id": "exp-canary",
