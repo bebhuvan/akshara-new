@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import re
 from typing import Any
 
@@ -48,11 +49,10 @@ def is_unnumbered_bibliographic_note(plain_text: str, prev_block_type: str | Non
         return True
     if _MS_ABBREV_KEY_RE.search(txt):
         return True
-    if prev_block_type == "table_row" and re.search(
-        r"\b(?:vol\.|pp?\.\s*\d+|appendix\s+[ivxlcdm]+)\b", txt, re.IGNORECASE
-    ):
-        return True
-    return False
+    return bool(
+        prev_block_type == "table_row"
+        and re.search(r"\b(?:vol\.|pp?\.\s*\d+|appendix\s+[ivxlcdm]+)\b", txt, re.IGNORECASE)
+    )
 
 
 def _fn_label_rank(raw_label: Any) -> tuple[int, int] | None:
@@ -72,10 +72,7 @@ def _fn_label_rank(raw_label: Any) -> tuple[int, int] | None:
 
 def _fn_ranks_monotonic(fns: list[dict[str, Any]]) -> bool:
     ranks = [r for r in (_fn_label_rank(f.get("note_label")) for f in fns) if r is not None]
-    for a, b in zip(ranks, ranks[1:]):
-        if a[0] == b[0] and a[1] > b[1]:
-            return False
-    return True
+    return all(not (a[0] == b[0] and a[1] > b[1]) for a, b in itertools.pairwise(ranks))
 
 
 def order_two_column_page_footnotes(page_blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -113,7 +110,7 @@ def order_two_column_page_footnotes(page_blocks: list[dict[str, Any]]) -> list[d
                 )
             ]
             out = list(page_blocks)
-            for slot_idx, fn_blk in zip(fn_indices, reordered):
+            for slot_idx, fn_blk in zip(fn_indices, reordered, strict=False):
                 out[slot_idx] = fn_blk
             return out
 
@@ -150,6 +147,6 @@ def order_two_column_page_footnotes(page_blocks: list[dict[str, Any]]) -> list[d
         return page_blocks
 
     out = list(page_blocks)
-    for slot_idx, fn_blk in zip(fn_indices, col_major):
+    for slot_idx, fn_blk in zip(fn_indices, col_major, strict=False):
         out[slot_idx] = fn_blk
     return out

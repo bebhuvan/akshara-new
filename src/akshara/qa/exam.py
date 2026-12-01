@@ -24,9 +24,9 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from akshara.qa.exam_layouts import best_layout_scores, layout_problems
 from akshara.core.tags import extract_inline_markers, parse_tagged_text
 from akshara.extraction.normalize import normalize_wire_page
+from akshara.qa.exam_layouts import best_layout_scores, layout_problems
 
 EXAM_VERSION = "exam-v1"
 HARD_CLASSES = (
@@ -145,7 +145,11 @@ def _styled_words(tagged: str) -> list[tuple[str, str]]:
         elif sp.style == "superscript":
             breaks.update(range(sp.start, sp.end))
     dropped = {k for m in _LINE_END_HYPHEN.finditer(plain) for k in range(m.start(), m.end())}
-    chars = [(" " if k in breaks else ch, st) for k, (ch, st) in enumerate(zip(plain, styles)) if k not in dropped]
+    chars = [
+        (" " if k in breaks else ch, st)
+        for k, (ch, st) in enumerate(zip(plain, styles, strict=False))
+        if k not in dropped
+    ]
     out: list[tuple[str, str]] = []
     word: list[tuple[str, set[str]]] = []
     for ch, st in [*chars, (" ", set())]:
@@ -200,7 +204,7 @@ def _extract_masked(tagged: str, *, track_unclear: bool, is_cell: bool = False) 
     # NFC normalize character-by-character while preserving unclear mask alignment.
     # Group base + combining marks so NFC composition keeps any unclear flag on the composed glyph.
     clusters: list[tuple[str, bool]] = []
-    for ch, u in zip(seq_chars, seq_unc):
+    for ch, u in zip(seq_chars, seq_unc, strict=False):
         if clusters and unicodedata.combining(ch) > 0:
             prev_s, prev_u = clusters[-1]
             clusters[-1] = (prev_s + ch, prev_u or u)
@@ -233,15 +237,14 @@ def _extract_masked(tagged: str, *, track_unclear: bool, is_cell: bool = False) 
     ws_unc: list[bool] = []
     in_space = False
     space_unc = False
-    for ch, u in zip(nfc_chars, nfc_unc):
+    for ch, u in zip(nfc_chars, nfc_unc, strict=False):
         if ch.isspace():
             in_space = True
             space_unc = space_unc or u
             continue
-        if in_space and ws_chars:
-            if ch not in ";:!?":
-                ws_chars.append(" ")
-                ws_unc.append(space_unc)
+        if in_space and ws_chars and ch not in ";:!?":
+            ws_chars.append(" ")
+            ws_unc.append(space_unc)
         in_space = False
         space_unc = False
         ws_chars.append(ch)
@@ -436,9 +439,7 @@ def _is_wrap_equiv(r_seg: str, h_seg: str) -> bool:
     """True when an alignment opcode is purely a line-end hyphen wrap join (`-\\n` vs `-` or ``)."""
     if r_seg == _WRAP_JOIN and h_seg in ("", "-", _WRAP_JOIN):
         return True
-    if h_seg == _WRAP_JOIN and r_seg in ("", "-", _WRAP_JOIN):
-        return True
-    return False
+    return bool(h_seg == _WRAP_JOIN and r_seg in ("", "-", _WRAP_JOIN))
 
 
 def _char_alignment(ref: _MaskedText, hyp: _MaskedText) -> tuple[int, int, int]:
@@ -494,7 +495,7 @@ def _order_free_alignment(ref_pieces: list[_MaskedText], cand: _MaskedText) -> t
     edits = special = 0
     for piece in sorted(ref_pieces, key=len, reverse=True):
         p_txt, p_unc = piece.text, piece.unclear
-        available = "".join("\0" if u else ch for ch, u in zip(cand_text, used))
+        available = "".join("\0" if u else ch for ch, u in zip(cand_text, used, strict=False))
         sm = difflib.SequenceMatcher(None, p_txt, available, autojunk=False)
         matched = [False] * len(p_txt)
         for op, i1, i2, j1, j2 in sm.get_opcodes():
@@ -515,15 +516,17 @@ def _order_free_alignment(ref_pieces: list[_MaskedText], cand: _MaskedText) -> t
                     for k in range(j1, j2):
                         if available[k] != "\0":
                             used[k] = True
-        for k, (ch, ok) in enumerate(zip(p_txt, matched)):
+        for k, (ch, ok) in enumerate(zip(p_txt, matched, strict=False)):
             if not ok and ch != _WRAP_JOIN and not p_unc[k]:
                 edits += 1
                 if _is_special(ch):
                     special += 1
-    for ch, ok in zip(cand_text, used):
+    for ch, ok in zip(cand_text, used, strict=False):
         if not ok and not ch.isspace() and ch != _WRAP_JOIN:
             edits += 1
-    invented = sum(1 for ch, ok in zip(cand_text, used) if not ok and ch != _WRAP_JOIN and _is_special(ch))
+    invented = sum(
+        1 for ch, ok in zip(cand_text, used, strict=False) if not ok and ch != _WRAP_JOIN and _is_special(ch)
+    )
     return edits, special + invented, invented
 
 
@@ -740,9 +743,13 @@ def score_page(reference_blocks: list[dict[str, Any]], candidate: list[dict[str,
         else:
             e, s, inv = _char_alignment(r_joined, h_joined)
         edits, special_edits, invented_special = edits + e, special_edits + s, invented_special + inv
-        ref_chars += sum(1 for ch, u in zip(r_joined.text, r_joined.unclear) if ch != _WRAP_JOIN and not u)
+        ref_chars += sum(
+            1 for ch, u in zip(r_joined.text, r_joined.unclear, strict=False) if ch != _WRAP_JOIN and not u
+        )
         ref_special += sum(
-            1 for ch, u in zip(r_joined.text, r_joined.unclear) if ch != _WRAP_JOIN and not u and _is_special(ch)
+            1
+            for ch, u in zip(r_joined.text, r_joined.unclear, strict=False)
+            if ch != _WRAP_JOIN and not u and _is_special(ch)
         )
 
     ref_marks = _markup_words(ref)

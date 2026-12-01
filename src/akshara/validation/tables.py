@@ -28,14 +28,30 @@ from akshara.ir.table_grid import (
     _clean_cell_plain_text,
     _is_rectangular_data_group,
     _normalize_group_spacer_and_ditto_cells,
-    align_header_cells_sequence as align_header_cells_sequence,
-    detect_horizontal_spread_page_pairs as detect_horizontal_spread_page_pairs,
-    expand_row_cells as expand_row_cells,
-    expand_table_grid_2d as expand_table_grid_2d,
-    group_table_blocks as group_table_blocks,
     is_horizontal_spread_pair,
+)
+from akshara.ir.table_grid import (
+    align_header_cells_sequence as align_header_cells_sequence,
+)
+from akshara.ir.table_grid import (
+    detect_horizontal_spread_page_pairs as detect_horizontal_spread_page_pairs,
+)
+from akshara.ir.table_grid import (
+    expand_row_cells as expand_row_cells,
+)
+from akshara.ir.table_grid import (
+    expand_table_grid_2d as expand_table_grid_2d,
+)
+from akshara.ir.table_grid import (
+    group_table_blocks as group_table_blocks,
+)
+from akshara.ir.table_grid import (
     merge_horizontal_spread_groups as merge_horizontal_spread_groups,
+)
+from akshara.ir.table_grid import (
     normalize_table_header_colspans as normalize_table_header_colspans,
+)
+from akshara.ir.table_grid import (
     prune_redundant_rowspan_shadow_cells as prune_redundant_rowspan_shadow_cells,
 )
 from akshara.ir.types import ReviewItem
@@ -48,7 +64,6 @@ from akshara.validation.table_visuals import (
 from akshara.validation.table_visuals import (
     render_stitched_column_strip_crop as render_stitched_column_strip_crop,
 )
-
 
 _GRAND_TOTAL_LABEL_RE = re.compile(r"^\s*(?:grand\s+totals?\b|totals?\s*[.…–—\-]*\s*$)", re.IGNORECASE)
 _TOTAL_LABEL_RE = re.compile(r"^\s*(?:grand\s+|sub-?)?totals?\b", re.IGNORECASE)
@@ -149,9 +164,9 @@ def totals_cells_materially_disagree(full_cells: list[str], blind_cells: list[st
         non_empty_blind = [c for c in norm_blind if c]
         if len(non_empty_full) != len(non_empty_blind):
             return _row_blind_signature(non_empty_full) != _row_blind_signature(non_empty_blind)
-        pairs = list(zip(non_empty_full, non_empty_blind))
+        pairs = list(zip(non_empty_full, non_empty_blind, strict=False))
     else:
-        pairs = list(zip(norm_full, norm_blind))
+        pairs = list(zip(norm_full, norm_blind, strict=False))
 
     for fc, bc in pairs:
         if fc.casefold() == bc.casefold() or _row_blind_signature([fc]) == _row_blind_signature([bc]):
@@ -312,12 +327,12 @@ def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
     # Check logical 2D geometry (`rowspan` + `colspan`) and collapsed Flash multi-row/wide jams without Total rows!
     collapsed_flagged = False
     if len(group) >= 2:
-        body_grid, body_widths, body_w = expand_table_grid_2d(body_blocks) if body_blocks else ([], [], 0)
+        _body_grid, body_widths, _body_w = expand_table_grid_2d(body_blocks) if body_blocks else ([], [], 0)
         multi_col_body_widths = [w for w in body_widths if w >= 2]
         modal_body_w = max(set(multi_col_body_widths), key=multi_col_body_widths.count) if multi_col_body_widths else 0
         if hdr_blocks and modal_body_w >= 2:
             hdr_blocks = prune_redundant_rowspan_shadow_cells(hdr_blocks, ref_width=modal_body_w)
-        hdr_grid, hdr_widths, hdr_w = (
+        _hdr_grid, hdr_widths, hdr_w = (
             expand_table_grid_2d(hdr_blocks, repeat_colspan_text=False) if hdr_blocks else ([], [], 0)
         )
         if modal_body_w >= 2:
@@ -390,7 +405,7 @@ def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
     )
     header_rows = expand_table_grid_2d(hdr_blocks, target_width=target_w)[0] if hdr_blocks else []
     expanded_body = expand_table_grid_2d(body_blocks, target_width=target_w)[0] if body_blocks else []
-    non_headers = list(zip(body_blocks, expanded_body))
+    non_headers = list(zip(body_blocks, expanded_body, strict=False))
     totals_idx = _find_totals_index(non_headers)
     if totals_idx is None:
         return items
@@ -680,7 +695,7 @@ def _match_compound_scheme(norm: list[str], col: int, width: int) -> str | None:
         if (t0 in _BIGHA_HEAD or t0 == "b") and (t1 in _KATHA_HEAD or t1 == "k") and t2 in {"dhurs", "dhur", "d"}:
             return "Bighas_Kathas_Dhurs"
         if (
-            t0 in {"acres", "ac"} and t1 in (_GUNTHA_HEAD | {"g"}) or t0 == "a" and t1 in _GUNTHA_HEAD
+            (t0 in {"acres", "ac"} and t1 in (_GUNTHA_HEAD | {"g"})) or (t0 == "a" and t1 in _GUNTHA_HEAD)
         ) and t2 in _ANNA_HEAD:
             return "Acres_Gunthas_Annas"
         if t0 in {"cwt", "cwts"} and t1 in {"qrs", "qr", "quarters"} and t2 in {"lbs", "lb"}:
@@ -740,7 +755,7 @@ def _validate_compound_subcolumns(
         if any(v is None for v in vals):
             return None
         total = float(vals[0] or 0.0)
-        for v_i, base_i in zip(vals[1:], bases):
+        for v_i, base_i in zip(vals[1:], bases, strict=False):
             total = total * base_i + float(v_i or 0.0)
         return total
 
@@ -961,4 +976,4 @@ def _collapse_subtotals(
 
 
 def _fmt_num(val: float) -> str:
-    return str(int(round(val))) if abs(val - round(val)) < 1e-6 else f"{val:.2f}"
+    return str(round(val)) if abs(val - round(val)) < 1e-6 else f"{val:.2f}"

@@ -363,7 +363,7 @@ def test_spread_b2_subheader_in_header_band_and_nb2_adjacent_rs_unit_cells() -> 
     ]
     ast_doc = _build(blocks, pages)
     assert find_table_header_grid_overflows(ast_doc) == []
-    tbl = [n for n in ast_doc["sections"][0]["nodes"] if n["kind"] == "table"][0]
+    tbl = next(n for n in ast_doc["sections"][0]["nodes"] if n["kind"] == "table")
     assert tbl["column_count"] == 16
     assert len(tbl["header_rows"]) == 5
     h0 = [(c["plain_text"], c["colspan"]) for c in tbl["header_rows"][0]["cells"]]
@@ -549,7 +549,7 @@ def test_spread_b3_rowspan_header_occupancy_and_gutter_diplomatic_joins() -> Non
     # BENGAL AND ORISSA promoted to table_caption, never duplicated as both heading and caption
     assert not any("BENGAL AND ORISSA" in h for h in headings)
 
-    tbl = [n for n in sec["nodes"] if n["kind"] == "table"][0]
+    tbl = next(n for n in sec["nodes"] if n["kind"] == "table")
     assert tbl["column_count"] == 30
     assert tbl["caption"] == "BENGAL AND ORISSA (In order of Cephalic Index.)"
     # Multi-line gutter header cell merged line-by-line (no scrambling, straddled letters deduped!)

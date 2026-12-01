@@ -212,7 +212,7 @@ def normalize_table_header_colspans(group: list[dict[str, Any]]) -> list[dict[st
     if not changed:
         return group
     out = list(group)
-    for g_idx, new_cells in zip(hdr_indices, aligned):
+    for g_idx, new_cells in zip(hdr_indices, aligned, strict=False):
         if new_cells is not group[g_idx]["cells"]:
             out[g_idx] = {**group[g_idx], "cells": new_cells}
     return out
@@ -336,7 +336,7 @@ def merge_horizontal_spread_groups(
         )
 
     if len(left_data) == len(right_data):
-        for lb, rb in zip(left_data, right_data):
+        for lb, rb in zip(left_data, right_data, strict=False):
             comb = [*_cell_list(lb, left_w), *_cell_list(rb, right_w, is_recto=True)]
             stitched.append({**lb, "cells": comb, "right_block_id": rb["block_id"], "left_width": left_w})
         return stitched
@@ -350,7 +350,7 @@ def merge_horizontal_spread_groups(
 
     r_iter = iter(right_data)
     empty_right = [{"text": "", "plain_text": "", "colspan": 1, "rowspan": 1} for _ in range(right_w)]
-    for lb, has_num in zip(left_data, left_has_nums):
+    for lb, has_num in zip(left_data, left_has_nums, strict=False):
         if has_num:
             rb = next(r_iter)
             comb = [*_cell_list(lb, left_w), *_cell_list(rb, right_w, is_recto=True)]

@@ -5,8 +5,7 @@ prefix-ordered parts, Files API (up to 2 GB), thinking floors, and 429/503 backo
 from __future__ import annotations
 
 import base64
-from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+import contextlib
 import io
 import json
 import mimetypes
@@ -16,7 +15,9 @@ import re
 import threading
 import time
 import warnings
-from datetime import datetime, timezone
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -577,7 +578,7 @@ class GeminiProvider:
                 req = items_by_key.get(key)
                 if req is None:
                     continue
-                if "error" in row and row["error"]:
+                if row.get("error"):
                     parsed[key] = ProviderError(ProviderErrorKind.UNKNOWN, json.dumps(row["error"]))
                 else:
                     raw_resp = row.get("response") or {}
@@ -598,10 +599,8 @@ class GeminiProvider:
         def _cleanup_remote_files(*names: str | None) -> None:
             for nm in names:
                 if nm:
-                    try:
+                    with contextlib.suppress(Exception):
                         client.files.delete(name=nm)
-                    except Exception:
-                        pass
 
         while True:
             job = None
@@ -714,10 +713,8 @@ class GeminiProvider:
             return ProviderError(_exception_kind(exc), _safe_message(exc))
         finally:
             if uploaded is not None:
-                try:
+                with contextlib.suppress(Exception):
                     client.files.delete(name=uploaded.name)
-                except Exception:
-                    pass
 
     # --- Internal Helpers ---
 
@@ -879,7 +876,7 @@ class GeminiProvider:
             "thoughts_tokens": thought_tok,
             "cost_estimate_usd": cost,
             "latency_ms": int((time.time() - started) * 1000),
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "response_hash": sha256_json(raw),
         }
 

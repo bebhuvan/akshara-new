@@ -569,9 +569,7 @@ class BookSectionAssembler:
                     is_body_group_divider = False
                     if role == "subheader" and st.open_table["header_rows"] and not st.open_table["body_rows"]:
                         non_empty_idxs = [i for i, c in enumerate(row_cells) if str(c.get("plain_text") or "").strip()]
-                        if len(row_cells) == 1:
-                            is_body_group_divider = True
-                        elif (
+                        if len(row_cells) == 1 or (
                             len(row_cells) >= 3
                             and all(int(c.get("colspan") or 1) == 1 for c in row_cells)
                             and non_empty_idxs

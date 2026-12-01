@@ -19,6 +19,8 @@ from akshara.core.schema import load_prompt
 from akshara.extraction.normalize import make_fail_closed_page_record, normalize_wire_page
 from akshara.extraction.page_requests import (
     generate_page_extract_with_cache as _generate_page_extract_with_cache,
+)
+from akshara.extraction.page_requests import (
     wire_plain_text as _wire_plain_text,
 )
 from akshara.extraction.rescue_policy import (
@@ -417,7 +419,7 @@ def _find_horizontal_whitespace_cut_norm(png_path: Path) -> int:
                 best_y = y
                 if ink == 0:
                     break
-        return max(420, min(580, int(round(best_y * 1000.0 / max(1, h)))))
+        return max(420, min(580, round(best_y * 1000.0 / max(1, h))))
 
 
 def _detect_two_column_vertical_gutter_norm(png_path: Path) -> int | None:
@@ -464,7 +466,7 @@ def _detect_two_column_vertical_gutter_norm(png_path: Path) -> int | None:
         spanning_row_ratio = spanning_rows / float(len(ys))
         if spanning_row_ratio > 0.10:
             return None
-        return max(440, min(560, int(round(best_x * 1000.0 / w))))
+        return max(440, min(560, round(best_x * 1000.0 / w)))
 
 
 def _rescue_recitation_split_bands(
@@ -612,17 +614,17 @@ def _rescue_recitation_split_bands(
             x0, y0, x1, y1 = nb["bbox"]
             if split_axis == "vertical":
                 remapped_bbox = [
-                    max(0, min(1000, int(round(offset + x0 * scale)))),
+                    max(0, min(1000, round(offset + x0 * scale))),
                     y0,
-                    max(0, min(1000, int(round(offset + x1 * scale)))),
+                    max(0, min(1000, round(offset + x1 * scale))),
                     y1,
                 ]
             else:
                 remapped_bbox = [
                     x0,
-                    max(0, min(1000, int(round(offset + y0 * scale)))),
+                    max(0, min(1000, round(offset + y0 * scale))),
                     x1,
-                    max(0, min(1000, int(round(offset + y1 * scale)))),
+                    max(0, min(1000, round(offset + y1 * scale))),
                 ]
             raw_entry: dict[str, Any] = {
                 "type": nb["type"],

@@ -113,23 +113,28 @@ def is_repeated_section_furniture(
 
     # A leaked running head repeats the section title at the top of a later page. (Matching the book's title
     # too removed 29 title-page titles and no running head across 66 books, so it was deleted; D53.)
-    if btype in {"body", "heading"} and bbox != [0, 0, 1000, 1000] and int(bbox[1]) <= 95 and len(raw_txt) <= 70:
-        if raw_txt.isupper() or raw_txt.rstrip(".").isupper():
-            norm_blk = re.sub(r"[^A-Z0-9]+", " ", raw_txt.upper()).strip()
-            norm_sec = re.sub(r"[^A-Z0-9]+", " ", sec_title.upper()).strip()
-            if len(norm_blk) >= 5 and norm_blk in norm_sec:
+    if (
+        btype in {"body", "heading"}
+        and bbox != [0, 0, 1000, 1000]
+        and int(bbox[1]) <= 95
+        and len(raw_txt) <= 70
+        and (raw_txt.isupper() or raw_txt.rstrip(".").isupper())
+    ):
+        norm_blk = re.sub(r"[^A-Z0-9]+", " ", raw_txt.upper()).strip()
+        norm_sec = re.sub(r"[^A-Z0-9]+", " ", sec_title.upper()).strip()
+        if len(norm_blk) >= 5 and norm_blk in norm_sec:
+            return True
+        if (
+            btype == "heading"
+            and int(bbox[3]) <= 105
+            and book_running_headers
+            and pages_with_running_header is not None
+            and pnum not in pages_with_running_header
+            and not (sec_kind == "frontmatter" and pnum <= 12)
+        ):
+            norm_rh = re.sub(r"[^a-z0-9]+", " ", raw_txt.lower()).strip()
+            if len(norm_rh) >= 4 and norm_rh in book_running_headers:
                 return True
-            if (
-                btype == "heading"
-                and int(bbox[3]) <= 105
-                and book_running_headers
-                and pages_with_running_header is not None
-                and pnum not in pages_with_running_header
-                and not (sec_kind == "frontmatter" and pnum <= 12)
-            ):
-                norm_rh = re.sub(r"[^a-z0-9]+", " ", raw_txt.lower()).strip()
-                if len(norm_rh) >= 4 and norm_rh in book_running_headers:
-                    return True
     return False
 
 

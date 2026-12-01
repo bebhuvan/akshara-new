@@ -9,6 +9,13 @@ from akshara.proofing.corrections import (
     prepare_post_correction_blocks,
     save_book_corrections,
 )
+from akshara.proofing.human_pages import (
+    blocks_to_dp_text,
+    compute_reextraction_diffs_against_human_pages,
+    dp_text_to_blocks,
+    load_human_pages,
+    save_human_page,
+)
 from akshara.proofing.ledger import (
     is_human_verified_record,
     is_reread_record,
@@ -20,19 +27,12 @@ from akshara.proofing.ledger import (
     record_scan_checks,
     verify_ledger_scan_check_files,
 )
-from akshara.proofing.human_pages import (
-    blocks_to_dp_text,
-    compute_reextraction_diffs_against_human_pages,
-    dp_text_to_blocks,
-    load_human_pages,
-    save_human_page,
-)
+from akshara.proofing.passport import build_book_passport
 from akshara.proofing.proofing_shards import (
     export_proofing_shards,
     intake_proofing_export,
     signoff_page_local,
 )
-from akshara.proofing.passport import build_book_passport
 from akshara.proofing.review_sheets import build_review_sheets
 
 __all__ = [

@@ -18,7 +18,6 @@ from akshara.ir.table_grid import (
     prune_redundant_rowspan_shadow_cells,
 )
 
-
 _SPACER_DOTS_ONLY_RE = re.compile(r"^[\s.…·]*$")
 _SPACER_LEADER_OR_DASH_ONLY_RE = re.compile(r"^[\s.…·\-–—]*$")
 _DITTO_CELL_ONLY_RE = re.compile(r'^(?:[„"”\'\u201c\u201d\u201e]{1,2}|do\.?)$', re.IGNORECASE)
@@ -161,7 +160,7 @@ def apply_ast_header_colspans(table_node: dict[str, Any]) -> None:
         blank_cell_factory=lambda: dict(blank_stub),
     )
     if changed:
-        for hrow, new_cells in zip(hrows, aligned_lists):
+        for hrow, new_cells in zip(hrows, aligned_lists, strict=False):
             hrow["cells"] = new_cells
 
     if len(hrows) >= 2:

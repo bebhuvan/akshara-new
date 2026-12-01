@@ -27,8 +27,8 @@ from akshara.core.tags import (
     split_tagged_lines,
     strip_footnote_callouts_plain,
 )
-from akshara.ir.hyphen_policy import join_boundary_tagged_pair
 from akshara.ir.apparatus_order import FOOTNOTE_CALLOUT_CARRIERS
+from akshara.ir.hyphen_policy import join_boundary_tagged_pair
 
 _MAJOR_HEAD_RE = re.compile(
     r"^\s*(?:CHAPTER|PART|BOOK|SECTION|APPENDIX|LECTURE|TABLE|STATEMENT|SCHEDULE|MAP|PLATE)\b",
@@ -314,6 +314,331 @@ def partition_footnote_containers(clean_blocks: list[dict[str, Any]]) -> Footnot
     return plan
 
 
+def _materialize_footnote_rem_children(
+    fn: dict[str, Any],
+    rem_children: list[dict[str, Any]],
+    *,
+    sec_id: str,
+    slug: str,
+    folio_by_page: dict[int, str],
+    pages_by_num: dict[int, dict[str, Any]],
+    attach_note_refs_fn: Any,
+    build_table_cells_fn: Any,
+    cell_joined_counts: Counter[str] | None,
+    cell_hyphen_counts: Counter[str] | None,
+    source_pdf_path: str | Path | None,
+    figures_out_dir: str | Path | None,
+    resolved_run_dir: Path | None,
+    tables_index: list[dict[str, Any]],
+    figures_index: list[dict[str, Any]],
+    table_counter: int,
+    figure_counter: int,
+) -> tuple[int, int]:
+    child_nodes: list[dict[str, Any]] = []
+    consumed_caption_ids: set[str] = set()
+    open_table: dict[str, Any] | None = None
+    pending_table_caps: list[dict[str, Any]] = []
+    open_para: dict[str, Any] | None = None
+    last_para_bbox: Any = None
+    last_para_is_fn: bool = False
+
+    def _flush_para() -> None:
+        nonlocal open_para, last_para_bbox, last_para_is_fn
+        if open_para is not None:
+            open_para["tagged_text"], _, _ = parse_tagged_text(open_para["tagged_text"])
+            child_nodes.append(open_para)
+            open_para = None
+            last_para_bbox = None
+            last_para_is_fn = False
+
+    def _flush_table() -> None:
+        nonlocal open_table, table_counter
+        if open_table is None:
+            return
+        normalize_ast_table_columns(open_table)
+        apply_ast_header_colspans(open_table)
+        total_rows = len(open_table["header_rows"]) + len(open_table["body_rows"])
+        if (
+            not open_table["body_rows"]
+            or total_rows < 2
+            or (open_table["column_count"] < 2 and len(open_table["body_rows"]) < 2)
+        ):
+            orphan_rows = [*(open_table.get("header_rows") or []), *(open_table.get("body_rows") or [])]
+            parts = [
+                str(c.get("tagged_text") or "").strip()
+                for r in orphan_rows
+                for c in (r.get("cells") or [])
+                if str(c.get("plain_text") or "").strip()
+            ]
+            if open_table.get("caption_tagged"):
+                parts.insert(0, str(open_table["caption_tagged"]))
+            if parts:
+                child_nodes.append(
+                    {
+                        "kind": "paragraph",
+                        "block_ids": [
+                            *open_table.get("caption_block_ids", []),
+                            *(str(r["block_id"]) for r in orphan_rows if r.get("block_id")),
+                        ],
+                        "page_number": open_table["start_page"],
+                        "end_page": open_table["end_page"],
+                        "printed_folio": folio_by_page.get(open_table["start_page"], str(open_table["start_page"])),
+                        "tagged_text": " — ".join(parts),
+                        "margin_notes": [],
+                    }
+                )
+            open_table = None
+            return
+
+        table_counter += 1
+        t_id = f"tbl-{table_counter:03d}"
+        open_table["table_id"] = t_id
+        inferred_cap = open_table.get("caption")
+        if not inferred_cap and child_nodes and child_nodes[-1].get("kind") == "heading":
+            cand_h = str(child_nodes[-1].get("plain_text") or "").replace("\n", " ").strip()
+            if 2 <= len(cand_h) <= 140:
+                inferred_cap = cand_h
+        child_nodes.append(open_table)
+        tables_index.append(
+            {
+                "table_id": t_id,
+                "section_id": sec_id,
+                "section_slug": slug,
+                "footnote_id": str(fn["note_id"]),
+                "caption": inferred_cap or f"Table {table_counter}",
+                "start_page": open_table["start_page"],
+                "end_page": open_table["end_page"],
+                "printed_folio": folio_by_page.get(open_table["start_page"], str(open_table["start_page"])),
+                "column_count": open_table["column_count"],
+                "row_count": len(open_table["body_rows"]),
+                "header_rows": open_table["header_rows"],
+                "body_rows": open_table["body_rows"],
+            }
+        )
+        open_table = None
+
+    def _flush_caps() -> None:
+        if pending_table_caps:
+            child_nodes.append(
+                {
+                    "kind": "paragraph",
+                    "block_ids": [i for t in pending_table_caps for i in t["block_ids"]],
+                    "page_number": pending_table_caps[0]["page_number"],
+                    "end_page": pending_table_caps[-1]["page_number"],
+                    "printed_folio": folio_by_page.get(pending_table_caps[0]["page_number"], ""),
+                    "tagged_text": " — ".join(t["tagged"] for t in pending_table_caps),
+                    "margin_notes": [],
+                }
+            )
+            pending_table_caps.clear()
+
+    for c_idx, blk in enumerate(rem_children):
+        bid = str(blk["block_id"])
+        if bid in consumed_caption_ids:
+            continue
+        btype = str(blk.get("type") or "")
+        pnum = int(blk["page_number"])
+        folio = folio_by_page.get(pnum, str(pnum))
+        fn["end_page"] = max(int(fn["end_page"]), pnum)
+
+        if btype == "table_caption":
+            _flush_para()
+            _flush_table()
+            tt_cap = attach_note_refs_fn(blk)
+            pending_table_caps.append(
+                {
+                    "block_ids": [bid],
+                    "page_number": pnum,
+                    "plain": re.sub(
+                        r"\s*\n+\s*",
+                        " ",
+                        strip_footnote_callouts_plain(str(blk.get("tagged_text") or ""))
+                        or str(blk.get("plain_text") or ""),
+                    ).strip(),
+                    "tagged": re.sub(r"\s*\n+\s*", " ", tt_cap).strip(),
+                }
+            )
+            continue
+
+        if btype == "table_row":
+            _flush_para()
+            row_cells = build_table_cells_fn(blk)
+            role = str(blk.get("table_role") or "data")
+            if open_table is None:
+                open_table = {
+                    "kind": "table",
+                    "caption": " — ".join(t["plain"] for t in pending_table_caps) or None,
+                    "caption_tagged": " — ".join(t["tagged"] for t in pending_table_caps) or None,
+                    "caption_block_ids": [i for t in pending_table_caps for i in t["block_ids"]],
+                    "start_page": pnum,
+                    "end_page": pnum,
+                    "column_count": sum(int(c.get("colspan") or 1) for c in row_cells),
+                    "header_rows": [],
+                    "body_rows": [],
+                    "margin_notes": [],
+                }
+                pending_table_caps.clear()
+            else:
+                open_table["end_page"] = max(int(open_table["end_page"]), pnum)
+                open_table["column_count"] = max(
+                    open_table["column_count"],
+                    sum(int(c.get("colspan") or 1) for c in row_cells),
+                )
+            row_obj = {"block_id": bid, "page_number": pnum, "role": role, "cells": row_cells}
+            if role in {"header", "subheader"} and not open_table["body_rows"]:
+                open_table["header_rows"].append(row_obj)
+            else:
+                open_table["body_rows"].append(row_obj)
+            continue
+
+        _flush_table()
+        _flush_caps()
+
+        if (
+            btype == "caption"
+            and c_idx + 1 < len(rem_children)
+            and rem_children[c_idx + 1].get("type") == "illustration"
+        ):
+            continue
+
+        if btype == "illustration":
+            _flush_para()
+            adj_cap_blks, adj_cap_blk = select_adjacent_figure_captions(
+                p_blocks=rem_children,
+                b_idx=c_idx,
+                bid=bid,
+                consumed_caption_ids=consumed_caption_ids,
+                dropped_repeated_headers=set(),
+                plate_caption_map=None,
+            )
+            figure_counter += 1
+            fig_id = f"fig-{figure_counter:03d}"
+            fig_node = build_figure_node(
+                blk=blk,
+                fig_id=fig_id,
+                pnum=pnum,
+                folio_label=folio,
+                p_blocks=rem_children,
+                b_idx=c_idx,
+                adj_cap_blks=adj_cap_blks,
+                adj_cap_blk=adj_cap_blk,
+                pending_titles=[],
+                consumed_caption_ids=consumed_caption_ids,
+                attach_note_refs_fn=attach_note_refs_fn,
+                cell_joined_counts=cell_joined_counts,
+                cell_hyphen_counts=cell_hyphen_counts,
+                pages_by_num=pages_by_num,
+                source_pdf_path=source_pdf_path,
+                figures_out_dir=figures_out_dir,
+                resolved_run_dir=resolved_run_dir,
+            )
+            child_nodes.append(fig_node)
+            figures_index.append({**fig_node, "footnote_id": str(fn["note_id"])})
+            continue
+
+        if btype == "heading":
+            _flush_para()
+            lvl = max(1, min(3, int(blk.get("heading_level") or 3)))
+            child_nodes.append(
+                {
+                    "kind": "heading",
+                    "block_id": bid,
+                    "page_number": pnum,
+                    "level": lvl,
+                    "tagged_text": attach_note_refs_fn(blk),
+                    "plain_text": str(blk.get("plain_text") or ""),
+                }
+            )
+            continue
+
+        if btype == "verse":
+            _flush_para()
+            child_nodes.append(
+                {
+                    "kind": "verse",
+                    "block_id": bid,
+                    "page_number": pnum,
+                    "tagged_text": "\n".join(split_tagged_lines(attach_note_refs_fn(blk))),
+                    "margin_notes": [],
+                }
+            )
+            continue
+
+        if btype in {"blockquote", "list_item"}:
+            _flush_para()
+            child_nodes.append(
+                {
+                    "kind": btype,
+                    "block_ids": [bid],
+                    "page_number": pnum,
+                    "end_page": pnum,
+                    "printed_folio": folio,
+                    "tagged_text": attach_note_refs_fn(blk),
+                    "margin_notes": [],
+                }
+            )
+            continue
+
+        # `body`, `footnote` continuation (`_as_fn_para`), or fallback `caption` -> paragraph child
+        cur_is_fn = bool(blk.get("_as_fn_para"))
+        tt_p = attach_note_refs_fn(blk) if not cur_is_fn else str(blk.get("tagged_text") or "")
+        plain_p = str(blk.get("plain_text") or "").lstrip()
+        cur_bb = blk.get("bbox")
+        if open_para is not None:
+            same_p = pnum == int(open_para["end_page"])
+            prev_tail = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", open_para["tagged_text"]).rstrip()
+            # Never fuse a standalone numeric total (e.g. "6,534,963") or a body-typed block into a separate footnote prose column
+            is_numeric_only_prev = bool(prev_tail) and not any(ch.isalpha() for ch in prev_tail)
+            role_boundary = same_p and cur_is_fn and not last_para_is_fn
+            should_split = same_p and (
+                role_boundary
+                or is_numeric_only_prev
+                or starts_note_paragraph(last_para_bbox, cur_bb, open_para["tagged_text"], plain_p)
+            )
+            cross_page_new_para = (
+                not same_p
+                and not blk.get("continues_from_prev")
+                and bool(prev_tail and _SENTENCE_END_RE.search(prev_tail))
+                and plain_p[:1].isupper()
+            )
+            if not should_split and not cross_page_new_para:
+                sep = " " if same_p else f" [[FNFOLIO:{pnum}:{folio}]] "
+                h_act = str(blk.get("_hyphen_action") or "none")
+                open_para["tagged_text"] = join_boundary_tagged_pair(
+                    open_para["tagged_text"].rstrip(),
+                    tt_p.lstrip(),
+                    separator=sep,
+                    explicit_action=h_act if not same_p and h_act != "none" else None,
+                    joined_counts=cell_joined_counts,
+                    hyphen_counts=cell_hyphen_counts,
+                )
+                open_para["end_page"] = max(int(open_para["end_page"]), pnum)
+                open_para["block_ids"].append(bid)
+                last_para_bbox = cur_bb
+                last_para_is_fn = last_para_is_fn or cur_is_fn
+                continue
+            _flush_para()
+
+        open_para = {
+            "kind": "paragraph",
+            "block_ids": [bid],
+            "page_number": pnum,
+            "end_page": pnum,
+            "printed_folio": folio,
+            "tagged_text": tt_p,
+            "margin_notes": [],
+        }
+        last_para_bbox = cur_bb
+        last_para_is_fn = cur_is_fn
+
+    _flush_para()
+    _flush_table()
+    _flush_caps()
+    if child_nodes:
+        fn["nodes"] = child_nodes
+    return table_counter, figure_counter
+
+
 def materialize_footnote_containers(
     sec_footnotes: list[dict[str, Any]],
     *,
@@ -415,307 +740,24 @@ def materialize_footnote_containers(
         if not rem_children:
             continue
 
-        child_nodes: list[dict[str, Any]] = []
-        consumed_caption_ids: set[str] = set()
-        open_table: dict[str, Any] | None = None
-        pending_table_caps: list[dict[str, Any]] = []
-        open_para: dict[str, Any] | None = None
-        last_para_bbox: Any = None
-        last_para_is_fn: bool = False
-
-        def _flush_para() -> None:
-            nonlocal open_para, last_para_bbox, last_para_is_fn
-            if open_para is not None:
-                open_para["tagged_text"], _, _ = parse_tagged_text(open_para["tagged_text"])
-                child_nodes.append(open_para)
-                open_para = None
-                last_para_bbox = None
-                last_para_is_fn = False
-
-        def _flush_table() -> None:
-            nonlocal open_table, table_counter
-            if open_table is None:
-                return
-            normalize_ast_table_columns(open_table)
-            apply_ast_header_colspans(open_table)
-            total_rows = len(open_table["header_rows"]) + len(open_table["body_rows"])
-            if (
-                not open_table["body_rows"]
-                or total_rows < 2
-                or (open_table["column_count"] < 2 and len(open_table["body_rows"]) < 2)
-            ):
-                orphan_rows = [*(open_table.get("header_rows") or []), *(open_table.get("body_rows") or [])]
-                parts = [
-                    str(c.get("tagged_text") or "").strip()
-                    for r in orphan_rows
-                    for c in (r.get("cells") or [])
-                    if str(c.get("plain_text") or "").strip()
-                ]
-                if open_table.get("caption_tagged"):
-                    parts.insert(0, str(open_table["caption_tagged"]))
-                if parts:
-                    child_nodes.append(
-                        {
-                            "kind": "paragraph",
-                            "block_ids": [
-                                *open_table.get("caption_block_ids", []),
-                                *(str(r["block_id"]) for r in orphan_rows if r.get("block_id")),
-                            ],
-                            "page_number": open_table["start_page"],
-                            "end_page": open_table["end_page"],
-                            "printed_folio": folio_by_page.get(open_table["start_page"], str(open_table["start_page"])),
-                            "tagged_text": " — ".join(parts),
-                            "margin_notes": [],
-                        }
-                    )
-                open_table = None
-                return
-
-            table_counter += 1
-            t_id = f"tbl-{table_counter:03d}"
-            open_table["table_id"] = t_id
-            inferred_cap = open_table.get("caption")
-            if not inferred_cap and child_nodes and child_nodes[-1].get("kind") == "heading":
-                cand_h = str(child_nodes[-1].get("plain_text") or "").replace("\n", " ").strip()
-                if 2 <= len(cand_h) <= 140:
-                    inferred_cap = cand_h
-            child_nodes.append(open_table)
-            tables_index.append(
-                {
-                    "table_id": t_id,
-                    "section_id": sec_id,
-                    "section_slug": slug,
-                    "footnote_id": str(fn["note_id"]),
-                    "caption": inferred_cap or f"Table {table_counter}",
-                    "start_page": open_table["start_page"],
-                    "end_page": open_table["end_page"],
-                    "printed_folio": folio_by_page.get(open_table["start_page"], str(open_table["start_page"])),
-                    "column_count": open_table["column_count"],
-                    "row_count": len(open_table["body_rows"]),
-                    "header_rows": open_table["header_rows"],
-                    "body_rows": open_table["body_rows"],
-                }
-            )
-            open_table = None
-
-        def _flush_caps() -> None:
-            if pending_table_caps:
-                child_nodes.append(
-                    {
-                        "kind": "paragraph",
-                        "block_ids": [i for t in pending_table_caps for i in t["block_ids"]],
-                        "page_number": pending_table_caps[0]["page_number"],
-                        "end_page": pending_table_caps[-1]["page_number"],
-                        "printed_folio": folio_by_page.get(pending_table_caps[0]["page_number"], ""),
-                        "tagged_text": " — ".join(t["tagged"] for t in pending_table_caps),
-                        "margin_notes": [],
-                    }
-                )
-                pending_table_caps.clear()
-
-        for c_idx, blk in enumerate(rem_children):
-            bid = str(blk["block_id"])
-            if bid in consumed_caption_ids:
-                continue
-            btype = str(blk.get("type") or "")
-            pnum = int(blk["page_number"])
-            folio = folio_by_page.get(pnum, str(pnum))
-            fn["end_page"] = max(int(fn["end_page"]), pnum)
-
-            if btype == "table_caption":
-                _flush_para()
-                _flush_table()
-                tt_cap = attach_note_refs_fn(blk)
-                pending_table_caps.append(
-                    {
-                        "block_ids": [bid],
-                        "page_number": pnum,
-                        "plain": re.sub(
-                            r"\s*\n+\s*",
-                            " ",
-                            strip_footnote_callouts_plain(str(blk.get("tagged_text") or ""))
-                            or str(blk.get("plain_text") or ""),
-                        ).strip(),
-                        "tagged": re.sub(r"\s*\n+\s*", " ", tt_cap).strip(),
-                    }
-                )
-                continue
-
-            if btype == "table_row":
-                _flush_para()
-                row_cells = build_table_cells_fn(blk)
-                role = str(blk.get("table_role") or "data")
-                if open_table is None:
-                    open_table = {
-                        "kind": "table",
-                        "caption": " — ".join(t["plain"] for t in pending_table_caps) or None,
-                        "caption_tagged": " — ".join(t["tagged"] for t in pending_table_caps) or None,
-                        "caption_block_ids": [i for t in pending_table_caps for i in t["block_ids"]],
-                        "start_page": pnum,
-                        "end_page": pnum,
-                        "column_count": sum(int(c.get("colspan") or 1) for c in row_cells),
-                        "header_rows": [],
-                        "body_rows": [],
-                        "margin_notes": [],
-                    }
-                    pending_table_caps.clear()
-                else:
-                    open_table["end_page"] = max(int(open_table["end_page"]), pnum)
-                    open_table["column_count"] = max(
-                        open_table["column_count"],
-                        sum(int(c.get("colspan") or 1) for c in row_cells),
-                    )
-                row_obj = {"block_id": bid, "page_number": pnum, "role": role, "cells": row_cells}
-                if role in {"header", "subheader"} and not open_table["body_rows"]:
-                    open_table["header_rows"].append(row_obj)
-                else:
-                    open_table["body_rows"].append(row_obj)
-                continue
-
-            _flush_table()
-            _flush_caps()
-
-            if (
-                btype == "caption"
-                and c_idx + 1 < len(rem_children)
-                and rem_children[c_idx + 1].get("type") == "illustration"
-            ):
-                continue
-
-            if btype == "illustration":
-                _flush_para()
-                adj_cap_blks, adj_cap_blk = select_adjacent_figure_captions(
-                    p_blocks=rem_children,
-                    b_idx=c_idx,
-                    bid=bid,
-                    consumed_caption_ids=consumed_caption_ids,
-                    dropped_repeated_headers=set(),
-                    plate_caption_map=None,
-                )
-                figure_counter += 1
-                fig_id = f"fig-{figure_counter:03d}"
-                fig_node = build_figure_node(
-                    blk=blk,
-                    fig_id=fig_id,
-                    pnum=pnum,
-                    folio_label=folio,
-                    p_blocks=rem_children,
-                    b_idx=c_idx,
-                    adj_cap_blks=adj_cap_blks,
-                    adj_cap_blk=adj_cap_blk,
-                    pending_titles=[],
-                    consumed_caption_ids=consumed_caption_ids,
-                    attach_note_refs_fn=attach_note_refs_fn,
-                    cell_joined_counts=cell_joined_counts,
-                    cell_hyphen_counts=cell_hyphen_counts,
-                    pages_by_num=pages_by_num,
-                    source_pdf_path=source_pdf_path,
-                    figures_out_dir=figures_out_dir,
-                    resolved_run_dir=resolved_run_dir,
-                )
-                child_nodes.append(fig_node)
-                figures_index.append({**fig_node, "footnote_id": str(fn["note_id"])})
-                continue
-
-            if btype == "heading":
-                _flush_para()
-                lvl = max(1, min(3, int(blk.get("heading_level") or 3)))
-                child_nodes.append(
-                    {
-                        "kind": "heading",
-                        "block_id": bid,
-                        "page_number": pnum,
-                        "level": lvl,
-                        "tagged_text": attach_note_refs_fn(blk),
-                        "plain_text": str(blk.get("plain_text") or ""),
-                    }
-                )
-                continue
-
-            if btype == "verse":
-                _flush_para()
-                child_nodes.append(
-                    {
-                        "kind": "verse",
-                        "block_id": bid,
-                        "page_number": pnum,
-                        "tagged_text": "\n".join(split_tagged_lines(attach_note_refs_fn(blk))),
-                        "margin_notes": [],
-                    }
-                )
-                continue
-
-            if btype in {"blockquote", "list_item"}:
-                _flush_para()
-                child_nodes.append(
-                    {
-                        "kind": btype,
-                        "block_ids": [bid],
-                        "page_number": pnum,
-                        "end_page": pnum,
-                        "printed_folio": folio,
-                        "tagged_text": attach_note_refs_fn(blk),
-                        "margin_notes": [],
-                    }
-                )
-                continue
-
-            # `body`, `footnote` continuation (`_as_fn_para`), or fallback `caption` -> paragraph child
-            cur_is_fn = bool(blk.get("_as_fn_para"))
-            tt_p = attach_note_refs_fn(blk) if not cur_is_fn else str(blk.get("tagged_text") or "")
-            plain_p = str(blk.get("plain_text") or "").lstrip()
-            cur_bb = blk.get("bbox")
-            if open_para is not None:
-                same_p = pnum == int(open_para["end_page"])
-                prev_tail = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", open_para["tagged_text"]).rstrip()
-                # Never fuse a standalone numeric total (e.g. "6,534,963") or a body-typed block into a separate footnote prose column
-                is_numeric_only_prev = bool(prev_tail) and not any(ch.isalpha() for ch in prev_tail)
-                role_boundary = same_p and cur_is_fn and not last_para_is_fn
-                should_split = same_p and (
-                    role_boundary
-                    or is_numeric_only_prev
-                    or starts_note_paragraph(last_para_bbox, cur_bb, open_para["tagged_text"], plain_p)
-                )
-                cross_page_new_para = (
-                    not same_p
-                    and not blk.get("continues_from_prev")
-                    and bool(prev_tail and _SENTENCE_END_RE.search(prev_tail))
-                    and plain_p[:1].isupper()
-                )
-                if not should_split and not cross_page_new_para:
-                    sep = " " if same_p else f" [[FNFOLIO:{pnum}:{folio}]] "
-                    h_act = str(blk.get("_hyphen_action") or "none")
-                    open_para["tagged_text"] = join_boundary_tagged_pair(
-                        open_para["tagged_text"].rstrip(),
-                        tt_p.lstrip(),
-                        separator=sep,
-                        explicit_action=h_act if not same_p and h_act != "none" else None,
-                        joined_counts=cell_joined_counts,
-                        hyphen_counts=cell_hyphen_counts,
-                    )
-                    open_para["end_page"] = max(int(open_para["end_page"]), pnum)
-                    open_para["block_ids"].append(bid)
-                    last_para_bbox = cur_bb
-                    last_para_is_fn = last_para_is_fn or cur_is_fn
-                    continue
-                _flush_para()
-
-            open_para = {
-                "kind": "paragraph",
-                "block_ids": [bid],
-                "page_number": pnum,
-                "end_page": pnum,
-                "printed_folio": folio,
-                "tagged_text": tt_p,
-                "margin_notes": [],
-            }
-            last_para_bbox = cur_bb
-            last_para_is_fn = cur_is_fn
-
-        _flush_para()
-        _flush_table()
-        _flush_caps()
-        if child_nodes:
-            fn["nodes"] = child_nodes
+        table_counter, figure_counter = _materialize_footnote_rem_children(
+            fn,
+            rem_children,
+            sec_id=sec_id,
+            slug=slug,
+            folio_by_page=folio_by_page,
+            pages_by_num=pages_by_num,
+            attach_note_refs_fn=attach_note_refs_fn,
+            build_table_cells_fn=build_table_cells_fn,
+            cell_joined_counts=cell_joined_counts,
+            cell_hyphen_counts=cell_hyphen_counts,
+            source_pdf_path=source_pdf_path,
+            figures_out_dir=figures_out_dir,
+            resolved_run_dir=resolved_run_dir,
+            tables_index=tables_index,
+            figures_index=figures_index,
+            table_counter=table_counter,
+            figure_counter=figure_counter,
+        )
 
     return table_counter, figure_counter

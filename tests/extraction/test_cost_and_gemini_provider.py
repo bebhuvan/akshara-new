@@ -59,9 +59,8 @@ def test_cost_slot_is_released_when_the_work_raises(tmp_path: Path):
     # provider-failure paths; an exception in between (disk I/O, request building, a veto) leaked the reservation,
     # and with a ceiling set the next worker waited on it forever.
     ledger = CostLedger(tmp_path / "cost_ledger.json", ceiling_usd=0.015, default_reservation_usd=0.01)
-    with pytest.raises(OSError):
-        with ledger.slot():
-            raise OSError("disk full while writing the raw page")
+    with pytest.raises(OSError), ledger.slot():
+        raise OSError("disk full while writing the raw page")
     outcome: list[str] = []
 
     def _second_worker() -> None:

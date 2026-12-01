@@ -489,6 +489,7 @@ def test_bucket_a_ast_and_ir_detectors_notes_tables_transposed_and_plate_caption
 
 def test_bucket_a_rendered_output_counters_and_pdf_overlap_inspector(tmp_path) -> None:
     import zipfile
+
     import pymupdf as fitz
 
     from akshara.validation.compiled_edition import (

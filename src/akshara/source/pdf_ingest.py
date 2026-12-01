@@ -145,10 +145,7 @@ def _xobject_resources_have_jbig2(doc: Any, form_xref: int, seen: set[int]) -> b
             raw_dict = ""
     elif res_kind == "dict":
         raw_dict = str(res_val or "")
-    for ref_s in _XREF_REF_RE.findall(raw_dict):
-        if _xref_uses_jbig2(doc, int(ref_s), 0, seen):
-            return True
-    return False
+    return any(_xref_uses_jbig2(doc, int(ref_s), 0, seen) for ref_s in _XREF_REF_RE.findall(raw_dict))
 
 
 def _xref_uses_jbig2(
@@ -181,10 +178,9 @@ def _xref_uses_jbig2(
             if m_g and _xref_uses_jbig2(doc, int(m_g.group(1)), 0, seen):
                 return True
     subtype_kind, subtype_val = doc.xref_get_key(xref, "Subtype")
-    if subtype_kind == "name" and "/Form" in str(subtype_val or ""):
-        if _xobject_resources_have_jbig2(doc, xref, seen):
-            return True
-    return False
+    return bool(
+        subtype_kind == "name" and "/Form" in str(subtype_val or "") and _xobject_resources_have_jbig2(doc, xref, seen)
+    )
 
 
 def _top_layer_uses_jbig2(page: Any, xref: int) -> bool:
@@ -697,7 +693,7 @@ def crop_normalized_bbox(
     auto_grayscale: bool = False,
     transpose_orientation: str | None = None,
     prerotated_orientation: str | None = None,
-    crop_coord_frame: str | None | object = _UNSET,
+    crop_coord_frame: str | object | None = _UNSET,
     is_absolute_override: bool = False,
     allow_landscape_bbox_heuristic: bool = True,
 ) -> Path:
@@ -804,7 +800,7 @@ def crop_normalized_bbox(
             if max_dim is not None and max_dim > 0 and max(img.size) > max_dim:
                 scale = max_dim / float(max(img.size))
                 img = img.resize(
-                    (max(1, int(round(img.width * scale))), max(1, int(round(img.height * scale)))),
+                    (max(1, round(img.width * scale)), max(1, round(img.height * scale))),
                     Image.Resampling.LANCZOS,
                 )
 

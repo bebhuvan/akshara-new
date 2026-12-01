@@ -18,8 +18,8 @@ import statistics
 from pathlib import Path
 from typing import Any
 
-from akshara.ir.ast_shapes import BARE_SECTION_HEAD_RE
 from akshara.core.hashes import count_escaped_newlines
+from akshara.ir.ast_shapes import BARE_SECTION_HEAD_RE
 from akshara.source.pdf_ingest import compose_orientations
 
 _TAG_OR_PLACEHOLDER_RE = re.compile(r"<[^>]+>|\[\[[^\]]*\]\]")
@@ -275,10 +275,14 @@ def find_footnote_spills_into_body(
             nxt = by_page.get(int(fn.get("end_page") or fn.get("page_number") or 0) + 1) or []
             for blk in nxt:
                 bbox = blk.get("bbox") or [0, 0, 0, 0]
-                if blk.get("type") in _PROSE_TYPES and len(bbox) == 4 and int(bbox[1]) > 500:
-                    if str(blk.get("plain_text") or "")[:1].islower():
-                        hits.append({"note_id": fn.get("note_id"), "block_id": blk.get("block_id"), "tail": text[-40:]})
-                        break
+                if (
+                    blk.get("type") in _PROSE_TYPES
+                    and len(bbox) == 4
+                    and int(bbox[1]) > 500
+                    and str(blk.get("plain_text") or "")[:1].islower()
+                ):
+                    hits.append({"note_id": fn.get("note_id"), "block_id": blk.get("block_id"), "tail": text[-40:]})
+                    break
     return hits
 
 

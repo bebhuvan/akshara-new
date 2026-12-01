@@ -332,7 +332,7 @@ def test_reports_verification_context_experiment_isolation_and_missions_dialog(t
         (Path(part_manifest["edition_root"]) / "edition_manifest.json").read_text(encoding="utf-8")
     )
     atomic_write_json(ed_dir / "edition_manifest.json", disk_preview)
-    with pytest.raises(ValueError, match="preview|partial"):
+    with pytest.raises(ValueError, match=r"preview|partial"):
         stage_public_library_bundle("indian-economic-history", "dutt-verify", tmp_path / "bad_stage", paths=repo)
 
 
@@ -473,6 +473,7 @@ def test_catalog_status_stale_edits_gc_safety_doctor_and_cli_commands(tmp_path: 
 
 def test_stale_edition_detection_tracks_book_toml_scan_checks_cover_and_scan_record(tmp_path: Path) -> None:
     import os
+
     from akshara.proofing.ledger import record_scan_checks
 
     repo = _setup_mini_repo(tmp_path)

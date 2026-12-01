@@ -34,13 +34,17 @@ from akshara.compiler.inline_markers import (
     NOTE_PLACEHOLDER_SUP_RE as NOTE_PLACEHOLDER_HTML_RE,
 )
 from akshara.compiler.reading_edition import verse_inner_html
-from akshara.compiler.web_assets import EDITORIAL_CSS, READER_JS, _SEARCH_MODAL_HTML
+from akshara.compiler.web_assets import _SEARCH_MODAL_HTML, EDITORIAL_CSS, READER_JS
 from akshara.compiler.web_helpers import (
     DEFAULT_PROOFING_APP_URL,
-    _render_taxonomy_ledger_html as _render_taxonomy_ledger_html,
-    _tier_badge_label as _tier_badge_label,
     build_download_shelf_items,
     format_proofing_href,
+)
+from akshara.compiler.web_helpers import (
+    _render_taxonomy_ledger_html as _render_taxonomy_ledger_html,
+)
+from akshara.compiler.web_helpers import (
+    _tier_badge_label as _tier_badge_label,
 )
 from akshara.core import licence
 from akshara.core.atomic import atomic_write_json, atomic_write_text

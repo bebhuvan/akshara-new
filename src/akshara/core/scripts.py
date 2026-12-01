@@ -25,21 +25,22 @@ INDIC_SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
 )
 
 SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
-    ("latin", 0x0041, 0x024F),
-    ("latin", 0x0250, 0x02AF),
-    ("latin", 0x02B0, 0x02FF),
-    ("latin", 0x1D00, 0x1DBF),
-    ("latin", 0x1E00, 0x1EFF),
-    ("latin", 0x2070, 0x209F),
-    ("latin", 0x2100, 0x214F),
-    ("latin", 0x2C60, 0x2C7F),
-    ("latin", 0xA720, 0xA7FF),
-    ("latin", 0xAB30, 0xAB6F),
-    ("latin", 0x1D400, 0x1D7FF),
-    ("greek", 0x0370, 0x03FF),
-    ("greek", 0x1F00, 0x1FFF),
-    ("cyrillic", 0x0400, 0x04FF),
-) + INDIC_SCRIPT_RANGES
+    ("latin", 65, 591),
+    ("latin", 592, 687),
+    ("latin", 688, 767),
+    ("latin", 7424, 7615),
+    ("latin", 7680, 7935),
+    ("latin", 8304, 8351),
+    ("latin", 8448, 8527),
+    ("latin", 11360, 11391),
+    ("latin", 42784, 43007),
+    ("latin", 43824, 43887),
+    ("latin", 119808, 120831),
+    ("greek", 880, 1023),
+    ("greek", 7936, 8191),
+    ("cyrillic", 1024, 1279),
+    *INDIC_SCRIPT_RANGES,
+)
 
 DECLARABLE_SCRIPT_NAME_PARTS: tuple[tuple[str, str], ...] = (
     ("CJK", "han"),

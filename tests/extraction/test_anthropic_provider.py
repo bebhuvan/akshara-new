@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import io
+import itertools
 import json
 from typing import Any
 
@@ -131,7 +132,7 @@ def test_tiles_fit_cover_the_page_and_overlap(size):
     ys = sorted({(t.y0, t.y1) for t in tiles})
     for spans, total in ((xs, width), (ys, height)):
         assert spans[0][0] == 0 and spans[-1][1] == total
-        for (_, prev_end), (next_start, _) in zip(spans, spans[1:]):
+        for (_, prev_end), (next_start, _) in itertools.pairwise(spans):
             assert prev_end - next_start >= TILE_OVERLAP_PX
 
 

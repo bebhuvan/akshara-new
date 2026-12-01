@@ -8,7 +8,7 @@ the scan in every reading form (D61). Compiling never touches the network.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -26,7 +26,7 @@ def fetch_scan_record(archive_id: str, *, timeout: float = 30.0) -> dict[str, An
     if not isinstance(result, dict) or result.get("identifier") != archive_id:
         raise ValueError(f"archive.org returned no metadata for {archive_id!r}")
     return {
-        "retrieved_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "retrieved_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "retrieved_from": url,
         "metadata": result,
     }

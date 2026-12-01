@@ -1048,23 +1048,27 @@ def test_commit_2f_typst_tables_zero_overlap_and_star_bbox(tmp_path: Path) -> No
         {"tagged_text": "1,06,17,59,189", "align": "right"},
         {"tagged_text": "41·77", "align": "right"},
     ]
-    foldout_37_headers = [{"tagged_text": "No."}, {"tagged_text": "ARTICLES."}] + [
-        {"tagged_text": lbl}
-        for lbl in (
-            "Candies.",
-            "Maunds.",
-            "Seers.",
-            "Corges.",
-            "Morays.",
-            "Hanies.",
-            "Pagodas.",
-            "Fanams.",
-            "Anas.",
-            "Customs.",
-            "Total.",
-        )
-        * 3
-    ][:35]
+    foldout_37_headers = [
+        {"tagged_text": "No."},
+        {"tagged_text": "ARTICLES."},
+        *[
+            {"tagged_text": lbl}
+            for lbl in (
+                "Candies.",
+                "Maunds.",
+                "Seers.",
+                "Corges.",
+                "Morays.",
+                "Hanies.",
+                "Pagodas.",
+                "Fanams.",
+                "Anas.",
+                "Customs.",
+                "Total.",
+            )
+            * 3
+        ][:35],
+    ]
     foldout_37_row = [{"tagged_text": "1", "align": "right"}, {"tagged_text": "<i>Chawl</i>, or Rice"}] + [
         {"tagged_text": "56677" if i % 7 == 0 else "12", "align": "right"} for i in range(35)
     ]

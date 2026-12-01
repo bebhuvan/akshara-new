@@ -142,7 +142,7 @@ def _plan_table_layout(
 
     def _req(sz: float, ix: float) -> tuple[list[float], list[float]]:
         cmin = [(m + 2.0 * ix) * sz + 1.8 for m in min_em]
-        cpref = [max(cm, (p + 2.0 * ix) * sz + 1.8) for cm, p in zip(cmin, pref_em)]
+        cpref = [max(cm, (p + 2.0 * ix) * sz + 1.8) for cm, p in zip(cmin, pref_em, strict=False)]
         return cmin, cpref
 
     def _col_spec(cmin: list[float], cpref: list[float], avail_pt: float) -> str:
@@ -151,10 +151,10 @@ def _plan_table_layout(
         if t_pref <= avail_pt * 0.95 and (cols < 6 or t_min <= avail_pt * 0.75):
             return str(cols)
         slack = max(0.0, avail_pt - t_min)
-        wants = [max(0.0, p - m) for m, p in zip(cmin, cpref)]
+        wants = [max(0.0, p - m) for m, p in zip(cmin, cpref, strict=False)]
         t_want = sum(wants)
         if t_want > 0:
-            alloc = [m + slack * (w / t_want) for m, w in zip(cmin, wants)]
+            alloc = [m + slack * (w / t_want) for m, w in zip(cmin, wants, strict=False)]
         else:
             alloc = [m + slack / cols for m in cmin]
         return "(" + ", ".join(f"{w:.2f}fr" for w in alloc) + ")"
@@ -211,7 +211,7 @@ def _plan_fn_table_layout(
     chosen_cpref: list[float] = []
     for sz, ix in cands:
         cmin = [(m + 2.0 * ix) * sz + 1.6 for m in min_em]
-        cpref = [max(cm, (p + 2.0 * ix) * sz + 1.6) for cm, p in zip(cmin, pref_em)]
+        cpref = [max(cm, (p + 2.0 * ix) * sz + 1.6) for cm, p in zip(cmin, pref_em, strict=False)]
         chosen_sz, chosen_ix, chosen_cmin, chosen_cpref = sz, ix, cmin, cpref
         if sum(cmin) <= avail_pt - 4.0:
             break
@@ -219,15 +219,17 @@ def _plan_fn_table_layout(
     if t_min > avail_pt - 2.0 and t_min > 0:
         chosen_sz = max(4.6, round(chosen_sz * ((avail_pt - 4.0) / t_min), 2))
         chosen_cmin = [(m + 2.0 * chosen_ix) * chosen_sz + 1.4 for m in min_em]
-        chosen_cpref = [max(cm, (p + 2.0 * chosen_ix) * chosen_sz + 1.4) for cm, p in zip(chosen_cmin, pref_em)]
+        chosen_cpref = [
+            max(cm, (p + 2.0 * chosen_ix) * chosen_sz + 1.4) for cm, p in zip(chosen_cmin, pref_em, strict=False)
+        ]
         t_min = sum(chosen_cmin)
     if sum(chosen_cpref) <= avail_pt * 0.94 and cols <= 5:
         return chosen_sz, chosen_ix, str(cols)
     slack = max(0.0, avail_pt - t_min)
-    wants = [max(0.0, p - m) for m, p in zip(chosen_cmin, chosen_cpref)]
+    wants = [max(0.0, p - m) for m, p in zip(chosen_cmin, chosen_cpref, strict=False)]
     t_want = sum(wants)
     alloc = (
-        [m + slack * (w / t_want) for m, w in zip(chosen_cmin, wants)]
+        [m + slack * (w / t_want) for m, w in zip(chosen_cmin, wants, strict=False)]
         if t_want > 0
         else [m + slack / max(1, cols) for m in chosen_cmin]
     )

@@ -109,14 +109,14 @@ def collect_folio_targets(
         for idx, sec in group:
             slug = slug_fn(sec, idx) if slug_fn is not None else str(sec["slug"])
 
-            def _rec(pnum: int, fol_raw: str | None) -> None:
+            def _rec(pnum: int, fol_raw: str | None, *, _fb: int = is_front_back, _slug: str = slug) -> None:
                 fol_clean = str(fol_raw or "").strip()
                 if not fol_clean or fol_clean.lower().startswith("leaf "):
                     return
-                if is_front_back and fol_clean.isdigit() and fol_clean in targets:
+                if _fb and fol_clean.isdigit() and fol_clean in targets:
                     return
                 if fol_clean not in targets:
-                    targets[fol_clean] = (slug, pnum)
+                    targets[fol_clean] = (_slug, pnum)
 
             for node in sec.get("nodes") or []:
                 k = node.get("kind")
@@ -205,11 +205,19 @@ def linkify_index_folios_html(
         prefix_plain = "".join(plain_parts[:idx])
         suffix_plain = "".join(plain_parts[idx + 1 :])
 
-        def _repl_tok(tok: str, start: int, end: int) -> str:
-            before_seg = seg[:start]
-            before_txt = prefix_plain + before_seg
-            after_seg = seg[end:]
-            after_txt = after_seg + suffix_plain
+        def _repl_tok(
+            tok: str,
+            start: int,
+            end: int,
+            *,
+            _seg: str = seg,
+            _pre: str = prefix_plain,
+            _suf: str = suffix_plain,
+        ) -> str:
+            before_seg = _seg[:start]
+            before_txt = _pre + before_seg
+            after_seg = _seg[end:]
+            after_txt = after_seg + _suf
             era_after = f"{after_txt} {next_line_plain}" if (next_line_plain and not after_txt.strip()) else after_txt
 
             if _INDEX_ERA_BEFORE_RE.search(before_txt) or _INDEX_ERA_AFTER_RE.search(era_after):
@@ -316,10 +324,10 @@ def linkify_index_folios_html(
                 lead_out = f"{m_lead.group(1)}{_repl_tok(m_lead.group(2), m_lead.start(2), m_lead.end(2))}"
         tail_seg = seg[lead_done:]
         tail_out = _INDEX_LOCATOR_NUM_RE.sub(
-            lambda m: _repl_tok(
+            lambda m, _ld=lead_done, _rt=_repl_tok: _rt(
                 m.group(1) or m.group(2),
-                lead_done + m.start(1 if m.group(1) is not None else 2),
-                lead_done + m.end(1 if m.group(1) is not None else 2),
+                _ld + m.start(1 if m.group(1) is not None else 2),
+                _ld + m.end(1 if m.group(1) is not None else 2),
             ),
             tail_seg,
         )

@@ -21,12 +21,12 @@ def detect_table_column_bounds_norm(image: Any, table_bbox: list[int], col_count
 
     def _proportional_bounds() -> list[int]:
         stub_frac = 0.18 if k >= 10 else 0.25
-        stub_w = max(40, min(span_x // 2, int(round(span_x * stub_frac))))
+        stub_w = max(40, min(span_x // 2, round(span_x * stub_frac)))
         rem = max(k - 1, span_x - stub_w)
         step = rem / float(k - 1)
         out = [tx0, min(tx1 - (k - 1), tx0 + stub_w)]
         for idx in range(1, k - 1):
-            out.append(min(tx1 - (k - 1 - idx), max(out[-1] + 1, int(round(out[1] + idx * step)))))
+            out.append(min(tx1 - (k - 1 - idx), max(out[-1] + 1, round(out[1] + idx * step))))
         out.append(tx1)
         return out
 
@@ -65,7 +65,7 @@ def detect_table_column_bounds_norm(image: Any, table_bbox: list[int], col_count
     min_margin = max(6, int(span_x / (k * 3.0)))
     cand: list[tuple[int, int]] = []
     for cl in clusters:
-        cx = tx0 + int(round((sum(x for x, _ in cl) / len(cl)) * span_x / max(1, cw)))
+        cx = tx0 + round((sum(x for x, _ in cl) / len(cl)) * span_x / max(1, cw))
         st = max(sc for _, sc in cl)
         if (tx0 + min_margin) <= cx <= (tx1 - min_margin):
             cand.append((cx, st))
@@ -107,7 +107,7 @@ def detect_table_column_bounds_norm(image: Any, table_bbox: list[int], col_count
             px_lo = max(0, min(cw - 1, int((a - tx0 + (b - a) * 0.25) * cw / span_x)))
             px_hi = max(px_lo + 1, min(cw, int((a - tx0 + (b - a) * 0.75) * cw / span_x)))
             best_px = min(range(px_lo, px_hi), key=lambda xx: col_dark_counts[xx])
-            split_x = max(a + 1, min(b - 1, tx0 + int(round(best_px * span_x / max(1, cw)))))
+            split_x = max(a + 1, min(b - 1, tx0 + round(best_px * span_x / max(1, cw))))
             bounds.insert(idx_w + 1, split_x)
         if len(bounds) == k + 1:
             return bounds

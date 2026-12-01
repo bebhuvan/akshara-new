@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from decimal import Decimal, ROUND_HALF_EVEN
 import json
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from decimal import ROUND_HALF_EVEN, Decimal
 from pathlib import Path
 from typing import Any
 
@@ -197,7 +197,7 @@ class CostLedger:
     ) -> dict[str, Any]:
         cost_units = _usd_to_units(cost_usd)
         entry = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "stage": stage,
             "page_number": page_number,
             "provider": provider,

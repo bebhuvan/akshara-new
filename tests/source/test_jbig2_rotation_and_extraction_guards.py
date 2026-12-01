@@ -12,7 +12,7 @@ import shutil
 import threading
 import time
 import zipfile
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -400,7 +400,7 @@ def test_ing03_prerotation_persisted_post_gc_crops_and_legacy_fallback(tmp_path:
     pre_imgs = sorted(pre_fig_dir.glob("*.webp"))
     post_imgs = sorted(post_fig_dir.glob("*.webp"))
     assert len(pre_imgs) == 2 and len(post_imgs) == 2
-    for a, b in zip(pre_imgs, post_imgs):
+    for a, b in zip(pre_imgs, post_imgs, strict=False):
         with Image.open(a) as ia, Image.open(b) as ib:
             assert _pair_correlation(ia.convert("L"), ib.convert("L")) >= 0.99
 
@@ -1046,7 +1046,7 @@ def test_crash_concurrency_resume_d36_and_two_column_split(tmp_path: Path):
             "cache_name": "cachedContents/stale-old",
             "model": "gemini-3.8-flash",
             "prompt_sha256": "wrong-sha",
-            "expires_at": (datetime.now(timezone.utc) + timedelta(hours=2)).isoformat(),
+            "expires_at": (datetime.now(UTC) + timedelta(hours=2)).isoformat(),
             "deleted": False,
         },
     )

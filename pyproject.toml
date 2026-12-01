@@ -39,8 +39,8 @@ line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "W"]
-ignore = ["E501"]
+select = ["E", "F", "W", "B", "SIM", "UP", "RUF", "I"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
 
 [build-system]
 requires = ["setuptools>=69"]

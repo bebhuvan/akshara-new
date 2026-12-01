@@ -22,10 +22,10 @@ from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.hashes import sha256_file
 from akshara.core.paths import RepoPaths
 from akshara.proofing.human_pages import (
+    _EXCLUDED_NOISE_TYPES,
     DIACRITIC_CHAR_RE,
     SECRET_PATH_RE,
     WORD_TOKEN_RE,
-    _EXCLUDED_NOISE_TYPES,
     blocks_to_dp_text,
     dp_text_to_blocks,
     parse_dp_metadata_header,

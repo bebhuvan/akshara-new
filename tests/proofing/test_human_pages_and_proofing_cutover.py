@@ -200,7 +200,7 @@ def _setup_synthetic_book(tmp_path: Path) -> tuple[RepoPaths, dict]:
 
 
 def test_lossless_dp_codec_preserves_spans_pipes_stanzas_and_edits(tmp_path: Path) -> None:
-    repo, envelope = _setup_synthetic_book(tmp_path)
+    _repo, envelope = _setup_synthetic_book(tmp_path)
     post, _ = prepare_post_correction_blocks(envelope["blocks"], [])
     p1_blocks = [b for b in post if b["page_number"] == 1]
     p2_blocks = [b for b in post if b["page_number"] == 2]

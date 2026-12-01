@@ -7,8 +7,8 @@ from pathlib import Path
 
 from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.margin_notes import map_margin_notes
-from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.reading_edition import build_reading_edition
+from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_markdown import render_scholarly_markdown
 from akshara.compiler.render_onepage import render_onepage_html
 from akshara.compiler.render_tei import render_tei_xml
@@ -1481,9 +1481,9 @@ def test_decorative_printer_ornament_filters_cover_emblem_and_seal() -> None:
 
 
 def test_set_text_replacement_keeps_lines_preserves_footnote_paragraph_break() -> None:
+    from akshara.core.schema import validate_data
     from akshara.extraction.line_wraps import resolve_book_line_wraps
     from akshara.proofing.corrections import apply_book_corrections
-    from akshara.core.schema import validate_data
 
     fn = {
         "block_id": "p0107-b0003",

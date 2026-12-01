@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
+import itertools
 import re
 from typing import Any
 
 from akshara.core.tags import extract_inline_markers
 from akshara.ir.apparatus_order import (
     FOOTNOTE_CALLOUT_CARRIERS as FOOTNOTE_CALLOUT_CARRIERS,
+)
+from akshara.ir.apparatus_order import (
     VALID_SYMBOL_MARKERS as VALID_SYMBOL_MARKERS,
+)
+from akshara.ir.apparatus_order import (
     is_unnumbered_bibliographic_note as is_unnumbered_bibliographic_note,
+)
+from akshara.ir.apparatus_order import (
     order_two_column_page_footnotes as order_two_column_page_footnotes,
 )
 from akshara.ir.block_upgrades import split_note_label_markers, upgrade_colonial_table_blocks
@@ -558,9 +565,7 @@ def _looks_like_note_marker(marker: str) -> bool:
         return True
     if marker.isdigit() and len(marker) <= 3:
         return True
-    if len(marker) == 1 and marker.isalpha():
-        return True
-    return False
+    return bool(len(marker) == 1 and marker.isalpha())
 
 
 def _has_column_zigzag(p_blocks: list[dict[str, Any]]) -> bool:
@@ -574,5 +579,5 @@ def _has_column_zigzag(p_blocks: list[dict[str, Any]]) -> bool:
             sides.append("L")
         elif x0 >= 480:
             sides.append("R")
-    transitions = sum(1 for a, b in zip(sides, sides[1:]) if a != b)
+    transitions = sum(1 for a, b in itertools.pairwise(sides) if a != b)
     return transitions >= 3

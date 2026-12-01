@@ -21,13 +21,12 @@ from typing import Any
 
 from PIL import Image, ImageStat
 
-from akshara.core import licence
+from akshara.compiler.covers import rasterize_cover_svg_to_png
 from akshara.compiler.house_type import FONT_STACK, font_face_css, subset_woff2
 from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
 from akshara.compiler.reading_html import chapter_html, runs_html
-from akshara.compiler.covers import rasterize_cover_svg_to_png
+from akshara.core import licence
 from akshara.core.paths import RepoPaths
-
 
 _STORED_EXTENSIONS = frozenset({".jpg", ".jpeg", ".png", ".webp", ".gif", ".otf", ".ttf", ".woff", ".woff2"})
 _DETERMINISTIC_EPUB_MODIFIED = "2026-01-01T00:00:00Z"
@@ -45,7 +44,7 @@ def _rasterize_cover_svg_to_png(svg_path: Path, *, target_width: int = 1000) -> 
     return rasterize_cover_svg_to_png(
         svg_path,
         width=target_width,
-        height=int(round(target_width * 1.5)),
+        height=round(target_width * 1.5),
     )
 
 
@@ -86,14 +85,14 @@ def _transcode_plate_to_epub_jpeg(disk_file: Path, *, is_map_or_wide: bool = Fal
             min_short_floor = min(short_side, 320)
             if projected_short < min_short_floor:
                 max_dim = min(
-                    long_side, max(max_dim, min(2200, int(round(long_side * (min_short_floor / float(short_side))))))
+                    long_side, max(max_dim, min(2200, round(long_side * (min_short_floor / float(short_side)))))
                 )
         jpeg_quality = 74 if is_detail else 68
 
         if long_side > max_dim:
             scale = max_dim / float(long_side)
             img = img.resize(
-                (max(1, int(round(img.width * scale))), max(1, int(round(img.height * scale)))),
+                (max(1, round(img.width * scale)), max(1, round(img.height * scale))),
                 Image.Resampling.LANCZOS,
             )
         buf = io.BytesIO()

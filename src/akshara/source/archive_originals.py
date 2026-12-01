@@ -8,6 +8,7 @@ Upgraded from `akshara_rebuild`:
 
 from __future__ import annotations
 
+import contextlib
 import fcntl
 import gzip
 import io
@@ -344,10 +345,8 @@ def _download_archive_file(
             finally:
                 part.unlink(missing_ok=True)
         finally:
-            try:
+            with contextlib.suppress(OSError):
                 fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
-            except OSError:
-                pass
 
 
 def build_originals_pdf(
@@ -466,12 +465,11 @@ def _analyse_page(job: tuple[str, str, int, str, int]) -> dict[str, Any]:
     import pymupdf as fitz
 
     pdf_path, jp2_zip, index, leaf, rotation = job
-    with zipfile.ZipFile(jp2_zip) as archive:
-        with Image.open(io.BytesIO(archive.read(leaf))) as raw_img:
-            original = raw_img.convert("L")
-            if rotation:
-                # PIL rotate is counter-clockwise; PDF rotation is clockwise
-                original = original.rotate(-rotation, expand=True)
+    with zipfile.ZipFile(jp2_zip) as archive, Image.open(io.BytesIO(archive.read(leaf))) as raw_img:
+        original = raw_img.convert("L")
+        if rotation:
+            # PIL rotate is counter-clockwise; PDF rotation is clockwise
+            original = original.rotate(-rotation, expand=True)
     with fitz.open(pdf_path) as source:
         rendered = _render_gray(source[index], original.height)
     return {
@@ -532,7 +530,7 @@ def _thumb(image: Image.Image, cutoff: int = 1) -> list[float]:
 
 
 def _score(a: list[float], b: list[float]) -> float:
-    return sum(x * y for x, y in zip(a, b))
+    return sum(x * y for x, y in zip(a, b, strict=False))
 
 
 def _parse_eocd(tail: bytes, total_size: int, tail_start: int) -> tuple[int, int]:
@@ -548,7 +546,7 @@ def _parse_eocd(tail: bytes, total_size: int, tail_start: int) -> tuple[int, int
         if loc_pos >= 0 and loc_pos + 20 <= len(tail):
             _, _, eocd64_off, _ = struct.unpack_from("<IIQI", tail, loc_pos)
             rel_off = int(eocd64_off) - tail_start
-            if 0 <= rel_off and rel_off + 56 <= len(tail) and tail[rel_off : rel_off + 4] == b"PK\x06\x06":
+            if rel_off >= 0 and rel_off + 56 <= len(tail) and tail[rel_off : rel_off + 4] == b"PK\x06\x06":
                 _, _, _, _, _, _, _, _, z64_cd_size, z64_cd_offset = struct.unpack_from("<IQHHIIQQQQ", tail, rel_off)
                 return int(z64_cd_offset), int(z64_cd_size)
         eocd64_pos = tail.rfind(b"PK\x06\x06", 0, pos)

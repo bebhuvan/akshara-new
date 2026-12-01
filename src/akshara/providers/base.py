@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from enum import Enum
-from typing import Any, Callable
+from enum import StrEnum
+from typing import Any
 
 
-class ProviderErrorKind(str, Enum):
+class ProviderErrorKind(StrEnum):
     AUTH = "auth"
     RATE_LIMITED = "rate_limited"
     TIMEOUT = "timeout"

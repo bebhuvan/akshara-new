@@ -17,8 +17,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.compiler.reader_statement import describe_reader
+from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig
 from akshara.core.scripts import script_histogram
 

@@ -14,10 +14,10 @@ from akshara.compiler.covers import (
     generate_series_cover_assets,
     resolve_cover_archetype,
 )
-from akshara.compiler.render_hugo import dump_hugo_frontmatter_md, render_hugo_edition
 from akshara.compiler.reading_edition import build_reading_edition
-from akshara.compiler.render_onepage import render_onepage_html
+from akshara.compiler.render_hugo import dump_hugo_frontmatter_md, render_hugo_edition
 from akshara.compiler.render_markdown import render_scholarly_markdown
+from akshara.compiler.render_onepage import render_onepage_html
 from akshara.compiler.render_web import render_web_edition
 from akshara.core.config import BookConfig, RepoPaths
 from akshara.validation.compiled_edition import validate_compiled_edition

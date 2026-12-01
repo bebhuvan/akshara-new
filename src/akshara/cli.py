@@ -50,14 +50,6 @@ from akshara.maintenance import (
     query_books_catalog,
     run_repo_doctor,
 )
-from akshara.size_budget import (
-    RATCHET_PATH,
-    format_report,
-    load_ratchet,
-    measure_source,
-    ratchet_violations,
-    tightened_ratchet,
-)
 from akshara.proofing import (
     build_book_passport,
     build_review_sheets,
@@ -71,12 +63,20 @@ from akshara.proofing import (
     signoff_page_local,
 )
 from akshara.proofing.plate_sheet import build_plate_sheet
-from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
-from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.qa.assembly_key import evaluate_assembly_key
 from akshara.qa.benchmarks import diff_runs, score_table_ground_truth
 from akshara.qa.corpus_replay import diff_corpus_snapshots, evaluate_corpus_evidence
 from akshara.qa.exam_runner import import_exam_run, run_exam_command
+from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
+from akshara.size_budget import (
+    RATCHET_PATH,
+    format_report,
+    load_ratchet,
+    measure_source,
+    ratchet_violations,
+    tightened_ratchet,
+)
+from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.validation.compiled_edition import (
     validate_compiled_edition,
     validate_epubcheck_batch,

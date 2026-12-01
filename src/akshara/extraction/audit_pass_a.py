@@ -6,7 +6,7 @@ import copy
 import json
 import re
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -16,8 +16,8 @@ from akshara.core.paths import RepoPaths
 from akshara.core.schema import validate_data
 from akshara.extraction.normalize import solve_monotonic_folios
 from akshara.proofing.corrections import apply_book_corrections
-from akshara.proofing.ledger import SIGNOFF_HUMAN, SIGNOFF_MACHINE_REREAD, compute_page_text_sha256, load_proof_ledger
 from akshara.proofing.human_pages import load_human_pages
+from akshara.proofing.ledger import SIGNOFF_HUMAN, SIGNOFF_MACHINE_REREAD, compute_page_text_sha256, load_proof_ledger
 from akshara.validation.apparatus_and_integrity import FOOTNOTE_CALLOUT_CARRIERS
 
 CONTENT_PRESERVING_TYPES = frozenset(
@@ -328,7 +328,7 @@ def verify_pass_a_char_conservation(
         "op": op,
         "reviewer": f"audit-book:{model_name}",
         "note": f"Pass A structural audit: {rationale or op}",
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
     }
     if op == "set_type":
         raw_rep = str(op_spec.get("replacement_type") or "").strip()

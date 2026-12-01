@@ -66,13 +66,9 @@ def _vocab_attests_token(tok: str, vocab: set[str], *, allow_prefix: bool = Fals
     tl = tok.lower()
     if tl in vocab:
         return True
-    if allow_prefix and len(tl) >= 4:
-        if any(w.startswith(tl) for w in vocab):
-            return True
-    if allow_suffix and len(tl) >= 4:
-        if any(w.endswith(tl) for w in vocab):
-            return True
-    return False
+    if allow_prefix and len(tl) >= 4 and any(w.startswith(tl) for w in vocab):
+        return True
+    return bool(allow_suffix and len(tl) >= 4 and any(w.endswith(tl) for w in vocab))
 
 
 def _strip_first_alpha_char(tagged: str) -> str:
@@ -215,10 +211,7 @@ def join_gutter_text(
         elif r_p[:1] in ",.;:)]":
             sep = ""
         elif l_p[-1:] in ".,;:)]":
-            if l_hit_gutter and r_hit_gutter and r_p.count(")") > r_p.count("("):
-                sep = " […]"
-            else:
-                sep = " "
+            sep = " […]" if l_hit_gutter and r_hit_gutter and r_p.count(")") > r_p.count("(") else " "
         elif r_p[:1] in "([":
             sep = " "
         elif l_hit_gutter and r_hit_gutter and lw == "an" and l_tok.isupper() and r_tok and rw[0] not in "aeiouh":
@@ -293,9 +286,13 @@ def should_merge_gutter_header_cells(
     r_toks = re.findall(r"[A-Za-z]+", rt)
     r_letters = "".join(r_toks)
     # Preposition-ended super-header (`DIMENSIONS OF` | `AD.`)
-    if _PREPOSITION_END_RE.search(lt) and 1 <= len(r_letters) <= 4 and max(l_cs, r_cs) >= 2:
-        if (rt.isupper() and rt.endswith(".")) or (not book_vocab or r_toks[0].lower() not in book_vocab):
-            return True
+    if (
+        _PREPOSITION_END_RE.search(lt)
+        and 1 <= len(r_letters) <= 4
+        and max(l_cs, r_cs) >= 2
+        and ((rt.isupper() and rt.endswith(".")) or (not book_vocab or r_toks[0].lower() not in book_vocab))
+    ):
+        return True
     has_multiline = ("\n" in str(l_cell.get("plain_text") or "")) or ("\n" in str(r_cell.get("plain_text") or ""))
     if max(l_cs, r_cs) < 2 and not has_multiline and not lt.endswith("-"):
         return False
@@ -330,16 +327,19 @@ def merge_gutter_header_cells(
                 matched_all = False
                 break
             ri += 1
-        if matched_all and all(len(t) >= 2 for t in l_toks[:1]) and any(len(rt) >= 5 for rt in r_toks):
-            # Also require left first token is a true prefix of right first token (e.g. 'pr' -> 'propor', 'ce' -> 'cephalic')
-            if r_toks[0].startswith(l_toks[0]):
-                ct, cp, _ = parse_tagged_text(r_txt)
-                return {
-                    **l_cell,
-                    "text": ct,
-                    "plain_text": cp,
-                    "colspan": max(1, int(l_cell.get("colspan") or 1)) + max(1, int(r_cell.get("colspan") or 1)),
-                }
+        if (
+            matched_all
+            and all(len(t) >= 2 for t in l_toks[:1])
+            and any(len(rt) >= 5 for rt in r_toks)
+            and r_toks[0].startswith(l_toks[0])
+        ):
+            ct, cp, _ = parse_tagged_text(r_txt)
+            return {
+                **l_cell,
+                "text": ct,
+                "plain_text": cp,
+                "colspan": max(1, int(l_cell.get("colspan") or 1)) + max(1, int(r_cell.get("colspan") or 1)),
+            }
 
     l_lines = [s.strip() for s in l_txt.splitlines() if s.strip()]
     r_lines = [s.strip() for s in r_txt.splitlines() if s.strip()]
@@ -352,7 +352,7 @@ def merge_gutter_header_cells(
         joined_t: list[str] = []
         joined_p: list[str] = []
         prev_hyphen_prefix = ""
-        for ll, rl in zip(l_lines, r_lines):
+        for ll, rl in zip(l_lines, r_lines, strict=False):
             ct_i, cp_i = join_gutter_text(
                 ll,
                 rl,
@@ -441,7 +441,7 @@ def annotate_unspanned_panel_stubs(rows: list[dict[str, Any]]) -> list[dict[str,
         else:
             base_s, extra_s = divmod(leaf_w, m)
             spans = [base_s + (1 if j < extra_s else 0) for j in range(m)]
-        new_p = [{**c, "colspan": sp} for c, sp in zip(cells_p, spans)]
+        new_p = [{**c, "colspan": sp} for c, sp in zip(cells_p, spans, strict=False)]
         if pos == 0:
             out[hdr_idxs[0]] = {**rows[hdr_idxs[0]], "cells": [*stub_cells, *new_p]}
         else:

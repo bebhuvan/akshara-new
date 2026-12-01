@@ -37,9 +37,11 @@ from akshara.compiler.inline_markers import (
 from akshara.compiler.reading_edition import with_opening_small_caps
 from akshara.compiler.typst_template import (
     _TEMPLATE,
-    _measure_table_columns as _measure_table_columns,
     _plan_fn_table_layout,
     _plan_table_layout,
+)
+from akshara.compiler.typst_template import (
+    _measure_table_columns as _measure_table_columns,
 )
 
 _TOKEN_RE = re.compile(
@@ -98,7 +100,7 @@ def _render_fn_child_table(node: dict[str, Any], notes: _Notes) -> str:
     parts = ["table.hline(stroke: 0.5pt)"]
     if header:
         parts.append(f"table.header({', '.join(header)}, table.hline(stroke: 0.35pt))")
-    parts += body + ["table.hline(stroke: 0.5pt)"]
+    parts += [*body, "table.hline(stroke: 0.5pt)"]
     return (
         f"#fn-table({size}, [{caption}], "
         f"table(columns: {col_spec}, stroke: none, inset: (x: {inset_x}em, y: 0.18em), {', '.join(parts)}))"
@@ -410,7 +412,7 @@ def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int]
                 parts.append(f"table.vline(x: {x_pos}, stroke: 0.3pt + luma(180))")
     if header:
         parts.append(f"table.header({', '.join(header)}, table.hline(stroke: 0.4pt))")
-    parts += body + ["table.hline(stroke: 0.6pt)"]
+    parts += [*body, "table.hline(stroke: 0.6pt)"]
     wide = str_lit(wide_flag)
     page_w_arg = f", page-w: {page_w_in:.1f}in" if page_w_in is not None else ""
     return (
@@ -645,7 +647,7 @@ def _transcode_plate_for_pdf(src_file: Path, dst_jpg: Path) -> None:
         if long_side > max_dim:
             scale = max_dim / float(long_side)
             img = img.resize(
-                (max(1, int(round(img.width * scale))), max(1, int(round(img.height * scale)))),
+                (max(1, round(img.width * scale)), max(1, round(img.height * scale))),
                 Image.Resampling.LANCZOS,
             )
         img.save(dst_jpg, format="JPEG", quality=80, optimize=True, progressive=False)

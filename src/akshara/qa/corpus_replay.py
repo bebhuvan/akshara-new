@@ -15,9 +15,9 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from typing import Any
 
-from akshara.ir.ast_shapes import classify_margin_note_role, iter_index_node_and_subentries
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
+from akshara.ir.ast_shapes import classify_margin_note_role, iter_index_node_and_subentries
 from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
 from akshara.size_budget import measure_source
 from akshara.validation import assembly_integrity
@@ -113,9 +113,13 @@ def _docstring_constant_ids(tree: ast.AST) -> set[int]:
     for node in ast.walk(tree):
         if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
             body = getattr(node, "body", None) or []
-            if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
-                if isinstance(body[0].value.value, str):
-                    ids.add(id(body[0].value))
+            if (
+                body
+                and isinstance(body[0], ast.Expr)
+                and isinstance(body[0].value, ast.Constant)
+                and isinstance(body[0].value.value, str)
+            ):
+                ids.add(id(body[0].value))
     return ids
 
 
@@ -409,9 +413,10 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                     val = str(node.get(field) or "")
                     if val:
                         counts["adjacent_uncoalesced_style_tags"] += len(adj_re.findall(val))
-                if kind in {"verse", "epigraph", "index_entry"}:
-                    if _has_multiline_open_style(str(node.get("tagged_text") or "")):
-                        counts["multiline_style_spans_crossing_newline"] += 1
+                if kind in {"verse", "epigraph", "index_entry"} and _has_multiline_open_style(
+                    str(node.get("tagged_text") or "")
+                ):
+                    counts["multiline_style_spans_crossing_newline"] += 1
 
             for fn in sec.get("footnotes") or []:
                 counts["total_ast_footnotes"] += 1

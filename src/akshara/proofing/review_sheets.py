@@ -12,7 +12,7 @@ from __future__ import annotations
 import html
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +23,7 @@ from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.tags import render_tagged_to_html
 from akshara.ir.folios import solve_monotonic_folios
+from akshara.ir.table_grid import group_table_blocks
 from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
 from akshara.proofing.ledger import (
     compute_page_text_sha256,
@@ -32,7 +33,6 @@ from akshara.proofing.ledger import (
 )
 from akshara.source.sideways_table import infer_page_crop_plan
 from akshara.validation import run_all_validators
-from akshara.ir.table_grid import group_table_blocks
 
 _MULTI_DIGIT_RE = re.compile(r"\b\d[\d,]{2,}\b")
 _QUOTED_TOKEN_RE = re.compile(r"'([^']{1,48})'")
@@ -68,7 +68,7 @@ def _compute_pdf_witness_numeric_diffs(
                     close = [
                         w
                         for w in wit_nums
-                        if len(w) == len(norm_num) and sum(1 for a, b in zip(w, norm_num) if a != b) == 1
+                        if len(w) == len(norm_num) and sum(1 for a, b in zip(w, norm_num, strict=False) if a != b) == 1
                     ]
                     if close:
                         findings.append(
@@ -249,7 +249,7 @@ def _batch_crop_pdf_regions(
                 if max_dim > 0 and max(crop_im.size) > max_dim:
                     scale = max_dim / float(max(crop_im.size))
                     crop_im = crop_im.resize(
-                        (max(1, int(round(crop_im.width * scale))), max(1, int(round(crop_im.height * scale)))),
+                        (max(1, round(crop_im.width * scale)), max(1, round(crop_im.height * scale))),
                         Image.Resampling.LANCZOS,
                     )
 
@@ -368,7 +368,7 @@ def build_review_sheets(
     proof_ledger = load_proof_ledger(book_id, paths=repo)
     strips_path = run_dir / "evidence" / "blind_totals_strips.json"
     blind_findings = (
-        list((json.loads(strips_path.read_text(encoding="utf-8")).get("findings") or []))
+        list(json.loads(strips_path.read_text(encoding="utf-8")).get("findings") or [])
         if strips_path.is_file()
         else None
     )
@@ -421,7 +421,7 @@ def build_review_sheets(
     resolved_pdf = book.resolve_source_pdf_path(source_pdf_path, paths=repo)
     wit_path = run_dir / "evidence" / "witness_numeric_diffs.json"
     if wit_path.is_file():
-        raw_wit_diffs = list((json.loads(wit_path.read_text(encoding="utf-8")).get("findings") or []))
+        raw_wit_diffs = list(json.loads(wit_path.read_text(encoding="utf-8")).get("findings") or [])
     else:
         raw_wit_diffs = _compute_pdf_witness_numeric_diffs(blocks_by_page, resolved_pdf, flagged_table_group_pages)
 
@@ -625,7 +625,7 @@ def build_review_sheets(
         "book_id": book.book_id,
         "title": book.title,
         "run_id": eff_run_id,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "dpi": dpi,
         "source_pdf_present": bool(resolved_pdf and resolved_pdf.is_file()),
         "counts": {

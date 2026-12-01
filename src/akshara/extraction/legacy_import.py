@@ -116,9 +116,8 @@ def import_legacy_run(
             ):
                 btype = "scanner_residue"
 
-            if btype == "folio":
-                if plain_text.strip() and pnum not in printed_folios:
-                    printed_folios[pnum] = plain_text.strip()
+            if btype == "folio" and plain_text.strip() and pnum not in printed_folios:
+                printed_folios[pnum] = plain_text.strip()
 
             cells = _normalize_cells(raw.get("cells"), canonical_tagged, btype)
             table_role = raw.get("table_role") if btype == "table_row" else None

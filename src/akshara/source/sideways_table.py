@@ -222,7 +222,7 @@ def infer_page_crop_plan(
                     for b in xb_probe
                 ]
                 tight_hits, tight_cnt = 0.0, 0
-                for (x0, y0, x1, y1), orig in zip(sc_probe, xb_probe):
+                for (x0, y0, x1, y1), orig in zip(sc_probe, xb_probe, strict=False):
                     if 0 < (orig[2] - orig[0]) * (orig[3] - orig[1]) < 80000 and x1 > x0 and y1 > y0:
                         tight_cnt += 1
                         b_ink = sum(

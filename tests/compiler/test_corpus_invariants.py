@@ -9,12 +9,12 @@ from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.tags import extract_inline_markers, parse_tagged_text
 from akshara.extraction.line_wraps import _judge_pair, resolve_book_line_wraps
-from akshara.extraction.pipeline import _wire_has_cjk_token_leak
 from akshara.extraction.normalize import (
     _split_folded_stub_subheaders,
     _strip_stub_grouping_braces,
     is_binder_signature,
 )
+from akshara.extraction.pipeline import _wire_has_cjk_token_leak
 from akshara.proofing.corrections import _normalize_ir_block_orthography
 from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
 from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography

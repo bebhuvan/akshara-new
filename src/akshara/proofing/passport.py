@@ -25,14 +25,33 @@ from akshara.source.pdf_ingest import _TRANSPOSE_BY_ORIENT, resolve_page_prerota
 
 _CROP_PX = 540
 _SEV_W = {"critical": 1000, "review": 500, "informational": 100}
-_CAT_KEYS = (
-    "fail_closed_page compiled_edition_defect suspected_text_omission table_blind_total_disagreement "
-    "table_blind_strip_conflict table_total_mismatch table_collapsed_rows table_suspect_ocr_digit "
-    "footnote_marker_mismatch unlabelled_footnote table_ragged_columns column_reading_order_zigzag "
-    "script_anomaly undeclared_script_leak impossible_transliteration_letter orthographic_diacritic_drift "
-    "unclear_ink_span rare_character"
-).split()
-_CAT_W = dict(zip(_CAT_KEYS, (400, 380, 350, 320, 320, 300, 280, 260, 240, 230, 220, 210, 180, 180, 180, 150, 120, 60)))
+_CAT_KEYS = [
+    "fail_closed_page",
+    "compiled_edition_defect",
+    "suspected_text_omission",
+    "table_blind_total_disagreement",
+    "table_blind_strip_conflict",
+    "table_total_mismatch",
+    "table_collapsed_rows",
+    "table_suspect_ocr_digit",
+    "footnote_marker_mismatch",
+    "unlabelled_footnote",
+    "table_ragged_columns",
+    "column_reading_order_zigzag",
+    "script_anomaly",
+    "undeclared_script_leak",
+    "impossible_transliteration_letter",
+    "orthographic_diacritic_drift",
+    "unclear_ink_span",
+    "rare_character",
+]
+_CAT_W = dict(
+    zip(
+        _CAT_KEYS,
+        (400, 380, 350, 320, 320, 300, 280, 260, 240, 230, 220, 210, 180, 180, 180, 150, 120, 60),
+        strict=False,
+    )
+)
 _CSS = """:root{color-scheme:light;--paper:#fbf8f2;--ink:#1d1a16;--muted:#6b6258;--rule:#d8d0c4;--ship:#1f5132;--hold:#8a5300;--quar:#8a2a1c}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond","Iowan Old Style",Palatino,Georgia,serif;font-size:14px;line-height:1.35;font-variant-numeric:lining-nums tabular-nums}
 main{max-width:1060px;margin:0 auto;padding:1rem 1.25rem}header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;border-bottom:2px solid var(--ink);padding-bottom:.6rem;margin-bottom:.75rem}h1{font-size:1.45rem;font-weight:500;margin:0}.sub{color:var(--muted);font-size:.88rem;margin:.15rem 0 0}

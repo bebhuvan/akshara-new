@@ -454,7 +454,7 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
         by_page_indices.setdefault(pnum, []).append(i)
 
     carrier_types = {"body", "heading", "blockquote", "verse", "table_row", "caption", "list_item"}
-    for pnum, indices in by_page_indices.items():
+    for _pnum, indices in by_page_indices.items():
         attested_symbols: list[str] = []
         attested_alpha_notes: set[str] = set()
         existing_prose_sups: set[str] = set()

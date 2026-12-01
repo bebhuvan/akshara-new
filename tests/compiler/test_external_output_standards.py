@@ -28,8 +28,8 @@ from akshara.compiler.render_tei import render_tei_xml
 from akshara.compiler.render_web import render_web_edition
 from akshara.core.paths import RepoPaths
 from akshara.core.tags import render_tagged_to_markdown
-from akshara.validation.compiled_edition import validate_compiled_edition, validate_tei_relaxng
 from akshara.qa.corpus_replay import evaluate_corpus_evidence
+from akshara.validation.compiled_edition import validate_compiled_edition, validate_tei_relaxng
 
 
 def _build_standards_fixture_ast(*, archive_id: str = "sample_ia_1900") -> dict:

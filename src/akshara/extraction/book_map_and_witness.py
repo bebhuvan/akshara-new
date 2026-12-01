@@ -19,7 +19,6 @@ from akshara.extraction.wire_vetoes import _veto_corrupted_wire_page
 from akshara.providers import GeminiProvider, ProviderRequest, ProviderSuccess
 from akshara.source.archive_originals import fetch_backup_witness_leaf_png
 
-
 _UNCLEAR_SPAN_RE = re.compile(r"<unclear>", re.IGNORECASE)
 
 

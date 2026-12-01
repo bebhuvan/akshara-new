@@ -344,11 +344,12 @@ def test_m2_r2_table_cells_preserve_dittos_feet_inches_doubt_marks_and_leaders_a
     tmp_path: Path,
 ) -> None:
     """Regression test from M2 R1 adversary findings B1 & B2 (real shelf cells & AGENTS.md §D3)."""
+    import zipfile
+
     from akshara.compiler.render_epub import render_epub3
     from akshara.compiler.render_onepage import render_onepage_html
     from akshara.compiler.render_typst import render_typst_pdf
     from akshara.validation.compiled_edition import inspect_print_pdf_overlaps
-    import zipfile
 
     # Real failing cells from tea-industry, ray-1909, etheridge, englands-debt, people-of-india, early-history-of-india-1924.
     real_cells = [
@@ -417,7 +418,7 @@ def test_m2_r2_table_cells_preserve_dittos_feet_inches_doubt_marks_and_leaders_a
     # Every real ditto, feet-inches, doubt-mark, and leader cell stays completely intact!
     tbl = next(n for n in nodes if n["kind"] == "table")
     assert tbl["header_rows"][0]["cells"][1]["tagged_text"] == "Note; Detail"
-    for row, expected in zip(tbl["body_rows"], real_cells):
+    for row, expected in zip(tbl["body_rows"], real_cells, strict=False):
         assert row["cells"][0]["tagged_text"] == expected, (
             f"Corrupted table cell: {expected!r} -> {row['cells'][0]['tagged_text']!r}"
         )

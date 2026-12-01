@@ -56,12 +56,12 @@ def _detect_two_col_stub(data_rows: list[dict[str, Any]], col_count: int) -> int
     if col_count < 4 or not data_rows:
         return 1
     c0_vals = [
-        str((r["cells"][0].get("plain_text") or r["cells"][0].get("text") or "")).strip()
+        str(r["cells"][0].get("plain_text") or r["cells"][0].get("text") or "").strip()
         for r in data_rows
         if len(r.get("cells") or []) >= 2
     ]
     c1_vals = [
-        str((r["cells"][1].get("plain_text") or r["cells"][1].get("text") or "")).strip()
+        str(r["cells"][1].get("plain_text") or r["cells"][1].get("text") or "").strip()
         for r in data_rows
         if len(r.get("cells") or []) >= 2
     ]
@@ -152,7 +152,7 @@ def collect_table_column_strip_targets(
 
         p_orient = (page_orientations or {}).get(pnum, "upright")
         upright_bbs = upright_table_bboxes_for_page(sub_rows, p_orient, totals_block_id=totals_bid)
-        bbox_by_bid = {str(r.get("block_id")): bb for r, bb in zip(sub_rows, upright_bbs)}
+        bbox_by_bid = {str(r.get("block_id")): bb for r, bb in zip(sub_rows, upright_bbs, strict=False)}
         totals_bb = bbox_by_bid[totals_bid]
         non_totals = [r for r in sub_rows[:-1] if r.get("table_role") != "total"]
         if not non_totals:
@@ -161,7 +161,7 @@ def collect_table_column_strip_targets(
         all_sub_bbs = list(bbox_by_bid.values())
         if shared_headers:
             hdr_bbs = upright_table_bboxes_for_page(shared_headers, p_orient)
-            for r, bb in zip(shared_headers, hdr_bbs):
+            for r, bb in zip(shared_headers, hdr_bbs, strict=False):
                 bbox_by_bid[str(r.get("block_id"))] = bb
             all_sub_bbs.extend(hdr_bbs)
 
@@ -268,9 +268,7 @@ def _match_column_strip_corrections(
             return True
         if (not o0 or stub_cols >= 2) and z0 == o1:
             return True
-        if stub_cols >= 2 and o0 and o1 and z0 == f"{o0} {o1}".strip():
-            return True
-        return False
+        return bool(stub_cols >= 2 and o0 and o1 and z0 == f"{o0} {o1}".strip())
 
     diffs: list[tuple[dict[str, Any], list[dict[str, Any]], list[str]]] = []
     cursor = 0
@@ -304,7 +302,7 @@ def _match_column_strip_corrections(
 
         updated = [dict(c) for c in orig_row["cells"]]
         notes: list[str] = []
-        for idx, z_val in zip(win_indices, z_win):
+        for idx, z_val in zip(win_indices, z_win, strict=False):
             phys_idx = rmap.get(idx)
             if phys_idx is None or phys_idx >= len(updated):
                 continue

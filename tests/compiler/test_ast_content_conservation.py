@@ -207,7 +207,7 @@ def _history_pages(p2_first: str) -> list[dict[str, Any]]:
             "spicuous, and several Kings of Bactria, which first became independent",
             [30, 563, 811, 881],
         ),
-        *(figure + [body] if p2_first == "figure" else [body] + figure),
+        *([*figure, body] if p2_first == "figure" else [body, *figure]),
     ]
 
 

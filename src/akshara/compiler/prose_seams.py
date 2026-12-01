@@ -11,7 +11,6 @@ from typing import Any
 
 from akshara.core.tags import parse_tagged_text
 
-
 _TRAILING_CLOSERS_RE = re.compile(r"[\)\]\"'”’\}]+$")
 _COLON_DASH_INTRO_RE = re.compile(r"[:;]\s*[-–—]{1,4}\s*$")
 _DANGLING_FUNCTION_WORD_RE = re.compile(
@@ -64,9 +63,7 @@ def allows_uppercase_margin_seam_join(prev_plain: str, next_plain: str) -> bool:
     if not core or core[-1] in ":;—–":
         return False
     nxt = (next_plain or "").lstrip()
-    if not nxt or re.match(r"^(?:\(\d+\)|\([a-zA-Z]\)|\d+\.\s)", nxt):
-        return False
-    return True
+    return not (not nxt or re.match(r"^(?:\(\d+\)|\([a-zA-Z]\)|\d+\.\s)", nxt))
 
 
 def is_plate_apparatus_block(blk: dict[str, Any]) -> bool:
@@ -110,9 +107,7 @@ def ends_mid_sentence_for_table_deferral(prev_tagged: str) -> bool:
     if not prev_clean or ends_sentence_stop(prev_clean):
         return False
     core = _TRAILING_CLOSERS_RE.sub("", prev_clean).rstrip()
-    if not core or core[-1] in ":;—–" or _COLON_DASH_INTRO_RE.search(core):
-        return False
-    return True
+    return not (not core or core[-1] in ":;—–" or _COLON_DASH_INTRO_RE.search(core))
 
 
 def select_page_lead_block(
@@ -138,9 +133,12 @@ def select_page_lead_block(
             ),
             None,
         )
-        if cand is not None and cand.get("type") in {"body", "blockquote"}:
-            if is_syntactic_prose_continuation(prev_tagged, str(cand.get("plain_text") or "")):
-                return cand
+        if (
+            cand is not None
+            and cand.get("type") in {"body", "blockquote"}
+            and is_syntactic_prose_continuation(prev_tagged, str(cand.get("plain_text") or ""))
+        ):
+            return cand
     return lead
 
 
@@ -203,9 +201,12 @@ def is_deferred_open_leaf(
     """Return True when a whole plate-only or table-only leaf interrupts an unfinished open paragraph."""
     if open_paragraph is None:
         return False
-    if is_plate_leaf and open_paragraph.get("kind") in {"paragraph", "blockquote", "list_item"}:
-        if ends_incomplete_prose(open_paragraph["tagged_text"]):
-            return True
+    if (
+        is_plate_leaf
+        and open_paragraph.get("kind") in {"paragraph", "blockquote", "list_item"}
+        and ends_incomplete_prose(open_paragraph["tagged_text"])
+    ):
+        return True
     return is_deferred_table_open_leaf(open_paragraph, active_p_blocks, next_page_prose)
 
 

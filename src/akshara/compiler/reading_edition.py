@@ -244,9 +244,8 @@ def _close_in_segment(
         start = m.start()
         punct = m.group(1)
         after_punct = seg[m.end() + 1 :]
-        if punct == ":" and start > 0 and seg[start - 1].isdigit():
-            if after_punct.lstrip()[:1].isdigit():
-                return m.group(0)
+        if punct == ":" and start > 0 and seg[start - 1].isdigit() and after_punct.lstrip()[:1].isdigit():
+            return m.group(0)
         if table_cell:
             # Never attach punctuation onto a ditto/inch mark or dot-leader nil marker.
             if start > 0 and seg[start - 1] in {'"', "”", "'", "’"}:
@@ -379,7 +378,7 @@ def join_split_stanzas(nodes: list[dict[str, Any]]) -> tuple[list[dict[str, Any]
                 f"[[FOLIO:{int(a['page_number'])}:{a.get('printed_folio') or a['page_number']}]]" for a in anchors
             )
             current["tagged_text"] = f"{str(current['tagged_text']).rstrip()}\n{marks}{nxt_text.lstrip()}"
-            current["block_ids"] = list(current.get("block_ids") or [current.get("block_id")]) + [nxt.get("block_id")]
+            current["block_ids"] = [*list(current.get("block_ids") or [current.get("block_id")]), nxt.get("block_id")]
             current["end_page"] = nxt.get("page_number")
             if nxt.get("margin_notes"):
                 current["margin_notes"] = list(current.get("margin_notes") or []) + list(nxt["margin_notes"])

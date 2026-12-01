@@ -90,9 +90,7 @@ def _is_midword_ocr_glitch_token(tok: str) -> bool:
         return False
     if re.fullmatch(r"(?:[A-Z]{2,4}\d+[a-zA-Z]?|[A-Z]\d+[abrvABRV])", tok):
         return False
-    if re.fullmatch(r"[caCAvVpPfFsSlL]\d{2,4}[a-z]?", tok):
-        return False
-    return True
+    return not re.fullmatch(r"[caCAvVpPfFsSlL]\d{2,4}[a-z]?", tok)
 
 
 def validate_scripts_and_orthography(

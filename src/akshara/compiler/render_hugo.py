@@ -14,8 +14,12 @@ from akshara.compiler.covers import COVER_ARCHETYPES, resolve_cover_archetype
 from akshara.compiler.hugo_frontmatter import dump_hugo_frontmatter_md as dump_hugo_frontmatter_md
 from akshara.compiler.index_links import (
     collect_folio_targets,
-    index_line_continues_locators as index_line_continues_locators,
     infer_book_volume,
+)
+from akshara.compiler.index_links import (
+    index_line_continues_locators as index_line_continues_locators,
+)
+from akshara.compiler.index_links import (
     linkify_index_folios_html as linkify_index_folios_html,
 )
 from akshara.compiler.index_tree import render_index_entry_html
@@ -40,6 +44,8 @@ from akshara.compiler.inline_markers import (
 from akshara.compiler.reading_edition import verse_inner_html
 from akshara.compiler.web_helpers import (
     DEFAULT_PROOFING_APP_URL as DEFAULT_PROOFING_APP_URL,
+)
+from akshara.compiler.web_helpers import (
     format_proofing_href as format_proofing_href,
 )
 from akshara.core.atomic import atomic_write_json, atomic_write_text
@@ -654,7 +660,7 @@ def render_hugo_edition(
     sections = list(ast_doc.get("sections") or [])
     folio_targets = _collect_folio_targets(sections)
     file_slugs = [_section_file_slug(sec, idx) for idx, sec in enumerate(sections)]
-    slug_to_file_slug = {str(sec["slug"]): fs for sec, fs in zip(sections, file_slugs)}
+    slug_to_file_slug = {str(sec["slug"]): fs for sec, fs in zip(sections, file_slugs, strict=False)}
     archive_id = str(meta.get("archive_id") or "")
     archive_url = f"https://archive.org/details/{archive_id}" if archive_id else ""
     proof_base = (proof_base_url or "").strip() or DEFAULT_PROOFING_APP_URL
@@ -850,11 +856,25 @@ def render_hugo_edition(
     )
     index_path = atomic_write_text(hugo_root / "_index.md", dump_hugo_frontmatter_md(book_fm, about_body))
 
-    shared_keys = (
-        "collection_title edition_tier rubric_score pages extracted_pages reread_pages "
-        "human_verified_pages chapters footnotes_count tables_count figures_count "
-        "has_datasets archive_id archive_url archetype palette proofing_url"
-    ).split()
+    shared_keys = [
+        "collection_title",
+        "edition_tier",
+        "rubric_score",
+        "pages",
+        "extracted_pages",
+        "reread_pages",
+        "human_verified_pages",
+        "chapters",
+        "footnotes_count",
+        "tables_count",
+        "figures_count",
+        "has_datasets",
+        "archive_id",
+        "archive_url",
+        "archetype",
+        "palette",
+        "proofing_url",
+    ]
     hugo_manifest = {
         "version": "hugo-manifest-v1",
         "book_id": book_id,

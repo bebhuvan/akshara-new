@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 from pathlib import Path
 from typing import Any
@@ -30,7 +31,7 @@ def _arbiter_page_image(src_png: Path, arbiter_dir: Path | None, max_long_px: in
             if max(work.size) > max_long_px:
                 scale = max_long_px / float(max(work.size))
                 work = work.resize(
-                    (max(1, int(round(work.width * scale))), max(1, int(round(work.height * scale)))),
+                    (max(1, round(work.width * scale)), max(1, round(work.height * scale))),
                     Image.Resampling.LANCZOS,
                 )
             thumb_path.parent.mkdir(parents=True, exist_ok=True)
@@ -119,7 +120,7 @@ def _run_selective_continuation_arbiter(
         return any(b["type"] in {"body", "blockquote", "footnote", "table_row"} for b in blks)
 
     prose_capable_pages = [p for p in sorted_pages if _has_prose_or_notes_or_tables(blocks_by_page.get(p) or [])]
-    for left_p, right_p in zip(prose_capable_pages, prose_capable_pages[1:]):
+    for left_p, right_p in itertools.pairwise(prose_capable_pages):
         # Allow pairing across up to 4 intervening blank/plate/illustration-only leaves (e.g. copperplates + blank versos)
         if right_p - left_p > 5:
             continue

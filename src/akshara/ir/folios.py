@@ -80,9 +80,7 @@ def is_binder_signature(folio_text: str | None, page_number: int = 1) -> bool:
         and page_number < 85
     ):
         return True
-    if len(cleaned) == 1 and cleaned in {"c", "d", "l", "m"} and page_number < 45:
-        return True
-    return False
+    return bool(len(cleaned) == 1 and cleaned in {"c", "d", "l", "m"} and page_number < 45)
 
 
 def is_bottom_volume_signature(plain_text: str | None, bbox: Any) -> bool:
@@ -200,6 +198,4 @@ def is_library_or_scanner_residue(text: str, page_number: int, page_count: int) 
     if not text:
         return False
     in_outer_leaves = page_number <= 8 or page_number >= max(1, page_count - 6)
-    if in_outer_leaves and LIBRARY_RESIDUE_RE.search(text):
-        return True
-    return False
+    return bool(in_outer_leaves and LIBRARY_RESIDUE_RE.search(text))

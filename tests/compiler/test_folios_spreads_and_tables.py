@@ -360,7 +360,7 @@ def test_gemini_batch_jsonl_media_resolution_box2d_and_35_flash_lite_pricing(tmp
     )
     line = prov.build_batch_jsonl_line(item)
     parts = line["request"]["contents"][0]["parts"]
-    img_part = [p for p in parts if "inline_data" in p][0]
+    img_part = next(p for p in parts if "inline_data" in p)
     assert img_part["media_resolution"] == {"level": "MEDIA_RESOLUTION_ULTRA_HIGH"}
     assert line["request"]["generation_config"]["thinking_config"] == {"thinking_level": "low"}
 
@@ -684,6 +684,7 @@ def test_live_canary_discoveries_yx_bbox_and_dashscope_env(monkeypatch):
 
 def test_gemini4_argon_carbon_pricing_and_scanline_anti_recitation():
     from datetime import date
+
     from akshara.core.pricing import estimate_cost_usd
     from akshara.extraction.line_wraps import resolve_book_line_wraps
     from akshara.providers.gemini import gemini_uses_default_sampling

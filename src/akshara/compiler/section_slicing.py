@@ -6,6 +6,7 @@ Split out of `book_ast.py` under the DECISIONS.md D52 size ratchet.
 from __future__ import annotations
 
 import difflib
+import itertools
 import re
 from collections import Counter
 from typing import Any
@@ -295,7 +296,7 @@ def _resolve_toc_anchored_specs(
 
     # Alphabetical Subject Index detector (e.g. Thorburn's `INDEX TO CONTENTS` jumping 97 -> 93 -> 76 -> 18 -> 5)
     if len(raw_arabic_seq) >= 4:
-        backward_jumps = sum(1 for a, b in zip(raw_arabic_seq, raw_arabic_seq[1:]) if b < a)
+        backward_jumps = sum(1 for a, b in itertools.pairwise(raw_arabic_seq) if b < a)
         if backward_jumps >= max(2, int((len(raw_arabic_seq) - 1) * 0.25)):
             return None
 
@@ -306,10 +307,12 @@ def _resolve_toc_anchored_specs(
     for lookback_idx in range(first_toc_idx - 1, max(-1, first_toc_idx - 12), -1):
         if int(clean_blocks[lookback_idx]["page_number"]) < first_toc_p - 1:
             break
-        if clean_blocks[lookback_idx].get("type") == "heading":
-            if "CONTENT" in clean_blocks[lookback_idx]["plain_text"].upper():
-                contents_start_idx = lookback_idx
-                break
+        if (
+            clean_blocks[lookback_idx].get("type") == "heading"
+            and "CONTENT" in clean_blocks[lookback_idx]["plain_text"].upper()
+        ):
+            contents_start_idx = lookback_idx
+            break
 
     # Detect grouped analytic TOCs (e.g. Naoroji: Part `heading`s inside CONTENTS above dozens of running sub-topics)
     toc_group_headings: list[tuple[int, str]] = []
@@ -358,7 +361,7 @@ def _resolve_toc_anchored_specs(
     non_landmark_ratio = sum(
         1 for _, t, _ in parsed_entries if not (CHAPTER_HEAD_RE.match(t) or _NUMBERED_CHAPTER_TOC_RE.match(t))
     ) / max(1, len(parsed_entries))
-    entry_gaps = sorted(b - a for (_, _, a), (_, _, b) in zip(parsed_entries, parsed_entries[1:]) if b >= a)
+    entry_gaps = sorted(b - a for (_, _, a), (_, _, b) in itertools.pairwise(parsed_entries) if b >= a)
     median_gap = entry_gaps[len(entry_gaps) // 2] if entry_gaps else 999
     effective_entries: list[tuple[str, int]] = []
     if len(toc_group_headings) >= 2 and len(parsed_entries) >= 25 and non_landmark_ratio >= 0.70 and median_gap <= 2:
@@ -478,9 +481,13 @@ def _resolve_toc_anchored_specs(
                 score = max(sim, overlap) - 0.08 * abs(bp - target_p)
                 if score >= 0.55 and b_idx > cursor_idx:
                     prev_b = clean_blocks[b_idx - 1]
-                    if prev_b.get("type") == "heading" and int(prev_b["page_number"]) == bp and b_idx - 1 >= cursor_idx:
-                        if not _APPENDIX_CODE_RE.match(prev_b["plain_text"]):
-                            b_idx = b_idx - 1
+                    if (
+                        prev_b.get("type") == "heading"
+                        and int(prev_b["page_number"]) == bp
+                        and b_idx - 1 >= cursor_idx
+                        and not _APPENDIX_CODE_RE.match(prev_b["plain_text"])
+                    ):
+                        b_idx = b_idx - 1
 
             if score >= 0.52 and (best_match is None or score > best_match[0]):
                 best_match = (score, b_idx)

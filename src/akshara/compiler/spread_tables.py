@@ -18,8 +18,14 @@ from akshara.compiler.page_furniture import CHAPTER_HEAD_RE
 from akshara.compiler.spread_gutter import (
     annotate_unspanned_panel_stubs,
     build_book_vocab,
+)
+from akshara.compiler.spread_gutter import (
     join_gutter_text as _join_gutter_text,
+)
+from akshara.compiler.spread_gutter import (
     merge_gutter_header_cells as _merge_gutter_header_cells,
+)
+from akshara.compiler.spread_gutter import (
     should_merge_gutter_header_cells as _should_merge_gutter_header_cells,
 )
 from akshara.core.tags import parse_tagged_text
@@ -46,9 +52,7 @@ def _is_numeric_or_leader(text: str) -> bool:
     s = str(text or "").strip()
     if not s or _EMPTY_OR_LEADER_RE.match(s):
         return True
-    if parse_colonial_number(s) is not None or _LEAD_DASH_NUM_RE.match(s):
-        return True
-    return False
+    return bool(parse_colonial_number(s) is not None or _LEAD_DASH_NUM_RE.match(s))
 
 
 def _group_table_blocks_per_page(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -468,7 +472,7 @@ def merge_horizontal_spread_run(
     assert left_has_nums is not None
     r_iter = iter(data_lists[1])
     empty_right = [{"text": "", "plain_text": "", "colspan": 1, "rowspan": 1} for _ in range(panel_widths[1])]
-    for r_i, (lb, has_num) in enumerate(zip(data_lists[0], left_has_nums)):
+    for r_i, (lb, has_num) in enumerate(zip(data_lists[0], left_has_nums, strict=False)):
         _emit_subheaders_at(r_i)
         if has_num:
             rb = next(r_iter)
@@ -562,7 +566,7 @@ def stitch_section_horizontal_spreads(
     for run in runs:
         p0 = int(run[0]["page"])
         left_start_idx = int(run[0]["start_idx"])
-        left_hdr0_y0 = int(((run[0]["rows"][0].get("bbox") or [0, 0, 0, 0])[1]))
+        left_hdr0_y0 = int((run[0]["rows"][0].get("bbox") or [0, 0, 0, 0])[1])
         prior_section_heads = {
             _norm_head(b.get("plain_text") or "")
             for b in sec_blocks[:left_start_idx]
@@ -609,7 +613,7 @@ def stitch_section_horizontal_spreads(
                 else:
                     break
             right_titles.reverse()
-            right_hdr0_y0 = int(((run[p_idx]["rows"][0].get("bbox") or [0, 0, 0, 0])[1]))
+            right_hdr0_y0 = int((run[p_idx]["rows"][0].get("bbox") or [0, 0, 0, 0])[1])
             # Include facing gutter running_header blocks in optimal relative-y pairing so an orphaned
             # top banner (`APPE` | `NDIX III`) never steals the second heading (`MEASUREMENTS.`).
             right_pool: list[tuple[dict[str, Any], bool]] = [(rb, False) for rb in right_titles]
@@ -641,9 +645,18 @@ def stitch_section_horizontal_spreads(
             remaining_right.sort(key=lambda item: int((item[0].get("bbox") or [0, 0, 0, 0])[1]))
             max_dy = 65 if len(run) > 2 else 45
 
-            def _pair_cost(li: int, ri_idx: int) -> int | None:
-                lb = left_titles[li]
-                rb, is_rh = remaining_right[ri_idx]
+            def _pair_cost(
+                li: int,
+                ri_idx: int,
+                *,
+                _lt: list[dict[str, Any]] = left_titles,
+                _rr: list[tuple[dict[str, Any], bool]] = remaining_right,
+                _ly0: int = left_hdr0_y0,
+                _ry0: int = right_hdr0_y0,
+                _mdy: int = max_dy,
+            ) -> int | None:
+                lb = _lt[li]
+                rb, is_rh = _rr[ri_idx]
                 if (
                     CHAPTER_HEAD_RE.match(str(lb.get("plain_text") or ""))
                     and len(str(lb.get("plain_text") or "").strip()) > 6
@@ -651,10 +664,10 @@ def stitch_section_horizontal_spreads(
                     return None
                 lbb = lb.get("bbox") or [0, 0, 0, 0]
                 rbb = rb.get("bbox") or [0, 0, 0, 0]
-                rel_ly = (int(lbb[1]) if len(lbb) == 4 else 0) - left_hdr0_y0
-                rel_ry = (int(rbb[1]) if len(rbb) == 4 else 0) - right_hdr0_y0
+                rel_ly = (int(lbb[1]) if len(lbb) == 4 else 0) - _ly0
+                rel_ry = (int(rbb[1]) if len(rbb) == 4 else 0) - _ry0
                 dy = abs(rel_ly - rel_ry)
-                if dy > max_dy:
+                if dy > _mdy:
                     return None
                 if is_rh:
                     l_at_gutter = len(lbb) == 4 and int(lbb[2]) >= 970

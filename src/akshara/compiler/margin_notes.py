@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from typing import Any
 
-
 from akshara.ir.ast_shapes import MARGIN_LOCUS_RE as MARGIN_LOCUS_RE
 from akshara.ir.ast_shapes import classify_margin_note_role as classify_margin_note_role
 

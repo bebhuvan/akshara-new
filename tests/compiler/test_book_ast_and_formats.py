@@ -234,7 +234,9 @@ def test_end_to_end_compile_all_formats_epub_xml_csv_proofing_and_scrubber(tmp_p
     assert Path(manifest["outputs"]["rubric_score"]).is_file()
 
     # Fail-closed page 3 MUST emit a visible reader warning banner in Web HTML and block Tier 1 gate!
-    sec_html = list((Path(manifest["edition_root"]) / "web" / "chapters").glob("*.html"))[0].read_text(encoding="utf-8")
+    sec_html = next(iter((Path(manifest["edition_root"]) / "web" / "chapters").glob("*.html"))).read_text(
+        encoding="utf-8"
+    )
     assert "Page 3" in sec_html and "unavailable" in sec_html.lower()
     # Split footnote across pages 1 -> 2 stitched cleanly into single note!
     assert "Minute of Sir Thomas Munro," in sec_html and "dated 31st December 1824." in sec_html
@@ -291,7 +293,7 @@ def test_end_to_end_compile_all_formats_epub_xml_csv_proofing_and_scrubber(tmp_p
     staged = stage_public_library_bundle(
         "indian-economic-history", "econ-sample", tmp_path / "staged", allow_blocked=True, paths=repo
     )
-    staged_html = list((Path(staged["git_tree_dir"]) / "web" / "chapters").glob("*.html"))[0].read_text(
+    staged_html = next(iter((Path(staged["git_tree_dir"]) / "web" / "chapters").glob("*.html"))).read_text(
         encoding="utf-8"
     )
     assert "/home/testuser/" not in staged_html
@@ -340,12 +342,13 @@ def test_pdf_triage_and_rubric_scorer_on_synthetic_pdf(tmp_path: Path):
 
 def test_d47_book_ast_margin_notes_bridging_markdown_and_print_css(tmp_path: Path) -> None:
     import json
+
     from akshara.compiler.book_ast import build_book_ast
     from akshara.compiler.margin_notes import classify_margin_note_role
     from akshara.compiler.reading_edition import build_reading_edition
     from akshara.compiler.render_markdown import render_scholarly_markdown
-    from akshara.compiler.render_typst import render_typst_pdf
     from akshara.compiler.render_tei import render_tei_xml
+    from akshara.compiler.render_typst import render_typst_pdf
     from akshara.core.config import BookConfig
     from akshara.validation.compiled_edition import validate_compiled_edition
 

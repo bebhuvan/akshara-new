@@ -8,29 +8,53 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from akshara.core.atomic import atomic_write_json
 from akshara.core.paths import RepoPaths
 from akshara.core.schema import validate_data
-
-
 from akshara.ir.ledger_hashes import (
     GENERIC_HUMAN_HANDLES as GENERIC_HUMAN_HANDLES,
+)
+from akshara.ir.ledger_hashes import (
     HUMAN_ATTESTATION_CHANNELS as HUMAN_ATTESTATION_CHANNELS,
+)
+from akshara.ir.ledger_hashes import (
     HUMAN_STATUSES as HUMAN_STATUSES,
+)
+from akshara.ir.ledger_hashes import (
     LEDGER_VERSION as LEDGER_VERSION,
+)
+from akshara.ir.ledger_hashes import (
     MACHINE_EVIDENCE_KINDS as MACHINE_EVIDENCE_KINDS,
+)
+from akshara.ir.ledger_hashes import (
     REREAD_VERDICTS as REREAD_VERDICTS,
+)
+from akshara.ir.ledger_hashes import (
     SIGNOFF_HUMAN as SIGNOFF_HUMAN,
+)
+from akshara.ir.ledger_hashes import (
     SIGNOFF_LEGACY as SIGNOFF_LEGACY,
+)
+from akshara.ir.ledger_hashes import (
     SIGNOFF_MACHINE_REREAD as SIGNOFF_MACHINE_REREAD,
+)
+from akshara.ir.ledger_hashes import (
     compute_page_text_sha256 as compute_page_text_sha256,
+)
+from akshara.ir.ledger_hashes import (
     is_human_verified_record as is_human_verified_record,
+)
+from akshara.ir.ledger_hashes import (
     is_reread_record as is_reread_record,
+)
+from akshara.ir.ledger_hashes import (
     is_two_person_verified_record as is_two_person_verified_record,
+)
+from akshara.ir.ledger_hashes import (
     ledger_record_problems as ledger_record_problems,
 )
 
@@ -183,7 +207,7 @@ def record_page_proof(
     ledger = load_proof_ledger(book_id, paths=repo)
     page_only_blocks = [b for b in page_blocks if int(b.get("page_number", page_number)) == int(page_number)]
     new_text_sha = compute_page_text_sha256(page_only_blocks)
-    now_iso = datetime.now(timezone.utc).isoformat()
+    now_iso = datetime.now(UTC).isoformat()
     pages_map = ledger.setdefault("pages", {})
     prev_rec = pages_map.get(str(page_number)) or {}
     prev_is_human = prev_rec.get("signoff_method") == SIGNOFF_HUMAN
@@ -286,7 +310,7 @@ def record_machine_rereads(
             "source_page_sha256": scan_sha[pnum],
             "page_text_sha256": text_sha_by_page.get(pnum, preserved_text_sha),
             "reviewer": str(doc.get("reviewer") or f"verify-hotspots:{doc.get('verify_id')}"),
-            "verified_at": datetime.fromtimestamp(vpath.stat().st_mtime, tz=timezone.utc).isoformat(),
+            "verified_at": datetime.fromtimestamp(vpath.stat().st_mtime, tz=UTC).isoformat(),
             "evidence": {
                 "kind": "verify_hotspots",
                 "verify_id": str(doc.get("verify_id") or ""),
@@ -400,7 +424,7 @@ def record_scan_checks(
                 rec["source_page_sha256"] = scan_sha[pnum]
                 rec["page_text_sha256"] = text_sha_by_page.get(pnum, kept_sha)
                 rec["reviewer"] = str(doc.get("reviewer") or rec.get("reviewer") or "scan-check")
-                rec["verified_at"] = str(doc.get("checked_at") or datetime.now(timezone.utc).isoformat())
+                rec["verified_at"] = str(doc.get("checked_at") or datetime.now(UTC).isoformat())
                 pages_map[str(pnum)] = rec
             else:
                 others = [
@@ -419,7 +443,7 @@ def record_scan_checks(
                 "source_page_sha256": scan_sha[pnum],
                 "page_text_sha256": text_sha_by_page.get(pnum, ""),
                 "reviewer": str(doc.get("reviewer") or "scan-check"),
-                "verified_at": str(doc.get("checked_at") or datetime.now(timezone.utc).isoformat()),
+                "verified_at": str(doc.get("checked_at") or datetime.now(UTC).isoformat()),
                 "evidence": evidence,
             }
             if prev.get("legacy_stamp"):

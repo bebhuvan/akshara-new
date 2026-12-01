@@ -7,7 +7,7 @@ import os
 import sys
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +22,7 @@ class RunLogger:
         self.events_path = self.run_dir / "events.jsonl"
         self._lock = threading.Lock()
         self.started_monotonic = time.monotonic()
-        self.started_at_iso = datetime.now(timezone.utc).isoformat()
+        self.started_at_iso = datetime.now(UTC).isoformat()
         if quiet is None:
             self.quiet = bool(os.environ.get("AKSHARA_QUIET") == "1" or os.environ.get("PYTEST_CURRENT_TEST"))
         else:
@@ -84,7 +84,7 @@ class RunLogger:
 
     def _emit(self, level: str, stage: str, message: str, fields: dict[str, Any]) -> None:
         now_local = datetime.now().strftime("%H:%M:%S")
-        now_utc = datetime.now(timezone.utc).isoformat()
+        now_utc = datetime.now(UTC).isoformat()
         prefix = "WARN " if level == "warn" else ""
         line = f"[{now_local}] {stage:<22} | {prefix}{message}\n"
         event_obj = {

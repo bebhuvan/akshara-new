@@ -15,6 +15,8 @@ from akshara.compiler.library_staging import compile_all_formats
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
+from akshara.extraction.audit_adjudicate import _splice_token_glyph_candidate, verify_token_scoped_edit
+from akshara.extraction.audit_crops import build_pass_b_queue
 from akshara.extraction.audit_pass_a import (
     build_ast_structural_digest,
     chunk_structural_digest,
@@ -22,16 +24,14 @@ from akshara.extraction.audit_pass_a import (
     validate_chapter_map_proposal,
     verify_pass_a_char_conservation,
 )
-from akshara.extraction.audit_adjudicate import _splice_token_glyph_candidate, verify_token_scoped_edit
-from akshara.extraction.audit_crops import build_pass_b_queue
 from akshara.extraction.post_assembly_audit import (
     _bisect_non_regressing,
     _gate3_sandbox_and_commit,
     run_post_assembly_audit,
 )
 from akshara.proofing import intake_community_proposal
-from akshara.proofing.ledger import compute_page_text_sha256, load_proof_ledger
 from akshara.proofing.human_pages import save_human_page
+from akshara.proofing.ledger import compute_page_text_sha256, load_proof_ledger
 from akshara.providers.base import MockProvider, ProviderRequest
 from akshara.rubric import score_edition_rubric
 

@@ -750,9 +750,8 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
             ),
             reverse=True,
         )
-        if scored and scored[0][0] >= 0.65:
-            if len(scored) == 1 or (scored[0][0] - scored[1][0]) >= 0.05:
-                return scored[0][1]
+        if scored and scored[0][0] >= 0.65 and (len(scored) == 1 or (scored[0][0] - scored[1][0]) >= 0.05):
+            return scored[0][1]
     return None
 
 

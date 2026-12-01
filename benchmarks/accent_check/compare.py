@@ -39,7 +39,7 @@ def main() -> None:
             if tag == "replace" and i2 - i1 == j2 - j1:
                 out += [
                     {"page": page["id"], "flash": x, "hydrogen": y}
-                    for x, y in zip(wa[i1:i2], wb[j1:j2])
+                    for x, y in zip(wa[i1:i2], wb[j1:j2], strict=False)
                     if x != y and _fold(x) == _fold(y)
                 ]
     (HERE / "accent_disagreements.json").write_text(

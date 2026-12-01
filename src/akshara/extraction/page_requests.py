@@ -139,21 +139,25 @@ def fix_upside_down_prerotated_page(
             x0, y0, x1, y1 = [int(v) for v in bb]
             blk["bbox"] = [max(0, 1000 - x1), max(0, 1000 - y1), min(1000, 1000 - x0), min(1000, 1000 - y0)]
     p_rec["page_orientation"] = "upright"
-    if raw_path is not None and raw_obj is not None and wire_obj is not None:
-        if wire_obj.get("page_orientation") == "upside_down":
-            wire_obj["page_orientation"] = "upright"
-            wire_obj["prerotated_180_applied"] = True
-            for wblk in wire_obj.get("blocks") or []:
-                wbb = wblk.get("bbox")
-                if isinstance(wbb, list) and len(wbb) == 4 and wbb != [0, 0, 1000, 1000]:
-                    x0, y0, x1, y1 = [int(v) for v in wbb]
-                    wblk["bbox"] = [
-                        max(0, 1000 - x1),
-                        max(0, 1000 - y1),
-                        min(1000, 1000 - x0),
-                        min(1000, 1000 - y0),
-                    ]
-            atomic_write_json(raw_path, raw_obj)
+    if (
+        raw_path is not None
+        and raw_obj is not None
+        and wire_obj is not None
+        and wire_obj.get("page_orientation") == "upside_down"
+    ):
+        wire_obj["page_orientation"] = "upright"
+        wire_obj["prerotated_180_applied"] = True
+        for wblk in wire_obj.get("blocks") or []:
+            wbb = wblk.get("bbox")
+            if isinstance(wbb, list) and len(wbb) == 4 and wbb != [0, 0, 1000, 1000]:
+                x0, y0, x1, y1 = [int(v) for v in wbb]
+                wblk["bbox"] = [
+                    max(0, 1000 - x1),
+                    max(0, 1000 - y1),
+                    min(1000, 1000 - x0),
+                    min(1000, 1000 - y0),
+                ]
+        atomic_write_json(raw_path, raw_obj)
 
 
 def is_expired_or_invalid_cache_error(res: Any) -> bool:

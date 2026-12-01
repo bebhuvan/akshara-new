@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -568,7 +568,7 @@ def save_human_page(
         "reviewer": rev_clean,
         "p1_reviewer": p1_clean,
         "verification_level": ver_level,
-        "updated_at": updated_at or datetime.now(timezone.utc).isoformat(),
+        "updated_at": updated_at or datetime.now(UTC).isoformat(),
         "dp_text": eff_dp,
         "editor_notes": list(editor_notes or []),
         "blocks": clean_blocks,

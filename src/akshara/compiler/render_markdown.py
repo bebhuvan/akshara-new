@@ -31,7 +31,6 @@ from akshara.core.atomic import atomic_write_text
 from akshara.core.tags import render_tagged_to_markdown, split_tagged_lines
 from akshara.ir.table_grid import expand_table_grid_2d
 
-
 _LEADING_OL_MARKER_RE = re.compile(r"^(\d+)\.(\s)")
 
 

@@ -14,6 +14,8 @@ from akshara.core.schema import load_prompt
 from akshara.extraction.normalize import normalize_wire_page
 from akshara.extraction.page_requests import (
     effective_page_png as _effective_page_png,
+)
+from akshara.extraction.page_requests import (
     wire_plain_text as _wire_plain_text,
 )
 from akshara.extraction.wire_vetoes import _veto_corrupted_wire_page
@@ -182,7 +184,7 @@ def _compute_witness_numeric_diffs(
                 close = [
                     w
                     for w in wit_nums
-                    if len(w) == len(norm_num) and sum(1 for a, b in zip(w, norm_num) if a != b) == 1
+                    if len(w) == len(norm_num) and sum(1 for a, b in zip(w, norm_num, strict=False) if a != b) == 1
                 ]
                 if close:
                     findings.append(

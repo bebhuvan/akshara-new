@@ -21,18 +21,18 @@ How a page is shown to Claude (D26, D27):
 from __future__ import annotations
 
 import base64
-from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
 import copy
 import io
 import json
 import math
 import os
-from pathlib import Path
 import random
 import time
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -571,7 +571,7 @@ class AnthropicProvider:
             "thoughts_tokens": thinking,
             "cost_estimate_usd": cost,
             "latency_ms": int((time.time() - started) * 1000),
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "response_hash": sha256_json(raw),
         }
         if is_batch:

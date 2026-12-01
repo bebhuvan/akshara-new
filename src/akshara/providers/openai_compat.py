@@ -15,12 +15,12 @@ import os
 import random
 import re
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from PIL import Image
 import requests
+from PIL import Image
 
 from akshara.core.env import load_env
 from akshara.core.hashes import sha256_json
@@ -217,7 +217,7 @@ class OpenAICompatProvider:
             "thoughts_tokens": thought_tok,
             "cost_estimate_usd": cost,
             "latency_ms": int((time.time() - started) * 1000),
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "response_hash": sha256_json(raw),
         }
         if finish == "length":

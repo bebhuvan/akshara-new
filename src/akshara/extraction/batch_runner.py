@@ -14,9 +14,17 @@ from akshara.core.run_log import RunLogger
 from akshara.extraction.normalize import make_fail_closed_page_record, normalize_wire_page
 from akshara.extraction.page_requests import (
     build_page_request as _build_page_request,
+)
+from akshara.extraction.page_requests import (
     effective_page_png as _effective_page_png,
+)
+from akshara.extraction.page_requests import (
     fix_upside_down_prerotated_page as _fix_upside_down_prerotated_page,
+)
+from akshara.extraction.page_requests import (
     join_hints as _join_hints,
+)
+from akshara.extraction.page_requests import (
     wire_plain_text as _wire_plain_text,
 )
 from akshara.extraction.page_rescue import rescue_failed_page

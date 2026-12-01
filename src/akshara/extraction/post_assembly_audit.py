@@ -12,7 +12,7 @@ import shutil
 import tempfile
 import time
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -65,7 +65,7 @@ __all__ = [
 
 
 def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def _parse_model_route(model_spec: str) -> tuple[str, str]:
@@ -528,7 +528,7 @@ def run_post_assembly_audit(
     if resolved_pdf is not None and not resolved_pdf.is_file():
         resolved_pdf = None
 
-    eff_audit_id = audit_id or f"audit-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
+    eff_audit_id = audit_id or f"audit-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}"
     prov_name, model_name = _parse_model_route(model_spec)
     if provider_override is None and not dry_run:
         ensure_priced_routes([(prov_name, model_name)], root=str(repo.root))

@@ -7,8 +7,8 @@ from __future__ import annotations
 import json
 
 from akshara.core.paths import RepoPaths
-from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
 from akshara.qa.benchmarks import score_table_ground_truth
+from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
 from akshara.validation.scripts_and_orthography import (
     should_veto_rescue_diacritic_loss,
     validate_scripts_and_orthography,
@@ -369,6 +369,7 @@ def _mk_trow(
 
 def test_parse_colonial_number_raised_decimals_and_high_denom_fractions() -> None:
     import pytest
+
     from akshara.validation.tables import parse_colonial_number
 
     assert parse_colonial_number("25·6") == pytest.approx(25.6)

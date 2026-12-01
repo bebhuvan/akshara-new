@@ -10,6 +10,8 @@ from typing import Any
 from akshara.compiler.ast_note_linking import build_ast_table_cells as _build_ast_table_cells
 from akshara.compiler.chapter_map import (
     resolve_section_specs as _resolve_section_specs,
+)
+from akshara.compiler.chapter_map import (
     resolve_section_specs_from_data,
 )
 from akshara.compiler.endnote_links import link_book_endnotes
@@ -20,7 +22,11 @@ from akshara.compiler.section_assembler import BookSectionAssembler
 from akshara.compiler.section_notes import assemble_global_footnotes
 from akshara.compiler.section_slicing import (
     _clean_toc_display_title as _clean_toc_display_title,
+)
+from akshara.compiler.section_slicing import (
     _infer_section_kind as _infer_section_kind,
+)
+from akshara.compiler.section_slicing import (
     _resolve_toc_anchored_specs as _resolve_toc_anchored_specs,
 )
 from akshara.compiler.spread_tables import detect_horizontal_spread_page_pairs

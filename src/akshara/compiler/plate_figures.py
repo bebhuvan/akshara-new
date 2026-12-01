@@ -73,16 +73,22 @@ def is_decorative_printer_ornament(
     if _DECORATIVE_ORNAMENT_RE.match(cleaned):
         return True
     # Outer leather cover / flyleaf full-page `[0, 0, 1000, 1000]` scan artifact with no title/caption
-    if bbox == [0, 0, 1000, 1000] and not cleaned and not has_adjacent_caption:
-        if page_number <= 2 or page_number >= max(1, page_count - 1):
-            return True
+    if (
+        bbox == [0, 0, 1000, 1000]
+        and not cleaned
+        and not has_adjacent_caption
+        and (page_number <= 2 or page_number >= max(1, page_count - 1))
+    ):
+        return True
     bw = abs(int(bbox[2]) - int(bbox[0]))
     bh = abs(int(bbox[3]) - int(bbox[1]))
     area = bw * bh
-    if not has_adjacent_caption and area < 9000 and (bh <= 55 or bw <= 55):
-        if not re.search(r"\b(?:plate|map|fig\.?|figure|diagram|plan|seal|coin|inscription|portrait)\b", cleaned, re.I):
-            return True
-    return False
+    return bool(
+        not has_adjacent_caption
+        and area < 9000
+        and (bh <= 55 or bw <= 55)
+        and not re.search(r"\b(?:plate|map|fig\.?|figure|diagram|plan|seal|coin|inscription|portrait)\b", cleaned, re.I)
+    )
 
 
 def format_figure_placeholder(title: str, folio_label: str, page_number: int) -> str:
@@ -431,11 +437,14 @@ def build_figure_node(
         hyphen_counts=cell_hyphen_counts,
     )
     combined_title = caption_plain or cleaned_illus_title
-    if caption_plain and cleaned_illus_title and cleaned_illus_title.lower() not in caption_plain.lower():
-        if re.search(r"\b(?:plate|fig\.?|map)\b", cleaned_illus_title, re.I) and not re.search(
-            r"\b(?:plate|fig\.?|map)\b", caption_plain, re.I
-        ):
-            combined_title = f"{cleaned_illus_title} — {caption_plain}"
+    if (
+        caption_plain
+        and cleaned_illus_title
+        and cleaned_illus_title.lower() not in caption_plain.lower()
+        and re.search(r"\b(?:plate|fig\.?|map)\b", cleaned_illus_title, re.I)
+        and not re.search(r"\b(?:plate|fig\.?|map)\b", caption_plain, re.I)
+    ):
+        combined_title = f"{cleaned_illus_title} — {caption_plain}"
 
     p_rec = pages_by_num.get(pnum) or {}
     prerot_orient = (

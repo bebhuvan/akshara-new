@@ -154,7 +154,7 @@ def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> di
     labels = [str(s.get("display_label") or "") for s in sections]
     toc = "".join(
         f'<li><span class="lb">{esc(lb)}</span><a href="#{sid}">{esc(title)}</a></li>'
-        for lb, (sid, title, _) in zip(labels, chapters)
+        for lb, (sid, title, _) in zip(labels, chapters, strict=False)
     )
     body = "\n".join(h for _, _, h in chapters)
     clean_authors = [str(a).strip() for a in front["authors"] if str(a).strip()]

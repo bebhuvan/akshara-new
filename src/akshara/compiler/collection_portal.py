@@ -14,21 +14,24 @@ from __future__ import annotations
 import csv
 import io
 import json
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 try:
     import fcntl
 except ImportError:  # pragma: no cover
     fcntl = None  # type: ignore[assignment]
 
-from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.compiler.portal_assets import PORTAL_CSS, PORTAL_JS
 from akshara.compiler.portal_views import (
     render_collection_portal_html as _render_collection_portal_html,
+)
+from akshara.compiler.portal_views import (
     render_master_library_html as _render_master_library_html,
 )
+from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.compiler.web_helpers import DEFAULT_PROOFING_APP_URL
 from akshara.core import licence
 from akshara.core.atomic import atomic_write_json, atomic_write_text

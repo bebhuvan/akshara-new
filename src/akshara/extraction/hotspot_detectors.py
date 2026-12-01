@@ -24,7 +24,6 @@ from akshara.validation.scripts_and_orthography import (
     validate_scripts_and_orthography,
 )
 
-
 _MULTI_DIGIT_RE = re.compile(r"\b\d[\d,]{2,}\b")
 _WORD_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
 
@@ -171,7 +170,7 @@ def compute_witness_proper_noun_diffs(
                     for w_word in wit_caps
                     if len(w_word) == len(v_word)
                     and w_word[0] == v_word[0]
-                    and sum(1 for a, b in zip(w_word, v_word) if a != b) == 1
+                    and sum(1 for a, b in zip(w_word, v_word, strict=False) if a != b) == 1
                 ]
                 if close:
                     seen_pairs.add((bid, v_word))
@@ -210,7 +209,7 @@ def _resolve_unclear_spans_from_zoom(orig_tagged: str, z_plain: str) -> tuple[st
     opcodes = SequenceMatcher(None, orig_plain, z_plain, autojunk=False).get_opcodes()
     o_to_z_left: dict[int, int] = {}
     o_to_z_right: dict[int, int] = {}
-    for tag, i1, i2, j1, j2 in opcodes:
+    for tag, i1, i2, j1, _j2 in opcodes:
         if tag == "equal":
             for k in range(i2 - i1):
                 o_to_z_right[i1 + k] = j1 + k
@@ -327,7 +326,7 @@ def _compute_numeric_diffs(
                 close = [
                     w
                     for w in wit_nums
-                    if len(w) == len(norm_num) and sum(1 for a, b in zip(w, norm_num) if a != b) == 1
+                    if len(w) == len(norm_num) and sum(1 for a, b in zip(w, norm_num, strict=False) if a != b) == 1
                 ]
                 if close:
                     findings.append(

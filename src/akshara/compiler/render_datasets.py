@@ -389,13 +389,13 @@ def _unpivot_panel(
         return []
 
     observations: list[dict[str, Any]] = []
-    date_cols = [_is_pure_date_column(h, u) for h, u in zip(panel_headers, panel_units)]
+    date_cols = [_is_pure_date_column(h, u) for h, u in zip(panel_headers, panel_units, strict=False)]
     current_group = ""
     last_row_label = ""
     last_unit_by_col: dict[int, str] = {}
     last_numeric_by_col: dict[int, float | None] = {}
 
-    for local_r_idx, (brow, expanded) in enumerate(zip(brows, panel_rows), start=1):
+    for local_r_idx, (brow, expanded) in enumerate(zip(brows, panel_rows, strict=False), start=1):
         if all(not c.strip() for c in expanded):
             continue
         raw_lbl = re.sub(r"(?:\s+[-–—.…·]+)+$|[\s.…]+$", "", expanded[0].replace("\n", " ")).strip()

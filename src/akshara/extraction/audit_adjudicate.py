@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from difflib import SequenceMatcher
 from typing import Any
 
@@ -43,7 +43,7 @@ def _make_corr(
         "op": op,
         "reviewer": reviewer,
         "note": note,
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         **extra,
     }
 
@@ -568,13 +568,11 @@ def _is_safe_strip_cell_edit(o_raw: str, z_raw: str) -> bool:
         return False
     if re.sub(r"[\s.\-–—…]+$", "", z_plain) == re.sub(r"[\s.\-–—…]+$", "", o_plain):
         return False
-    if (
+    return not (
         len(re.findall(r"\d+", z_plain)) >= 2
         and len(re.findall(r"\d+", o_plain)) <= 1
         and not re.search(r"\d+\s+\d+/\d+", o_plain)
-    ):
-        return False
-    return True
+    )
 
 
 def adjudicate_pass_b_responses(
@@ -631,9 +629,7 @@ def adjudicate_pass_b_responses(
                 re.sub(
                     r"[^a-z0-9]+",
                     " ",
-                    str(
-                        ((r.get("cells") or [{}])[0].get("plain_text") or (r.get("cells") or [{}])[0].get("text") or "")
-                    ),
+                    str((r.get("cells") or [{}])[0].get("plain_text") or (r.get("cells") or [{}])[0].get("text") or ""),
                 )
                 .strip()
                 .casefold()
@@ -643,7 +639,7 @@ def adjudicate_pass_b_responses(
             matched_stubs = sum(
                 1
                 for zb in z_data_rows
-                if re.sub(r"[^a-z0-9]+", " ", str((zb["cells"][0].get("text") or ""))).strip().casefold() in orig_stubs
+                if re.sub(r"[^a-z0-9]+", " ", str(zb["cells"][0].get("text") or "")).strip().casefold() in orig_stubs
             )
             if matches:
                 for orig_row, updated_cells, _ in matches:

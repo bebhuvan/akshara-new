@@ -9,6 +9,7 @@ Verifies:
 
 from __future__ import annotations
 
+import contextlib
 import json
 import shutil
 from pathlib import Path
@@ -361,6 +362,7 @@ def test_continuation_arbiter_multishard_batch_resume_submits_missing_shards(tmp
 def test_run_lock_preserves_inode_and_prevents_dual_holders(tmp_path: Path):
     import fcntl
     import threading
+
     import pytest
 
     src_root = RepoPaths.from_root().root
@@ -445,10 +447,8 @@ def test_run_lock_preserves_inode_and_prevents_dual_holders(tmp_path: Path):
                 paths=repo,
             )
     finally:
-        try:
+        with contextlib.suppress(OSError):
             fcntl.flock(fh_b.fileno(), fcntl.LOCK_UN)
-        except OSError:
-            pass
         fh_b.close()
 
 
@@ -786,6 +786,7 @@ def test_gemini_4_single_page_and_single_worker_and_warmup_ceiling_edge_cases(tm
 
 def test_live_runner_injects_default_timeout_ms_for_non_mock_gemini(tmp_path: Path) -> None:
     from PIL import Image
+
     from akshara.core.cost import CostLedger
     from akshara.core.run_log import RunLogger
     from akshara.extraction.live_runner import DEFAULT_LIVE_TIMEOUT_MS, run_concurrent_live_primary

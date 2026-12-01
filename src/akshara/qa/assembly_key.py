@@ -637,15 +637,14 @@ def validate_assembly_key_files(key_dir: Path) -> list[str]:
             if atype not in VALID_ASSERTION_TYPES:
                 errors.append(f"{sid}: assertion[{idx}] unsupported type {atype!r}")
             region = (a or {}).get("bbox_region")
-            if region is not None:
-                if (
-                    not isinstance(region, list)
-                    or len(region) != 4
-                    or not all(isinstance(v, (int, float)) for v in region)
-                    or not (0 <= float(region[0]) < float(region[2]) <= 1000)
-                    or not (0 <= float(region[1]) < float(region[3]) <= 1000)
-                ):
-                    errors.append(f"{sid}: assertion[{idx}] invalid bbox_region {region!r}")
+            if region is not None and (
+                not isinstance(region, list)
+                or len(region) != 4
+                or not all(isinstance(v, (int, float)) for v in region)
+                or not (0 <= float(region[0]) < float(region[2]) <= 1000)
+                or not (0 <= float(region[1]) < float(region[3]) <= 1000)
+            ):
+                errors.append(f"{sid}: assertion[{idx}] invalid bbox_region {region!r}")
         passing_idxs = sp.get("expected_baseline_passing_indices")
         if passing_idxs is not None:
             if not isinstance(passing_idxs, list) or not all(

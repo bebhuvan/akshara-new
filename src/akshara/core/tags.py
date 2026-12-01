@@ -238,15 +238,18 @@ def _separate_mixed_fractions_tight(text: str) -> str:
                 and len(num_s) == 1
                 and len(den_s) == 1
                 and (den_i == num_i + 1 or (num_s == "9" and den_s == "0"))
-            ):
-                if (num_s, den_s) in {("0", "1"), ("9", "0")} or (num_i, den_i) in {
+            ) and (
+                (num_s, den_s) in {("0", "1"), ("9", "0")}
+                or (num_i, den_i)
+                in {
                     (4, 5),
                     (5, 6),
                     (6, 7),
                     (7, 8),
                     (8, 9),
-                }:
-                    return m.group(0)
+                }
+            ):
+                return m.group(0)
         return f"{whole_s} <sup>{num_s}</sup>"
 
     return _MIXED_FRAC_TIGHT_RE.sub(_repl, text)
@@ -674,16 +677,14 @@ def _is_non_callout_superscript(plain_text: str, span_start: int, span_end: int,
     if m_stem and low in _ABBREV_SUP_PAIRS.get(m_stem.group(1).lower(), frozenset()):
         return True
     # Inter-word precedence numerals (`Iohn <sup>2</sup> ffowler ... Iohn <sup>10</sup> Stoughton`)
-    if (
+    return bool(
         cleaned.isdigit()
         and span_start > 0
         and span_end < len(plain_text)
         and plain_text[span_start - 1] in " \t"
         and plain_text[span_end : span_end + 1] in " \t"
         and len(re.findall(r" \d{1,2} [A-Z]", plain_text)) >= 5
-    ):
-        return True
-    return False
+    )
 
 
 _COMPOUND_CALLOUT_SUP_RE = re.compile(r"^(?:\d{1,3}|[*†‡§‖¶]+|[a-zA-Z])(?:\s*,\s*(?:\d{1,3}|[*†‡§‖¶]+|[a-zA-Z]))+$")

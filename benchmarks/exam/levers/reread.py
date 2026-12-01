@@ -26,6 +26,8 @@ from pathlib import Path
 from threading import Lock
 from typing import Any
 
+from akshara.validation.exam import candidate_blocks, load_exam
+
 from akshara.core.atomic import atomic_write_json
 from akshara.core.env import load_env
 from akshara.core.hashes import nfc_text
@@ -34,7 +36,6 @@ from akshara.core.tags import parse_tagged_text
 from akshara.extraction.normalize import strip_scanline_markers
 from akshara.providers import ProviderRequest, ProviderSuccess, build_provider
 from akshara.source.pdf_ingest import crop_normalized_bbox
-from akshara.validation.exam import candidate_blocks, load_exam
 
 EXAM = Path("benchmarks/exam")
 RENDERS = Path("workspace/experiments/exam-v1/exam-g38-flash/evidence/renders")

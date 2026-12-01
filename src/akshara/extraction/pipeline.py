@@ -5,13 +5,14 @@
 
 from __future__ import annotations
 
+import contextlib
 import fcntl
 import json
 import os
 import re
 from collections import Counter
-from datetime import datetime, timedelta, timezone
 from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -24,53 +25,87 @@ from akshara.core.pricing import conservative_call_reservation_usd, ensure_price
 from akshara.core.run_log import RunLogger
 from akshara.core.schema import load_prompt, validate_data
 from akshara.core.scripts import normalize_declared_scripts
-from akshara.extraction.hotspot_verifier import compute_witness_proper_noun_diffs
-from akshara.extraction.line_wraps import resolve_book_line_wraps
 from akshara.extraction.batch_runner import run_gemini_batch_primary
 from akshara.extraction.book_map_and_witness import (
     _backup_page_matches_primary as _backup_page_matches_primary,
+)
+from akshara.extraction.book_map_and_witness import (
     _count_page_unclear_spans as _count_page_unclear_spans,
+)
+from akshara.extraction.book_map_and_witness import (
     _format_book_map_hint,
     _run_backup_witness_unclear_swaps,
     _run_or_load_book_map,
 )
 from akshara.extraction.continuation_arbiter import (
     _deterministic_boundary_decision as _deterministic_boundary_decision,
+)
+from akshara.extraction.continuation_arbiter import (
     _run_selective_continuation_arbiter as _run_selective_continuation_arbiter,
 )
+from akshara.extraction.hotspot_verifier import compute_witness_proper_noun_diffs
+from akshara.extraction.line_wraps import resolve_book_line_wraps
+from akshara.extraction.live_runner import _run_concurrent_live_primary
+from akshara.extraction.normalize import (
+    make_blank_page_record,
+    normalize_wire_page,
+)
+from akshara.extraction.page_requests import (
+    effective_page_png as _effective_page_png,
+)
+from akshara.extraction.page_requests import (
+    fix_upside_down_prerotated_page as _fix_upside_down_prerotated_page,
+)
+from akshara.extraction.page_rescue import (
+    _detect_two_column_vertical_gutter_norm as _detect_two_column_vertical_gutter_norm,
+)
+from akshara.extraction.page_rescue import (
+    _find_horizontal_whitespace_cut_norm as _find_horizontal_whitespace_cut_norm,
+)
+from akshara.extraction.page_rescue import (
+    _rescue_failed_page as _rescue_failed_page,
+)
+from akshara.extraction.page_rescue import (
+    _rescue_recitation_split_bands as _rescue_recitation_split_bands,
+)
+from akshara.extraction.spelling_note import pages_read_as_tables, plan_spelling_note
 from akshara.extraction.table_witness import (
     _compute_witness_numeric_diffs,
     _run_blind_totals_strip_checks,
     _run_pro_table_adjudicator,
 )
-from akshara.extraction.live_runner import _run_concurrent_live_primary
-from akshara.extraction.page_requests import (
-    effective_page_png as _effective_page_png,
-    fix_upside_down_prerotated_page as _fix_upside_down_prerotated_page,
-)
-from akshara.extraction.spelling_note import pages_read_as_tables, plan_spelling_note
-from akshara.extraction.page_rescue import (
-    _detect_two_column_vertical_gutter_norm as _detect_two_column_vertical_gutter_norm,
-    _find_horizontal_whitespace_cut_norm as _find_horizontal_whitespace_cut_norm,
-    _rescue_failed_page as _rescue_failed_page,
-    _rescue_recitation_split_bands as _rescue_recitation_split_bands,
-)
 from akshara.extraction.wire_vetoes import (
     _CSX_MOJIBAKE_CHARS as _CSX_MOJIBAKE_CHARS,
-    _clean_witness_alpha_chars as _clean_witness_alpha_chars,
-    _has_csx_s_caron_vowel_slip as _has_csx_s_caron_vowel_slip,
-    _is_scanner_frontispiece_wire as _is_scanner_frontispiece_wire,
-    _iter_wire_texts as _iter_wire_texts,
-    _strip_csx_mojibake as _strip_csx_mojibake,
-    _veto_corrupted_wire_page as _veto_corrupted_wire_page,
-    _wire_has_cjk_token_leak as _wire_has_cjk_token_leak,
-    _wire_has_csx_mojibake as _wire_has_csx_mojibake,
-    _wire_has_cyrillic_leak as _wire_has_cyrillic_leak,
-    _wire_has_raw_control_chars as _wire_has_raw_control_chars,
 )
-from akshara.extraction.normalize import (
-    make_blank_page_record,
-    normalize_wire_page,
+from akshara.extraction.wire_vetoes import (
+    _clean_witness_alpha_chars as _clean_witness_alpha_chars,
+)
+from akshara.extraction.wire_vetoes import (
+    _has_csx_s_caron_vowel_slip as _has_csx_s_caron_vowel_slip,
+)
+from akshara.extraction.wire_vetoes import (
+    _is_scanner_frontispiece_wire as _is_scanner_frontispiece_wire,
+)
+from akshara.extraction.wire_vetoes import (
+    _iter_wire_texts as _iter_wire_texts,
+)
+from akshara.extraction.wire_vetoes import (
+    _strip_csx_mojibake as _strip_csx_mojibake,
+)
+from akshara.extraction.wire_vetoes import (
+    _veto_corrupted_wire_page as _veto_corrupted_wire_page,
+)
+from akshara.extraction.wire_vetoes import (
+    _wire_has_cjk_token_leak as _wire_has_cjk_token_leak,
+)
+from akshara.extraction.wire_vetoes import (
+    _wire_has_csx_mojibake as _wire_has_csx_mojibake,
+)
+from akshara.extraction.wire_vetoes import (
+    _wire_has_cyrillic_leak as _wire_has_cyrillic_leak,
+)
+from akshara.extraction.wire_vetoes import (
+    _wire_has_raw_control_chars as _wire_has_raw_control_chars,
 )
 from akshara.providers import (
     AnthropicProvider,
@@ -129,7 +164,7 @@ def run_extraction_pipeline(
                     "pid": os.getpid(),
                     "book_id": book.book_id,
                     "run_id": run_root.name,
-                    "started_at": datetime.now(timezone.utc).isoformat(),
+                    "started_at": datetime.now(UTC).isoformat(),
                 }
             )
             + "\n"
@@ -153,16 +188,12 @@ def run_extraction_pipeline(
         )
     finally:
         if ledger_holder:
-            try:
+            with contextlib.suppress(Exception):
                 ledger_holder[0].flush()
-            except Exception:
-                pass
         # Never unlink `run.lock`: keeping one permanent inode prevents a 3-process flock race
         # where one waiter locks the unlinked inode while a third process creates and locks a new inode.
-        try:
+        with contextlib.suppress(OSError):
             fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
-        except OSError:
-            pass
         lock_fh.close()
 
 
@@ -428,7 +459,7 @@ def _run_extraction_pipeline_locked(
     cache_name: str | None = None
     cache_meta_path = run_root / "evidence" / "context_cache.json"
     prior_batch_meta_path = run_root / "evidence" / "batch_job.json"
-    now_utc = datetime.now(timezone.utc)
+    now_utc = datetime.now(UTC)
 
     def _valid_saved_cache(meta_obj: Any) -> str | None:
         if not isinstance(meta_obj, dict):
@@ -447,7 +478,7 @@ def _run_extraction_pipeline_locked(
             try:
                 exp_dt = datetime.fromisoformat(str(exp_raw))
                 if exp_dt.tzinfo is None:
-                    exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+                    exp_dt = exp_dt.replace(tzinfo=UTC)
                 if exp_dt <= now_utc + timedelta(seconds=120):
                     return None
             except Exception:
@@ -495,7 +526,7 @@ def _run_extraction_pipeline_locked(
             )
         else:
             cache_ttl = 172800 if use_batch else 14400
-            cache_created_at = datetime.now(timezone.utc)
+            cache_created_at = datetime.now(UTC)
             cache_name = primary_provider.create_context_cache(
                 system_instruction=system_prompt,
                 static_handbook_text=extract_prompt,
@@ -739,7 +770,7 @@ def _run_extraction_pipeline_locked(
                     cm_obj = json.loads(cache_meta_path.read_text(encoding="utf-8"))
                     if cm_obj.get("cache_name") == cache_name:
                         cm_obj["deleted"] = True
-                        cm_obj["deleted_at"] = datetime.now(timezone.utc).isoformat()
+                        cm_obj["deleted_at"] = datetime.now(UTC).isoformat()
                         atomic_write_json(cache_meta_path, cm_obj)
                 except Exception:
                     pass
@@ -799,7 +830,7 @@ def _run_extraction_pipeline_locked(
         if ledger.cancelled_event.is_set()
         else ("partial_failed" if status_counts.get("fail_closed", 0) > 0 else "complete"),
         "started_at": logger.started_at_iso,
-        "completed_at": datetime.now(timezone.utc).isoformat(),
+        "completed_at": datetime.now(UTC).isoformat(),
         "duration_seconds": logger.elapsed_seconds(),
         "page_status_counts": dict(status_counts),
         "rotated_sideways_pages": sorted(rotated_pages),

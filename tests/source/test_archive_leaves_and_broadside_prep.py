@@ -821,7 +821,7 @@ def test_verifier_seam_fixes_across_tables_strips_rescue_swap_and_ast(tmp_path: 
         ],
     }
     ast_check = build_book_ast(cfg_ast, env_ast, paths=RepoPaths.from_root())
-    tbl_check = [n for s in ast_check["sections"] for n in s["nodes"] if n["kind"] == "table"][0]
+    tbl_check = next(n for s in ast_check["sections"] for n in s["nodes"] if n["kind"] == "table")
     assert any("[[FOLIO:2:2]]" in r["cells"][0]["tagged_text"] for r in tbl_check["body_rows"])
     xml_no_0 = '<book><pageData><page leafNum="0"><addToAccessFormats>false</addToAccessFormats></page><page leafNum="1"><addToAccessFormats>true</addToAccessFormats></page><page leafNum="2"><addToAccessFormats>true</addToAccessFormats></page></pageData></book>'
     assert access_leaves(["b_0001.jp2", "b_0002.jp2"], xml_no_0) == ["b_0001.jp2", "b_0002.jp2"]
@@ -1237,6 +1237,7 @@ def test_audit_hardening_alpha_notes_toc_jbig2_prerotate_and_scan_hash(tmp_path:
 
     # 8. stage_public_library_bundle blocks recommended_gate='blocked_draft' (< 70 score) even when tier='community'
     import pytest
+
     from akshara.compiler.library_staging import stage_public_library_bundle
 
     ed_dir = repo.edition_dir("indian-economic-history", "alpha-notes-test")
@@ -1535,6 +1536,7 @@ def test_crop_normalized_bbox_preserves_inverse_orientation_on_falsely_prerotate
     """Falsely pre-rotated portrait pages report inverse page_orientation; cropping must not drop it."""
     import pymupdf as fitz
     from PIL import Image
+
     from akshara.source.pdf_ingest import crop_normalized_bbox
 
     # Portrait leaf drawn upright: blue sky in top half, green ground in bottom half.
@@ -1631,6 +1633,7 @@ def test_crop_normalized_bbox_preserves_inverse_orientation_on_falsely_prerotate
 def test_crop_coord_frame_and_absolute_override_handles_raw_and_pre_rotated_figures(tmp_path: Path) -> None:
     import pymupdf as fitz
     from PIL import Image
+
     from akshara.compiler.figure_orientation import resolve_figure_crop_plan
     from akshara.source.pdf_ingest import crop_normalized_bbox
 

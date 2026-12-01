@@ -10,7 +10,6 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-
 _TYPOGRAPHIC_LIGATURE_MAP = str.maketrans(
     {
         "\ufb00": "ff",

@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import re
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -25,24 +25,50 @@ from akshara.core.schema import load_prompt, validate_data
 from akshara.core.tags import parse_tagged_text
 from akshara.extraction.hotspot_column_strips import (
     _cell_norm_key as _cell_norm_key,
+)
+from akshara.extraction.hotspot_column_strips import (
     _compute_row_logical_cell_map as _compute_row_logical_cell_map,
+)
+from akshara.extraction.hotspot_column_strips import (
     _detect_two_col_stub as _detect_two_col_stub,
+)
+from akshara.extraction.hotspot_column_strips import (
     _is_total_or_subtotal_row as _is_total_or_subtotal_row,
+)
+from akshara.extraction.hotspot_column_strips import (
     _match_column_strip_correction as _match_column_strip_correction,
+)
+from akshara.extraction.hotspot_column_strips import (
     _match_column_strip_corrections as _match_column_strip_corrections,
+)
+from akshara.extraction.hotspot_column_strips import (
     _norm_stub_key as _norm_stub_key,
+)
+from akshara.extraction.hotspot_column_strips import (
     collect_table_column_strip_targets as collect_table_column_strip_targets,
 )
 from akshara.extraction.hotspot_detectors import (
     _LEADING_SUP_NOTE_RE,
     _MULTI_DIGIT_RE,
-    _impossible_char as _impossible_char,
     _load_witness_preflights_for_run,
-    _resolve_unclear_spans_from_zoom as _resolve_unclear_spans_from_zoom,
     collect_run_hotspots,
+)
+from akshara.extraction.hotspot_detectors import (
+    _impossible_char as _impossible_char,
+)
+from akshara.extraction.hotspot_detectors import (
+    _resolve_unclear_spans_from_zoom as _resolve_unclear_spans_from_zoom,
+)
+from akshara.extraction.hotspot_detectors import (
     compute_singleton_accent_flecks as compute_singleton_accent_flecks,
+)
+from akshara.extraction.hotspot_detectors import (
     compute_table_row_internal_disagreements as compute_table_row_internal_disagreements,
+)
+from akshara.extraction.hotspot_detectors import (
     compute_witness_proper_noun_diffs as compute_witness_proper_noun_diffs,
+)
+from akshara.extraction.hotspot_detectors import (
     impossible_character_fixes as impossible_character_fixes,
 )
 from akshara.proofing.ledger import record_machine_rereads
@@ -66,7 +92,7 @@ def verify_existing_run_hotspots(
 ) -> dict[str, Any]:
     """Run non-mutating 450-DPI surgical VLM verification on a run's hotspots and emit a `correction-v2` proposal."""
     t0 = time.monotonic()
-    started_iso = datetime.now(timezone.utc).isoformat()
+    started_iso = datetime.now(UTC).isoformat()
     repo = paths or RepoPaths.from_root()
     book = BookConfig.load(book_id, paths=repo)
     base_run_id = book.resolve_run_id(run_id)
@@ -136,7 +162,7 @@ def verify_existing_run_hotspots(
     hotspots = collect_run_hotspots(pages, blocks, preflights)
     system_prompt = load_prompt("page_extract_system")
     crop_prompt = load_prompt("crop_recheck")
-    now_iso = datetime.now(timezone.utc).isoformat()
+    now_iso = datetime.now(UTC).isoformat()
     reviewer_tag = f"surgical-vlm-450dpi:{getattr(provider, 'model', model_name)}"
 
     verifications: list[dict[str, Any]] = []
@@ -274,7 +300,8 @@ def verify_existing_run_hotspots(
                         near_zoom = [
                             zn
                             for zn in z_nums
-                            if len(zn) == len(norm_n) and sum(1 for a, b in zip(zn, norm_n) if a != b) == 1
+                            if len(zn) == len(norm_n)
+                            and sum(1 for a, b in zip(zn, norm_n, strict=False) if a != b) == 1
                         ]
                         if len(set(near_zoom)) == 1:
                             repl_n = near_zoom[0]
@@ -377,7 +404,8 @@ def verify_existing_run_hotspots(
                         near_z = [
                             zn
                             for zn in z_nums
-                            if len(zn) == len(norm_ext) and sum(1 for a, b in zip(zn, norm_ext) if a != b) == 1
+                            if len(zn) == len(norm_ext)
+                            and sum(1 for a, b in zip(zn, norm_ext, strict=False) if a != b) == 1
                         ]
                         if len(set(near_z)) == 1:
                             repl_n = near_z[0]
@@ -819,7 +847,7 @@ def verify_existing_run_hotspots(
         "pdf_page_count": int(envelope.get("page_count") or len(pages)),
         "status": "halted_cost_ceiling" if ledger.cancelled_event.is_set() else "complete",
         "started_at": started_iso,
-        "completed_at": datetime.now(timezone.utc).isoformat(),
+        "completed_at": datetime.now(UTC).isoformat(),
         "duration_seconds": round(time.monotonic() - t0, 2),
         "page_status_counts": {"extracted": len(touched_pages)},
         "models_by_page_count": {m_label: len(verifications)} if verifications else {},

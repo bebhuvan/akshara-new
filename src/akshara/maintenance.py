@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import contextlib
 import fcntl
 import json
 import os
 import shutil
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -156,7 +157,7 @@ def _inspect_run_folder(run_dir: Path, book_id: str, kind: str) -> dict[str, Any
     except OSError:
         mtime = 0.0
     if not ts_iso and mtime > 0:
-        ts_iso = datetime.fromtimestamp(mtime, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        ts_iso = datetime.fromtimestamp(mtime, tz=UTC).strftime("%Y-%m-%d %H:%M UTC")
     elif "T" in ts_iso:
         ts_iso = ts_iso[:16].replace("T", " ") + " UTC"
 
@@ -338,7 +339,7 @@ def build_catalog_status(
 
     status_doc = {
         "version": "catalog-status-v1",
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "generated_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
         "portfolio": {
             "total_books": len(book_rows),
             "compiled_editions": sum(
@@ -370,10 +371,8 @@ def build_catalog_status(
                 md = _render_catalog_status_md(status_doc)
                 atomic_write_text(repo.root / "CATALOG_STATUS.md", md)
             finally:
-                try:
+                with contextlib.suppress(OSError):
                     fcntl.flock(lfh.fileno(), fcntl.LOCK_UN)
-                except OSError:
-                    pass
         status_doc["catalog_status_md"] = str(repo.root / "CATALOG_STATUS.md")
 
     return status_doc
@@ -499,10 +498,8 @@ def _is_lock_file_active(lock_path: Path) -> bool:
                 fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 return True
-            try:
+            with contextlib.suppress(OSError):
                 fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
-            except OSError:
-                pass
     except OSError:
         return False
     return False
@@ -513,9 +510,7 @@ def _is_run_active_or_pending_batch(run_dir: Path) -> bool:
     if _is_lock_file_active(run_dir / "run.lock"):
         return True
     batch_meta = run_dir / "evidence" / "batch_job.json"
-    if batch_meta.is_file() and not (run_dir / "ir" / "blocks.json").is_file():
-        return True
-    return False
+    return bool(batch_meta.is_file() and not (run_dir / "ir" / "blocks.json").is_file())
 
 
 def garbage_collect_workspace(

@@ -26,7 +26,11 @@ from akshara.compiler.index_links import (
 from akshara.core.tags import parse_tagged_text, split_tagged_lines
 from akshara.ir.ast_shapes import (
     index_entry_plain_text as index_entry_plain_text,
+)
+from akshara.ir.ast_shapes import (
     iter_index_node_and_subentries as iter_index_node_and_subentries,
+)
+from akshara.ir.ast_shapes import (
     iter_index_subentries as iter_index_subentries,
 )
 

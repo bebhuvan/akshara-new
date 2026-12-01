@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import re
 from typing import Any
 
@@ -9,21 +10,47 @@ from akshara.core.hashes import nfc_text
 from akshara.core.tags import parse_tagged_text
 from akshara.ir.block_upgrades import (
     LEADING_NOTE_MARKER_RE as LEADING_NOTE_MARKER_RE,
+)
+from akshara.ir.block_upgrades import (
     _split_folded_stub_subheaders as _split_folded_stub_subheaders,
+)
+from akshara.ir.block_upgrades import (
     _strip_stub_grouping_braces as _strip_stub_grouping_braces,
+)
+from akshara.ir.block_upgrades import (
     _wrap_bare_symbols_in_tagged as _wrap_bare_symbols_in_tagged,
+)
+from akshara.ir.block_upgrades import (
     canonicalize_footnote_label as canonicalize_footnote_label,
+)
+from akshara.ir.block_upgrades import (
     split_note_label_markers as split_note_label_markers,
+)
+from akshara.ir.block_upgrades import (
     strip_scanline_markers,
+)
+from akshara.ir.block_upgrades import (
     upgrade_colonial_table_blocks as upgrade_colonial_table_blocks,
 )
 from akshara.ir.folios import (
     LIBRARY_RESIDUE_RE as LIBRARY_RESIDUE_RE,
+)
+from akshara.ir.folios import (
     int_to_roman as int_to_roman,
+)
+from akshara.ir.folios import (
     is_binder_signature as is_binder_signature,
+)
+from akshara.ir.folios import (
     is_bottom_volume_signature as is_bottom_volume_signature,
+)
+from akshara.ir.folios import (
     is_library_or_scanner_residue as is_library_or_scanner_residue,
+)
+from akshara.ir.folios import (
     roman_to_int as roman_to_int,
+)
+from akshara.ir.folios import (
     solve_monotonic_folios as solve_monotonic_folios,
 )
 from akshara.ir.wire_text import CONTROL_CHARS_WARNING, strip_control_chars
@@ -107,10 +134,7 @@ def normalize_wire_page(
                 table_role = "data"
 
         heading_level = raw.get("heading_level")
-        if btype == "heading":
-            heading_level = int(heading_level) if heading_level in {1, 2, 3, 4} else 2
-        else:
-            heading_level = None
+        heading_level = (int(heading_level) if heading_level in {1, 2, 3, 4} else 2) if btype == "heading" else None
 
         normalized_blocks.append(
             {
@@ -219,7 +243,7 @@ def _detect_y0_x0_x1_y1_table_bboxes(raw_blocks: list[dict[str, Any]]) -> bool:
         return False
     y0_chain_votes = 0
     xy_chain_votes = 0
-    for prev_b, curr_b in zip(t_bbs, t_bbs[1:]):
+    for prev_b, curr_b in itertools.pairwise(t_bbs):
         if (
             0 < prev_b[3] - prev_b[0] <= 120
             and prev_b[2] - prev_b[1] >= 120
@@ -270,8 +294,12 @@ def upright_table_bboxes_for_page(
         # Unrotated portrait coordinates of a sideways broadside table
         orient = page_orientation if page_orientation in {"rotated_ccw_90", "rotated_cw_90"} else ""
         if not orient and totals_block_id:
-            tot_bb = next((b for r, b in zip(page_rows, raw_bbs) if str(r.get("block_id")) == totals_block_id), None)
-            other_xs = [b[0] for r, b in zip(page_rows, raw_bbs) if str(r.get("block_id")) != totals_block_id]
+            tot_bb = next(
+                (b for r, b in zip(page_rows, raw_bbs, strict=False) if str(r.get("block_id")) == totals_block_id), None
+            )
+            other_xs = [
+                b[0] for r, b in zip(page_rows, raw_bbs, strict=False) if str(r.get("block_id")) != totals_block_id
+            ]
             if tot_bb and other_xs:
                 orient = "rotated_ccw_90" if tot_bb[0] >= (sum(other_xs) / len(other_xs)) else "rotated_cw_90"
         if orient == "rotated_cw_90":

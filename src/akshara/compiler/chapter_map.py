@@ -15,11 +15,11 @@ from pathlib import Path
 from typing import Any
 
 from akshara.compiler.section_slicing import (
-    NON_SECTION_SALUTATION_RE,
     _BARE_APPENDIX_LETTER_RE,
     _BRACKETED_ROMAN_HEADER_RE,
     _EPISTOLARY_DISPATCH_HEAD_RE,
     _SECTION_CODE_RE,
+    NON_SECTION_SALUTATION_RE,
     _build_block_sliced_specs,
     _infer_section_kind,
     _resolve_toc_anchored_specs,
@@ -228,10 +228,9 @@ def resolve_section_specs_from_data(
                         elif _NUMBERED_LANDMARK_RE.match(title) and not _NUMBERED_LANDMARK_RE.match(sub):
                             title = f"{title.rstrip('.')}: {sub}"
                             consumed_next = True
-                        elif is_plates_div:
-                            title = f"{title} {sub}"
-                            consumed_next = True
-                        elif lvl == 1 and int(nxt.get("heading_level") or 2) == 1 and not CHAPTER_HEAD_RE.match(sub):
+                        elif is_plates_div or (
+                            lvl == 1 and int(nxt.get("heading_level") or 2) == 1 and not CHAPTER_HEAD_RE.match(sub)
+                        ):
                             title = f"{title} {sub}"
                             consumed_next = True
 
