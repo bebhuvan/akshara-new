@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +33,32 @@ from akshara.validation.compiled_edition import validate_compiled_edition
 
 SECRET_OR_LOCAL_PATH_RE = re.compile(r"(?:AIza[0-9A-Za-z\-_]{30,}|sk-[0-9A-Za-z\-_]{20,}|/home/[A-Za-z0-9._\-]+/)")
 MAX_GIT_REPO_FILE_BYTES = 25 * 1024 * 1024  # Enforce <25MB per file so public Git repo stays well under 50MB
+_EXISTING_HUGO_DATE_RE = re.compile(r'^date:\s*"?(20\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))"?\s*$', re.M)
+_ISO_DATE_PREFIX_RE = re.compile(r"^(20\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))")
+_RUN_ID_DATE_RE = re.compile(r"^(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:\D|$)")
+
+
+def _resolve_edition_date(edition_root: Path, run_dir: Path, ast_doc: dict[str, Any]) -> str:
+    """Resolve publication date in the imperative shell without ever emitting `1970-01-01`."""
+    hugo_index = edition_root / "web" / "hugo" / "_index.md"
+    if hugo_index.is_file():
+        m = _EXISTING_HUGO_DATE_RE.search(hugo_index.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1)
+    run_summary = run_dir / "run_summary.json"
+    if run_summary.is_file():
+        try:
+            summary_doc = json.loads(run_summary.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            summary_doc = {}
+        for ts_key in ("completed_at", "started_at"):
+            m = _ISO_DATE_PREFIX_RE.match(str(summary_doc.get(ts_key) or ""))
+            if m:
+                return m.group(1)
+    m_run = _RUN_ID_DATE_RE.match(str(ast_doc.get("run_id") or ""))
+    if m_run:
+        return f"{m_run.group(1)}-{m_run.group(2)}-{m_run.group(3)}"
+    return datetime.now(UTC).date().isoformat()
 
 
 def compile_all_formats(
@@ -164,6 +191,7 @@ def compile_all_formats(
     ed_note_p = Path(reports_info["editorial_note"])
     if ed_note_p.is_file():
         ed_note_txt = ed_note_p.read_text(encoding="utf-8", errors="replace")
+    resolved_edition_date = _resolve_edition_date(edition_root, run_dir, ast_doc)
     hugo_info = render_hugo_edition(
         reading_doc,
         edition_root / "web" / "hugo",
@@ -173,6 +201,7 @@ def compile_all_formats(
         cover_info=cover_info,
         figures_dir=figures_dir,
         proof_base_url=resolved_proof_url,
+        edition_date=resolved_edition_date,
     )
 
     post_val = validate_compiled_edition(edition_root, require_shelf_and_proofing=False)
@@ -208,6 +237,7 @@ def compile_all_formats(
             cover_info=cover_info,
             figures_dir=figures_dir,
             proof_base_url=resolved_proof_url,
+            edition_date=resolved_edition_date,
         )
 
     def _rel(p: str | Path | None) -> str | None:

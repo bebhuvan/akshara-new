@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from akshara.validation.exam import _prepare, _table_rows, candidate_blocks
+from akshara.qa.exam import _prepare, _table_rows, candidate_blocks
 
 HERE = Path("benchmarks/table_check")
 A, B = "gemini-3.8-flash", "gemini-4-hydrogen"
@@ -84,7 +84,7 @@ def main() -> None:
                     )
         report.append({"id": page["id"], "differences": diffs})
         print(
-            f"{page['id']:40} differing cells {sum(d['kind'] == 'cell' for d in diffs):4}  numeric {sum(d.get('numeric', False) for d in diffs):4}  unpaired rows {sum(d['kind'] != 'cell' for d in diffs)}"
+            f"{page['id']:40} differing cells {sum(d['kind'] == 'cell' for d in diffs):4}  numeric {sum(bool(d.get('numeric')) for d in diffs):4}  unpaired rows {sum(d['kind'] != 'cell' for d in diffs)}"
         )
     print(json.dumps(totals))
     (HERE / "disagreements.json").write_text(

@@ -12,6 +12,7 @@ from collections import Counter
 from typing import Any
 
 from akshara.core.config import BookConfig
+from akshara.ir.types import ReviewCategory
 
 _TIER_CONTRACTS: dict[str, tuple[str, str]] = {
     "source_certified": (
@@ -79,17 +80,21 @@ _RECORD_TYPE_SLUG_KEYWORDS = (
 
 _DIACRITIC_LETTER_RE = re.compile(r"[\u00C0-\u024F\u1E00-\u1EFF]")
 
-_TABLE_OPEN_FLAG_CATEGORIES = {
-    "table_total_mismatch",
-    "table_blind_total_disagreement",
-    "table_blind_strip_conflict",
-    "table_suspect_ocr_digit",
-    "table_ragged_columns",
-}
-_TABLE_CONFIRMED_CATEGORIES = {
-    "table_compositor_arithmetic_variant",
-    "table_blind_total_confirmed",
-}
+_TABLE_OPEN_FLAG_CATEGORIES: frozenset[str] = frozenset(
+    {
+        ReviewCategory.TABLE_TOTAL_MISMATCH,
+        ReviewCategory.TABLE_BLIND_TOTAL_DISAGREEMENT,
+        ReviewCategory.TABLE_COLLAPSED_ROWS,
+        ReviewCategory.TABLE_SUSPECT_OCR_DIGIT,
+        ReviewCategory.TABLE_RAGGED_COLUMNS,
+    }
+)
+_TABLE_CONFIRMED_CATEGORIES: frozenset[str] = frozenset(
+    {
+        ReviewCategory.TABLE_COMPOSITOR_ARITHMETIC_VARIANT,
+        ReviewCategory.TABLE_BLIND_TOTAL_CONFIRMED,
+    }
+)
 
 
 def _scan_section_signals(sections: list[dict[str, Any]]) -> tuple[int, int, bool, bool]:

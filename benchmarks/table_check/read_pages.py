@@ -18,7 +18,7 @@ from threading import Lock
 from akshara.core.atomic import atomic_write_json
 from akshara.core.env import load_env
 from akshara.core.schema import load_prompt
-from akshara.extraction.pipeline import _build_page_request
+from akshara.extraction.page_requests import build_page_request as _build_page_request
 from akshara.providers import ProviderSuccess, build_provider
 from akshara.source.pdf_ingest import inspect_and_render_page
 

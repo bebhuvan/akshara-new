@@ -61,7 +61,7 @@ class BookAssemblyInputs:
 
 
 def compile_book_ast(inputs: BookAssemblyInputs) -> dict[str, Any]:
-    """Compile a canonical `BookAST` purely from pre-loaded `BookAssemblyInputs`."""
+    """Compile a canonical `BookAST` from pre-loaded `BookAssemblyInputs` (pure in-memory when `figures_out_dir=None`; crops plates via `plate_figures` when `figures_out_dir` is supplied)."""
     book = inputs.book
     collection = inputs.collection
     envelope = inputs.envelope

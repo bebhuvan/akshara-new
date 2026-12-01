@@ -26,8 +26,6 @@ from pathlib import Path
 from threading import Lock
 from typing import Any
 
-from akshara.validation.exam import candidate_blocks, load_exam
-
 from akshara.core.atomic import atomic_write_json
 from akshara.core.env import load_env
 from akshara.core.hashes import nfc_text
@@ -35,6 +33,7 @@ from akshara.core.schema import load_prompt
 from akshara.core.tags import parse_tagged_text
 from akshara.extraction.normalize import strip_scanline_markers
 from akshara.providers import ProviderRequest, ProviderSuccess, build_provider
+from akshara.qa.exam import candidate_blocks, load_exam
 from akshara.source.pdf_ingest import crop_normalized_bbox
 
 EXAM = Path("benchmarks/exam")
@@ -130,8 +129,8 @@ def _same_passage(base_tagged: str, new_tagged: str, min_ratio: float = 0.85) ->
     return "\n".join(lines[best[1] : best[2]])
 
 
-def _words(b: dict) -> list[str]:
-    return (b.get("plain_text") or "").split()
+def _words(b: dict[str, Any]) -> list[str]:
+    return str(b.get("plain_text") or "").split()
 
 
 def run_page(lever: str, page: dict, provider: Any, spend: Spend) -> tuple[list[dict], int]:

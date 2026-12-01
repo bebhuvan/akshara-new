@@ -255,6 +255,44 @@ def _collect_block_script_and_residue_stats(
     )
 
 
+_MISSION_TABLE_CATEGORIES: frozenset[str] = frozenset(
+    {
+        "table_total_mismatch",
+        "table_blind_total_disagreement",
+        "table_collapsed_rows",
+        "table_suspect_ocr_digit",
+        "table_ragged_columns",
+    }
+)
+_MISSION_APPARATUS_CATEGORIES: frozenset[str] = frozenset(
+    {
+        "footnote_marker_mismatch",
+        "unlabelled_footnote",
+        "column_reading_order_zigzag",
+        "fail_closed_page",
+    }
+)
+_EDITORIAL_HUMAN_LABELS: dict[str, str] = {
+    "table_total_mismatch": "statistical table columns whose printed total disagrees with the sum of extracted cells above",
+    "table_blind_total_disagreement": "table total rows where the isolated 450-DPI strip check differed from full-page reading",
+    "table_collapsed_rows": "tables where multiple printed rows appear jammed into a single extracted row",
+    "table_suspect_ocr_digit": "table cells containing possible digit/letter lookalikes (`1`/`I`, `0`/`o`)",
+    "table_ragged_columns": "tables where one or more rows have inconsistent column width relative to the header",
+    "footnote_marker_mismatch": "pages where a footnote marker and note body could not be paired automatically",
+    "footnote_compositor_variant": "attested compositor footnote callout/note variants preserved diplomatically from the scan",
+    "unlabelled_footnote": "footnote blocks without an explicit printed marker",
+    "orthographic_diacritic_drift": "proper nouns or transliterated terms whose diacritics vary across pages",
+    "orthographic_compositor_variant": "attested compositor spelling variants preserved diplomatically from the scan",
+    "unclear_ink_span": "faded or blotted `<unclear>` passages awaiting human scan inspection",
+    "control_characters_removed": "pages where invisible control characters in the model output were stripped during normalization",
+    "column_reading_order_zigzag": "multi-column pages flagged for reading-order verification",
+    "suspected_text_omission": "pages where extracted text is significantly shorter than the PDF embedded OCR witness",
+    "overlong_heading": "long multi-sentence heading blocks normalized or flagged for structural review",
+    "compiled_edition_defect": "compiled artifact integrity warnings caught by post-compile verification",
+    "fail_closed_page": "pages unavailable in machine transcription that require direct scan transcription",
+}
+
+
 def _partition_missions_and_sections(
     review_items: list[dict[str, Any]],
     sections: list[dict[str, Any]],
@@ -264,20 +302,6 @@ def _partition_missions_and_sections(
     mission_tables: list[dict[str, Any]] = []
     mission_apparatus: list[dict[str, Any]] = []
     mission_orthography: list[dict[str, Any]] = []
-    table_cats = {
-        "table_total_mismatch",
-        "table_blind_total_disagreement",
-        "table_blind_strip_conflict",
-        "table_suspect_ocr_digit",
-        "table_ragged_columns",
-    }
-    apparatus_cats = {
-        "footnote_marker_mismatch",
-        "unlabelled_footnote",
-        "column_reading_order_zigzag",
-        "column_zigzag_order",
-        "fail_closed_page",
-    }
     hotspots_by_page: Counter[int] = Counter()
     for it in review_items:
         pnum = int(it.get("page_number") or 1)
@@ -290,9 +314,9 @@ def _partition_missions_and_sections(
             "code": cat,
             "message": str(it.get("message") or ""),
         }
-        if cat in table_cats:
+        if cat in _MISSION_TABLE_CATEGORIES:
             mission_tables.append(entry)
-        elif cat in apparatus_cats:
+        elif cat in _MISSION_APPARATUS_CATEGORIES:
             mission_apparatus.append(entry)
         else:
             mission_orthography.append(entry)
@@ -489,23 +513,7 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
     )
 
     by_cat = Counter(str(it.get("category") or it.get("code") or "review") for it in ctx["review_items"])
-    human_labels = {
-        "table_total_mismatch": "statistical table columns whose printed total disagrees with the sum of extracted cells above",
-        "table_blind_total_disagreement": "table total rows where the isolated 450-DPI strip check differed from full-page reading",
-        "table_suspect_ocr_digit": "table cells containing possible digit/letter lookalikes (`1`/`I`, `0`/`o`)",
-        "table_ragged_columns": "tables where one or more rows have inconsistent column width relative to the header",
-        "footnote_marker_mismatch": "pages where a footnote marker and note body could not be paired automatically",
-        "footnote_compositor_variant": "attested compositor footnote callout/note variants preserved diplomatically from the scan",
-        "unlabelled_footnote": "footnote blocks without an explicit printed marker",
-        "orthographic_diacritic_drift": "proper nouns or transliterated terms whose diacritics vary across pages",
-        "orthographic_compositor_variant": "attested compositor spelling variants preserved diplomatically from the scan",
-        "unclear_ink_span": "faded or blotted `<unclear>` passages awaiting human scan inspection",
-        "column_reading_order_zigzag": "multi-column pages flagged for reading-order verification",
-        "suspected_text_omission": "pages where extracted text is significantly shorter than the PDF embedded OCR witness",
-        "overlong_heading": "long multi-sentence heading blocks normalized or flagged for structural review",
-        "compiled_edition_defect": "compiled artifact integrity warnings caught by post-compile verification",
-        "fail_closed_page": "pages unavailable in machine transcription that require direct scan transcription",
-    }
+    human_labels = _EDITORIAL_HUMAN_LABELS
 
     applied_corr = int(ctx["corr_report"].get("applied", ctx["corr_report"].get("applied_count", 0)))
     human_ver_cnt = int(ctx["readiness"].get("human_verified_page_count", 0))
@@ -652,7 +660,7 @@ def _render_operator_edition_report_md(ctx: dict[str, Any]) -> str:
     lines.extend(["", "---", "", "## 3. High-Attention Verification Signals", ""])
     lines.append(f"- **Sideways Broadside Leaves Auto-Rotated**: `{_format_page_list(ctx['rotated_pages'])}`")
     if ctx["adjudications"]:
-        lines.append("- **Surgical Table Adjudications (`gemini-4-argon` / complex rescue)**:")
+        lines.append("- **Surgical Table Adjudications (`gemini-4-neon` / complex rescue)**:")
         for adj in ctx["adjudications"]:
             lines.append(
                 f"  - Leaf `{adj.get('page_number')}` (`{adj.get('model', 'complex')}`): "

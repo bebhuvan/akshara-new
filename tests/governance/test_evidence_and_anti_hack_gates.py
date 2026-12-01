@@ -339,11 +339,13 @@ def test_zero_cross_renderer_coupling() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 targets = [a.name for a in node.names]
-            elif isinstance(node, ast.ImportFrom) and node.module:
-                if node.level == 1:
+            elif isinstance(node, ast.ImportFrom):
+                if node.level == 1 and node.module is None:
+                    targets = [f"akshara.compiler.{a.name}" for a in node.names]
+                elif node.level == 1 and node.module:
                     targets = [f"akshara.compiler.{node.module}"]
-                elif node.level == 0:
-                    targets = [node.module]
+                elif node.level == 0 and node.module:
+                    targets = [node.module, *(f"{node.module}.{a.name}" for a in node.names)]
                 else:
                     continue
             else:
@@ -387,11 +389,12 @@ def _extract_akshara_import_candidates(
 ) -> list[str]:
     if isinstance(node, ast.Import):
         return [a.name for a in node.names if a.name.startswith("akshara")]
-    if isinstance(node, ast.ImportFrom) and node.module:
-        if node.level == 0 and node.module.startswith("akshara"):
-            return [node.module, *(f"{node.module}.{a.name}" for a in node.names)]
-        if node.level > 0:
+    if isinstance(node, ast.ImportFrom):
+        if (node.level or 0) > 0:
             pkg_violations.append(f"{rel_py}:{node.lineno} uses relative import")
+            return []
+        if node.module and node.module.startswith("akshara"):
+            return [node.module, *(f"{node.module}.{a.name}" for a in node.names)]
     return []
 
 
@@ -450,17 +453,27 @@ def test_complete_acyclic_import_dag() -> None:
         "qa": 9,
         "maintenance": 10,
         "cli": 11,
+        "root": 12,
     }
-    zone_a = {"size_budget", "core", "ir", "source", "validation", "rubric", "proofing", "compiler", "maintenance"}
+    zone_a = {
+        "size_budget",
+        "core",
+        "ir",
+        "source",
+        "validation",
+        "rubric",
+        "proofing",
+        "compiler",
+        "maintenance",
+        "root",
+    }
 
     modules = _discover_akshara_modules(src)
-    adj: dict[str, set[str]] = {m: set() for m in modules if m != "akshara"}
+    adj: dict[str, set[str]] = {m: set() for m in modules}
     pkg_violations: list[str] = []
     zone_a_violations: list[str] = []
 
     for mod, (py, pkg) in modules.items():
-        if mod == "akshara":
-            continue
         assert pkg in ranks, f"Unranked package/module {pkg!r} for {py}"
         rel_py = py.relative_to(src)
         tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
@@ -474,8 +487,8 @@ def test_complete_acyclic_import_dag() -> None:
                 adj[mod].add(tmod)
                 _, tpkg = modules[tmod]
                 if pkg != tpkg:
-                    if pkg in zone_a and tpkg in {"providers", "extraction"}:
-                        zone_a_violations.append(f"{rel_py}:{node.lineno} Zone A {pkg} imports Zone B {tmod}")
+                    if pkg in zone_a and tpkg not in zone_a:
+                        zone_a_violations.append(f"{rel_py}:{node.lineno} Zone A {pkg} imports non-Zone-A {tmod}")
                     if ranks[pkg] <= ranks[tpkg]:
                         pkg_violations.append(
                             f"{rel_py}:{node.lineno} {pkg}(r={ranks[pkg]}) -> {tpkg}(r={ranks[tpkg]}) via {tmod}"
@@ -548,8 +561,26 @@ def test_sibling_repo_public_api_contracts() -> None:
         assert callable(getattr(mod, attr, None)), f"Broken sibling-repo contract: {mod_name}.{attr}"
 
 
+def _check_zone_a_clock_and_env_node(node: ast.AST, rel: Path, is_shell: bool, violations: list[str]) -> None:
+    if is_shell:
+        return
+    if isinstance(node, ast.ImportFrom) and node.module == "os":
+        for alias in node.names:
+            if alias.name in {"environ", "getenv"}:
+                violations.append(f"{rel}:{node.lineno} imports os.{alias.name}")
+    elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+        if node.func.attr in {"now", "today", "utcnow", "fromtimestamp"}:
+            violations.append(f"{rel}:{node.lineno} calls wall-clock .{node.func.attr}()")
+        if node.func.attr == "time" and isinstance(node.func.value, ast.Name) and node.func.value.id == "time":
+            violations.append(f"{rel}:{node.lineno} calls time.time()")
+        if node.func.attr == "getenv":
+            violations.append(f"{rel}:{node.lineno} calls os.getenv()")
+    elif isinstance(node, ast.Attribute) and node.attr == "environ":
+        violations.append(f"{rel}:{node.lineno} reads os.environ")
+
+
 def test_functional_core_zero_io_and_clock() -> None:
-    """Enforce zero disk/PDF/image I/O in pure IR/validator/compiler passes and zero clock/env in Zone A transforms."""
+    """Enforce zero disk/PDF/image I/O in pure IR/validator/compiler passes and zero clock/env outside library_staging."""
     src = RepoPaths.from_root().root / "src" / "akshara"
     pure_files = [
         *sorted((src / "ir").glob("*.py")),
@@ -558,6 +589,7 @@ def test_functional_core_zero_io_and_clock() -> None:
         src / "validation" / "colonial_numbers.py",
         src / "validation" / "rare_characters.py",
         src / "validation" / "scripts_and_orthography.py",
+        src / "validation" / "tables.py",
         src / "compiler" / "ast_note_linking.py",
         src / "compiler" / "ast_tables.py",
         src / "compiler" / "endnote_links.py",
@@ -586,6 +618,8 @@ def test_functional_core_zero_io_and_clock() -> None:
         src / "compiler" / "web_helpers.py",
     ]
     io_attrs = {
+        "open",
+        "exists",
         "read_text",
         "read_bytes",
         "write_text",
@@ -619,18 +653,134 @@ def test_functional_core_zero_io_and_clock() -> None:
                 elif isinstance(node.func, ast.Attribute) and node.func.attr in io_attrs:
                     violations.append(f"{rel}:{node.lineno} calls .{node.func.attr}()")
 
-    # Across ALL of ir/, validation/, and compiler/, forbid wall-clock now()/today() and os.environ (except library_staging shell)
     for pkg in ("ir", "validation", "compiler"):
         for py in sorted((src / pkg).glob("*.py")):
             rel = py.relative_to(src)
+            is_shell = py.name == "library_staging.py"
             tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
             for node in ast.walk(tree):
-                if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-                    if node.func.attr in {"now", "today"}:
-                        violations.append(f"{rel}:{node.lineno} calls wall-clock .{node.func.attr}()")
-                    if node.func.attr == "getenv" and py.name != "library_staging.py":
-                        violations.append(f"{rel}:{node.lineno} calls os.getenv()")
-                elif isinstance(node, ast.Attribute) and node.attr == "environ" and py.name != "library_staging.py":
-                    violations.append(f"{rel}:{node.lineno} reads os.environ")
+                _check_zone_a_clock_and_env_node(node, rel, is_shell, violations)
 
     assert violations == [], f"Functional core purity violations: {violations}"
+
+
+def _collect_undeclared_category_emitters(src: Path, valid_categories: set[str]) -> list[str]:
+    undeclared: list[str] = []
+    for py in sorted(src.rglob("*.py")):
+        rel = py.relative_to(src)
+        tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "ReviewItem":
+                if (
+                    len(node.args) >= 3
+                    and isinstance(node.args[2], ast.Constant)
+                    and isinstance(node.args[2].value, str)
+                    and node.args[2].value not in valid_categories
+                ):
+                    undeclared.append(f"{rel}:{node.lineno} {node.args[2].value!r}")
+                for kw in node.keywords:
+                    if (
+                        kw.arg == "category"
+                        and isinstance(kw.value, ast.Constant)
+                        and isinstance(kw.value.value, str)
+                        and kw.value.value not in valid_categories
+                    ):
+                        undeclared.append(f"{rel}:{node.lineno} {kw.value.value!r}")
+            elif isinstance(node, ast.Dict) and py.name == "library_staging.py":
+                for k, v in zip(node.keys, node.values, strict=True):
+                    if (
+                        isinstance(k, ast.Constant)
+                        and k.value == "category"
+                        and isinstance(v, ast.Constant)
+                        and isinstance(v.value, str)
+                        and v.value not in valid_categories
+                    ):
+                        undeclared.append(f"{rel}:{node.lineno} {v.value!r}")
+    return undeclared
+
+
+def test_review_category_exhaustiveness_and_routing(tmp_path: Path) -> None:
+    """Enforce closed `ReviewCategory` vocabulary across emitters, taxonomy, reports, passport, and staging."""
+    from akshara.compiler.library_staging import _resolve_edition_date
+    from akshara.compiler.reports import (
+        _EDITORIAL_HUMAN_LABELS,
+        _MISSION_APPARATUS_CATEGORIES,
+        _MISSION_TABLE_CATEGORIES,
+        _partition_missions_and_sections,
+    )
+    from akshara.compiler.taxonomy import _TABLE_CONFIRMED_CATEGORIES, _TABLE_OPEN_FLAG_CATEGORIES
+    from akshara.ir.types import ReviewCategory
+    from akshara.ir.wire_text import CONTROL_CHARS_WARNING
+    from akshara.proofing.passport import _CAT_W
+    from akshara.validation import SCAN_CONFIRMED_UPGRADES
+
+    valid_categories = {str(c) for c in ReviewCategory}
+    assert CONTROL_CHARS_WARNING in valid_categories
+    assert set(_TABLE_OPEN_FLAG_CATEGORIES) <= valid_categories
+    assert set(_TABLE_CONFIRMED_CATEGORIES) <= valid_categories
+    assert set(_MISSION_TABLE_CATEGORIES) <= valid_categories
+    assert set(_MISSION_APPARATUS_CATEGORIES) <= valid_categories
+    assert set(_EDITORIAL_HUMAN_LABELS) <= valid_categories
+    assert set(_CAT_W) <= valid_categories
+    assert set(SCAN_CONFIRMED_UPGRADES) <= valid_categories
+    assert {target for target, _ in SCAN_CONFIRMED_UPGRADES.values()} <= valid_categories
+    assert "table_collapsed_rows" in _TABLE_OPEN_FLAG_CATEGORIES
+    assert "table_collapsed_rows" in _MISSION_TABLE_CATEGORIES
+    assert "table_collapsed_rows" in _EDITORIAL_HUMAN_LABELS
+
+    src = RepoPaths.from_root().root / "src" / "akshara"
+    undeclared_emitters = _collect_undeclared_category_emitters(src, valid_categories)
+    assert undeclared_emitters == [], f"Undeclared ReviewItem categories: {undeclared_emitters}"
+
+    m_tables, m_app, m_ortho, _ = _partition_missions_and_sections(
+        [{"page_number": 5, "block_id": "p0005-b0002", "severity": "review", "category": "table_collapsed_rows"}],
+        [],
+        {},
+        [5],
+    )
+    assert len(m_tables) == 1 and m_tables[0]["code"] == "table_collapsed_rows"
+    assert m_app == [] and m_ortho == []
+
+    # Guard `_resolve_edition_date`: never emits 1970-01-01; ignores 1970-01-01 and reads run_summary.json
+    ed_root = tmp_path / "edition"
+    (ed_root / "web" / "hugo").mkdir(parents=True)
+    (ed_root / "web" / "hugo" / "_index.md").write_text('---\ndate: "1970-01-01"\n---\n', encoding="utf-8")
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    (run_dir / "run_summary.json").write_text('{"completed_at": "2026-11-27T10:00:00+00:00"}', encoding="utf-8")
+    assert _resolve_edition_date(ed_root, run_dir, {"run_id": "g38-batch-v1"}) == "2026-11-27"
+    (ed_root / "web" / "hugo" / "_index.md").write_text('---\ndate: "2026-11-26"\n---\n', encoding="utf-8")
+    assert _resolve_edition_date(ed_root, run_dir, {"run_id": "g38-batch-v1"}) == "2026-11-26"
+
+
+def test_heuristic_telemetry_contract() -> None:
+    """Verify zero-firing heuristic telemetry maps scan-confirmed and human-verified upgrades back to base rules."""
+    from collections import Counter
+
+    from akshara.qa.corpus_replay import _finalize_heuristic_telemetry, _infer_base_category_from_item
+
+    assert (
+        _infer_base_category_from_item(
+            {"category": "footnote_compositor_variant", "message": "Footnote has no note_label and is not marked"}
+        )
+        == "unlabelled_footnote"
+    )
+    assert (
+        _infer_base_category_from_item(
+            {"category": "footnote_compositor_variant", "message": "Callout * has no matching footnote"}
+        )
+        == "footnote_marker_mismatch"
+    )
+
+    telemetry = _finalize_heuristic_telemetry(
+        Counter({"table_compositor_arithmetic_variant": 3, "rare_character_human_verified": 2}),
+        Counter({"repeated_table_header": 4}),
+        Counter({"corpus_attested": 10}),
+        extra_fired_base_cats={"unlabelled_footnote"},
+    )
+    assert "table_total_mismatch" not in telemetry["zero_firing_validator_categories"]
+    assert "rare_character" not in telemetry["zero_firing_validator_categories"]
+    assert "unlabelled_footnote" not in telemetry["zero_firing_validator_categories"]
+    assert "footnote_marker_mismatch" in telemetry["zero_firing_validator_categories"]
+    assert "script_garble" in telemetry["zero_firing_validator_categories"]
+    assert telemetry["zero_firing_discard_reasons"] == ["column_head", "printer_ornament"]

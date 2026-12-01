@@ -15,6 +15,8 @@ class ReviewSeverity(StrEnum):
 
 class ReviewCategory(StrEnum):
     COLUMN_READING_ORDER_ZIGZAG = "column_reading_order_zigzag"
+    COMPILED_EDITION_DEFECT = "compiled_edition_defect"
+    CONTROL_CHARACTERS_REMOVED = "control_characters_removed"
     FAIL_CLOSED_PAGE = "fail_closed_page"
     FOOTNOTE_MARKER_MISMATCH = "footnote_marker_mismatch"
     FUSED_INDIC_SCRIPTS = "fused_indic_scripts"

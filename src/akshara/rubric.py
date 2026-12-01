@@ -343,7 +343,7 @@ def _score_structural_pillar(
         ded = min(5.0, 2.5 * max(1, empty_secs))
         score -= ded
         deductions.append(f"-{ded:.1f}: {empty_secs} empty section(s)")
-    zigzags = by_code.get("column_reading_order_zigzag", 0) + by_code.get("column_zigzag_order", 0)
+    zigzags = by_code.get("column_reading_order_zigzag", 0)
     if zigzags:
         ded = min(5.0, 2.0 * zigzags)
         score -= ded
@@ -366,11 +366,11 @@ def _score_tabular_pillar(tables_idx: list[Any], by_code: Counter[str]) -> tuple
     deductions: list[str] = []
     if not tables_idx:
         return score, deductions
-    blind_conflicts = by_code.get("table_blind_total_disagreement", 0) + by_code.get("table_blind_strip_conflict", 0)
+    blind_conflicts = by_code.get("table_blind_total_disagreement", 0)
     tot_mismatch = by_code.get("table_total_mismatch", 0)
     ocr_digits = by_code.get("table_suspect_ocr_digit", 0)
     collapsed = by_code.get("table_collapsed_rows", 0)
-    ragged = by_code.get("table_ragged_columns", 0) + by_code.get("table_header_ragged", 0)
+    ragged = by_code.get("table_ragged_columns", 0)
     for cnt, cap, mult, label in (
         (blind_conflicts, 15.0, 5.0, "Blind Totals Strip disagreement(s)"),
         (tot_mismatch, 12.0, 4.0, "column total arithmetic mismatch(es)"),
@@ -388,14 +388,8 @@ def _score_tabular_pillar(tables_idx: list[Any], by_code: Counter[str]) -> tuple
 def _score_orthographic_pillar(by_code: Counter[str]) -> tuple[float, list[str]]:
     score = 25.0
     deductions: list[str] = []
-    script_leaks = (
-        by_code.get("script_anomaly", 0)
-        + by_code.get("undeclared_script_leak", 0)
-        + by_code.get("impossible_transliteration_letter", 0)
-    )
-    indic_garble = (
-        by_code.get("script_garble", 0) + by_code.get("garbled_indic_marks", 0) + by_code.get("fused_indic_scripts", 0)
-    )
+    script_leaks = by_code.get("script_anomaly", 0)
+    indic_garble = by_code.get("script_garble", 0) + by_code.get("fused_indic_scripts", 0)
     diac_drift = by_code.get("orthographic_diacritic_drift", 0)
     unclear_spans = by_code.get("unclear_ink_span", 0)
     for cnt, cap, mult, label in (

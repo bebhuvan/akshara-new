@@ -27,14 +27,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Lock
 
-from akshara.validation.exam import candidate_blocks, load_exam
-
 from akshara.core.atomic import atomic_write_json
 from akshara.core.env import load_env
 from akshara.core.schema import load_prompt
-from akshara.extraction.pipeline import _build_page_request
+from akshara.extraction.page_requests import build_page_request as _build_page_request
 from akshara.extraction.spelling_note import derive_spelling_note
 from akshara.providers import ProviderRequest, ProviderSuccess, build_provider
+from akshara.qa.exam import candidate_blocks, load_exam
 
 EXAM = Path("benchmarks/exam")
 RENDERS = Path("workspace/experiments/exam-v1/exam-g38-flash/evidence/renders")

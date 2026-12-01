@@ -132,7 +132,9 @@ def main() -> int:
             camera = im.convert("L")
         target.insert_image(target.rect, stream=raw, keep_proportion=False, overlay=True)
 
-        scan_img = camera.resize((round(camera.width * SCAN_HEIGHT / camera.height), SCAN_HEIGHT), Image.LANCZOS)
+        scan_img = camera.resize(
+            (round(camera.width * SCAN_HEIGHT / camera.height), SCAN_HEIGHT), Image.Resampling.LANCZOS
+        )
         scan_path = EXAM / scan["image"]
         scan_img.save(scan_path, format="JPEG", quality=92)
         scan["image_sha256"] = hashlib.sha256(scan_path.read_bytes()).hexdigest()

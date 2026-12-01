@@ -11,7 +11,7 @@ import json
 import unicodedata
 from pathlib import Path
 
-from akshara.validation.exam import candidate_blocks
+from akshara.qa.exam import candidate_blocks
 
 HERE = Path("benchmarks/accent_check")
 A, B = "gemini-3.8-flash", "gemini-4-hydrogen"

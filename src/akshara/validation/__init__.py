@@ -18,6 +18,37 @@ from akshara.validation.rare_characters import validate_rare_characters
 from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
 from akshara.validation.tables import validate_tables
 
+SCAN_CONFIRMED_UPGRADES: dict[str, tuple[str, str]] = {
+    "orthographic_diacritic_drift": (
+        "orthographic_compositor_variant",
+        "Confirmed against scan as original compositor orthography (preserved per AGENTS.md §D4).",
+    ),
+    "table_total_mismatch": (
+        "table_compositor_arithmetic_variant",
+        "Confirmed against scan as original compositor arithmetic discrepancy (preserved per AGENTS.md §D4).",
+    ),
+    "table_blind_total_disagreement": (
+        "table_blind_total_confirmed",
+        "Confirmed against scan that full-page total row matches original print.",
+    ),
+    "footnote_marker_mismatch": (
+        "footnote_compositor_variant",
+        "Confirmed against scan as original compositor apparatus discrepancy (preserved per AGENTS.md §D4).",
+    ),
+    "unlabelled_footnote": (
+        "footnote_compositor_variant",
+        "Confirmed against scan as an unlabelled printed footnote (preserved per AGENTS.md §D4).",
+    ),
+    "script_anomaly": (
+        "script_character_confirmed",
+        "Confirmed against scan as authentic printed glyph (preserved per AGENTS.md §D4).",
+    ),
+    "suspected_text_omission": (
+        "text_omission_confirmed",
+        "Confirmed against scan (e.g. duplicate scan leaf or intentional boilerplate suppression).",
+    ),
+}
+
 
 def run_all_validators(
     envelope: dict[str, Any],
@@ -71,36 +102,6 @@ def run_all_validators(
                             )
                         else:
                             confirmed_blocks_unscoped.add(bid_s)
-        _SCAN_CONFIRMED_UPGRADES: dict[str, tuple[str, str]] = {
-            "orthographic_diacritic_drift": (
-                "orthographic_compositor_variant",
-                "Confirmed against scan as original compositor orthography (preserved per AGENTS.md §D4).",
-            ),
-            "table_total_mismatch": (
-                "table_compositor_arithmetic_variant",
-                "Confirmed against scan as original compositor arithmetic discrepancy (preserved per AGENTS.md §D4).",
-            ),
-            "table_blind_total_disagreement": (
-                "table_blind_total_confirmed",
-                "Confirmed against scan that full-page total row matches original print.",
-            ),
-            "footnote_marker_mismatch": (
-                "footnote_compositor_variant",
-                "Confirmed against scan as original compositor apparatus discrepancy (preserved per AGENTS.md §D4).",
-            ),
-            "unlabelled_footnote": (
-                "footnote_compositor_variant",
-                "Confirmed against scan as an unlabelled printed footnote (preserved per AGENTS.md §D4).",
-            ),
-            "script_anomaly": (
-                "script_character_confirmed",
-                "Confirmed against scan as authentic printed glyph (preserved per AGENTS.md §D4).",
-            ),
-            "suspected_text_omission": (
-                "text_omission_confirmed",
-                "Confirmed against scan (e.g. duplicate scan leaf or intentional boilerplate suppression).",
-            ),
-        }
 
         def _is_block_confirmed_for_category(block_id: str | None, category: str) -> bool:
             if block_id is None:
@@ -113,7 +114,7 @@ def run_all_validators(
             upgraded_verified: list[ReviewItem] = []
             for it in items:
                 if it.page_number in verified_set:
-                    upgrade = _SCAN_CONFIRMED_UPGRADES.get(it.category)
+                    upgrade = SCAN_CONFIRMED_UPGRADES.get(it.category)
                     if upgrade is not None and it.severity != "critical":
                         new_category, new_action = upgrade
                     elif it.severity == "review":
@@ -134,7 +135,7 @@ def run_all_validators(
                         )
                     )
                 elif _is_block_confirmed_for_category(it.block_id, it.category):
-                    upgrade = _SCAN_CONFIRMED_UPGRADES.get(it.category)
+                    upgrade = SCAN_CONFIRMED_UPGRADES.get(it.category)
                     if upgrade is not None and it.severity != "critical":
                         new_category, new_action = upgrade
                         upgraded_verified.append(

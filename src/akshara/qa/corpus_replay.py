@@ -19,6 +19,7 @@ from typing import Any
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.ir.ast_shapes import classify_margin_note_role, iter_index_node_and_subentries
+from akshara.ir.types import ReviewCategory
 from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
 from akshara.size_budget import measure_source
 from akshara.validation import assembly_integrity
@@ -142,8 +143,18 @@ def _scan_architecture_anti_hack(repo: RepoPaths) -> dict[str, Any]:
             except SyntaxError:
                 continue
             doc_ids = _docstring_constant_ids(tree)
-            in_compiler = rel.startswith("src/akshara/compiler/")
-            in_zone_a = rel.startswith(("src/akshara/compiler/", "src/akshara/validation/"))
+            in_compiler = rel.startswith(("src/akshara/compiler/", "src/akshara/ir/"))
+            in_zone_a = rel.startswith(
+                (
+                    "src/akshara/core/",
+                    "src/akshara/ir/",
+                    "src/akshara/source/",
+                    "src/akshara/validation/",
+                    "src/akshara/proofing/",
+                    "src/akshara/compiler/",
+                )
+            )
+            zone_b_prefixes = ("akshara.providers", "akshara.extraction")
 
             for node in ast.walk(tree):
                 if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in doc_ids:
@@ -155,11 +166,11 @@ def _scan_architecture_anti_hack(repo: RepoPaths) -> dict[str, Any]:
                             {"file": rel, "line": node.lineno, "literal": node.value}
                         )
                 elif in_zone_a and isinstance(node, ast.ImportFrom) and node.module:
-                    if node.module.startswith("akshara.providers"):
+                    if node.module.startswith(zone_b_prefixes):
                         zone_a_provider_imports.append({"file": rel, "line": node.lineno, "module": node.module})
                 elif in_zone_a and isinstance(node, ast.Import):
                     for alias in node.names:
-                        if alias.name.startswith("akshara.providers"):
+                        if alias.name.startswith(zone_b_prefixes):
                             zone_a_provider_imports.append({"file": rel, "line": node.lineno, "module": alias.name})
 
     src_dir = repo.root / "src"
@@ -578,10 +589,95 @@ def _replay_tei_surface(ed_dir: Path, counts: dict[str, int]) -> None:
                 counts["tei_divtop_or_schema_violations"] += 1
 
 
-def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
+_CONFIRMED_TO_BASE_CATEGORY: dict[str, str] = {
+    ReviewCategory.ORTHOGRAPHIC_COMPOSITOR_VARIANT: ReviewCategory.ORTHOGRAPHIC_DIACRITIC_DRIFT,
+    ReviewCategory.TABLE_COMPOSITOR_ARITHMETIC_VARIANT: ReviewCategory.TABLE_TOTAL_MISMATCH,
+    ReviewCategory.TABLE_BLIND_TOTAL_CONFIRMED: ReviewCategory.TABLE_BLIND_TOTAL_DISAGREEMENT,
+    ReviewCategory.FOOTNOTE_COMPOSITOR_VARIANT: ReviewCategory.FOOTNOTE_MARKER_MISMATCH,
+    ReviewCategory.SCRIPT_CHARACTER_CONFIRMED: ReviewCategory.SCRIPT_ANOMALY,
+    ReviewCategory.TEXT_OMISSION_CONFIRMED: ReviewCategory.SUSPECTED_TEXT_OMISSION,
+}
+_DECLARED_DISCARD_REASONS: frozenset[str] = frozenset({"column_head", "printer_ornament", "repeated_table_header"})
+
+
+def _infer_base_category_from_item(item: dict[str, Any]) -> str:
+    cat = str(item.get("category") or item.get("code") or "").removesuffix("_human_verified")
+    if cat == ReviewCategory.FOOTNOTE_COMPOSITOR_VARIANT:
+        msg = str(item.get("message") or "")
+        return ReviewCategory.UNLABELLED_FOOTNOTE if "no note_label" in msg else ReviewCategory.FOOTNOTE_MARKER_MISMATCH
+    return _CONFIRMED_TO_BASE_CATEGORY.get(cat, cat)
+
+
+def _record_book_heuristic_telemetry(
+    repo: RepoPaths,
+    cfg: BookConfig,
+    ast_doc: dict[str, Any],
+    cat_counts: Counter[str],
+    fired_base_cats: set[str],
+    discard_counts: Counter[str],
+    wrap_basis_counts: Counter[str],
+) -> None:
+    for item in (ast_doc.get("quality_summary") or {}).get("review_items") or []:
+        cat = str(item.get("category") or item.get("code") or "")
+        if cat:
+            cat_counts[cat] += 1
+            fired_base_cats.add(_infer_base_category_from_item(item))
+    for sec in ast_doc.get("sections") or []:
+        for db in sec.get("discarded_blocks") or []:
+            reason = str(db.get("reason") or "")
+            if reason:
+                discard_counts[reason] += 1
+    run_id = str(ast_doc.get("run_id") or cfg.active_run_id or "")
+    if run_id:
+        lw_path = repo.run_dir(cfg.book_id, run_id, kind="canonical") / "ir" / "line_wraps.json"
+        if lw_path.is_file():
+            lw_doc = json.loads(lw_path.read_text(encoding="utf-8"))
+            for site in lw_doc.get("sites") or []:
+                basis = str(site.get("basis") or "")
+                if basis:
+                    wrap_basis_counts[basis] += 1
+
+
+def _finalize_heuristic_telemetry(
+    cat_counts: Counter[str],
+    discard_counts: Counter[str],
+    wrap_basis_counts: Counter[str],
+    *,
+    extra_fired_base_cats: set[str] | None = None,
+) -> dict[str, Any]:
+    fired_base_cats: set[str] = set(extra_fired_base_cats or ())
+    for cat, count in cat_counts.items():
+        if count <= 0 or cat == ReviewCategory.FOOTNOTE_COMPOSITOR_VARIANT:
+            continue
+        base = cat.removesuffix("_human_verified")
+        fired_base_cats.add(_CONFIRMED_TO_BASE_CATEGORY.get(base, base))
+    if cat_counts.get(ReviewCategory.FOOTNOTE_COMPOSITOR_VARIANT, 0) > 0 and not (
+        fired_base_cats & {str(ReviewCategory.FOOTNOTE_MARKER_MISMATCH), str(ReviewCategory.UNLABELLED_FOOTNOTE)}
+    ):
+        fired_base_cats.add(str(ReviewCategory.FOOTNOTE_MARKER_MISMATCH))
+
+    primary_validator_cats = {
+        str(c)
+        for c in ReviewCategory
+        if str(c) not in _CONFIRMED_TO_BASE_CATEGORY and c != ReviewCategory.COMPILED_EDITION_DEFECT
+    }
+    return {
+        "validator_category_counts": dict(sorted(cat_counts.items())),
+        "discarded_block_reason_counts": dict(sorted(discard_counts.items())),
+        "line_wrap_basis_counts": dict(sorted(wrap_basis_counts.items())),
+        "zero_firing_validator_categories": sorted(primary_validator_cats - fired_base_cats),
+        "zero_firing_discard_reasons": sorted(_DECLARED_DISCARD_REASONS - set(discard_counts)),
+    }
+
+
+def _replay_compiled_corpus(repo: RepoPaths) -> tuple[dict[str, int], dict[str, Any]]:
     counts = _empty_corpus_counts()
+    cat_counts: Counter[str] = Counter()
+    fired_base_cats: set[str] = set()
+    discard_counts: Counter[str] = Counter()
+    wrap_basis_counts: Counter[str] = Counter()
     if not repo.books_dir.is_dir():
-        return counts
+        return counts, _finalize_heuristic_telemetry(cat_counts, discard_counts, wrap_basis_counts)
     prompt_phrases = assembly_integrity.load_prompt_phrases(repo.root / "prompts")
 
     for toml_path in sorted(repo.books_dir.glob("*/book.toml")):
@@ -596,6 +692,9 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
 
         counts["compiled_books"] += 1
         ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
+        _record_book_heuristic_telemetry(
+            repo, cfg, ast_doc, cat_counts, fired_base_cats, discard_counts, wrap_basis_counts
+        )
         _replay_ast_and_print_surfaces(ast_doc, ed_dir, prompt_phrases, counts)
         _replay_active_run_ir(repo, cfg, ast_doc, counts)
         tables_by_id = _replay_ast_sections(ast_doc, counts)
@@ -604,14 +703,20 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         _replay_markdown_web_and_onepage(ed_dir, ast_note_counts, counts)
         _replay_tei_surface(ed_dir, counts)
 
-    return counts
+    return counts, _finalize_heuristic_telemetry(
+        cat_counts, discard_counts, wrap_basis_counts, extra_fired_base_cats=fired_base_cats
+    )
 
 
 def evaluate_corpus_evidence(paths: RepoPaths | None = None, *, code_only: bool = False) -> dict[str, Any]:
     """Evaluate offline `$0.00` architectural anti-hack invariants and full-corpus `BookAST`/output quality."""
     repo = paths or RepoPaths.from_root()
     arch = _scan_architecture_anti_hack(repo)
-    corpus_counts = {} if code_only else _replay_compiled_corpus(repo)
+    if code_only:
+        corpus_counts: dict[str, int] = {}
+        heuristic_telemetry: dict[str, Any] = {}
+    else:
+        corpus_counts, heuristic_telemetry = _replay_compiled_corpus(repo)
 
     metrics: dict[str, int] = {
         **corpus_counts,
@@ -624,6 +729,7 @@ def evaluate_corpus_evidence(paths: RepoPaths | None = None, *, code_only: bool 
         "version": "corpus-evidence-v1",
         "code_only": code_only,
         "metrics": metrics,
+        "heuristic_telemetry": heuristic_telemetry,
         "architecture_anti_hack": arch,
     }
 
