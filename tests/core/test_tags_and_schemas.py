@@ -227,3 +227,76 @@ def test_mixed_fraction_spacing_guards_dual_dated_years_but_keeps_real_fractions
         canon, plain, _ = parse_tagged_text(raw)
         assert canon == expected_canon
         assert plain == expected_plain
+
+
+def test_closed_block_ir_and_book_ast_reject_unknown_fields() -> None:
+    import pytest
+
+    from akshara.core.schema import SchemaValidationError
+
+    bad_ir = {
+        "version": "block-ir-v2",
+        "book_id": "demo",
+        "run_id": "r1",
+        "page_count": 1,
+        "pages": [
+            {
+                "page_number": 1,
+                "status": "extracted",
+                "printed_folio": "1",
+                "warning_codes": [],
+                "source_page_sha256": "a" * 64,
+            }
+        ],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "table_row",
+                "bbox": [0, 0, 1000, 100],
+                "tagged_text": "A | 1",
+                "plain_text": "A | 1",
+                "style_spans": [],
+                "cells": [{"text": "A", "plain_text": "A", "colspan": 1, "rowspan": 1, "stray_field": 1}],
+            }
+        ],
+    }
+    with pytest.raises(SchemaValidationError):
+        validate_data("block_ir", bad_ir)
+
+    bad_ast = {
+        "version": "book-ast-v2",
+        "book_id": "demo",
+        "collection": "general-heritage",
+        "edition_tier": "community",
+        "metadata": {},
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "slug": "01-ch",
+                "kind": "chapter",
+                "title": "Ch",
+                "start_page": 1,
+                "end_page": 1,
+                "nodes": [
+                    {
+                        "kind": "paragraph",
+                        "block_ids": ["p0001-b0001"],
+                        "page_number": 1,
+                        "end_page": 1,
+                        "printed_folio": "1",
+                        "tagged_text": "Hello",
+                        "margin_notes": [],
+                        "unknown_key": True,
+                    }
+                ],
+                "footnotes": [],
+            }
+        ],
+        "tables_index": [],
+        "figures_index": [],
+        "quality_summary": {},
+    }
+    with pytest.raises(SchemaValidationError):
+        validate_data("book_ast", bad_ast)

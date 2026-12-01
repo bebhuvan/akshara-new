@@ -16,6 +16,7 @@
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": ["section_id", "slug", "kind", "title", "start_page", "end_page", "nodes", "footnotes"],
         "properties": {
           "section_id": { "type": "string" },
@@ -26,14 +27,28 @@
           "end_page": { "type": "integer" },
           "printed_start_folio": { "type": "string" },
           "printed_end_folio": { "type": "string" },
+          "page_numbers": { "type": "array", "items": { "type": "integer" } },
+          "discarded_blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["block_id", "reason"],
+              "properties": {
+                "block_id": { "type": "string" },
+                "reason": { "type": "string" }
+              }
+            }
+          },
           "nodes": {
             "type": "array",
-            "description": "Ordered AST content nodes. `index_entry` nodes may carry nested hierarchical `subentries` (D3). Back-of-book endnote target nodes may carry `endnote_id`, `endnote_label`, `endnote_source_slug`, and `endnote_backlinks`, linked from source chapters via `[[ENDNOTE:<slug>:<id>:<occ>:<mark>]]` (D5)."
+            "items": { "$ref": "#/$defs/ASTNode" }
           },
           "footnotes": {
             "type": "array",
             "items": {
               "type": "object",
+              "additionalProperties": false,
               "required": ["note_id", "label", "page_number", "tagged_text"],
               "properties": {
                 "note_id": { "type": "string" },
@@ -43,14 +58,16 @@
                 "printed_folio": { "type": "string" },
                 "tagged_text": { "type": "string" },
                 "source_block_ids": { "type": "array", "items": { "type": "string" } },
+                "linked_from_block_id": { "type": ["string", "null"] },
+                "continues_to_next": { "type": "boolean" },
                 "is_unlinked": { "type": "boolean" },
                 "nodes": {
                   "type": "array",
-                  "description": "Optional structured child content nodes (tables, figures, verse, headings, paragraphs) embedded inside this footnote container (D1)."
+                  "items": { "$ref": "#/$defs/ASTNode" }
                 },
                 "margin_notes": {
                   "type": "array",
-                  "description": "Optional cut-in shoulder/margin notes belonging directly to this footnote container (D1)."
+                  "items": { "$ref": "#/$defs/MarginNote" }
                 }
               }
             }
@@ -62,22 +79,252 @@
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
+        "required": ["table_id", "section_id", "section_slug", "caption", "start_page", "end_page", "printed_folio", "column_count", "row_count", "header_rows", "body_rows"],
         "properties": {
           "table_id": { "type": "string" },
-          "spread_layout": {
-            "type": "object",
-            "description": "Optional multi-panel horizontal spread table layout metadata (D2).",
-            "required": ["kind", "panel_pages", "panel_column_widths"],
-            "properties": {
-              "kind": { "type": "string", "const": "horizontal_spread" },
-              "panel_pages": { "type": "array", "items": { "type": "integer" }, "minItems": 2 },
-              "panel_column_widths": { "type": "array", "items": { "type": "integer" }, "minItems": 2 }
-            }
-          }
+          "section_id": { "type": "string" },
+          "section_slug": { "type": "string" },
+          "footnote_id": { "type": "string" },
+          "caption": { "type": "string" },
+          "start_page": { "type": "integer" },
+          "end_page": { "type": "integer" },
+          "printed_folio": { "type": "string" },
+          "column_count": { "type": "integer" },
+          "row_count": { "type": "integer" },
+          "header_rows": { "type": "array", "items": { "$ref": "#/$defs/TableRow" } },
+          "body_rows": { "type": "array", "items": { "$ref": "#/$defs/TableRow" } },
+          "spread_layout": { "$ref": "#/$defs/SpreadLayout" }
         }
       }
     },
-    "figures_index": { "type": "array" },
+    "figures_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "figure_id", "block_id", "page_number", "printed_folio", "bbox", "caption_plain", "caption_tagged", "alt_text", "placeholder_label", "image_src"],
+        "properties": {
+          "kind": { "type": "string", "const": "figure" },
+          "figure_id": { "type": "string" },
+          "footnote_id": { "type": "string" },
+          "block_id": { "type": "string" },
+          "caption_block_ids": { "type": "array", "items": { "type": "string" } },
+          "page_number": { "type": "integer" },
+          "printed_folio": { "type": "string" },
+          "bbox": { "type": "array", "items": { "type": "integer" }, "minItems": 4, "maxItems": 4 },
+          "crop_orientation": { "type": ["string", "null"] },
+          "caption_plain": { "type": ["string", "null"] },
+          "caption_tagged": { "type": ["string", "null"] },
+          "alt_text": { "type": "string" },
+          "placeholder_label": { "type": "string" },
+          "image_src": { "type": ["string", "null"] }
+        }
+      }
+    },
     "quality_summary": { "type": "object" }
+  },
+  "$defs": {
+    "MarginNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["block_id", "page_number", "tagged_text", "plain_text"],
+      "properties": {
+        "block_id": { "type": "string" },
+        "page_number": { "type": "integer" },
+        "role": { "type": "string" },
+        "y_rel": { "type": "number" },
+        "tagged_text": { "type": "string" },
+        "plain_text": { "type": "string" }
+      }
+    },
+    "SpreadLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "panel_pages", "panel_column_widths"],
+      "properties": {
+        "kind": { "type": "string", "const": "horizontal_spread" },
+        "panel_pages": { "type": "array", "items": { "type": "integer" }, "minItems": 2 },
+        "panel_column_widths": { "type": "array", "items": { "type": "integer" }, "minItems": 2 }
+      }
+    },
+    "TableCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tagged_text", "plain_text", "colspan", "rowspan", "align"],
+      "properties": {
+        "tagged_text": { "type": "string" },
+        "plain_text": { "type": "string" },
+        "colspan": { "type": "integer", "minimum": 1 },
+        "rowspan": { "type": "integer", "minimum": 1 },
+        "align": { "type": "string", "enum": ["left", "right", "center"] }
+      }
+    },
+    "TableRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["block_id", "page_number", "role", "cells"],
+      "properties": {
+        "block_id": { "type": "string" },
+        "right_block_id": { "type": "string" },
+        "right_block_ids": { "type": "array", "items": { "type": "string" } },
+        "page_number": { "type": "integer" },
+        "role": { "type": "string" },
+        "cells": { "type": "array", "items": { "$ref": "#/$defs/TableCell" } }
+      }
+    },
+    "IndexSubentry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "tagged_text", "plain_text"],
+      "properties": {
+        "block_id": { "type": "string" },
+        "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "page_number": { "type": "integer" },
+        "printed_folio": { "type": "string" },
+        "tagged_text": { "type": "string" },
+        "plain_text": { "type": "string" },
+        "subentries": { "type": "array", "items": { "$ref": "#/$defs/IndexSubentry" } }
+      }
+    },
+    "ASTNode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "block_ids", "page_number", "end_page", "printed_folio", "tagged_text", "margin_notes"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["paragraph", "blockquote", "list_item", "imprint"] },
+            "block_ids": { "type": "array", "items": { "type": "string" } },
+            "page_number": { "type": "integer" },
+            "end_page": { "type": "integer" },
+            "printed_folio": { "type": "string" },
+            "tagged_text": { "type": "string" },
+            "margin_notes": { "type": "array", "items": { "$ref": "#/$defs/MarginNote" } },
+            "endnote_id": { "type": "string" },
+            "endnote_label": { "type": "string" },
+            "endnote_source_slug": { "type": "string" },
+            "endnote_backlinks": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "block_id", "page_number", "level", "tagged_text", "plain_text"],
+          "properties": {
+            "kind": { "type": "string", "const": "heading" },
+            "block_id": { "type": "string" },
+            "right_block_id": { "type": "string" },
+            "right_block_ids": { "type": "array", "items": { "type": "string" } },
+            "page_number": { "type": "integer" },
+            "level": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "tagged_text": { "type": "string" },
+            "plain_text": { "type": "string" },
+            "endnote_id": { "type": "string" },
+            "endnote_label": { "type": "string" },
+            "endnote_source_slug": { "type": "string" },
+            "endnote_backlinks": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "block_id", "page_number", "tagged_text", "margin_notes"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["verse", "epigraph"] },
+            "block_id": { "type": "string" },
+            "page_number": { "type": "integer" },
+            "tagged_text": { "type": "string" },
+            "margin_notes": { "type": "array", "items": { "$ref": "#/$defs/MarginNote" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "block_id", "page_number", "tagged_text", "plain_text"],
+          "properties": {
+            "kind": { "type": "string", "const": "toc_entry" },
+            "block_id": { "type": "string" },
+            "page_number": { "type": "integer" },
+            "tagged_text": { "type": "string" },
+            "plain_text": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "block_id", "page_number", "printed_folio", "tagged_text", "plain_text"],
+          "properties": {
+            "kind": { "type": "string", "const": "index_entry" },
+            "block_id": { "type": "string" },
+            "page_number": { "type": "integer" },
+            "printed_folio": { "type": "string" },
+            "tagged_text": { "type": "string" },
+            "plain_text": { "type": "string" },
+            "subentries": { "type": "array", "items": { "$ref": "#/$defs/IndexSubentry" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "table_id", "start_page", "end_page", "column_count", "header_rows", "body_rows"],
+          "properties": {
+            "kind": { "type": "string", "const": "table" },
+            "table_id": { "type": "string" },
+            "caption": { "type": ["string", "null"] },
+            "caption_tagged": { "type": ["string", "null"] },
+            "caption_block_ids": { "type": "array", "items": { "type": "string" } },
+            "start_page": { "type": "integer" },
+            "end_page": { "type": "integer" },
+            "column_count": { "type": "integer", "minimum": 1 },
+            "header_rows": { "type": "array", "items": { "$ref": "#/$defs/TableRow" } },
+            "body_rows": { "type": "array", "items": { "$ref": "#/$defs/TableRow" } },
+            "margin_notes": { "type": "array", "items": { "$ref": "#/$defs/MarginNote" } },
+            "spread_layout": { "$ref": "#/$defs/SpreadLayout" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "figure_id", "block_id", "page_number", "printed_folio", "bbox", "caption_plain", "caption_tagged", "alt_text", "placeholder_label", "image_src"],
+          "properties": {
+            "kind": { "type": "string", "const": "figure" },
+            "figure_id": { "type": "string" },
+            "block_id": { "type": "string" },
+            "caption_block_ids": { "type": "array", "items": { "type": "string" } },
+            "page_number": { "type": "integer" },
+            "printed_folio": { "type": "string" },
+            "bbox": { "type": "array", "items": { "type": "integer" }, "minItems": 4, "maxItems": 4 },
+            "crop_orientation": { "type": ["string", "null"] },
+            "caption_plain": { "type": ["string", "null"] },
+            "caption_tagged": { "type": ["string", "null"] },
+            "alt_text": { "type": "string" },
+            "placeholder_label": { "type": "string" },
+            "image_src": { "type": ["string", "null"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "page_number", "printed_folio"],
+          "properties": {
+            "kind": { "type": "string", "const": "page_anchor" },
+            "page_number": { "type": "integer" },
+            "printed_folio": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "page_number", "printed_folio", "message"],
+          "properties": {
+            "kind": { "type": "string", "const": "missing_page_banner" },
+            "page_number": { "type": "integer" },
+            "printed_folio": { "type": "string" },
+            "message": { "type": "string" }
+          }
+        }
+      ]
+    }
   }
 }

@@ -90,7 +90,20 @@
           "continues_from_prev": { "type": "boolean" },
           "continues_to_next": { "type": "boolean" },
           "table_role": { "type": ["string", "null"] },
-          "cells": { "type": ["array", "null"] }
+          "cells": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "plain_text", "colspan", "rowspan"],
+              "properties": {
+                "text": { "type": "string" },
+                "plain_text": { "type": "string" },
+                "colspan": { "type": "integer", "minimum": 1 },
+                "rowspan": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
         }
       }
     }

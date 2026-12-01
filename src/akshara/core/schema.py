@@ -46,9 +46,13 @@ def gemini_clean_schema(schema: dict[str, Any]) -> dict[str, Any]:
     return _clean(schema)
 
 
+@functools.lru_cache(maxsize=32)
+def _get_validator(schema_name: str) -> jsonschema.Draft202012Validator:
+    return jsonschema.Draft202012Validator(load_schema(schema_name))
+
+
 def validate_data(schema_name: str, data: Any) -> None:
-    schema = load_schema(schema_name)
-    validator = jsonschema.Draft202012Validator(schema)
+    validator = _get_validator(schema_name)
     errors = sorted(validator.iter_errors(data), key=lambda err: list(err.absolute_path))
     if errors:
         first = errors[0]
