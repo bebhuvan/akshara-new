@@ -34,7 +34,7 @@ Write down which of these it is and why, in one sentence each:
   first. Use a long, specific `anchor_text` and the current `block_id_hint`. Character-conserving ops
   only, unless the scan shows the text itself is wrong.
 - **Always-true rule** (`AGENTS.md` §C2): add the check in `validation/` (and a counter in
-  `validation/corpus_replay.py` so it is tracked), then fix the cause.
+  `qa/corpus_replay.py` so it is tracked), then fix the cause.
 - **Heuristic** (a guess about layout or meaning): only with three or more independent books showing
   the class, and an explicit list of the cases it must fix and the cases it must leave alone.
 - **No general fix holds up:** fix by hand, record the class as open, stop.
@@ -76,9 +76,10 @@ sequences. Every changed passage is then known by book and page before any outpu
 
 ## 5b. Things that bite
 
-- **Size ratchet:** if the file you must change is at its ceiling (`config/size_ratchet.json`), first move a
-  cohesive group of functions into a focused module (a pure refactor, its own commit, tests unchanged),
-  then make the fix, then `akshara size-budget --tighten`.
+- **Hard 1,000-line & complexity ceiling (`D92`):** `./verify` enforces `akshara size-budget --fail` (`<= 1,000`
+  lines per file; `config/size_ratchet.json` is `{}`), Ruff `C90` (`max-complexity = 25`), `slots=True` on every
+  `@dataclass`, and `ty check src tests benchmarks`. If a file is approaching 1,000 lines, first move a cohesive
+  group of functions into a focused module (a pure refactor, its own commit, tests unchanged), then make the fix.
 - **Sign-offs are tied to page text.** If your change alters the text of a page that has a machine
   sign-off in `proof_ledger.json`, the sign-off goes stale. Check the changed content on the scan and record
   it (`books/<id>/scan_checks/<date>.json` + `akshara record-scan-checks`); never just re-hash.
@@ -93,7 +94,7 @@ calling the change done. Hand the reviewer only the `git diff`, the whole-shelf 
 passage diff, command outputs, and scan/rendered PNGs — omit persuasive author prose. Require it to
 separate shelf-proven defects and broken always-true invariants from synthetic-only edge cases; cap
 review-fix loops at two rounds before escalating to the owner. Pure doc edits, single-block
-scan-checked corrections, and pure refactors with an empty 66-book `BookAST` diff skip this gate.
+scan-checked corrections, and pure refactors with an empty whole-shelf `BookAST` diff skip this gate.
 
 ## 6. Record and report
 

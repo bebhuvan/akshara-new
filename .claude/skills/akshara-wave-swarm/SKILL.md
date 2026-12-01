@@ -37,7 +37,7 @@ Orchestrate multi-book archival digitization waves in `akshara_new` with `/swarm
 ## 2. Five-Phase Wave Execution
 
 ### Phase 0 — Baseline Freeze (`$0.00`, Coordinator)
-Create `swarm/wave-<YYYY-MM-DD>` and run `./verify`, `uv run akshara benchmark --corpus --save-snapshot <scratch>/corpus_before.json`, `uv run akshara validate-edition --all --strict-shelf`, `uv run akshara doctor`, and `uv run akshara size-budget`. Abort if any gate fails.
+Create `swarm/wave-<YYYY-MM-DD>` and run `./verify`, `uv run akshara benchmark --corpus --save-snapshot <scratch>/corpus_before.json`, `uv run akshara validate-edition --all --strict-shelf`, `uv run akshara doctor`, and `uv run akshara size-budget --fail`. Abort if any gate fails.
 
 ### Phase 1 — Loop 1 Ingest, Triage & Canary Kill-Switch (`src/akshara/`, `prompts/`, `schemas/` READ-ONLY)
 Follow `akshara-book` §§1–3 per book: verify worldwide PD + unrestricted continuous-tone `_jp2.zip` + `scandata` (avoid DLI/Google bitonal unless approved with a `D23` figures canary); inspect title, imprint, TOC, and 2 content leaves visually; run a 10-page stratified canary (2-reader Flash vs. Hydrogen per `D28` whenever simplified transliteration or dense tables appear).

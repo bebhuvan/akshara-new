@@ -48,7 +48,7 @@ akshara_new/
   reviews/              Active audits & wave handovers (<= 5 files; superseded briefs archived in reviews/archive/)
   config/               Fail-closed model pricing table (with scheduled_rates)
   schemas/ prompts/     Lean VLM wire contracts & deterministic AST schemas; the prompts sent to models
-  src/akshara/          Compiler package in 7 subpackages (`akshara size-budget` reports size; `akshara --help` the CLI)
+  src/akshara/          Compiler package in 9 subpackages (`akshara size-budget --fail` enforces <=1,000 LOC/file)
   benchmarks/exam/      The fixed hard-page exam (scans, answer key, stored outputs, baseline); see `akshara benchmark --exam`
   tests/                Domain-mirrored pytest suite (`core`, `source`, `extraction`, `validation`, `compiler`, `proofing`, `governance`)
 ```
@@ -68,8 +68,8 @@ Steps marked **(paid)** call a model API and need a cost ceiling; all other step
 uses one book throughout; replace `$BOOK` with your own slug.
 
 ```bash
-# 1. Run the one quality gate (format, lint, offline tests, hard-page exam guard, dependency audit,
-#    size budget). CI runs the same script on every push. It makes no model calls.
+# 1. Run the one quality gate (format, lint, static types, offline tests, hard-page exam guard,
+#    dependency audit, 1,000-line size ceiling). CI runs the same script on every push. It makes no model calls.
 ./verify
 
 # 2. Find any already-digitized book & print direct Web/EPUB/Markdown/TEI paths (zero searching)

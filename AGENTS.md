@@ -69,7 +69,7 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
    rationale. Reviewers must separate shelf-proven defects and broken always-true invariants from
    synthetic-only edge cases (record synthetic cases rather than adding speculative code). Cap
    review-fix loops at two rounds before escalating to the owner. Pure doc edits, single-block
-   scan-checked corrections, and pure refactors with a provably empty 66-book `BookAST` diff need
+   scan-checked corrections, and pure refactors with a provably empty whole-shelf `BookAST` diff need
    only standard verification, not a full adversarial pass.
 
 ## C. Honesty and evidence (avoiding confident mistakes)
@@ -102,11 +102,14 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
    (`æ`, `œ`, `ſ`; only presentation ligatures `U+FB00..U+FB06` are decomposed in `nfc_text()`),
    invent footnote labels, or make table totals add up by changing digits (D22). Keep
    `MEDIA_RESOLUTION_ULTRA_HIGH` and 1:1 camera-pixel JP2 renders; fidelity beats pennies.
-5. **Two zones (D38).** Zone A — `sources/`, `books/`, `compiler/`, `validation/`, renderers — is the
-   permanent archive and never imports `akshara.providers` or names a `book_id`. Zone B — `providers/`,
-   `extraction/`, prompts, `audit-book` — is model scaffolding, each workaround with a sunset condition.
-   Loop 1 book runs (`akshara-book`) touch only `books/<book_id>/` and `docs/LAB_NOTEBOOK.md`, never
-   `src/akshara/`, `prompts/`, or `schemas/` (`D83`).
+5. **Two zones & compiler guardrails (`D38`, `D92`).** Zone A — `sources/`, `books/`, `core/`, `ir/`, `source/`,
+   `validation/`, `proofing/`, `compiler/`, renderers — is the permanent archive and never imports
+   `akshara.providers` or `akshara.extraction`, or names a `book_id`. Zone B — `providers/`, `extraction/`,
+   prompts, `audit-book` — is model scaffolding, each workaround with a sunset condition. Every `src/akshara/`
+   file stays `<= 1,000` lines (`size-budget --fail`), every function stays `<= 25` McCabe complexity, every
+   `@dataclass` uses `slots=True`, and `./verify` enforces `ty check src tests benchmarks`. Loop 1 book runs
+   (`akshara-book`) touch only `books/<book_id>/` and `docs/LAB_NOTEBOOK.md`, never `src/akshara/`,
+   `prompts/`, or `schemas/` (`D83`).
 6. **Spend safety and Gemini settings.** Every model route is priced in `config/pricing.json` (fail
    closed). `CostLedger` stays thread-safe and active under concurrency. Lock `GeminiProvider` onto
    **`generateContent`** (never migrate to Interactions API until 50%-off Batch + Explicit Context
