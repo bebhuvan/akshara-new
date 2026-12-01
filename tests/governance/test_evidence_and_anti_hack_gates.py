@@ -232,6 +232,8 @@ def test_clean_repository_test_and_package_topology() -> None:
     assert top_src <= {"__init__.py", "cli.py", "maintenance.py", "rubric.py", "size_budget.py"}
     src_pkgs = {d.name for d in (root / "src" / "akshara").iterdir() if d.is_dir() and not d.name.startswith("__")}
     assert src_pkgs == {"core", "ir", "source", "providers", "extraction", "validation", "compiler", "proofing", "qa"}
+    assert json.loads((root / "config" / "size_ratchet.json").read_text(encoding="utf-8")) == {}
+    assert "size-budget --fail" in (root / "verify").read_text(encoding="utf-8")
 
     assert {p.name for p in root.glob("*.md")} == {"README.md", "AGENTS.md", "DECISIONS.md", "CATALOG_STATUS.md"}
     assert len(list((root / "docs").glob("*.md"))) == 7

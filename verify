@@ -21,7 +21,7 @@ uv run --frozen akshara benchmark --exam --check
 step "Dependency audit (uv audit, OSV)"
 uv audit --frozen --preview-features audit-command
 
-step "Size budget (over-budget files may shrink, never grow)"
-uv run --frozen akshara size-budget --ratchet
+step "Size budget (strict 1,000-line ceiling across src/akshara/)"
+uv run --frozen akshara size-budget --fail
 
 printf '\nverify: all checks passed\n'
