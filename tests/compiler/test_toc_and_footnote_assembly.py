@@ -1,0 +1,719 @@
+"""Compiler tests for TOC anchoring, cap-height footnotes, cross-page joins, and provenance tags."""
+
+from __future__ import annotations
+
+import json
+import zipfile
+from pathlib import Path
+
+from akshara.compiler.book_ast import build_book_ast
+from akshara.compiler.library_staging import compile_all_formats
+from akshara.core.atomic import atomic_write_json
+from akshara.core.config import BookConfig
+from tests.conftest import setup_mini_repo
+
+
+def test_cap_height_footnotes_grouped_symbols_orphan_provenance_and_plate_markers(tmp_path: Path):
+    repo = setup_mini_repo(tmp_path)
+    cfg = BookConfig(
+        book_id="apparatus-plate-test",
+        title="Thorburn & Buchanan Apparatus Test",
+        authors=["Test Editor"],
+        publication_year=1886,
+        collection="indian-economic-history",
+    )
+    cfg.save(paths=repo)
+
+    run_dir = repo.run_dir("apparatus-plate-test", "run-v1", kind="canonical")
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "apparatus-plate-test",
+        "run_id": "run-v1",
+        "source_pdf_sha256": "b" * 64,
+        "page_count": 3,
+        "pages": [
+            {
+                "page_number": 1,
+                "printed_folio": None,
+                "status": "extracted",
+                "page_orientation": "upright",
+                "source_page_sha256": "1" * 64,
+                "warning_codes": [],
+            },
+            {
+                "page_number": 2,
+                "printed_folio": "14",
+                "status": "extracted",
+                "page_orientation": "upright",
+                "source_page_sha256": "2" * 64,
+                "warning_codes": [],
+            },
+            {
+                "page_number": 3,
+                "printed_folio": "15",
+                "status": "extracted",
+                "page_orientation": "upright",
+                "source_page_sha256": "3" * 64,
+                "warning_codes": [],
+            },
+        ],
+        "blocks": [
+            # Outer cover full-leaf blank artifact -> must be filtered
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "illustration",
+                "bbox": [0, 0, 1000, 1000],
+                "tagged_text": "[Illustration]",
+                "plain_text": "[Illustration]",
+                "style_spans": [],
+            },
+            # Page 2 (folio 14): Chapter 1 + ellipsis `* * *` + bare `districts,*` + `tervals, †` + grouped note + orphan note
+            {
+                "block_id": "p0002-b0001",
+                "page_number": 2,
+                "reading_order": 1,
+                "type": "heading",
+                "heading_level": 1,
+                "bbox": [100, 80, 900, 130],
+                "tagged_text": "CHAPTER I.",
+                "plain_text": "CHAPTER I.",
+                "style_spans": [],
+            },
+            # Tiny decorative printer rule -> must be filtered
+            {
+                "block_id": "p0002-b0002",
+                "page_number": 2,
+                "reading_order": 2,
+                "type": "illustration",
+                "bbox": [450, 140, 550, 148],
+                "tagged_text": "[Illustration]",
+                "plain_text": "[Illustration]",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0002-b0003",
+                "page_number": 2,
+                "reading_order": 3,
+                "type": "body",
+                "bbox": [100, 170, 900, 420],
+                "tagged_text": "Wives and cattle * * * *\nDivided into eight districts,* paid at intervals, † under § 12.",
+                "plain_text": "Wives and cattle * * * *\nDivided into eight districts,* paid at intervals, † under § 12.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0002-b0004",
+                "page_number": 2,
+                "reading_order": 4,
+                "type": "footnote",
+                "note_label": "*, †",
+                "bbox": [100, 760, 900, 820],
+                "tagged_text": "* Consolidated note for districts and intervals.",
+                "plain_text": "* Consolidated note for districts and intervals.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0002-b0005",
+                "page_number": 2,
+                "reading_order": 5,
+                "type": "footnote",
+                "note_label": None,
+                "continues_from_prev": False,
+                "bbox": [100, 830, 900, 890],
+                "tagged_text": "‡ Genuine orphan note whose callout was torn off.",
+                "plain_text": "‡ Genuine orphan note whose callout was torn off.",
+                "style_spans": [],
+            },
+            # Page 3 (folio 15): Above-plate caption + engraved map
+            {
+                "block_id": "p0003-b0001",
+                "page_number": 3,
+                "reading_order": 1,
+                "type": "caption",
+                "bbox": [200, 80, 800, 120],
+                "tagged_text": "PLATE II. — Map of the Brahmaputra Tea Tracts.",
+                "plain_text": "PLATE II. — Map of the Brahmaputra Tea Tracts.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0003-b0002",
+                "page_number": 3,
+                "reading_order": 2,
+                "type": "illustration",
+                "bbox": [80, 140, 920, 890],
+                "tagged_text": "[Illustration]\nEngraved folding map of Upper Assam.",
+                "plain_text": "[Illustration]\nEngraved folding map of Upper Assam.",
+                "style_spans": [],
+            },
+        ],
+    }
+    atomic_write_json(run_dir / "ir" / "blocks.json", envelope)
+
+    manifest = compile_all_formats("apparatus-plate-test", "run-v1", paths=repo)
+    ed_dir = Path(manifest["edition_root"])
+    ast_doc = json.loads(Path(manifest["outputs"]["book_ast"]).read_text(encoding="utf-8"))
+    md_text = Path(manifest["outputs"]["markdown"]).read_text(encoding="utf-8")
+    onepage_html = Path(manifest["outputs"]["onepage_html"]).read_text(encoding="utf-8")
+    web_files = list((ed_dir / "web").rglob("*.html"))
+    web_html = "\n".join(p.read_text(encoding="utf-8") for p in web_files)
+
+    # 1. Decorative rule & cover artifact filtered; only 1 genuine figure emitted with clean Map placeholder!
+    assert len(ast_doc["figures_index"]) == 1
+    expected_marker = "[Map: PLATE II. — Map of the Brahmaputra Tea Tracts. (p. 15, scan leaf 3)]"
+    assert expected_marker in md_text
+    assert expected_marker in web_html
+    assert expected_marker in onepage_html
+
+    # 2. Ellipsis `* * * *` and `§ 12` untouched, while `districts,*` and `intervals, †` both linked to fn-001!
+    assert "cattle * * * *" in web_html
+    assert "§ 12" in web_html
+    assert 'href="#sec-01-fn-001"' in web_html or 'href="#sec-02-fn-001"' in web_html
+
+    # 3. Genuine orphan footnote carries explicit `[Unlinked note, p. 14]` provenance across all formats!
+    assert "[Unlinked note, p. 14]" in web_html
+    assert "[Unlinked note, p. 14]" in md_text
+    assert "[Unlinked note, p. 14]" in onepage_html
+    with zipfile.ZipFile(manifest["outputs"]["epub3"]) as zf:
+        epub_xhtml = "\n".join(zf.read(n).decode("utf-8") for n in zf.namelist() if n.endswith(".xhtml"))
+    assert expected_marker in epub_xhtml
+    assert "[Unlinked note, p. 14]" in epub_xhtml
+
+
+def test_toc_anchoring_rejects_alphabetical_index_and_consolidates_analytic_parts(tmp_path: Path):
+    repo = setup_mini_repo(tmp_path)
+    cfg = BookConfig(
+        book_id="toc-slice-test",
+        title="TOC Slicing Guard Test",
+        authors=["Test Editor"],
+        publication_year=1890,
+        collection="indian-economic-history",
+    )
+    cfg.save(paths=repo)
+
+    # Case A: Alphabetical "INDEX TO CONTENTS." jumping non-monotonically (97 -> 93 -> 18 -> 76)
+    # Must NOT override explicit CHAPTER I / CHAPTER II headings!
+    pages_alpha = [
+        {
+            "page_number": 1,
+            "printed_folio": "ix",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "1" * 64,
+            "warning_codes": [],
+        },
+        {
+            "page_number": 2,
+            "printed_folio": "1",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "2" * 64,
+            "warning_codes": [],
+        },
+        {
+            "page_number": 3,
+            "printed_folio": "18",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "3" * 64,
+            "warning_codes": [],
+        },
+        {
+            "page_number": 4,
+            "printed_folio": "76",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "4" * 64,
+            "warning_codes": [],
+        },
+        {
+            "page_number": 5,
+            "printed_folio": "93",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "5" * 64,
+            "warning_codes": [],
+        },
+        {
+            "page_number": 6,
+            "printed_folio": "97",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "6" * 64,
+            "warning_codes": [],
+        },
+    ]
+    blocks_alpha = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "heading",
+            "heading_level": 1,
+            "bbox": [100, 80, 900, 120],
+            "tagged_text": "INDEX TO CONTENTS.",
+            "plain_text": "INDEX TO CONTENTS.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0001-b0002",
+            "page_number": 1,
+            "reading_order": 2,
+            "type": "toc_entry",
+            "bbox": [100, 140, 900, 170],
+            "tagged_text": "Agrarian courts ... 97",
+            "plain_text": "Agrarian courts ... 97",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0001-b0003",
+            "page_number": 1,
+            "reading_order": 3,
+            "type": "toc_entry",
+            "bbox": [100, 180, 900, 210],
+            "tagged_text": "Bankruptcy law ... 93",
+            "plain_text": "Bankruptcy law ... 93",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0001-b0004",
+            "page_number": 1,
+            "reading_order": 4,
+            "type": "toc_entry",
+            "bbox": [100, 220, 900, 250],
+            "tagged_text": "Cattle mortgages ... 18",
+            "plain_text": "Cattle mortgages ... 18",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0001-b0005",
+            "page_number": 1,
+            "reading_order": 5,
+            "type": "toc_entry",
+            "bbox": [100, 260, 900, 290],
+            "tagged_text": "Debt statistics ... 76",
+            "plain_text": "Debt statistics ... 76",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0001",
+            "page_number": 2,
+            "reading_order": 1,
+            "type": "heading",
+            "heading_level": 1,
+            "bbox": [100, 80, 900, 130],
+            "tagged_text": "CHAPTER I. — THE TRACTS.",
+            "plain_text": "CHAPTER I. — THE TRACTS.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0002",
+            "page_number": 2,
+            "reading_order": 2,
+            "type": "body",
+            "bbox": [100, 150, 900, 400],
+            "tagged_text": "Opening prose.",
+            "plain_text": "Opening prose.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0004-b0001",
+            "page_number": 4,
+            "reading_order": 1,
+            "type": "heading",
+            "heading_level": 1,
+            "bbox": [100, 80, 900, 130],
+            "tagged_text": "CHAPTER II. — REMEDIES.",
+            "plain_text": "CHAPTER II. — REMEDIES.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0004-b0002",
+            "page_number": 4,
+            "reading_order": 2,
+            "type": "body",
+            "bbox": [100, 150, 900, 400],
+            "tagged_text": "Second chapter prose.",
+            "plain_text": "Second chapter prose.",
+            "style_spans": [],
+        },
+    ]
+    env_alpha = {
+        "version": "block-ir-v2",
+        "book_id": "toc-slice-test",
+        "run_id": "alpha-run",
+        "source_pdf_sha256": "c" * 64,
+        "page_count": 6,
+        "pages": pages_alpha,
+        "blocks": blocks_alpha,
+    }
+    ast_alpha = build_book_ast(cfg, env_alpha, paths=repo)
+    sec_titles = [s["title"] for s in ast_alpha["sections"]]
+    assert any("CHAPTER I" in t for t in sec_titles)
+    assert any("CHAPTER II" in t for t in sec_titles)
+    assert not any("Agrarian courts" in t for t in sec_titles)
+
+    # Case B: Grouped Analytic TOC (Part headings above >28 sub-topics) consolidates into Part sections
+    pages_analytic = [
+        {
+            "page_number": 1,
+            "printed_folio": "vii",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "a" * 64,
+            "warning_codes": [],
+        },
+    ] + [
+        {
+            "page_number": i + 2,
+            "printed_folio": str(i + 1),
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": f"{i:064x}",
+            "warning_codes": [],
+        }
+        for i in range(36)
+    ]
+    blocks_analytic: list[dict] = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "heading",
+            "heading_level": 1,
+            "bbox": [100, 60, 900, 90],
+            "tagged_text": "CONTENTS.",
+            "plain_text": "CONTENTS.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0001-b0002",
+            "page_number": 1,
+            "reading_order": 2,
+            "type": "heading",
+            "heading_level": 2,
+            "bbox": [100, 100, 900, 120],
+            "tagged_text": "THE POVERTY OF INDIA",
+            "plain_text": "THE POVERTY OF INDIA",
+            "style_spans": [],
+        },
+    ]
+    ro = 3
+    for sub_i in range(1, 16):
+        blocks_analytic.append(
+            {
+                "block_id": f"p0001-b{ro:04d}",
+                "page_number": 1,
+                "reading_order": ro,
+                "type": "toc_entry",
+                "bbox": [120, 120 + sub_i * 10, 900, 128 + sub_i * 10],
+                "tagged_text": f"Subtopic {sub_i} ... {sub_i}",
+                "plain_text": f"Subtopic {sub_i} ... {sub_i}",
+                "style_spans": [],
+            }
+        )
+        ro += 1
+    blocks_analytic.append(
+        {
+            "block_id": f"p0001-b{ro:04d}",
+            "page_number": 1,
+            "reading_order": ro,
+            "type": "heading",
+            "heading_level": 2,
+            "bbox": [100, 320, 900, 340],
+            "tagged_text": "SPEECHES IN COMMONS",
+            "plain_text": "SPEECHES IN COMMONS",
+            "style_spans": [],
+        }
+    )
+    ro += 1
+    for sub_i in range(16, 33):
+        blocks_analytic.append(
+            {
+                "block_id": f"p0001-b{ro:04d}",
+                "page_number": 1,
+                "reading_order": ro,
+                "type": "toc_entry",
+                "bbox": [120, 340 + (sub_i - 15) * 10, 900, 348 + (sub_i - 15) * 10],
+                "tagged_text": f"Subtopic {sub_i} ... {sub_i}",
+                "plain_text": f"Subtopic {sub_i} ... {sub_i}",
+                "style_spans": [],
+            }
+        )
+        ro += 1
+    for pg in range(2, 38):
+        blocks_analytic.append(
+            {
+                "block_id": f"p{pg:04d}-b0001",
+                "page_number": pg,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [100, 150, 900, 500],
+                "tagged_text": f"Body text on folio {pg - 1}.",
+                "plain_text": f"Body text on folio {pg - 1}.",
+                "style_spans": [],
+            }
+        )
+    env_analytic = {
+        "version": "block-ir-v2",
+        "book_id": "toc-slice-test",
+        "run_id": "analytic-run",
+        "source_pdf_sha256": "d" * 64,
+        "page_count": len(pages_analytic),
+        "pages": pages_analytic,
+        "blocks": blocks_analytic,
+    }
+    ast_analytic = build_book_ast(cfg, env_analytic, paths=repo)
+    analytic_titles = [s["title"] for s in ast_analytic["sections"]]
+    assert "THE POVERTY OF INDIA" in analytic_titles
+    assert "SPEECHES IN COMMONS" in analytic_titles
+    assert len(analytic_titles) <= 4
+
+
+def test_cross_page_hyphen_join_list_item_callouts_and_toc_page_spans(tmp_path: Path):
+    from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
+
+    repo = setup_mini_repo(tmp_path)
+    cfg = BookConfig(
+        book_id="cross-page-and-spans",
+        title="Mughal & Peishwa Compiler Refinements",
+        authors=["Test Editor"],
+        publication_year=1920,
+        collection="general-heritage",
+    )
+    cfg.save(paths=repo)
+
+    pages = [
+        {
+            "page_number": 1,
+            "printed_folio": None,
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "1" * 64,
+            "warning_codes": [],
+        },
+        {
+            "page_number": 2,
+            "printed_folio": "ii",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "2" * 64,
+            "warning_codes": [],
+        },
+        {
+            "page_number": 3,
+            "printed_folio": "1",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "3" * 64,
+            "warning_codes": [],
+        },
+        {
+            "page_number": 4,
+            "printed_folio": "2",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "4" * 64,
+            "warning_codes": [],
+        },
+        {
+            "page_number": 5,
+            "printed_folio": "13",
+            "status": "extracted",
+            "page_orientation": "upright",
+            "source_page_sha256": "5" * 64,
+            "warning_codes": [],
+        },
+    ]
+    blocks = [
+        # Flyleaf scanner_residue with <unclear> stamp -> must NOT trigger unclear_ink_span review hotspot!
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "scanner_residue",
+            "bbox": [400, 400, 600, 450],
+            "tagged_text": "<unclear>LIBRARY</unclear>",
+            "plain_text": "LIBRARY",
+            "style_spans": [{"start": 0, "end": 7, "style": "unclear", "text": "LIBRARY"}],
+        },
+        # Page 2: TOC with em-dash ranges (`1—12`, `13--24`), running syllabus summary, and MS key note
+        {
+            "block_id": "p0002-b0001",
+            "page_number": 2,
+            "reading_order": 1,
+            "type": "heading",
+            "heading_level": 1,
+            "bbox": [100, 60, 900, 90],
+            "tagged_text": "CONTENTS.",
+            "plain_text": "CONTENTS.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0002",
+            "page_number": 2,
+            "reading_order": 2,
+            "type": "heading",
+            "heading_level": 2,
+            "bbox": [100, 100, 900, 120],
+            "tagged_text": "LECTURE I.",
+            "plain_text": "LECTURE I.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0003",
+            "page_number": 2,
+            "reading_order": 3,
+            "type": "toc_entry",
+            "bbox": [100, 130, 900, 155],
+            "tagged_text": "The Government and Aims ... 1—12",
+            "plain_text": "The Government and Aims ... 1—12",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0004",
+            "page_number": 2,
+            "reading_order": 4,
+            "type": "heading",
+            "heading_level": 2,
+            "bbox": [100, 170, 900, 190],
+            "tagged_text": "LECTURE II.",
+            "plain_text": "LECTURE II.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0005",
+            "page_number": 2,
+            "reading_order": 5,
+            "type": "toc_entry",
+            "bbox": [100, 200, 900, 225],
+            "tagged_text": "The Treasury Departments ... 13--24",
+            "plain_text": "The Treasury Departments ... 13--24",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0006",
+            "page_number": 2,
+            "reading_order": 6,
+            "type": "footnote",
+            "note_label": None,
+            "bbox": [100, 800, 900, 850],
+            "tagged_text": "<i>Z.</i> means British Museum Persian MS. Or. 1641.",
+            "plain_text": "Z. means British Museum Persian MS. Or. 1641.",
+            "style_spans": [],
+        },
+        # Page 3 (folio 1) -> Page 4 (folio 2): blockquote continuing across page turn with soft hyphen
+        {
+            "block_id": "p0003-b0001",
+            "page_number": 3,
+            "reading_order": 1,
+            "type": "heading",
+            "heading_level": 2,
+            "bbox": [100, 80, 900, 110],
+            "tagged_text": "LECTURE I.",
+            "plain_text": "LECTURE I.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0003-b0002",
+            "page_number": 3,
+            "reading_order": 2,
+            "type": "heading",
+            "heading_level": 3,
+            "bbox": [100, 120, 900, 150],
+            "tagged_text": "The Government and Aims.",
+            "plain_text": "The Government and Aims.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0003-b0003",
+            "page_number": 3,
+            "reading_order": 3,
+            "type": "blockquote",
+            "continues_to_next": True,
+            "bbox": [120, 200, 880, 850],
+            "tagged_text": "The imperial chronicler describes the adminis-",
+            "plain_text": "The imperial chronicler describes the adminis-",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0004-b0001",
+            "page_number": 4,
+            "reading_order": 1,
+            "type": "body",
+            "continues_from_prev": True,
+            "bbox": [120, 100, 880, 300],
+            "tagged_text": "tration of the provinces in detail.",
+            "plain_text": "tration of the provinces in detail.",
+            "style_spans": [],
+        },
+        # Page 5 (folio 13): Lecture II with list_item carrying footnote callout †
+        {
+            "block_id": "p0005-b0001",
+            "page_number": 5,
+            "reading_order": 1,
+            "type": "heading",
+            "heading_level": 2,
+            "bbox": [100, 80, 900, 110],
+            "tagged_text": "LECTURE II.",
+            "plain_text": "LECTURE II.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0005-b0002",
+            "page_number": 5,
+            "reading_order": 2,
+            "type": "heading",
+            "heading_level": 3,
+            "bbox": [100, 120, 900, 150],
+            "tagged_text": "The Treasury Departments.",
+            "plain_text": "The Treasury Departments.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0005-b0003",
+            "page_number": 5,
+            "reading_order": 3,
+            "type": "list_item",
+            "bbox": [100, 180, 900, 220],
+            "tagged_text": "13. <i>Charandhari khánah</i> (?) <sup>†</sup>",
+            "plain_text": "13. Charandhari khánah (?) †",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0005-b0004",
+            "page_number": 5,
+            "reading_order": 4,
+            "type": "footnote",
+            "note_label": "†",
+            "bbox": [100, 800, 900, 850],
+            "tagged_text": "<sup>†</sup> A supercargo (<i>Wilson</i>, 103).",
+            "plain_text": "† A supercargo (Wilson, 103).",
+            "style_spans": [],
+        },
+    ]
+
+    assert validate_apparatus_and_integrity(pages, blocks) == []
+
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "cross-page-and-spans",
+        "run_id": "run-v1",
+        "source_pdf_sha256": "e" * 64,
+        "page_count": 5,
+        "pages": pages,
+        "blocks": blocks,
+    }
+    ast_doc = build_book_ast(cfg, envelope, paths=repo)
+    sec_titles = [s["title"] for s in ast_doc["sections"]]
+    assert "LECTURE I: The Government and Aims" in sec_titles
+    assert "LECTURE II: The Treasury Departments" in sec_titles
+
+    lec1 = next(s for s in ast_doc["sections"] if "LECTURE I:" in s["title"])
+    bq_nodes = [n for n in lec1["nodes"] if n["kind"] == "blockquote"]
+    assert len(bq_nodes) == 1
+    assert "administration" in bq_nodes[0]["tagged_text"]
+
+    lec2 = next(s for s in ast_doc["sections"] if "LECTURE II:" in s["title"])
+    assert len(lec2["footnotes"]) == 1
+    assert lec2["footnotes"][0]["linked_from_block_id"] == "p0005-b0003"

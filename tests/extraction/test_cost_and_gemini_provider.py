@@ -8,13 +8,14 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from akshara.cli import build_parser
 from akshara.core.cost import CostCeilingExceeded, CostLedger
 from akshara.core.paths import RepoPaths
 from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
 from akshara.core.schema import load_prompt
-from akshara.providers.base import ProviderRequest, ProviderSuccess
+from akshara.providers.base import BatchItemRequest, ProviderRequest, ProviderSuccess
 from akshara.providers.gemini import (
     GeminiProvider,
     _extract_text,
@@ -25,6 +26,7 @@ from akshara.providers.gemini import (
     gemini_uses_default_sampling,
     normalize_service_tier,
 )
+from akshara.providers.openai_compat import OpenAICompatProvider
 
 
 def test_thread_safe_cost_ledger_concurrency_and_ceiling(tmp_path: Path):
@@ -605,3 +607,25 @@ def test_cost_ledger_exact_arithmetic_no_float_hang_or_false_ceiling(tmp_path: P
     assert not t2.is_alive()
     assert outcome2 == ["ok"]
     assert ledger2.total_spent_usd == 0.3
+
+
+def test_gemini_safety_batch_and_qwen_dashscope_high_res_payload(tmp_path: Path):
+    img_path = tmp_path / "leaf.png"
+    Image.new("RGB", (64, 64), color=(255, 255, 255)).save(img_path)
+
+    gem = GeminiProvider(model="gemini-3.8-flash", api_key="test-key")
+    req = ProviderRequest(
+        prompt="Extract page",
+        schema_name="page_extract_wire",
+        image_paths=[str(img_path)],
+        settings={"thinking_level": "minimal", "media_resolution": "ultra_high"},
+    )
+    batch_line = gem.build_batch_jsonl_line(BatchItemRequest(key="p1", request=req))
+    assert batch_line["request"]["generation_config"]["thinking_config"]["thinking_level"] == "low"
+    assert len(batch_line["request"]["safety_settings"]) == 4
+    assert all(s["threshold"] == "BLOCK_NONE" for s in batch_line["request"]["safety_settings"])
+
+    qwen = OpenAICompatProvider("qwen_cloud", "qwen3.8-flash", api_key="test-key")
+    qwen_body = qwen._build_payload(req, embed_schema_in_prompt=True)
+    assert qwen_body["vl_high_resolution_images"] is True
+    assert qwen_body["enable_thinking"] is False

@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 
 from akshara.core.paths import RepoPaths
+from akshara.core.scripts import script_histogram
 from akshara.qa.benchmarks import score_table_ground_truth
 from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
 from akshara.validation.scripts_and_orthography import (
@@ -677,3 +678,34 @@ def test_parse_colonial_number_rejects_dual_years_and_comma_space_lists_while_ke
     assert parse_colonial_number("1,88,175") == 188175.0
     assert parse_colonial_number("1,234") == 1234.0
     assert parse_colonial_number(",, 150") == 150.0
+
+
+def test_indo_persian_romanization_and_vedic_indic_combining_marks():
+    blocks = [
+        {
+            "block_id": "p0010-b0001",
+            "page_number": 10,
+            "type": "body",
+            "plain_text": (
+                "The Mughal ṣūbahdār, qāżī, and bakhshī administered khāliṣah lands under "
+                "Muḥammad Muʿazzam and Ġāzī-ud-dīn Ḫān (ẕāt and sawār ranks, ʿāmil, ʾiqtāʿ)."
+            ),
+        },
+        {
+            "block_id": "p0010-b0002",
+            "page_number": 10,
+            "type": "body",
+            "plain_text": "सहस्र॑शीर्षा॒ पुरु॑षः सहस्रा॒क्षः सहस्र॑पात् । धर्मक्षेत्रे कुरुक्षेत्रे",
+        },
+        {
+            "block_id": "p0010-b0003",
+            "page_number": 10,
+            "type": "body",
+            "plain_text": "ಕರ್ನಾಟಕ ರಾಜ್ಯದ ಇತಿಹಾಸ ಮತ್ತು ಶಾಸನಗಳು ಕನ್ನಡ ಭಾಷೆ",
+        },
+    ]
+    items = validate_scripts_and_orthography(blocks)
+    assert items == []
+    hist = script_histogram("ﷺ اردو शीर्षा॒")
+    assert hist.get("arabic", 0) >= 5
+    assert hist.get("devanagari", 0) == 3
