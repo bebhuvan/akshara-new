@@ -9,6 +9,7 @@ anyone can see how a page was made. Rules: `design_directions/.../MANUAL.md`.
 from __future__ import annotations
 
 import html
+import math
 import re
 import shutil
 from pathlib import Path
@@ -16,6 +17,7 @@ from typing import Any
 
 from PIL import Image, ImageStat
 
+from akshara.compiler.covers import rasterize_cover_svg_to_png
 from akshara.compiler.house_type import house_font_dir
 from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
 from akshara.compiler.index_tree import render_index_entry_typst
@@ -48,6 +50,12 @@ _TOKEN_RE = re.compile(
     r"(\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO|IDXLINK):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)"
 )
 _TYPST_PAGE_LINK_RE = re.compile(r"#link\(<page-(\d+)>\)\[([^\]]*)\]")
+_DASH_RULE_RE = re.compile(r"\s*(?:[—–―─━⎯]{2,}|-{3,}|_{3,})\s*")
+_PLAIN_STRIP_RE = re.compile(r"<[^>]+>|\[\[[^\]]*\]\]")
+_RUNNING_LOCUS_RE = re.compile(
+    r"^book\s+[ivxlcdm\d]+\.?\s+chap(?:ter)?\.?\s*[ivxlcdm\d]+\.?(?:\s+\d{3,4}(?:\s*[–—-]\s*\d{1,4})?\.?)?$",
+    re.I,
+)
 # Brackets too: "#h(1em)(" would otherwise read as a second call.
 _SPECIAL = set("\\#*_`$<>@[]~/-+='\".:(){};")
 _OPEN = {
@@ -78,10 +86,14 @@ class _Notes:
         self.by_id = {str(fn.get("note_id")): fn for fn in footnotes}
         self.used: set[str] = set()
         self.emitted_on_page: set[str] = set()
+        self.seen_loci_on_page: set[str] = set()
+        self.margin_est_pt_on_page: float = 0.0
         self.plates_on_disk: set[str] = plates_on_disk or set()
 
     def reset_page(self) -> None:
         self.emitted_on_page.clear()
+        self.seen_loci_on_page.clear()
+        self.margin_est_pt_on_page = 0.0
 
     def unused(self) -> list[dict[str, Any]]:
         return [fn for nid, fn in self.by_id.items() if nid not in self.used]
@@ -250,6 +262,9 @@ def inline(
                             if stack.pop() == tag:
                                 break
                 else:
+                    last_seg = next((seg for seg in reversed(out) if not seg.startswith(("#pg-anchor(", "#pm("))), "")
+                    if last_seg.endswith(" ") and tag in ("i", "b", "sc", "scall", "sup", "sub"):
+                        out.append("#h(0.068em)")
                     stack.append(tag)
                     out.append(_OPEN[tag])
                 continue
@@ -381,7 +396,13 @@ def _flat_lines(tagged: str) -> str:
     return re.sub(r"\s*\n\s*", " ", re.sub(r"-\s*\n\s*(?=\d)", "-", tagged))
 
 
-def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int] | None = None) -> str:
+def _table(
+    node: dict[str, Any],
+    notes: _Notes,
+    *,
+    emitted_page_labels: set[int] | None = None,
+    prefix: str = "",
+) -> str:
     """A table in the booktabs manner: rules above, below the header and below, no grid; wide ones turn."""
     raw_heads = list(node.get("header_rows") or [])
     raw_bodies = list(node.get("body_rows") or [])
@@ -417,9 +438,10 @@ def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int]
     parts += [*body, "table.hline(stroke: 0.6pt)"]
     wide = str_lit(wide_flag)
     page_w_arg = f", page-w: {page_w_in:.1f}in" if page_w_in is not None else ""
+    prefix_arg = f", prefix: [{prefix}]" if prefix else ""
     return (
         f"#book-table({size}, {cols}, {wide}, [{caption}], "
-        f"table(columns: {col_spec}, stroke: none, inset: (x: {inset_x}em, y: 0.22em), {', '.join(parts)}){page_w_arg})"
+        f"table(columns: {col_spec}, stroke: none, inset: (x: {inset_x}em, y: 0.22em), {', '.join(parts)}){page_w_arg}{prefix_arg})"
     )
 
 
@@ -434,64 +456,132 @@ def _collapse_pending_folios(folios: list[str]) -> str:
     return f"#pm({str_lit(span)}, hair: false)"
 
 
+def _render_margin_notes(
+    margin_notes: list[dict[str, Any]],
+    notes: _Notes,
+    *,
+    emitted_page_labels: set[int] | None,
+    indent_host_para: bool,
+    force_table_cutin: bool = False,
+) -> tuple[str, str]:
+    """Return `(pre_cutin_markup, inline_margin_markup)` for a node's margin notes."""
+    cutins: list[str] = []
+    inlines: list[tuple[str, str, str]] = []
+    for m in margin_notes:
+        raw_tagged = str(m.get("tagged_text") or "").strip()
+        if not raw_tagged:
+            continue
+        raw_plain = html.unescape(_PLAIN_STRIP_RE.sub("", raw_tagged)).strip()
+        clean_plain = _DASH_RULE_RE.sub(" ", raw_plain).strip()
+        if not clean_plain:
+            continue
+        clean_tagged = _DASH_RULE_RE.sub(" ", raw_tagged).strip()
+        is_locus = (m.get("role") == "locus") or bool(_RUNNING_LOCUS_RE.match(clean_plain))
+        locus_key = re.sub(r"\s+", " ", clean_plain).strip().upper() if is_locus else ""
+        if is_locus:
+            if locus_key in notes.seen_loci_on_page:
+                continue
+            notes.seen_loci_on_page.add(locus_key)
+            clean_tagged = re.sub(r"</?sc>", "", clean_tagged)
+        max_tok = max((len(tok) for tok in re.split(r"[\s\-–—/]+", clean_plain) if tok), default=0)
+        est_h = math.ceil(max(1, len(clean_plain)) / 13.0) * 10.0 + 8.0
+        body = inline(clean_tagged, notes, emitted_page_labels=emitted_page_labels)
+        role = "locus" if is_locus else "gloss"
+        if force_table_cutin or len(clean_plain) > 180 or max_tok > 24 or (notes.margin_est_pt_on_page + est_h > 215.0):
+            c_args = [*([f"role: {str_lit(role)}"] if role != "gloss" else []), "force-cutin: true"]
+            cutins.append(f"#side-note({', '.join(c_args)})[{body}]")
+        else:
+            notes.margin_est_pt_on_page += est_h
+            inlines.append((body, role, locus_key))
+
+    pre = "".join(cutins) + ("#h(1.1em)" if cutins and indent_host_para else "")
+    if not inlines:
+        return pre, ""
+    if len(inlines) == 1:
+        body, role, locus_key = inlines[0]
+        args: list[str] = []
+        if role != "gloss":
+            args.append(f"role: {str_lit(role)}")
+        if locus_key:
+            args.append(f"key: {str_lit(locus_key)}")
+        arg_str = f"({', '.join(args)})" if args else ""
+        return pre, f"#side-note{arg_str}[{body}]"
+
+    # Group multiple inline margin notes of a single host node into one atomic outer-margin stack so Typst measures
+    # their combined height together and shifts the whole stack upward when anchored near the foot of a page.
+    grouped_items = [
+        (
+            f'#text(size: 6.8pt, style: "normal", tracking: 0.04em, fill: luma(85), number-type: "lining")[#smallcaps[{b}]]'
+            if r == "locus"
+            else b
+        )
+        for b, r, _ in inlines
+    ]
+    return pre, f"#side-note[{'\n\n'.join(grouped_items)}]"
+
+
 def _render_typst_body_node(
     node: dict[str, Any],
     *,
     notes: _Notes,
-    side: str,
+    pre_side: str,
+    in_side: str,
     marks: str,
     en_lbl: str,
     indent: float,
     plates_on_disk: set[str],
     plate_widths: dict[str, int] | None,
     emitted_page_labels: set[int] | None,
+    is_title_leaf: bool = False,
 ) -> str | None:
     kind = node.get("kind")
     tagged = str(node.get("tagged_text") or "")
+    side_all = f"{pre_side}{in_side}"
     if kind == "heading":
-        return f"{en_lbl}{side}#subhead[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+        return f"{en_lbl}{pre_side}#subhead[{marks}{in_side}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
     if kind in ("paragraph", "imprint"):
+        if node.get("glossary_entry"):
+            return f"{en_lbl}{pre_side}#glossary-item[{marks}{in_side}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
         if node.get("opening"):
-            return f"{en_lbl}{side}#opening[{marks}{inline(with_opening_small_caps(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
+            lead_txt = tagged if is_title_leaf else with_opening_small_caps(tagged)
+            return f"{en_lbl}{pre_side}#opening[{marks}{in_side}{inline(lead_txt, notes, emitted_page_labels=emitted_page_labels)}]"
         if kind == "imprint":
-            return (
-                f"{en_lbl}{side}#align(center)[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
-            )
-        return f"{en_lbl}{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n"
+            return f"{en_lbl}{pre_side}#align(center)[{marks}{in_side}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+        return f"{en_lbl}{pre_side}{marks}{in_side}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n"
     if kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
         joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
-        return f"{en_lbl}{side}#quote-block[{marks}{inline(joined, notes, emitted_page_labels=emitted_page_labels)}]"
+        return f"{en_lbl}{pre_side}#quote-block[{marks}{in_side}{inline(joined, notes, emitted_page_labels=emitted_page_labels)}]"
     if kind in ("verse", "epigraph"):
         lines = [ln for ln in tagged.split("\n") if ln.strip()]
         if not lines:
-            return f"{side}{marks}" if (side or marks) else None
+            return f"{side_all}{marks}" if (side_all or marks) else None
         body = ", ".join(
-            f"[{(marks if i == 0 else '')}{inline(ln, notes, emitted_page_labels=emitted_page_labels)}]"
+            f"[{(f'{marks}{in_side}' if i == 0 else '')}{inline(ln, notes, emitted_page_labels=emitted_page_labels)}]"
             for i, ln in enumerate(lines)
         )
         label = node.get("stanza_label")
-        return f"{side}#stanza({str_lit(label) if label else 'none'}, ({body},), {indent:.1f})"
+        return f"{pre_side}#stanza({str_lit(label) if label else 'none'}, ({body},), {indent:.1f})"
     if kind == "figure":
         src = node.get("image_src")
         cap = inline(str(node.get("caption_tagged") or ""), notes, emitted_page_labels=emitted_page_labels)
         if src and str(src) in plates_on_disk:
             px_w = (plate_widths or {}).get(str(src))
             max_w_arg = f", max-w: {max(0.65, px_w / 150.0):.2f}in" if px_w is not None and px_w < 400 else ""
-            return f"{side}{marks}#plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(node.get('alt_text') or ''))}{max_w_arg})"
+            return f"{pre_side}{marks}{in_side}#plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(node.get('alt_text') or ''))}{max_w_arg})"
         miss = esc(str(node.get("placeholder_label") or ""))
-        return f"{side}{marks}#missing[{miss}" + (f" — {cap}]" if cap else "]")
+        return f"{pre_side}{marks}{in_side}#missing[{miss}" + (f" — {cap}]" if cap else "]")
     if kind == "table":
-        return f"{marks}{side}{_table(node, notes, emitted_page_labels=emitted_page_labels)}"
+        return _table(node, notes, emitted_page_labels=emitted_page_labels, prefix=f"{pre_side}{marks}{in_side}")
     if kind == "list_item":
-        return f"{side}#list-item[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+        return f"{pre_side}#list-item[{marks}{in_side}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
     if kind == "toc_entry":
-        return f"{side}#toc-line[{marks}{inline(_flat_lines(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
+        return f"{pre_side}#toc-line[{marks}{in_side}{inline(_flat_lines(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
     if kind == "missing_page_banner":
         pnum = int(node["page_number"]) if node.get("page_number") else None
         pga = _emit_pg_anchor(pnum, emitted_page_labels)
-        return f"{side}{pga}{marks}#missing[{esc(str(node.get('message') or 'A page here could not be read; see the scan.'))}]"
-    if tagged or side or marks:
-        return f"{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n"
+        return f"{side_all}{pga}{marks}#missing[{esc(str(node.get('message') or 'A page here could not be read; see the scan.'))}]"
+    if tagged or side_all or marks:
+        return f"{pre_side}{marks}{in_side}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n"
     return None
 
 
@@ -526,10 +616,11 @@ def _section(
     book_volume: int | None = None,
 ) -> str:
     notes = _Notes(list(sec.get("footnotes") or []), plates_on_disk=plates_on_disk)
+    is_title_leaf = bool(sec.get("is_title_leaf_frontmatter"))
     d_label = str(sec.get("display_label") or "")
     d_title = str(sec.get("display_title") or "")
     runhead = _short_runhead(d_title or str(sec.get("title") or ""))
-    out = [f"#chapter({str_lit(d_label)}, [{esc(d_title)}], [{esc(runhead)}])"]
+    out: list[str] = [] if is_title_leaf else [f"#chapter({str_lit(d_label)}, [{esc(d_title)}], [{esc(runhead)}])"]
     indent = float(sec.get("verse_indent_ch") or 0) * 0.42
     pending_folios: list[str] = []
     pending_anchors: list[str] = []
@@ -563,14 +654,20 @@ def _section(
         marks = "".join(pending_anchors) + _collapse_pending_folios(pending_folios)
         pending_folios.clear()
         pending_anchors.clear()
-        side = "".join(
-            f"#side-note[{inline(str(m.get('tagged_text') or ''), notes, emitted_page_labels=emitted_page_labels)}]"
-            for m in node.get("margin_notes") or []
+        indent_host_para = bool(
+            kind == "paragraph" and not node.get("opening") and not node.get("glossary_entry") and not is_title_leaf
+        )
+        pre_side, in_side = _render_margin_notes(
+            list(node.get("margin_notes") or []),
+            notes,
+            emitted_page_labels=emitted_page_labels,
+            indent_host_para=indent_host_para,
+            force_table_cutin=(kind == "table" and int(node.get("column_count") or 1) >= 6),
         )
         en_lbl = f"#en-anchor({str_lit(str(node['endnote_id']))})" if node.get("endnote_id") else ""
         if is_idx_alpha:
             index_lines.append(
-                f"{side}#index-alpha[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+                f"{pre_side}#index-alpha[{marks}{in_side}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
             )
         elif kind == "index_entry":
             index_lines.extend(
@@ -579,21 +676,23 @@ def _section(
                     inline_fn=lambda s: inline(s, notes, emitted_page_labels=emitted_page_labels),
                     folio_targets=folio_targets,
                     book_volume=book_volume,
-                    side=side,
-                    marks=marks,
+                    side=pre_side,
+                    marks=f"{marks}{in_side}",
                 )
             )
         else:
             rendered = _render_typst_body_node(
                 node,
                 notes=notes,
-                side=side,
+                pre_side=pre_side,
+                in_side=in_side,
                 marks=marks,
                 en_lbl=en_lbl,
                 indent=indent,
                 plates_on_disk=plates_on_disk,
                 plate_widths=plate_widths,
                 emitted_page_labels=emitted_page_labels,
+                is_title_leaf=is_title_leaf,
             )
             if rendered is not None:
                 out.append(rendered)
@@ -602,7 +701,10 @@ def _section(
         out.append("".join(pending_anchors) + _collapse_pending_folios(pending_folios))
     sec_start = int(sec.get("start_page") or 0)
     if sec_start > 0 and emitted_page_labels is not None and sec_start not in emitted_page_labels:
-        out.insert(1, _emit_pg_anchor(sec_start, emitted_page_labels))
+        out.insert(0 if is_title_leaf else 1, _emit_pg_anchor(sec_start, emitted_page_labels))
+    if is_title_leaf:
+        leaf_body = "\n\n".join(out)
+        out = [f"#title-leaf[\n{leaf_body}\n]"]
     unused = notes.unused()
     if unused:
         out.append(_render_typst_unused_notes(unused, notes))
@@ -674,8 +776,46 @@ def _transcode_plate_for_pdf(src_file: Path, dst_jpg: Path) -> None:
         img.save(dst_jpg, format="JPEG", quality=80, optimize=True, progressive=False)
 
 
+def _typst_font_paths() -> list[str]:
+    """Return `assets/fonts` and all its subdirectories so house and vendored fallback faces load automatically."""
+    fonts_root = house_font_dir().parent
+    dirs = [fonts_root, *sorted(p for p in fonts_root.rglob("*") if p.is_dir())]
+    return [str(p) for p in dirs if p.is_dir()]
+
+
+def _resolve_typst_cover(
+    edition_root: Path,
+    cover_png: Path | None,
+    cover_svg: Path | None,
+) -> tuple[str | None, bytes | None]:
+    """Resolve `cover.png` or rasterize `cover.svg` fallback, returning `(typ_cover_ref, staged_png_bytes)`."""
+    png_cand = Path(cover_png) if cover_png is not None and Path(cover_png).is_file() else edition_root / "cover.png"
+    if png_cand.is_file():
+        resolved_png = png_cand.resolve()
+        if resolved_png.is_relative_to(edition_root):
+            return "/" + resolved_png.relative_to(edition_root).as_posix(), None
+        return "/cover.png", resolved_png.read_bytes()
+
+    svg_cand = Path(cover_svg) if cover_svg is not None and Path(cover_svg).is_file() else edition_root / "cover.svg"
+    if svg_cand.is_file():
+        resolved_svg = svg_cand.resolve()
+        png_bytes = rasterize_cover_svg_to_png(resolved_svg, width=1200, height=1800)
+        if png_bytes:
+            rel_ref = (
+                "/" + resolved_svg.relative_to(edition_root).as_posix()
+                if resolved_svg.is_relative_to(edition_root)
+                else "/cover.svg"
+            )
+            return rel_ref, png_bytes
+    return None, None
+
+
 def render_typst_pdf(
-    reading_doc: dict[str, Any], out_dir: str | Path, *, cover_png: Path | None = None
+    reading_doc: dict[str, Any],
+    out_dir: str | Path,
+    *,
+    cover_png: Path | None = None,
+    cover_svg: Path | None = None,
 ) -> dict[str, Any]:
     """Write `<book_id>.typ` and typeset it into `<book_id>.pdf` in `out_dir` (inside the edition folder)."""
     import typst
@@ -701,9 +841,7 @@ def render_typst_pdf(
                 plate_widths[src] = int(im.size[0])
         except Exception:
             pass
-    cover_rel = None
-    if cover_png is not None and cover_png.is_file():
-        cover_rel = "/" + cover_png.resolve().relative_to(edition_root).as_posix()
+    cover_rel, staged_cover_bytes = _resolve_typst_cover(edition_root, cover_png, cover_svg)
     sections = list(reading_doc.get("sections") or [])
     folio_targets = collect_folio_targets(sections)
     book_vol = infer_book_volume(reading_doc)
@@ -736,13 +874,23 @@ def render_typst_pdf(
     typ_path.write_text(source, encoding="utf-8")
     pdf_path = out / f"{book_id}.pdf"
     webp_plates = sorted(s for s in plates_on_disk if s.lower().endswith(".webp"))
+    font_paths = _typst_font_paths()
     try:
-        if webp_plates:
+        if webp_plates or staged_cover_bytes is not None:
             tmp_path = out / f".typst-plates-{book_id}"
             shutil.rmtree(tmp_path, ignore_errors=True)
             tmp_path.mkdir(parents=True, exist_ok=True)
             try:
                 compile_source = source
+                if staged_cover_bytes is not None and cover_rel is not None:
+                    cov_tmp = tmp_path / "cover.png"
+                    cov_tmp.write_bytes(staged_cover_bytes)
+                    cov_tmp_rel = "/" + cov_tmp.resolve().relative_to(edition_root).as_posix()
+                    compile_source = compile_source.replace(
+                        f"#cover-page({str_lit(cover_rel)})",
+                        f"#cover-page({str_lit(cov_tmp_rel)})",
+                        1,
+                    )
                 for idx, src in enumerate(webp_plates):
                     jpg_path = tmp_path / f"plate_{idx:04d}.jpg"
                     _transcode_plate_for_pdf(edition_root / src, jpg_path)
@@ -759,7 +907,7 @@ def render_typst_pdf(
                 typst.compile(
                     str(tmp_typ),
                     output=str(pdf_path),
-                    font_paths=[str(house_font_dir())],
+                    font_paths=font_paths,
                     root=str(edition_root),
                     timestamp=0,
                 )
@@ -769,7 +917,7 @@ def render_typst_pdf(
             typst.compile(
                 str(typ_path),
                 output=str(pdf_path),
-                font_paths=[str(house_font_dir())],
+                font_paths=font_paths,
                 root=str(edition_root),
                 timestamp=0,
             )

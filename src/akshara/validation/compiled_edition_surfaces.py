@@ -354,8 +354,41 @@ def check_onepage_surface(
                 )
 
 
+def find_pdf_offpage_spans(
+    pdf_path: str | Path,
+    *,
+    trim_margin_pt: float = 0.0,
+) -> list[dict[str, Any]]:
+    """Return text spans whose bbox extends outside `[trim_margin_pt, width - trim_margin_pt] x [trim_margin_pt, height - trim_margin_pt]`."""
+    tol = -0.5 if trim_margin_pt <= 0.0 else trim_margin_pt
+    clipped: list[dict[str, Any]] = []
+    inf_clip = fitz.INFINITE_RECT()
+    with fitz.open(pdf_path) as pdf_doc:
+        for page_idx, page in enumerate(pdf_doc, start=1):
+            w = float(page.rect.width)
+            h = float(page.rect.height)
+            for blk in page.get_text("dict", clip=inf_clip).get("blocks", []):
+                for ln in blk.get("lines", []):
+                    for sp in ln.get("spans", []):
+                        txt = str(sp.get("text") or "").strip()
+                        if not txt:
+                            continue
+                        x0, y0, x1, y1 = sp["bbox"]
+                        if x0 < tol or x1 > w - tol or y0 < tol or y1 > h - tol:
+                            clipped.append(
+                                {
+                                    "page": page_idx,
+                                    "bbox": (round(x0, 2), round(y0, 2), round(x1, 2), round(y1, 2)),
+                                    "page_size": (round(w, 2), round(h, 2)),
+                                    "text": txt[:60],
+                                }
+                            )
+    return clipped
+
+
 def check_print_surface(root: Path, errors: list[dict[str, Any]]) -> None:
-    # The print edition must carry the house face (D61) and keep #footnote out of repeated table headers (B5/C2).
+    # The print edition must carry the house face (D61), keep #footnote out of repeated table headers (B5/C2),
+    # and never clip text spans outside page bounds.
     print_dir = root / "print"
     if not print_dir.is_dir():
         return
@@ -379,6 +412,16 @@ def check_print_surface(root: Path, errors: list[dict[str, Any]]) -> None:
                 "print",
                 "house_face_missing",
                 f"Print PDF does not embed EB Garamond ({rel_pdf})",
+                file=rel_pdf,
+            )
+        offpage = find_pdf_offpage_spans(pdf_path)
+        if offpage:
+            first = offpage[0]
+            _err(
+                errors,
+                "print",
+                "print_pdf_offpage_span",
+                f"Print PDF has {len(offpage)} off-page text span(s) (first at p. {first['page']}: {first['text']!r} bbox={first['bbox']}) in {rel_pdf}",
                 file=rel_pdf,
             )
 

@@ -259,12 +259,15 @@ _TEMPLATE = r"""
     align(center, counter(page).display())
   },
 )
-#set footnote.entry(separator: line(length: 22%, stroke: 0.35pt + luma(120)), gap: 0.45em, clearance: 1.1em, indent: 0pt)
+#set footnote.entry(separator: line(length: 22%, stroke: 0.35pt + luma(120)), gap: 0.6em, clearance: 1.1em, indent: 0pt)
 #show footnote.entry: set text(size: 8.6pt)
-#show footnote.entry: set par(leading: 0.5em, first-line-indent: 0pt, hanging-indent: 0.9em)
+#show footnote.entry: set par(leading: 0.58em, first-line-indent: 0pt, hanging-indent: 0.9em)
 #show super: it => {
   if it.typographic {
-    show "*": _ => super(typographic: false, size: 0.92em, baseline: -0.06em, "*")
+    show regex("[*†‡§¶]"): m => {
+      super(typographic: false, size: 0.88em, baseline: -0.06em, text(style: "normal", m))
+      h(0.06em)
+    }
     it
   } else {
     it
@@ -278,37 +281,57 @@ _TEMPLATE = r"""
 #let pg-anchor(n) = [#metadata(none)#label("page-" + str(n))]
 #let en-anchor(id) = [#metadata(none)#label(id)]
 
+#let _margin-step(cur-bot, want-y, item-h, safe-top, bot-lim) = {
+  let min-y = calc.max(safe-top, cur-bot + 6.5pt)
+  let py = calc.max(min-y, want-y)
+  let y = if py + item-h <= bot-lim { py } else { calc.max(min-y, bot-lim - item-h) }
+  (y: y, bot: y + item-h)
+}
+
+#let _margin-prev-bottom(loc, pg-num, safe-top) = {
+  let chs = query(selector(<chapter-open>).before(loc))
+  let sel = if chs.len() > 0 {
+    selector(<margin-mark>).after(chs.last().location()).before(loc)
+  } else {
+    selector(<margin-mark>).before(loc)
+  }
+  let prev = query(sel).filter(m => m.location().page() == pg-num)
+  let cur-bot = safe-top - 7pt
+  for m in prev {
+    let mp = m.location().position()
+    let mv = m.value
+    let st = _margin-step(cur-bot, mp.y + mv.shift, mv.h, safe-top, mv.lim)
+    cur-bot = st.bot
+  }
+  (bot: cur-bot, prev: prev)
+}
+
 // The printed page turns here: its number in the outer margin and, mid-text, a hairline at the place.
 #let pm(n, hair: true) = box(width: 0pt, {
   if hair { place(dx: -0.2pt, dy: -0.72em, line(angle: 90deg, length: 0.86em, stroke: 0.35pt + luma(150))) }
   context {
     let loc = here()
     let pos = loc.position()
-    let prev-ys = query(selector(<pm-mark>).before(loc))
-      .filter(m => m.location().page() == pos.page)
-      .map(m => m.location().position().y)
-    let placed = ()
-    for py in prev-ys {
-      let cy = py
-      for ay in placed {
-        if calc.abs(cy - ay) < 9.5pt { cy = ay + 9.5pt }
-      }
-      placed.push(cy)
-      placed = placed.sorted()
-    }
-    let cy = pos.y
-    for ay in placed {
-      if calc.abs(cy - ay) < 9.5pt { cy = ay + 9.5pt }
-    }
-    let y-adj = cy - pos.y
     let recto = calc.odd(pos.page)
-    let out-m = if page.width > 6.5in { 0.6in } else { 1.02in }
-    let gap = if page.width > 6.5in { 0.04in } else { 0.16in }
-    let x = if recto { page.width - out-m + gap - pos.x } else { out-m - gap - 0.55in - pos.x }
-    place(dx: x, dy: -0.66em + y-adj, box(width: 0.55in,
-      align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n))))
+    let wide-pg = page.width > 6.5in
+    let out-m = if wide-pg { 0.6in } else { 1.02in }
+    let gap = if wide-pg { 0.06in } else { 0.16in }
+    let safe-top = if wide-pg { 0.56in } else { 0.86in }
+    let bot-lim = page.height - (if wide-pg { 0.32in } else { 0.36in })
+    let shift-pt = (-0.66em).to-absolute()
+    let pm-box = if wide-pg {
+      box(width: 0.46in, align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n)))
+    } else {
+      box(width: 0.55in, align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n)))
+    }
+    let sz = measure(pm-box)
+    let st-prev = _margin-prev-bottom(loc, pos.page, safe-top)
+    let st = _margin-step(st-prev.bot, pos.y + shift-pt, sz.height, safe-top, bot-lim)
+    let pm-w = if wide-pg { 0.46in } else { 0.55in }
+    let x = if recto { page.width - out-m + gap - pos.x } else { out-m - gap - pm-w - pos.x }
+    place(dx: x, dy: st.y - pos.y, pm-box)
+    [#metadata((h: sz.height, shift: shift-pt, lim: bot-lim, locus: "")) <margin-mark>]
   }
-  [#metadata(none) <pm-mark>]
 })
 
 #let cover-page(src) = {
@@ -359,11 +382,57 @@ _TEMPLATE = r"""
   align(center, line(length: 1.4em, stroke: 0.4pt + luma(140)))
   v(1.6em)
 }
+#let title-leaf(body) = {
+  pagebreak(weak: true)
+  [#metadata("") <chapter-open>]
+  v(0.85in)
+  set par(justify: false, first-line-indent: 0pt, leading: 0.55em, spacing: 0.85em)
+  set text(hyphenate: false)
+  align(center, block(width: 86%, body))
+}
 #let opening(body) = par(first-line-indent: 0pt, body)
+#let glossary-item(body) = par(first-line-indent: 0pt, hanging-indent: 1.3em, body)
 #let subhead(body) = block(above: 1.3em, below: 0.8em, sticky: true, align(center, text(size: 10.2pt, tracking: 0.06em, body)))
 #let quote-block(body) = pad(left: 1.3em, right: 1.3em, top: 0.15em, bottom: 0.15em,
   text(size: 10.4pt, par(first-line-indent: 0pt, body)))
-#let side-note(body) = block(above: 0.5em, below: 0.3em, sticky: true, pad(left: 1.3em, text(size: 8.6pt, style: "italic", fill: luma(60), par(first-line-indent: 0pt, justify: false, body))))
+#let side-note(body, role: "gloss", key: "", indent-after: false, force-cutin: false) = { let cutin = block(above: 0.45em, below: 0.25em, sticky: true, pad(left: 1.3em, text(size: 8.2pt, style: if role == "locus" { "normal" } else { "italic" }, fill: luma(65), par(first-line-indent: 0pt, hanging-indent: 0pt, leading: 0.48em, justify: false, if role == "locus" { smallcaps(body) } else { body }))));
+  if force-cutin {
+    cutin
+    if indent-after { h(1.1em) }
+  } else {
+    box(width: 0pt, context {
+      let loc = here()
+      let pos = loc.position()
+      let wide-pg = page.width > 6.5in
+      let safe-top = if wide-pg { 0.56in } else { 0.86in }
+      let bot-lim = page.height - (if wide-pg { 0.36in } else { 0.52in })
+      let st-prev = _margin-prev-bottom(loc, pos.page, safe-top)
+      if role == "locus" and key != "" and st-prev.prev.any(m => m.value.locus == key) {
+        []
+      } else {
+        let recto = calc.odd(pos.page)
+        let out-m = if wide-pg { 0.6in } else { 1.02in }
+        let gap = if wide-pg { 0.06in } else { 0.14in }
+        let box-w = if wide-pg { 0.46in } else { 0.76in }
+        let shift-pt = (-0.58em).to-absolute()
+        let note-face = if role == "locus" {
+          text(size: 6.8pt, style: "normal", tracking: 0.04em, fill: luma(85), number-type: "lining", hyphenate: true, smallcaps(body))
+        } else {
+          text(size: 7.0pt, style: "italic", fill: luma(65), hyphenate: true, body)
+        }
+        let note-par = align(if recto { left } else { right }, {
+          set par(leading: 0.42em, spacing: 0.58em, first-line-indent: 0pt, hanging-indent: 0pt, justify: false)
+          note-face
+        })
+        let sz = measure(width: box-w, note-par)
+        let st = _margin-step(st-prev.bot, pos.y + shift-pt, sz.height, safe-top, bot-lim)
+        let x = if recto { page.width - out-m + gap - pos.x } else { out-m - gap - box-w - pos.x }
+        place(dx: x, dy: st.y - pos.y, box(width: box-w, note-par))
+        [#metadata((h: sz.height, shift: shift-pt, lim: bot-lim, locus: key)) <margin-mark>]
+      }
+    })
+  }
+}
 #let stanza(label, lines, indent) = {
   let inner = {
     set par(justify: false, first-line-indent: 0pt, hanging-indent: 1.5em, spacing: 0.63em)
@@ -387,8 +456,9 @@ _TEMPLATE = r"""
   caption: cap, supplement: none, numbering: none,
 )
 #show figure.caption: set text(size: 8.8pt)
-#let book-table(size, cols, wide, cap, body, page-w: none, page-h: 8.5in) = {
+#let book-table(size, cols, wide, cap, body, page-w: none, page-h: 8.5in, prefix: []) = {
   let t = {
+    if prefix != [] { prefix }
     set text(size: size * 1pt, number-type: "lining", number-width: "tabular", hyphenate: true)
     set par(justify: false, first-line-indent: 0pt, leading: 0.4em)
     if cap != [] { block(below: 0.5em, sticky: true, align(center, text(size: (size + 0.8) * 1pt, cap))) }
@@ -420,7 +490,7 @@ _TEMPLATE = r"""
 #let fn-subhead(body) = block(above: 0.55em, below: 0.25em, sticky: true,
   text(size: 8.6pt, style: "italic", par(first-line-indent: 0pt, hanging-indent: 0pt, justify: false, body)))
 #let fn-para(body) = block(above: 0.48em, below: 0.25em,
-  par(first-line-indent: 0pt, hanging-indent: 0pt, leading: 0.5em, body))
+  par(first-line-indent: 0pt, hanging-indent: 0pt, leading: 0.58em, body))
 #let fn-verse(lines) = block(above: 0.45em, below: 0.4em, pad(left: 1.1em, {
   set par(justify: false, first-line-indent: 0pt, hanging-indent: 1em, spacing: 0.35em)
   for l in lines { par(l) }
