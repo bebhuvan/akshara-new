@@ -31,6 +31,8 @@
   "reference_status_counts": {
     "adjudicated": 54
   },
+  "line_wrap_hyphen_count": 90,
+  "line_wrap_hyphen_mismatch_rate": 0.066667,
   "by_class": {
     "diacritics_ligatures": {
       "pages_scored": 13,

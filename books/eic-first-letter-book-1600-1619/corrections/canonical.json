@@ -2481,6 +2481,40 @@
       "reviewer": "scan-check:w2-assembly",
       "note": "250-DPI scan eic_p0549.png (printed p. 457): restore woodcut initial 'I' omitted before 'HAUE since my coming'.",
       "created_at": "2026-12-02T12:00:00+00:00"
+    },
+    {
+      "correction_id": "w2-eic-p0343-b0004-manicule-type",
+      "page_number": 343,
+      "block_id_hint": "p0343-b0004",
+      "anchor_text": "Manicule pointing right",
+      "op": "set_type",
+      "replacement_type": "margin_note",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "200-DPI scan eic_p0343.png (printed p. 251): left-margin pointing hand (☞) is a marginal pointer beside 'England vnder the Comand', not an inline plate severing 'soe laden for England'.",
+      "created_at": "2026-12-02T15:18:00+00:00"
+    },
+    {
+      "correction_id": "w2-eic-p0343-b0004-manicule-glyph",
+      "page_number": 343,
+      "block_id_hint": "p0343-b0004",
+      "anchor_text": "Manicule pointing right",
+      "op": "set_text",
+      "replacement_tagged_text": "☞",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "200-DPI scan eic_p0343.png (printed p. 251): render printed marginal manicule glyph U+261E.",
+      "created_at": "2026-12-02T15:18:00+00:00"
+    },
+    {
+      "correction_id": "w2-eic-p0343-b0005-manicule-join",
+      "page_number": 343,
+      "block_id_hint": "p0343-b0005",
+      "anchor_text": "England vnder the Comand of or Leiuetenante Genrall & thother to goe forward for Cambaia or Bantam as the tyme shall be fitt therevnto, & there shall ",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_continues_from_prev": true,
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "200-DPI scan eic_p0343.png (printed p. 251): join continuous mid-sentence paragraph 'soe laden for England vnder the Comand' interrupted by marginal manicule.",
+      "created_at": "2026-12-02T15:18:00+00:00"
     }
   ]
 }

@@ -64,7 +64,9 @@ def test_tags_all_small_caps_and_rtl_bidi_isolation() -> None:
 
 def test_vendored_ofl_noto_fonts_and_conditional_aux_subsetting(tmp_path: Path) -> None:
     ndir = noto_font_dir()
-    assert (ndir / "OFL.txt").is_file()
+    ofl_txt = (ndir / "OFL.txt").read_text(encoding="utf-8")
+    assert "The Noto Project Authors" in ofl_txt
+    assert "EB Garamond" not in ofl_txt
     files = noto_font_files()
     assert set(files) == {
         "noto-serif",
@@ -628,6 +630,216 @@ def test_reading_edition_toc_labels_heading_note_hoist_frontmatter_quotes_and_gl
     web_leaf = (ed_root / "web" / "chapters" / "01-frontmatter.html").read_text(encoding="utf-8")
     assert "frontmatter-monument" in web_leaf
     assert ">Frontmatter<" not in web_leaf
+
+    val = validate_compiled_edition(ed_root, check_datasets=False)
+    assert val["ok"], val["errors"]
+
+
+def test_d74_toc_links_regressions_and_title_leaf_note_guard(tmp_path: Path) -> None:
+    from akshara.compiler.render_hugo import HUGO_EDITORIAL_CSS
+    from akshara.compiler.render_typst import render_typst_pdf
+
+    assert ".sec-title-note" in HUGO_EDITORIAL_CSS
+
+    sections = [
+        {
+            "section_id": "s1",
+            "slug": "01-frontmatter",
+            "kind": "frontmatter",
+            "title": "Frontmatter",
+            "start_page": 1,
+            "end_page": 2,
+            "printed_start_folio": "i",
+            "nodes": [
+                {"kind": "page_anchor", "page_number": 1, "printed_folio": "i"},
+                {
+                    "kind": "heading",
+                    "level": 1,
+                    "tagged_text": "Frontmatter<sup>[[NOTE:s1-fn-1:1:*]]</sup>",
+                },
+                {"kind": "imprint", "tagged_text": "LONDON: 1924"},
+            ],
+            "footnotes": [
+                {
+                    "note_id": "s1-fn-1",
+                    "label": "*",
+                    "page_number": 1,
+                    "printed_folio": "i",
+                    "tagged_text": "Title leaf editorial note.",
+                }
+            ],
+        },
+        {
+            "section_id": "s2",
+            "slug": "02-contents",
+            "kind": "contents",
+            "title": "Contents",
+            "start_page": 3,
+            "end_page": 4,
+            "printed_start_folio": "v",
+            "nodes": [
+                {"kind": "page_anchor", "page_number": 3, "printed_folio": "v"},
+                {"kind": "page_anchor", "page_number": 4, "printed_folio": "xii"},
+                # A1: Footnote callout inside TOC line (`early-history-of-india-1924` p. 19)
+                {
+                    "kind": "toc_entry",
+                    "tagged_text": (
+                        "<sc>Alexander the Great: the Tivoli Herm</sc><sup>[[NOTE:s2-fn-1:1:1]]</sup> . . 114"
+                    ),
+                },
+                # A3.1: Qualifiers between leaders and folio
+                {"kind": "toc_entry", "tagged_text": "<sc>Indian Coins</sc> . . . <i>To face</i> xii"},
+                {"kind": "toc_entry", "tagged_text": "1. <sc>The Battlefield of the Hydaspes</sc> . <i>page</i> 71"},
+                {"kind": "toc_entry", "tagged_text": "2. <sc>Plan of the Battle</sc>. <i>To face</i> 87"},
+                {"kind": "toc_entry", "tagged_text": "<sc>Mesopotamia</sc> . . . . . . <i>To face page</i> 8"},
+                {"kind": "toc_entry", "tagged_text": "CHAPTER VII.\nFrom Sira to Seringapatam, - - - - - page 1"},
+                {"kind": "toc_entry", "tagged_text": "Indian Expenditure ... ... ... PAGE 281"},
+                # A3.2: Broken spaced folio (`1 8`) & Cunningham ditto column (`- - " - - 63`) stay unlinked plain .toc
+                {"kind": "toc_entry", "tagged_text": "Portuguese progress in the East, . . . . . . . . . 1 8"},
+                {"kind": "toc_entry", "tagged_text": '1675. — put to death - - " - - 1'},
+                # A3.2b: Stacked curly-brace consecutive folios (`indian-shipping` p. 25 `235\n236`)
+                {"kind": "toc_entry", "tagged_text": "Some Indian Ships and Boats . . . 235\n236"},
+                # A3.3: Multi-entry `\n`-separated TOC block (`naoroji-1887` p. 15) & photo-credit subline (`early-travels` p. 14)
+                {
+                    "kind": "toc_entry",
+                    "tagged_text": (
+                        "5. Town Hall Speech (2) ... 313\n\t\t\tGreat Reception Meeting\n\t\t\t(Bombay)... ... ... 316"
+                    ),
+                },
+                {
+                    "kind": "toc_entry",
+                    "tagged_text": (
+                        "<sc>Mildenhall's Tomb</sc> . . . . . . 8\n"
+                        "From a photograph reproduced in <i>Christian Tombs\nin the United Provinces</i>."
+                    ),
+                },
+            ],
+            "footnotes": [
+                {
+                    "note_id": "s2-fn-1",
+                    "label": "1",
+                    "page_number": 3,
+                    "printed_folio": "v",
+                    "tagged_text": "See Frontispiece note.",
+                }
+            ],
+        },
+        {
+            "section_id": "s3",
+            "slug": "03-body",
+            "kind": "chapter",
+            "title": "Chapter I: Body",
+            "start_page": 5,
+            "end_page": 12,
+            "printed_start_folio": "1",
+            "nodes": [
+                {"kind": "page_anchor", "page_number": 5, "printed_folio": "1"},
+                {"kind": "page_anchor", "page_number": 6, "printed_folio": "8"},
+                {"kind": "page_anchor", "page_number": 7, "printed_folio": "71"},
+                {"kind": "page_anchor", "page_number": 8, "printed_folio": "87"},
+                {"kind": "page_anchor", "page_number": 9, "printed_folio": "114"},
+                {"kind": "page_anchor", "page_number": 10, "printed_folio": "235"},
+                {"kind": "page_anchor", "page_number": 11, "printed_folio": "281"},
+                {"kind": "page_anchor", "page_number": 12, "printed_folio": "313"},
+                {"kind": "page_anchor", "page_number": 12, "printed_folio": "316"},
+                {"kind": "paragraph", "tagged_text": "Body prose on all target folios."},
+            ],
+            "footnotes": [],
+        },
+        {
+            "section_id": "s4",
+            "slug": "48-publisher-s-advertisements",
+            "kind": "backmatter",
+            "title": "Publisher's Advertisements",
+            "start_page": 13,
+            "end_page": 13,
+            "nodes": [
+                {"kind": "page_anchor", "page_number": 13, "printed_folio": "916"},
+                {"kind": "toc_entry", "tagged_text": "<sc>Publisher’s Preface</sc> .. .. .. .. .. <sc>Page</sc> i"},
+                {"kind": "toc_entry", "tagged_text": "<sc>Where Farming is a Profitable Pastime</sc> .. 1"},
+            ],
+            "footnotes": [],
+        },
+    ]
+
+    targets = collect_toc_folio_targets(sections)
+    # Direct unit checks on A1, A3.1, A3.2
+    a1 = parse_printed_toc_line(
+        "<sc>Alexander the Great: the Tivoli Herm</sc><sup>[[NOTE:s2-fn-1:1:1]]</sup> . . 114", targets
+    )
+    assert a1 is not None and a1.folio_display == "114"
+    assert ". ." not in a1.label_tagged and "114" not in a1.label_tagged
+    assert "[[NOTE:s2-fn-1:1:1]]" in a1.label_tagged
+
+    for raw_q, exp_disp in (
+        ("<sc>Indian Coins</sc> . . . <i>To face</i> xii", "To face xii"),
+        ("1. <sc>The Battlefield of the Hydaspes</sc> . <i>page</i> 71", "page 71"),
+        ("2. <sc>Plan of the Battle</sc>. <i>To face</i> 87", "To face 87"),
+        ("<sc>Mesopotamia</sc> . . . . . . <i>To face page</i> 8", "To face page 8"),
+        ("CHAPTER VII.\nFrom Sira to Seringapatam, - - - - - page 1", "page 1"),
+        ("Indian Expenditure ... ... ... PAGE 281", "PAGE 281"),
+    ):
+        pq = parse_printed_toc_line(raw_q, targets)
+        assert pq is not None, f"Expected qualifier TOC match for {raw_q!r}"
+        assert pq.folio_display == exp_disp
+        assert ". ." not in pq.label_tagged and "- -" not in pq.label_tagged
+        assert not pq.label_tagged.lower().endswith(("page", "to face", "to face</i>", "page</i>"))
+
+    assert parse_printed_toc_line("Portuguese progress in the East, . . . . . . . . . 1 8", targets) is None
+    assert parse_printed_toc_line('1675. — put to death - - " - - 1', targets) is None
+
+    # End-to-end across One-Page HTML, EPUB 3, Web, Hugo, and Typst
+    master = {
+        "book_id": "d74-toc-guard",
+        "collection": "general-heritage",
+        "edition_tier": "machine_checked",
+        "metadata": {"title": "D74 TOC Guard", "authors": ["Author"], "language": "en"},
+        "quality_summary": {"readiness": {}},
+        "sections": sections,
+    }
+    rd = build_reading_edition(master)
+    # B1: Title-leaf frontmatter must NOT drop its heading note into a suppressed header
+    assert rd["sections"][0]["is_title_leaf_frontmatter"] is True
+    assert not rd["sections"][0].get("title_note_markers")
+
+    ed_root = tmp_path / "d74_ed"
+    ed_root.mkdir(parents=True, exist_ok=True)
+    (ed_root / "EDITORIAL_NOTE.md").write_text("# Note\n", encoding="utf-8")
+    (ed_root / "book_ast.json").write_text(json.dumps(master), encoding="utf-8")
+    render_scholarly_markdown(master, ed_root / "markdown" / "d74-toc-guard.md")
+    render_onepage_html(rd, ed_root / "html" / "d74-toc-guard.html")
+    render_epub3(rd, ed_root / "epub" / "d74-toc-guard.epub")
+    render_web_edition(rd, ed_root / "web", has_pdf=False, has_datasets=False, has_tei=False)
+    render_hugo_edition(rd, ed_root / "web" / "hugo", edition_date="2026-12-02")
+    render_typst_pdf(rd, ed_root / "print")
+    typ_src = (ed_root / "print" / "d74-toc-guard.typ").read_text(encoding="utf-8")
+
+    web_toc = (ed_root / "web" / "chapters" / "02-contents.html").read_text(encoding="utf-8")
+    assert ". . 114" not in web_toc
+    assert ">235, 236</a>" in web_toc
+    assert ">313</a>" in web_toc and ">316</a>" in web_toc
+    assert "Christian Tombs in the United Provinces" in web_toc
+    assert ". . . . . . 8" not in web_toc
+    assert ". . . . . . . . . 1 8" in web_toc  # untouched diplomatic line, no false link to p. 8!
+
+    # A2: Backmatter advertisements must have ZERO `.toc-pg` links across Web, HTML, EPUB 3, Hugo, and Typst!
+    web_ads = (ed_root / "web" / "chapters" / "48-publisher-s-advertisements.html").read_text(encoding="utf-8")
+    assert "toc-pg" not in web_ads and "printed-toc-linked" not in web_ads
+    hugo_ads = (ed_root / "web" / "hugo" / "chapters" / "48-publisher-s-advertisements.md").read_text(encoding="utf-8")
+    assert "toc-pg" not in hugo_ads
+    op_ads = (
+        (ed_root / "html" / "d74-toc-guard.html")
+        .read_text(encoding="utf-8")
+        .split('id="48-publisher-s-advertisements"')[-1]
+    )
+    assert "toc-pg" not in op_ads and "toc-linked" not in op_ads
+    with zipfile.ZipFile(ed_root / "epub" / "d74-toc-guard.epub") as zf:
+        epub_ads = zf.read("EPUB/text/48-publisher-s-advertisements.xhtml").decode("utf-8")
+        assert "toc-pg" not in epub_ads and "toc-linked" not in epub_ads
+    assert "Where Farming is a Profitable Pastime" in typ_src
+    assert "#toc-line[#smallcaps[Where Farming is a Profitable Pastime]" in typ_src
+    assert "link(<page-" not in typ_src.split("Advertisements")[-1]
+    assert ". . 114" not in typ_src
 
     val = validate_compiled_edition(ed_root, check_datasets=False)
     assert val["ok"], val["errors"]

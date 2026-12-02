@@ -37,7 +37,7 @@ from akshara.compiler.inline_markers import (
     NOTE_TOKEN_RE as _NOTE_RE,
 )
 from akshara.compiler.reading_edition import with_opening_small_caps
-from akshara.compiler.toc_links import collect_toc_folio_targets, render_printed_toc_typst
+from akshara.compiler.toc_links import collect_toc_folio_targets, render_printed_toc_typst, should_link_section_toc
 from akshara.compiler.typst_template import (
     _TEMPLATE,
     _plan_fn_table_layout,
@@ -439,10 +439,10 @@ def _table(
     parts += [*body, "table.hline(stroke: 0.6pt)"]
     wide = str_lit(wide_flag)
     page_w_arg = f", page-w: {page_w_in:.1f}in" if page_w_in is not None else ""
-    prefix_arg = f", prefix: [{prefix}]" if prefix else ""
+    prefix_arg = f"prefix: [{prefix}], " if prefix else ""
     return (
-        f"#book-table({size}, {cols}, {wide}, [{caption}], "
-        f"table(columns: {col_spec}, stroke: none, inset: (x: {inset_x}em, y: 0.22em), {', '.join(parts)}){page_w_arg}{prefix_arg})"
+        f"#book-table({prefix_arg}{size}, {cols}, {wide}, [{caption}], "
+        f"table(columns: {col_spec}, stroke: none, inset: (x: {inset_x}em, y: 0.22em), {', '.join(parts)}){page_w_arg})"
     )
 
 
@@ -875,7 +875,7 @@ def render_typst_pdf(
             plate_widths,
             emitted_page_labels=emitted_page_labels,
             folio_targets=folio_targets,
-            toc_targets=toc_targets,
+            toc_targets=toc_targets if should_link_section_toc(s) else None,
             book_volume=book_vol,
         )
         for s in sections

@@ -3,7 +3,8 @@
 Shared across One-Page HTML, EPUB 3, Editorial Web Reader, Hugo, and Typst PDF so printed
 Table of Contents lines with trailing Roman or Arabic folios (`FOREWORD . . . vii`,
 `I. <sc>The Dutt Family</sc> . . . 1`, `Introduction .. i—xlii`) lose ugly raw dot leaders
-and gain live folio links, while synopsis-only lines and non-target years stay plain `.toc` lines.
+and gain live folio links, while synopsis-only lines, backmatter publisher advertisements,
+and non-target years stay plain `.toc` lines.
 """
 
 from __future__ import annotations
@@ -21,25 +22,45 @@ _FRONT_ROMAN_KINDS = frozenset({"frontmatter", "preface", "introduction", "conte
 _BODY_ARABIC_EXCLUDE = frozenset(
     {"frontmatter", "preface", "contents", "half_title", "title_page", "colophon", "index"}
 )
+_LINKABLE_TOC_SECTION_KINDS = frozenset({"frontmatter", "contents", "preface", "introduction", "appendix"})
 _ROMAN_RE = re.compile(r"^(?!$)M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$", re.IGNORECASE)
 _PAGE_COL_HEADER_RE = re.compile(
     r"^\s*((?:</?(?:sc|i|b)>|\s)*pages?\.?(?:</?(?:sc|i|b)>|\s)*)\n+([\s\S]+)$", re.IGNORECASE
 )
+_RAW_LEADER_RUN_RE = re.compile(r"(?:\.\s*){2,}|[·…]{2,}|(?:\s+[-–—]){2,}")
+_DANGLING_QUAL_END_RE = re.compile(r"\b(?:page|pages|to\s+face|facing)\s*$", re.IGNORECASE)
 _LEADER_TAIL_RE = re.compile(
     r"^(.*?)(?:\s*(?:(?:\.\s*){2,}|(?:[·…]\s*)+|(?:\s+[-–—]){2,})\s*)"
-    r"([ivxlcdmIVXLCDM]{1,8}|\d{1,4})\.?(?:\s*(?:--|[–—-])\s*([ivxlcdmIVXLCDM]{1,8}|\d{1,4})\.?)?\s*$"
+    r"(?:(?:to\s+face(?:\s+pages?)?|facing(?:\s+pages?)?|pages?|pp?\.)\s+)?"
+    r"([ivxlcdmIVXLCDM]{1,8}|\d{1,4})\.?(?:\s*(?:--|[–—-]|,)\s*([ivxlcdmIVXLCDM]{1,8}|\d{1,4})\.?)?\s*$",
+    re.IGNORECASE,
+)
+_QUALIFIED_TAIL_RE = re.compile(
+    r"^(.*?[^\s.—–\-])(?:\s+\.|\.)?\s+"
+    r"(?:to\s+face(?:\s+pages?)?|facing(?:\s+pages?)?|pages?)\s+"
+    r"([ivxlcdmIVXLCDM]{1,8}|\d{1,4})\.?(?:\s*(?:--|[–—-]|,)\s*([ivxlcdmIVXLCDM]{1,8}|\d{1,4})\.?)?\s*$",
+    re.IGNORECASE,
 )
 _PLAIN_TAIL_RE = re.compile(
     r"^(.*?[^\s.—–\-])(\s+)([ivxlcdmIVXLCDM]{1,8}|\d{1,4})(?:\s*(?:--|[–—-])\s*([ivxlcdmIVXLCDM]{1,8}|\d{1,4}))?\s*$"
 )
 _NON_TOC_LABEL_END_RE = re.compile(
     r"(?:\b(?:in|of|to|from|since|until|about|after|before|between|during|anno|year|years|vol|vols|no|nos|"
-    r"part|book|chap|chapter|section|sect|appendix|plate|table|fig)\.?|\b(?:b\.\s*c|a\.\s*d)\.?|[,;:])$",
+    r"part|book|chap|chapter|section|sect|appendix|plate|table|fig|page|pages|p|pp|face|facing)\.?|"
+    r"\b(?:b\.\s*c|a\.\s*d)\.?|[,;:])$",
     re.IGNORECASE,
 )
 _BARE_STRUCTURAL_LABEL_RE = re.compile(
     r"^(?:chapter|chap|book|part|section|sect|appendix|volume|vol|lecture|letter|plate|table|no)\.?$", re.IGNORECASE
 )
+_COMPLETED_LINE_RE = re.compile(
+    r"(?:(?:\.\s*){2,}|(?:[·…]\s*)+|(?:\s+[-–—]){2,})\s*"
+    r"(?:(?:to\s+face(?:\s+pages?)?|facing(?:\s+pages?)?|pages?|pp?\.)\s+)?"
+    r"(?:[ivxlcdmIVXLCDM]{1,8}|\d{1,4})\.?\s*$",
+    re.IGNORECASE,
+)
+_BARE_FOLIO_LINE_RE = re.compile(r"^\s*(?:[ivxlcdmIVXLCDM]{1,8}|\d{1,4})\.?\s*$")
+_STACKED_CONSECUTIVE_FOLIOS_RE = re.compile(r"(\d{1,4})\s*\n\s*(\d{1,4})(\s*)$")
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +72,15 @@ class PrintedTocLink:
     header_prefix_tagged: str = ""
     end_target_slug: str | None = None
     end_target_page: int | None = None
+
+
+def should_link_section_toc(sec: dict[str, Any]) -> bool:
+    """Enable printed `toc_entry` linking only for genuine frontmatter/TOC/illustration/appendix lists,
+    excluding `backmatter` publisher advertisements and demoted `original_volume` leaves.
+    """
+    if sec.get("reading_group") == "original_volume":
+        return False
+    return str(sec.get("kind") or "").strip().lower() in _LINKABLE_TOC_SECTION_KINDS
 
 
 def collect_toc_folio_targets(
@@ -117,23 +147,81 @@ def _lookup_toc_folio(
 
 
 def _clip_tagged_prefix(tagged_line: str, plain_char_count: int) -> str:
-    if "[[" in tagged_line:
-        return re.sub(r"(?:\s*(?:\.\s*|[·…]\s*|\s+[-–—]))+\s*$", "", tagged_line).strip()
     _, plain, spans = parse_tagged_text(tagged_line)
-    prefix = plain[:plain_char_count].rstrip(" .·…\t")
+    offset = len(plain) - len(plain.lstrip())
+    prefix = plain[: offset + plain_char_count].rstrip(" .·…\t")
+    if prefix.count("[[") != prefix.count("]]"):
+        return ""
     clipped = [
         {"style": sp.style, "start": sp.start, "end": min(len(prefix), sp.end)}
         for sp in spans
         if sp.start < len(prefix) and min(len(prefix), sp.end) > sp.start
     ]
-    return serialize_tagged_text(prefix, clipped)
+    return serialize_tagged_text(prefix, clipped).lstrip()
+
+
+def _normalize_stacked_folios(text: str) -> str:
+    return _STACKED_CONSECUTIVE_FOLIOS_RE.sub(
+        lambda m: f"{m.group(1)}, {m.group(2)}{m.group(3)}" if int(m.group(2)) == int(m.group(1)) + 1 else m.group(0),
+        text,
+    )
+
+
+def _split_toc_subentries(tagged_text: str) -> list[str]:
+    if "\n" not in tagged_text:
+        return [tagged_text]
+    work = _normalize_stacked_folios(tagged_text)
+    if "\n" not in work:
+        return [work]
+    _, _, spans_all = parse_tagged_text(work)
+    raw_lines = work.split("\n")
+    chunks: list[str] = []
+    cur: list[str] = []
+    consumed_plain_len = 0
+    for idx, ln in enumerate(raw_lines):
+        cur.append(ln)
+        joined = "\n".join(cur)
+        plain_joined = parse_tagged_text(joined)[1]
+        split_pos = consumed_plain_len + len(plain_joined)
+        span_crosses_here = any(sp.start < split_pos < sp.end for sp in spans_all)
+        rem = "\n".join(raw_lines[idx + 1 :]).strip()
+        if (
+            rem
+            and not span_crosses_here
+            and _COMPLETED_LINE_RE.search(plain_joined.strip())
+            and not _BARE_FOLIO_LINE_RE.match(rem.split("\n", 1)[0])
+        ):
+            chunks.append(joined)
+            consumed_plain_len = split_pos + 1
+            cur = []
+    if cur and "\n".join(cur).strip():
+        chunks.append("\n".join(cur))
+    return chunks or [work]
+
+
+def _extract_toc_tail(plain_clean: str) -> tuple[str, str, str | None, bool] | None:
+    m = _LEADER_TAIL_RE.match(plain_clean)
+    if m:
+        return m.group(1).rstrip(" .·…\t"), m.group(2), m.group(3), True
+    mq = _QUALIFIED_TAIL_RE.match(plain_clean)
+    if mq and not _RAW_LEADER_RUN_RE.search(mq.group(1)):
+        return mq.group(1).rstrip(" .·…\t"), mq.group(2), mq.group(3), True
+    if len(plain_clean) > 160 or ";" in plain_clean or _RAW_LEADER_RUN_RE.search(plain_clean):
+        return None
+    m2 = _PLAIN_TAIL_RE.match(plain_clean)
+    if not m2:
+        return None
+    label_plain = m2.group(1).rstrip()
+    if _NON_TOC_LABEL_END_RE.search(label_plain) or _BARE_STRUCTURAL_LABEL_RE.fullmatch(label_plain.strip()):
+        return None
+    return label_plain, m2.group(3), m2.group(4), False
 
 
 def parse_printed_toc_line(tagged_text: str, folio_targets: dict[str, tuple[str, int]] | None) -> PrintedTocLink | None:
     """Parse a printed TOC line into `PrintedTocLink` when its trailing Roman/Arabic page resolves in `folio_targets`."""
     if not folio_targets or not tagged_text:
         return None
-    header_prefix, work = "", tagged_text
+    header_prefix, work = "", _normalize_stacked_folios(tagged_text)
     m_hdr = _PAGE_COL_HEADER_RE.match(work)
     if m_hdr:
         header_prefix, work = re.sub(r"\s+", " ", m_hdr.group(1)).strip(), m_hdr.group(2)
@@ -143,23 +231,15 @@ def parse_printed_toc_line(tagged_text: str, folio_targets: dict[str, tuple[str,
     if not plain_clean:
         return None
 
-    has_leaders = False
-    m = _LEADER_TAIL_RE.match(plain_clean)
-    if m:
-        has_leaders = True
-        label_plain, p1, p2 = m.group(1).rstrip(" .·…\t"), m.group(2), m.group(3)
-    else:
-        if len(plain_clean) > 160 or ";" in plain_clean:
-            return None
-        m2 = _PLAIN_TAIL_RE.match(plain_clean)
-        if not m2:
-            return None
-        label_plain, p1, p2 = m2.group(1).rstrip(), m2.group(3), m2.group(4)
-        if _NON_TOC_LABEL_END_RE.search(label_plain) or _BARE_STRUCTURAL_LABEL_RE.fullmatch(label_plain.strip()):
-            return None
-
+    tail = _extract_toc_tail(plain_clean)
+    if tail is None:
+        return None
+    label_plain, p1, p2, has_leaders = tail
     if not label_plain or (_BARE_STRUCTURAL_LABEL_RE.fullmatch(label_plain.strip()) and not has_leaders):
         return None
+    if _RAW_LEADER_RUN_RE.search(label_plain) or _DANGLING_QUAL_END_RE.search(label_plain):
+        return None
+
     start_hit = _lookup_toc_folio(p1, folio_targets, has_leaders=has_leaders)
     if start_hit is None:
         return None
@@ -167,6 +247,9 @@ def parse_printed_toc_line(tagged_text: str, folio_targets: dict[str, tuple[str,
     folio_disp = re.sub(r"--+", "–", plain_clean[len(label_plain) :].lstrip(" .·…-–—\t").strip())
     label_tagged = _clip_tagged_prefix(flat_tagged, len(label_plain))
     if not label_tagged.strip():
+        return None
+    lbl_check = parse_tagged_text(label_tagged)[1]
+    if _RAW_LEADER_RUN_RE.search(lbl_check) or _DANGLING_QUAL_END_RE.search(lbl_check):
         return None
     return PrintedTocLink(
         label_tagged=label_tagged,
@@ -179,21 +262,18 @@ def parse_printed_toc_line(tagged_text: str, folio_targets: dict[str, tuple[str,
     )
 
 
-def render_printed_toc_html(
-    tagged_text: str,
+def _render_single_toc_html(
+    sub_tagged: str,
     *,
     inline_fn: Callable[[str], str],
     folio_targets: dict[str, tuple[str, int]] | None,
     build_href: Callable[[str, int], str],
-    row_class: str = "toc toc-linked",
-    plain_class: str = "toc",
-    prefix_html: str = "",
-    xhtml: bool = False,
+    row_class: str,
+    plain_class: str,
+    prefix_html: str,
 ) -> str:
-    """Render a `toc_entry` as a flex dot-leader row with a live folio `<a href>`, or plain `<p>` for synopses."""
-    _ = xhtml
-    flat = re.sub(r"\s*\n\s*", " ", re.sub(r"-\s*\n\s*(?=\d)", "-", tagged_text))
-    parsed = parse_printed_toc_line(tagged_text, folio_targets)
+    flat = re.sub(r"\s*\n\s*", " ", re.sub(r"-\s*\n\s*(?=\d)", "-", sub_tagged))
+    parsed = parse_printed_toc_line(sub_tagged, folio_targets)
     if parsed is None:
         return f'<p class="{plain_class}">{prefix_html}{inline_fn(flat)}</p>'
     hdr = (
@@ -209,6 +289,55 @@ def render_printed_toc_html(
     )
 
 
+def render_printed_toc_html(
+    tagged_text: str,
+    *,
+    inline_fn: Callable[[str], str],
+    folio_targets: dict[str, tuple[str, int]] | None,
+    build_href: Callable[[str, int], str],
+    row_class: str = "toc toc-linked",
+    plain_class: str = "toc",
+    prefix_html: str = "",
+    xhtml: bool = False,
+) -> str:
+    """Render a `toc_entry` as flex dot-leader row(s) with live folio `<a href>`, or plain `<p>` for synopses."""
+    _ = xhtml
+    parts = _split_toc_subentries(tagged_text) if folio_targets else [tagged_text]
+    return "\n".join(
+        _render_single_toc_html(
+            sub,
+            inline_fn=inline_fn,
+            folio_targets=folio_targets,
+            build_href=build_href,
+            row_class=row_class,
+            plain_class=plain_class,
+            prefix_html=prefix_html if idx == 0 else "",
+        )
+        for idx, sub in enumerate(parts)
+    )
+
+
+def _render_single_toc_typst(
+    sub_tagged: str,
+    *,
+    inline_fn: Callable[[str], str],
+    esc_fn: Callable[[str], str],
+    folio_targets: dict[str, tuple[str, int]] | None,
+    side: str,
+    marks: str,
+) -> str:
+    flat = re.sub(r"\s*\n\s*", " ", re.sub(r"-\s*\n\s*(?=\d)", "-", sub_tagged))
+    parsed = parse_printed_toc_line(sub_tagged, folio_targets)
+    if parsed is None:
+        return f"{side}#toc-line[{marks}{inline_fn(flat)}]"
+    hdr = f"#toc-line[{inline_fn(parsed.header_prefix_tagged)}]\n" if parsed.header_prefix_tagged else ""
+    return (
+        f"{hdr}{side}#block(spacing: 0.45em, grid(columns: (auto, 1fr, auto), gutter: 0.45em, align: bottom, "
+        f"[{marks}{inline_fn(parsed.label_tagged)}], repeat[.], "
+        f"[#link(<page-{parsed.target_page}>)[{esc_fn(parsed.folio_display)}]]))"
+    )
+
+
 def render_printed_toc_typst(
     tagged_text: str,
     *,
@@ -218,14 +347,16 @@ def render_printed_toc_typst(
     side: str = "",
     marks: str = "",
 ) -> str:
-    """Typst companion helper for 3-line integration in `render_typst.py` on merge."""
-    flat = re.sub(r"\s*\n\s*", " ", re.sub(r"-\s*\n\s*(?=\d)", "-", tagged_text))
-    parsed = parse_printed_toc_line(tagged_text, folio_targets)
-    if parsed is None:
-        return f"{side}#toc-line[{marks}{inline_fn(flat)}]"
-    hdr = f"#toc-line[{inline_fn(parsed.header_prefix_tagged)}]\n" if parsed.header_prefix_tagged else ""
-    return (
-        f"{hdr}{side}#block(spacing: 0.45em, grid(columns: (auto, 1fr, auto), gutter: 0.45em, align: bottom, "
-        f"[{marks}{inline_fn(parsed.label_tagged)}], repeat[.], "
-        f"[#link(<page-{parsed.target_page}>)[{esc_fn(parsed.folio_display)}]]))"
+    """Typst companion helper for printed `toc_entry` rows."""
+    parts = _split_toc_subentries(tagged_text) if folio_targets else [tagged_text]
+    return "\n".join(
+        _render_single_toc_typst(
+            sub,
+            inline_fn=inline_fn,
+            esc_fn=esc_fn,
+            folio_targets=folio_targets,
+            side=side if idx == 0 else "",
+            marks=marks if idx == 0 else "",
+        )
+        for idx, sub in enumerate(parts)
     )

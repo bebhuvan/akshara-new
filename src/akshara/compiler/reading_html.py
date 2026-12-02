@@ -27,7 +27,7 @@ from akshara.compiler.inline_markers import (
     NOTE_TOKEN_RE as _NOTE_RE,
 )
 from akshara.compiler.reading_edition import verse_inner_html, with_opening_small_caps
-from akshara.compiler.toc_links import render_printed_toc_html
+from akshara.compiler.toc_links import render_printed_toc_html, should_link_section_toc
 from akshara.core.tags import split_tagged_lines
 
 _TOKEN_RE = re.compile(r"(\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
@@ -89,7 +89,11 @@ class Chapter:
         self.seen_pages: set[str] = set()
         self.emitted_page_nums: set[int] = emitted_page_nums if emitted_page_nums is not None else set()
         self.folio_targets = folio_targets
-        self.toc_folio_targets = toc_folio_targets if toc_folio_targets is not None else folio_targets
+        self.toc_folio_targets = (
+            (toc_folio_targets if toc_folio_targets is not None else folio_targets)
+            if should_link_section_toc(sec)
+            else None
+        )
         self.book_volume = book_volume
         self.build_index_href = build_index_href
         # While a note's own text is rendered, a sub-note it cites is listed right after it (D71).
@@ -369,7 +373,7 @@ def chapter_html(
         xhtml=xhtml,
         emitted_page_nums=emitted_page_nums,
         folio_targets=folio_targets,
-        toc_folio_targets=toc_folio_targets,
+        toc_folio_targets=toc_folio_targets if should_link_section_toc(sec) else None,
         book_volume=book_volume,
         build_index_href=build_index_href,
     )

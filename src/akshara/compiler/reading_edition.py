@@ -582,15 +582,17 @@ def build_reading_edition(
         sec_kind = str(sec.get("kind") or "").strip().lower()
         nodes, folded = fold_stanza_labels(list(sec.get("nodes") or []))
         nodes, joined = join_split_stanzas(nodes)
+        fm_mode = _classify_frontmatter_section(sec, nodes)
         hoisted_notes: list[str] = []
-        nodes, _ = drop_repeated_headings(nodes, sec_title, hoisted_note_tokens=hoisted_notes)
+        nodes, _ = drop_repeated_headings(
+            nodes, sec_title, hoisted_note_tokens=None if fm_mode == "title_leaf" else hoisted_notes
+        )
         rebase_section_heading_levels([n for n in nodes if not n.get("hoisted_to_title")])
         for node in nodes:
             if node.get("kind") == "epigraph":
                 node["prose"] = is_prose_epigraph(node)
 
         is_gloss = _is_glossary_section(sec)
-        fm_mode = _classify_frontmatter_section(sec, nodes)
         if is_gloss:
             sec["is_glossary"] = True
             for node in nodes:

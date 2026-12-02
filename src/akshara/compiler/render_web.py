@@ -46,7 +46,7 @@ from akshara.compiler.reading_edition import (
     verse_inner_html,
     with_opening_small_caps,
 )
-from akshara.compiler.toc_links import collect_toc_folio_targets, render_printed_toc_html
+from akshara.compiler.toc_links import collect_toc_folio_targets, render_printed_toc_html, should_link_section_toc
 from akshara.compiler.web_assets import _SEARCH_MODAL_HTML, EDITORIAL_CSS, READER_JS
 from akshara.compiler.web_helpers import (
     DEFAULT_PROOFING_APP_URL,
@@ -573,7 +573,7 @@ class _WebSectionCtx:
             return render_printed_toc_html(
                 str(node["tagged_text"]),
                 inline_fn=self.inline,
-                folio_targets=self.toc_folio_targets or self.folio_targets,
+                folio_targets=self.toc_folio_targets,
                 build_href=lambda t_slug, t_pnum: (
                     f"#page-{t_pnum}" if t_slug == self.cur_slug else f"{t_slug}.html#page-{t_pnum}"
                 ),
@@ -725,7 +725,7 @@ def _render_section_html(
         proof_base_url=proof_base_url,
         scans_rel_prefix=scans_rel_prefix,
         folio_targets=folio_targets,
-        toc_folio_targets=toc_folio_targets,
+        toc_folio_targets=(toc_folio_targets or folio_targets) if should_link_section_toc(sec) else None,
     )
     d_label, d_title, nav_title, is_title_leaf = _resolve_section_display(sec)
     header_title_html = ctx.inline(str(sec["title_tagged"])) if sec.get("title_tagged") else html.escape(d_title)

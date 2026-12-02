@@ -43,7 +43,7 @@ from akshara.compiler.inline_markers import (
     NOTE_PLACEHOLDER_SUP_RE as _NOTE_PLACEHOLDER_HTML_RE,
 )
 from akshara.compiler.reading_edition import split_display_title, verse_inner_html, with_opening_small_caps
-from akshara.compiler.toc_links import collect_toc_folio_targets, render_printed_toc_html
+from akshara.compiler.toc_links import collect_toc_folio_targets, render_printed_toc_html, should_link_section_toc
 from akshara.compiler.web_helpers import (
     DEFAULT_PROOFING_APP_URL as DEFAULT_PROOFING_APP_URL,
 )
@@ -64,6 +64,7 @@ HUGO_EDITORIAL_CSS = """/* Fine-press inline & apparatus typography tokens for H
 .printed-toc-linked { display: flex; align-items: baseline; gap: 0.45em; padding-left: 0; text-indent: 0; }
 .printed-toc-linked .toc-leader { flex: 1 1 1.5em; border-bottom: 1px dotted currentColor; opacity: 0.35; margin: 0 0.2em; transform: translateY(-0.22em); }
 .printed-toc-linked .toc-pg { flex: none; font-variant-numeric: lining-nums tabular-nums; text-decoration: none; }
+.sec-title-note { text-align: center; margin: -0.6rem 0 1.2rem; font-size: 0.9rem; }
 .fn-multiback { margin-left: 0.35em; font-size: 0.8em; white-space: nowrap; }
 """
 
@@ -559,7 +560,11 @@ def _render_hugo_section_body_html(
         archive_id=(ast_doc.get("metadata") or {}).get("archive_id"),
         cur_file_slug=cur_file_slug,
         folio_targets=folio_targets,
-        toc_folio_targets=toc_folio_targets if toc_folio_targets is not None else folio_targets,
+        toc_folio_targets=(
+            (toc_folio_targets if toc_folio_targets is not None else folio_targets)
+            if should_link_section_toc(sec)
+            else {}
+        ),
         table_csv_map=table_csv_map,
         proof_base_url=proof_base_url,
         slug_to_file_slug=slug_to_file_slug,
