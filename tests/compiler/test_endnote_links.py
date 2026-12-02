@@ -187,3 +187,84 @@ def test_back_of_book_endnote_linking_and_all_renderers(tmp_path: Path) -> None:
     md_txt = md_p.read_text(encoding="utf-8")
     assert f"<sup>[1](#{eid_1_1})</sup>" in md_txt
     assert f'<a id="{eid_1_1}"></a>' in md_txt
+
+
+def test_endnotes_in_table_and_list_items_pass_hugo_link_validation(tmp_path: Path) -> None:
+    import shutil
+    from collections import Counter
+
+    from akshara.extraction.normalize import normalize_wire_page
+    from akshara.validation.compiled_edition_surfaces import check_hugo_surface
+
+    src_root = RepoPaths.from_root().root
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(src_root / sub, tmp_path / sub)
+    repo = RepoPaths.from_root(tmp_path)
+    cfg = BookConfig(
+        book_id="table-list-endnotes",
+        title="Table & List Endnotes",
+        authors=["Author"],
+        publication_year=1910,
+        collection="indian-economic-history",
+    )
+    cfg.save(paths=repo)
+    p1, b1 = normalize_wire_page(
+        {
+            "printed_folio": "1",
+            "blocks": [
+                {"type": "heading", "heading_level": 1, "bbox": [100, 100, 900, 140], "text": "CHAPTER I"},
+                {"type": "table_caption", "bbox": [100, 160, 900, 190], "text": "Table I<sup>1</sup>"},
+                {"type": "table_row", "role": "header", "bbox": [100, 200, 900, 230], "cells": [{"text": "Year"}]},
+                {
+                    "type": "table_row",
+                    "role": "body",
+                    "bbox": [100, 240, 900, 270],
+                    "cells": [{"text": "1890<sup>2</sup>"}],
+                },
+                {"type": "table_row", "role": "body", "bbox": [100, 280, 900, 310], "cells": [{"text": "1891"}]},
+                {"type": "list_item", "bbox": [100, 330, 900, 370], "text": "1. Summary item<sup>3</sup>"},
+            ],
+        },
+        page_number=1,
+        page_count=2,
+        source_page_sha256="1" * 64,
+        provenance={"model": "mock-v1", "provider": "mock"},
+    )
+    p2, b2 = normalize_wire_page(
+        {
+            "printed_folio": "2",
+            "blocks": [
+                {"type": "heading", "heading_level": 1, "bbox": [100, 100, 900, 140], "text": "APPENDIX NOTES"},
+                {"type": "heading", "heading_level": 2, "bbox": [100, 150, 900, 180], "text": "Notes to Chapter I"},
+                {"type": "body", "bbox": [100, 200, 900, 240], "text": "<sup>1</sup> Caption endnote."},
+                {"type": "body", "bbox": [100, 250, 900, 290], "text": "<sup>2</sup> Cell endnote."},
+                {"type": "body", "bbox": [100, 300, 900, 340], "text": "<sup>3</sup> List item endnote."},
+            ],
+        },
+        page_number=2,
+        page_count=2,
+        source_page_sha256="2" * 64,
+        provenance={"model": "mock-v1", "provider": "mock"},
+    )
+    env = {
+        "version": "block-ir-v2",
+        "book_id": "table-list-endnotes",
+        "run_id": "r1",
+        "page_count": 2,
+        "source_pdf_sha256": "c" * 64,
+        "pages": [p1, p2],
+        "blocks": b1 + b2,
+    }
+    ast_doc = build_book_ast(cfg, env, paths=repo)
+    ed_root = tmp_path / "edition"
+    reading_doc = build_reading_edition(ast_doc)
+    render_hugo_edition(reading_doc, ed_root / "web" / "hugo", edition_date="2026-12-01")
+
+    errors: list[dict[str, Any]] = []
+    check_hugo_surface(ed_root, Counter(), errors)
+    assert errors == []
+    ch1_slug = ast_doc["sections"][0]["slug"]
+    notes_slug = ast_doc["sections"][1]["slug"]
+    ch1_md = (ed_root / "web" / "hugo" / "chapters" / f"{ch1_slug}.md").read_text(encoding="utf-8")
+    for n in (1, 2, 3):
+        assert f"/books/table-list-endnotes/chapters/{notes_slug}/#sec-02-en-sec-01-{n}" in ch1_md

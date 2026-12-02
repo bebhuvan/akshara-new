@@ -300,3 +300,44 @@ def test_wrapped_hanging_indent_index_entries_stay_flat_and_double_dittos_stay_s
     assert [s["level"] for s in fleet["subentries"]] == [1, 1]
     assert [s["plain_text"] for s in fleet["subentries"]] == ["„ of Mahmud, 201", "„ „ Portuguese, 201"]
     assert all("subentries" not in s for s in fleet["subentries"])
+
+
+def test_ditto_entry_with_three_sublevels_stays_within_closed_book_ast_schema(tmp_path: Path) -> None:
+    import shutil
+
+    src_root = RepoPaths.from_root().root
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(src_root / sub, tmp_path / sub)
+    repo = RepoPaths.from_root(tmp_path)
+    cfg = BookConfig(
+        book_id="ditto-sublevels",
+        title="Ditto Sublevels",
+        authors=["Author"],
+        publication_year=1900,
+        collection="general-heritage",
+    )
+    cfg.save(paths=repo)
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "ditto-sublevels",
+        "run_id": "r1",
+        "page_count": 1,
+        "source_pdf_sha256": "a" * 64,
+        "pages": [{"page_number": 1, "status": "extracted", "printed_folio": "1", "source_page_sha256": "1" * 64}],
+        "blocks": [
+            _blk("p0001-b0001", "heading", "INDEX", page=1, bbox=[100, 100, 900, 140], heading_level=1),
+            _blk("p0001-b0002", "index_entry", "Revenue, 10", page=1, bbox=[100, 160, 900, 190]),
+            _blk("p0001-b0003", "index_entry", "„ Bengal, 20", page=1, bbox=[120, 200, 900, 230]),
+            _blk("p0001-b0004", "index_entry", "— L1 sub, 21", page=1, bbox=[140, 240, 900, 270]),
+            _blk("p0001-b0005", "index_entry", "— — L2 sub, 22", page=1, bbox=[160, 280, 900, 310]),
+            _blk("p0001-b0006", "index_entry", "— — — L3 sub, 23", page=1, bbox=[180, 320, 900, 350]),
+        ],
+    }
+    ast_doc = build_book_ast(cfg, envelope, paths=repo)
+    idx_node = next(n for n in ast_doc["sections"][0]["nodes"] if n["kind"] == "index_entry")
+    bengal = idx_node["subentries"][0]
+    assert bengal["level"] == 1
+    l1 = bengal["subentries"][0]
+    l2 = l1["subentries"][0]
+    l3 = l2["subentries"][0]
+    assert (l1["level"], l2["level"], l3["level"]) == (2, 3, 3)

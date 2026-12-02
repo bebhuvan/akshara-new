@@ -105,7 +105,7 @@ def _join_wrapped_tagged(prev_tagged: str, next_tagged: str) -> tuple[str, str]:
 
 def _shift_levels(subentries: list[dict[str, Any]], delta: int) -> None:
     for sub in subentries:
-        sub["level"] = min(4, int(sub.get("level") or 1) + delta)
+        sub["level"] = min(3, int(sub.get("level") or 1) + delta)
         if sub.get("subentries"):
             _shift_levels(sub["subentries"], delta)
 
@@ -114,7 +114,7 @@ def _attach_to_stack(stack: list[tuple[int, dict[str, Any]]], raw_depth: int, ch
     while len(stack) > 1 and stack[-1][0] >= raw_depth:
         stack.pop()
     parent = stack[-1][1]
-    level = len(stack)
+    level = min(3, len(stack))
     child["level"] = level
     if child.get("subentries"):
         _shift_levels(child["subentries"], level)

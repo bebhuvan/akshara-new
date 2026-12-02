@@ -232,14 +232,14 @@ class _HugoSectionCtx:
     seen_page_ids: set[int] = field(default_factory=set)
     table_count: int = 0
 
-    def inline(self, text: str, *, with_book_links: bool = False) -> str:
+    def inline(self, text: str) -> str:
         return _resolve_inline_markers_html(
             text,
             archive_id=self.archive_id,
             emitted_ref_ids=self.emitted_ref_ids,
             seen_page_ids=self.seen_page_ids,
-            book_id=self.book_id if with_book_links else "",
-            slug_to_file_slug=self.slug_to_file_slug if with_book_links else None,
+            book_id=self.book_id,
+            slug_to_file_slug=self.slug_to_file_slug,
         )
 
     def en_target_attrs(self, node: dict[str, Any]) -> tuple[str, str]:
@@ -380,13 +380,13 @@ class _HugoSectionCtx:
             lvl = max(1, min(3, int(node.get("level") or 2)))
             tag = f"h{lvl + 1}"
             sidenotes_html = self.margins(node.get("margin_notes") or [])
-            inner = self.inline(str(node.get("tagged_text") or ""), with_book_links=True)
+            inner = self.inline(str(node.get("tagged_text") or ""))
             en_id, en_back = self.en_target_attrs(node)
             h_el = f'<{tag}{en_id} class="sec-h{lvl}">{inner}{en_back}</{tag}>'
             return f'<div class="prose-unit">{sidenotes_html}{h_el}</div>' if sidenotes_html else h_el
         if kind in {"paragraph", "blockquote", "imprint"}:
             sidenotes_html = self.margins(node.get("margin_notes") or [])
-            inner = self.inline(str(node.get("tagged_text") or ""), with_book_links=True)
+            inner = self.inline(str(node.get("tagged_text") or ""))
             en_id, en_back = self.en_target_attrs(node)
             if kind == "blockquote":
                 return f'<div class="prose-unit">{sidenotes_html}<blockquote{en_id}><p>{inner}{en_back}</p></blockquote></div>'
@@ -395,9 +395,7 @@ class _HugoSectionCtx:
         if kind in {"verse", "epigraph"}:
             sidenotes_html = self.margins(node.get("margin_notes") or [])
             line_htmls = [
-                self.inline(ln, with_book_links=True)
-                for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
-                if ln.strip()
+                self.inline(ln) for ln in split_tagged_lines(str(node.get("tagged_text") or "")) if ln.strip()
             ]
             if kind == "epigraph":
                 joined_ep = "<br>\n".join(line_htmls)

@@ -136,6 +136,7 @@ def _collect_unlinked_num_sup_labels(src_sec: dict[str, Any]) -> set[str]:
         if kind not in _CALLOUT_CARRIER_NODE_KINDS:
             continue
         if kind == "table":
+            _scan_text(str(node.get("caption_tagged") or ""))
             for r in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
                 for c in r.get("cells") or []:
                     _scan_text(str(c.get("tagged_text") or ""))
@@ -190,6 +191,8 @@ def _link_group_in_section(
         if kind not in _CALLOUT_CARRIER_NODE_KINDS:
             continue
         if kind == "table":
+            if isinstance(node.get("caption_tagged"), str):
+                node["caption_tagged"] = _replace_text(node["caption_tagged"])
             for r in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
                 for c in r.get("cells") or []:
                     if isinstance(c.get("tagged_text"), str):
