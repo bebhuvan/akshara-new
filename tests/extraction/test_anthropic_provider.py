@@ -738,3 +738,232 @@ def test_pipeline_runs_anthropic_batch_primary_and_respects_ceiling(tmp_path):
     assert all(e["stage"] == "page_extract_batch" and e["provider"] == "anthropic" and e["is_batch"] for e in entries)
     ir_blocks = json.loads((ok_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))
     assert len(ir_blocks["pages"]) == 2
+
+
+def test_batch_partial_resume_veto_dedup_and_anthropic_jsonl_cache(tmp_path) -> None:
+    import shutil
+    from types import SimpleNamespace
+
+    import pymupdf as fitz
+
+    from akshara.compiler.library_staging import compile_all_formats
+    from akshara.core.config import BookConfig
+    from akshara.core.cost import CostLedger
+    from akshara.core.paths import RepoPaths
+    from akshara.extraction.batch_runner import run_gemini_batch_primary
+    from akshara.extraction.pipeline import run_extraction_pipeline
+    from akshara.extraction.post_assembly_audit import run_post_assembly_audit
+    from akshara.providers.anthropic import BATCH_API_URL
+
+    src_root = RepoPaths.from_root().root
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(src_root / sub, tmp_path / sub)
+    repo = RepoPaths.from_root(tmp_path)
+
+    # 1. Anthropic wait_and_collect_batch reads cached <job>.jsonl from raw_output_dir without HTTP calls.
+    cache_dir = tmp_path / "cached_batches"
+    cache_dir.mkdir()
+    cached_row = {
+        "custom_id": "page_0001",
+        "result": {"type": "succeeded", "message": _message(text=json.dumps(GOOD_PAGE))},
+    }
+    (cache_dir / "msgbatch_cached_1.jsonl").write_text(json.dumps(cached_row) + "\n", encoding="utf-8")
+    zero_http_sess = FakeSession()
+    cached_prov = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test-cache", session=zero_http_sess)
+    cached_res = cached_prov.wait_and_collect_batch(
+        "msgbatch_cached_1",
+        {"page_0001": ProviderRequest(prompt="p", schema_name="page_extract_wire")},
+        raw_output_dir=cache_dir,
+    )
+    assert zero_http_sess.calls == []
+    assert isinstance(cached_res["page_0001"], ProviderSuccess)
+
+    # 2. Partial --batch progress (pages 1-2 already in raw_pages, page 3 remaining) reuses batch_job.json
+    # and cached JSONL with ZERO new batch submissions, even on a 1-page remainder.
+    pdf_path = tmp_path / "three_pages.pdf"
+    doc = fitz.open()
+    for pnum in (1, 2, 3):
+        doc.new_page(width=595, height=842).insert_text((72, 120), f"Page {pnum} historical trade commentary.")
+    doc.save(pdf_path)
+    doc.close()
+
+    cfg = BookConfig(
+        book_id="claude-resume-probe",
+        title="Claude Resume Probe",
+        authors=["Test"],
+        publication_year=1918,
+        collection="indian-economic-history",
+        source_pdf=str(pdf_path),
+        extraction_overrides={
+            "primary_provider": "anthropic",
+            "primary_model": "claude-sonnet-5-5",
+            "allow_fallback_models": False,
+            "dual_witness_on_tables": False,
+            "blind_totals_strip_on_tables": False,
+            "enable_continuation_arbiter": False,
+            "enable_context_cache": False,
+        },
+    )
+    cfg.save(paths=repo)
+
+    run_dir = repo.run_dir("claude-resume-probe", "batch-res", kind="canonical")
+    results_url = f"{BATCH_API_URL}/msgbatch_res_1/results"
+    jsonl_three = "\n".join(
+        json.dumps(
+            {
+                "custom_id": f"page_{idx:04d}",
+                "result": {
+                    "type": "succeeded",
+                    "message": _message(
+                        text=json.dumps(
+                            {
+                                "printed_folio": str(idx),
+                                "page_orientation": "upright",
+                                "warning_codes": [],
+                                "blocks": [{"type": "body", "bbox": [100, 120, 880, 200], "text": f"Page {idx} text."}],
+                            }
+                        )
+                    ),
+                },
+            }
+        )
+        for idx in (1, 2, 3)
+    )
+    first_sess = FakeSession(
+        FakeResponse(200, {"id": "msgbatch_res_1", "processing_status": "ended", "results_url": results_url}),
+        FakeResponse(200, {"id": "msgbatch_res_1", "processing_status": "ended", "results_url": results_url}),
+        FakeResponse(200, jsonl_three),
+    )
+    first_prov = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test-batch", session=first_sess)
+    run_extraction_pipeline(cfg, pdf_path, run_dir, use_batch=True, primary_provider_override=first_prov, paths=repo)
+
+    # Delete page 3 (1-page remainder) and also test 2-page remainder (pages 2 & 3) with zero HTTP allowed!
+    for to_remove in ([3], [2, 3]):
+        for p in to_remove:
+            (run_dir / "evidence" / "raw_pages" / f"page_{p:04d}.json").unlink()
+        resume_sess = FakeSession()
+        resume_prov = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test-batch", session=resume_sess)
+        res_env = run_extraction_pipeline(
+            cfg, pdf_path, run_dir, use_batch=True, primary_provider_override=resume_prov, paths=repo
+        )
+        assert resume_sess.calls == []
+        assert [p["status"] for p in res_env["pages"]] == ["extracted", "extracted", "extracted"]
+        assert len(CostLedger(run_dir / "cost_ledger.json").entries) == 3
+
+    # 3. Same-job re-collection on a vetoed page that crashed mid-rescue must not double-record veto spend.
+    veto_root = tmp_path / "veto_dedup"
+    (veto_root / "evidence" / "renders").mkdir(parents=True)
+    (veto_root / "evidence" / "raw_pages").mkdir(parents=True)
+    (veto_root / "evidence" / "batch_outputs").mkdir(parents=True)
+    for p in (1, 2):
+        Image.new("RGB", (100, 100), "white").save(veto_root / "evidence" / "renders" / f"page_{p:04d}.png")
+    veto_jsonl = "\n".join(
+        json.dumps(
+            {
+                "custom_id": f"page_{idx:04d}",
+                "result": {
+                    "type": "succeeded",
+                    "message": _message(
+                        text=json.dumps(
+                            {
+                                "printed_folio": str(idx),
+                                "page_orientation": "upright",
+                                "warning_codes": [],
+                                "blocks": [{"type": "body", "bbox": [0, 0, 100, 100], "text": "日本語テスト文字" * 20}],
+                            }
+                        )
+                    ),
+                },
+            }
+        )
+        for idx in (1, 2)
+    )
+    (veto_root / "evidence" / "batch_outputs" / "msgbatch_veto.jsonl").write_text(veto_jsonl + "\n", encoding="utf-8")
+    (veto_root / "evidence" / "batch_job.json").write_text(
+        json.dumps(
+            {
+                "job_name": "msgbatch_veto",
+                "job_names": ["msgbatch_veto"],
+                "shards": [{"shard_index": 0, "job_name": "msgbatch_veto", "item_count": 2}],
+                "complete": True,
+                "model": "claude-sonnet-5-5",
+                "candidate_pages": [1, 2],
+                "candidate_count": 2,
+            }
+        ),
+        encoding="utf-8",
+    )
+    pfs = {
+        p: SimpleNamespace(
+            page_number=p, source_page_sha256=f"{p:064x}", witness_text="English text " * 10, witness_char_count=130
+        )
+        for p in (1, 2)
+    }
+
+    def _boom_rescue(**_kw: Any) -> Any:
+        raise RuntimeError("mid-rescue crash")
+
+    for _ in (1, 2):
+        v_ledger = CostLedger(veto_root / "cost_ledger.json")
+        v_prov = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test", session=FakeSession())
+        with pytest.raises(RuntimeError, match="mid-rescue crash"):
+            run_gemini_batch_primary(
+                primary_provider=v_prov,
+                candidates=[1, 2],
+                renders_dir=veto_root / "evidence" / "renders",
+                raw_dir=veto_root / "evidence" / "raw_pages",
+                preflights=pfs,
+                total_pdf_pages=2,
+                settings={},
+                system_prompt="s",
+                extract_prompt="e",
+                cache_name=None,
+                book_glossary_hint="",
+                ledger=v_ledger,
+                page_records={},
+                blocks_by_page={},
+                secondary_fallback=None,
+                declared_scripts=frozenset({"Latin"}),
+                run_root=veto_root,
+                rescue_fn=_boom_rescue,
+            )
+    veto_entries = [
+        e
+        for e in CostLedger(veto_root / "cost_ledger.json").entries
+        if e.get("page_number") == 1 and e.get("stage") == "page_extract_batch_vetoed"
+    ]
+    assert len(veto_entries) == 1
+
+    # 4. post_assembly_audit --batch with AnthropicProvider archives raw JSONL into evidence/batch_outputs/.
+    compile_all_formats("claude-resume-probe", "batch-res", source_pdf_path=pdf_path, build_portals=False, paths=repo)
+    audit_url = f"{BATCH_API_URL}/msgbatch_audit_1/results"
+    audit_jsonl = json.dumps(
+        {
+            "custom_id": "pass_a_00",
+            "result": {
+                "type": "succeeded",
+                "message": _message(
+                    text=json.dumps({"structural_corrections": [], "crop_escalations": [], "chapter_map_proposal": []})
+                ),
+            },
+        }
+    )
+    aud_sess = FakeSession(
+        FakeResponse(200, {"id": "msgbatch_audit_1", "processing_status": "ended", "results_url": audit_url}),
+        FakeResponse(200, {"id": "msgbatch_audit_1", "processing_status": "ended", "results_url": audit_url}),
+        FakeResponse(200, audit_jsonl),
+    )
+    aud_prov = AnthropicProvider(model="claude-sonnet-5-5", api_key="sk-test-aud", session=aud_sess)
+    run_post_assembly_audit(
+        "claude-resume-probe",
+        audit_id="aud-anth-1",
+        run_id="batch-res",
+        source_pdf_path=pdf_path,
+        model_spec="anthropic/claude-sonnet-5-5",
+        use_batch=True,
+        no_compile=True,
+        provider_override=aud_prov,
+        paths=repo,
+    )
+    aud_dir = repo.run_dir("claude-resume-probe", "aud-anth-1", kind="experiment")
+    assert (aud_dir / "evidence" / "batch_outputs" / "msgbatch_audit_1.jsonl").is_file()

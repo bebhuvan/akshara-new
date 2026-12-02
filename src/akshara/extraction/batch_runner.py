@@ -41,6 +41,38 @@ from akshara.providers import (
 )
 
 
+def _is_completed_batch_meta(saved_meta: dict[str, Any]) -> bool:
+    return bool(saved_meta.get("complete") or ("job_name" in saved_meta and "shards" not in saved_meta))
+
+
+def _batch_meta_matches(saved_meta: dict[str, Any], *, model: str, prompt_sha256: str, candidates: list[int]) -> bool:
+    if saved_meta.get("model") and saved_meta.get("model") != model:
+        return False
+    if saved_meta.get("prompt_sha256") and prompt_sha256 and saved_meta.get("prompt_sha256") != prompt_sha256:
+        return False
+    saved_cands = saved_meta.get("candidate_pages")
+    saved_cnt = saved_meta.get("candidate_count")
+    if _is_completed_batch_meta(saved_meta):
+        return saved_cands is None or (bool(candidates) and set(candidates).issubset({int(p) for p in saved_cands}))
+    return (saved_cands is None or list(saved_cands) == list(candidates)) and (
+        saved_cnt is None or int(saved_cnt) == len(candidates)
+    )
+
+
+def has_reusable_batch_job(run_root: Path, *, model: str, prompt_sha256: str, candidates: list[int]) -> bool:
+    batch_meta_path = run_root / "evidence" / "batch_job.json"
+    if not candidates or not batch_meta_path.is_file():
+        return False
+    saved_meta = json.loads(batch_meta_path.read_text(encoding="utf-8"))
+    return _is_completed_batch_meta(saved_meta) and _batch_meta_matches(
+        saved_meta, model=model, prompt_sha256=prompt_sha256, candidates=candidates
+    )
+
+
+def _has_ledger_stage(ledger: CostLedger, page_number: int, stage: str) -> bool:
+    return any(e.get("page_number") == page_number and e.get("stage") == stage for e in ledger.entries)
+
+
 def run_gemini_batch_primary(
     *,
     primary_provider: GeminiProvider | AnthropicProvider,
@@ -91,23 +123,13 @@ def run_gemini_batch_primary(
     batch_meta_path = run_root / "evidence" / "batch_job.json"
     saved_meta: dict[str, Any] = {}
     if batch_meta_path.is_file():
-        saved_meta = json.loads(batch_meta_path.read_text(encoding="utf-8"))
-        saved_cands = saved_meta.get("candidate_pages")
-        saved_cnt = saved_meta.get("candidate_count")
-        meta_valid = (
-            (not saved_meta.get("model") or saved_meta.get("model") == primary_provider.model)
-            and (
-                not saved_meta.get("prompt_sha256")
-                or not prompt_sha256
-                or saved_meta.get("prompt_sha256") == prompt_sha256
-            )
-            and (saved_cands is None or list(saved_cands) == list(candidates))
-            and (saved_cnt is None or int(saved_cnt) == len(candidates))
-        )
-        if not meta_valid:
-            saved_meta = {}
+        loaded_meta = json.loads(batch_meta_path.read_text(encoding="utf-8"))
+        if _batch_meta_matches(
+            loaded_meta, model=primary_provider.model, prompt_sha256=prompt_sha256, candidates=candidates
+        ):
+            saved_meta = loaded_meta
 
-    if saved_meta and (saved_meta.get("complete") or ("job_name" in saved_meta and "shards" not in saved_meta)):
+    if saved_meta and _is_completed_batch_meta(saved_meta):
         job_names = [str(j) for j in (saved_meta.get("job_names") or [saved_meta["job_name"]])]
         shards_meta = list(saved_meta.get("shards") or [])
     else:
@@ -204,19 +226,20 @@ def run_gemini_batch_primary(
         )
         if isinstance(res, ProviderSuccess) and veto_reason is None:
             prov = res.provenance
-            ledger.release_and_record(
-                0.0,
-                stage="page_extract_batch",
-                provider=prov.get("provider", primary_provider.name),
-                model=prov.get("model", primary_provider.model),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-                is_batch=True,
-            )
+            if not _has_ledger_stage(ledger, pnum, "page_extract_batch"):
+                ledger.release_and_record(
+                    0.0,
+                    stage="page_extract_batch",
+                    provider=prov.get("provider", primary_provider.name),
+                    model=prov.get("model", primary_provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                    is_batch=True,
+                )
             atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": res.data, "provenance": prov})
             p_rec, p_blocks = normalize_wire_page(
                 res.data,
@@ -240,20 +263,21 @@ def run_gemini_batch_primary(
             batch_baseline = ""
             if isinstance(res, ProviderSuccess):
                 prov = res.provenance or {}
-                ledger.release_and_record(
-                    0.0,
-                    stage="page_extract_batch_vetoed",
-                    provider=prov.get("provider", primary_provider.name),
-                    model=prov.get("model", primary_provider.model),
-                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                    page_number=pnum,
-                    input_tokens=int(prov.get("input_tokens") or 0),
-                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                    output_tokens=int(prov.get("output_tokens") or 0),
-                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-                    status=str(veto_reason or "quality_veto"),
-                    is_batch=True,
-                )
+                if not _has_ledger_stage(ledger, pnum, "page_extract_batch_vetoed"):
+                    ledger.release_and_record(
+                        0.0,
+                        stage="page_extract_batch_vetoed",
+                        provider=prov.get("provider", primary_provider.name),
+                        model=prov.get("model", primary_provider.model),
+                        cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                        page_number=pnum,
+                        input_tokens=int(prov.get("input_tokens") or 0),
+                        cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                        output_tokens=int(prov.get("output_tokens") or 0),
+                        thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                        status=str(veto_reason or "quality_veto"),
+                        is_batch=True,
+                    )
                 err = ProviderError(
                     kind=ProviderErrorKind.SCHEMA_INVALID,
                     message=f"Batch extraction vetoed ({veto_reason})",
@@ -262,10 +286,7 @@ def run_gemini_batch_primary(
                 raw_plain = _wire_plain_text(res.data)
                 batch_baseline = _strip_csx_mojibake(raw_plain) if veto_reason == "csx_mojibake_veto" else raw_plain
             elif isinstance(res, ProviderError):
-                if not any(
-                    e.get("page_number") == pnum and e.get("stage") == "page_extract_batch_failed"
-                    for e in getattr(ledger, "_entries", [])
-                ):
+                if not _has_ledger_stage(ledger, pnum, "page_extract_batch_failed"):
                     release_error_or_record(
                         ledger, 0.0, "page_extract_batch_failed", primary_provider, res, page_number=pnum, is_batch=True
                     )

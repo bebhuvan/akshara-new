@@ -38,6 +38,7 @@ from akshara.extraction.audit_pass_a import (
 from akshara.proofing.corrections import apply_book_corrections, load_book_corrections, prepare_post_correction_blocks
 from akshara.proofing.ledger import load_proof_ledger, record_scan_checks
 from akshara.providers import (
+    AnthropicProvider,
     BatchItemRequest,
     GeminiProvider,
     ProviderError,
@@ -226,8 +227,9 @@ def _execute_provider_requests(
                 str(s["job_name"]): str(s["uploaded_file_name"]) for s in shards if s.get("uploaded_file_name")
             }
         }
-        if isinstance(provider, GeminiProvider) and (
-            type(provider).wait_and_collect_batches is GeminiProvider.wait_and_collect_batches
+        if type(provider).wait_and_collect_batches in (
+            GeminiProvider.wait_and_collect_batches,
+            AnthropicProvider.wait_and_collect_batches,
         ):
             collect_kw["raw_output_dir"] = audit_root / "evidence" / "batch_outputs"
         job_names = [str(s["job_name"]) for s in shards]

@@ -25,7 +25,7 @@ from akshara.core.pricing import conservative_call_reservation_usd, ensure_price
 from akshara.core.run_log import RunLogger
 from akshara.core.schema import load_prompt, validate_data
 from akshara.core.scripts import normalize_declared_scripts
-from akshara.extraction.batch_runner import run_gemini_batch_primary
+from akshara.extraction.batch_runner import has_reusable_batch_job, run_gemini_batch_primary
 from akshara.extraction.book_map_and_witness import (
     _backup_page_matches_primary as _backup_page_matches_primary,
 )
@@ -238,8 +238,9 @@ def _resolve_pipeline_providers(
             (primary_prov_name, primary_model),
             (sec_prov_name, sec_model),
             (complex_prov_name, complex_model),
-            ("gemini", arbiter_model),
         ]
+        if primary_prov_name == "gemini":
+            priced_routes.append(("gemini", arbiter_model))
         if tert_model:
             priced_routes.append((tert_prov_name, tert_model))
         ensure_priced_routes(priced_routes, root=str(repo.root))
@@ -759,7 +760,14 @@ def _run_extraction_pipeline_locked(
     )
 
     batch_primary_mode = bool(
-        use_batch and isinstance(primary_provider, (GeminiProvider, AnthropicProvider)) and len(extract_candidates) >= 2
+        use_batch
+        and isinstance(primary_provider, (GeminiProvider, AnthropicProvider))
+        and (
+            len(extract_candidates) >= 2
+            or has_reusable_batch_job(
+                run_root, model=primary_provider.model, prompt_sha256=prompt_sha256, candidates=extract_candidates
+            )
+        )
     )
     batch_primary_completed = not batch_primary_mode
     live_kw: dict[str, Any] = {

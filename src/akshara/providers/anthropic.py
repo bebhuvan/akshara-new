@@ -38,6 +38,7 @@ from typing import Any
 import requests
 from PIL import Image
 
+from akshara.core.atomic import atomic_write_text
 from akshara.core.env import load_env
 from akshara.core.hashes import sha256_json
 from akshara.core.pricing import estimate_cost_usd
@@ -671,34 +672,9 @@ class AnthropicProvider:
                         merged[k] = v
         return merged
 
-    def wait_and_collect_batch(
-        self,
-        job_name: str,
-        items_by_key: dict[str, ProviderRequest],
-        *,
-        poll_interval_s: float = 10.0,
-        timeout_s: float = 86400.0,
-        raw_output_dir: str | Path | None = None,
+    def _parse_batch_jsonl(
+        self, raw_jsonl: str, items_by_key: dict[str, ProviderRequest], started: float
     ) -> dict[str, ProviderResult]:
-        """Poll an Anthropic Message Batch job until ended, download results JSONL, and parse responses."""
-        started = time.time()
-        status_url = f"{BATCH_API_URL}/{job_name}"
-        while True:
-            status = self._request_with_retry("GET", status_url).json() or {}
-            if status.get("processing_status") == "ended":
-                break
-            if (time.time() - started) > timeout_s:
-                raise TimeoutError(f"Anthropic batch {job_name} timed out after {timeout_s}s")
-            time.sleep(poll_interval_s)
-
-        results_url = str(status.get("results_url") or f"{status_url}/results")
-        raw_jsonl = str(self._request_with_retry("GET", results_url, timeout_s=300.0).text or "")
-        if raw_output_dir is not None:
-            out_dir = Path(raw_output_dir)
-            out_dir.mkdir(parents=True, exist_ok=True)
-            safe_name = "".join(c if c.isalnum() or c in "-_." else "_" for c in str(job_name))
-            (out_dir / f"{safe_name}.jsonl").write_text(raw_jsonl, encoding="utf-8")
-
         parsed: dict[str, ProviderResult] = {}
         for line in raw_jsonl.splitlines():
             if not line.strip():
@@ -730,4 +706,38 @@ class AnthropicProvider:
                 parsed[key] = ProviderError(
                     ProviderErrorKind.UNKNOWN, f"Unknown Claude batch result type: {rtype}", raw_response=row
                 )
+        return parsed
+
+    def wait_and_collect_batch(
+        self,
+        job_name: str,
+        items_by_key: dict[str, ProviderRequest],
+        *,
+        poll_interval_s: float = 10.0,
+        timeout_s: float = 86400.0,
+        raw_output_dir: str | Path | None = None,
+    ) -> dict[str, ProviderResult]:
+        """Poll an Anthropic Message Batch job until ended, download results JSONL, and parse responses."""
+        started = time.time()
+        cache_path: Path | None = None
+        if raw_output_dir is not None:
+            safe_name = "".join(c if c.isalnum() or c in "-_." else "_" for c in str(job_name))
+            cache_path = Path(raw_output_dir) / f"{safe_name}.jsonl"
+            if cache_path.is_file():
+                return self._parse_batch_jsonl(cache_path.read_text(encoding="utf-8"), items_by_key, started)
+
+        status_url = f"{BATCH_API_URL}/{job_name}"
+        while True:
+            status = self._request_with_retry("GET", status_url).json() or {}
+            if status.get("processing_status") == "ended":
+                break
+            if (time.time() - started) > timeout_s:
+                raise TimeoutError(f"Anthropic batch {job_name} timed out after {timeout_s}s")
+            time.sleep(poll_interval_s)
+
+        results_url = str(status.get("results_url") or f"{status_url}/results")
+        raw_jsonl = str(self._request_with_retry("GET", results_url, timeout_s=300.0).text or "")
+        parsed = self._parse_batch_jsonl(raw_jsonl, items_by_key, started)
+        if cache_path is not None and raw_jsonl.strip():
+            atomic_write_text(cache_path, raw_jsonl)
         return parsed
