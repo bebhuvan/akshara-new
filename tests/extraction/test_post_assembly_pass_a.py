@@ -23,12 +23,8 @@ from akshara.proofing import intake_community_proposal
 from akshara.proofing.human_pages import save_human_page
 from akshara.proofing.ledger import compute_page_text_sha256
 from akshara.providers.base import MockProvider, ProviderRequest
-from tests.extraction.post_assembly_fixtures import (
-    setup_demo_repo as _setup_demo_repo,
-)
-from tests.extraction.post_assembly_fixtures import (
-    stub_gate3_external_validators,
-)
+from tests.extraction.post_assembly_fixtures import setup_demo_repo as _setup_demo_repo
+from tests.extraction.post_assembly_fixtures import stub_gate3_external_validators
 
 
 def test_4_layer_precedence_human_and_canonical_locks(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -409,11 +405,8 @@ def test_pass_a_hard_gate1_char_conservation_and_escalation(tmp_path: Path, monk
     repo, _, _ = _setup_demo_repo(tmp_path, blocks=blocks)
     seen_pass_b: list[str] = []
 
-    pass_a_settings: list[dict[str, Any]] = []
-
     def _responder(req: ProviderRequest) -> dict[str, Any]:
         if req.schema_name == "post_assembly_structural_audit":
-            pass_a_settings.append(dict(req.settings))
             return {
                 "structural_corrections": [
                     {

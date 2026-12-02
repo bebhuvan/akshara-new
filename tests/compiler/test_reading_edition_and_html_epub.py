@@ -20,9 +20,15 @@ from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_onepage import render_onepage_html
 from akshara.source.scan_record import describe_scan
 from akshara.validation.compiled_edition import validate_compiled_edition
-from tests.compiler.reading_fixtures import SCAN_RECORD
-from tests.compiler.reading_fixtures import reading_doc as _reading_doc
-from tests.compiler.reading_fixtures import sub_note_section as _sub_note_section
+from tests.compiler.reading_fixtures import (
+    SCAN_RECORD,
+)
+from tests.compiler.reading_fixtures import (
+    reading_doc as _reading_doc,
+)
+from tests.compiler.reading_fixtures import (
+    sub_note_section as _sub_note_section,
+)
 
 
 @pytest.mark.parametrize(

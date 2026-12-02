@@ -25,10 +25,6 @@ PROSE = "The Rájput chiefs of the old country paid their tribute every year to 
 TABLE = "Year 1905-06 Acreage 613,996 Chests 48,750 Year 1906-07 Acreage 564,585 Chests 38,126"
 
 
-def _repo(tmp_path: Path) -> RepoPaths:
-    return setup_mini_repo(tmp_path)
-
-
 def _blk(page: int, kind: str, text: str) -> dict:
     return {
         "block_id": f"p{page:04d}-b0001",
@@ -44,7 +40,7 @@ def _blk(page: int, kind: str, text: str) -> dict:
 
 
 def test_profiles_pick_the_reader_and_book_settings_override(tmp_path: Path):
-    repo = _repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     book = BookConfig(book_id="b", title="T", authors=["A"], collection="general-heritage")
     book.extraction_overrides = {"reader_profile": "transliteration"}
     s = book.resolved_extraction_settings(paths=repo)
@@ -111,7 +107,7 @@ def test_note_wording_lists_recurring_marked_words_only():
 
 
 def _book_with_first_pass(tmp_path: Path, profile: str) -> tuple[RepoPaths, BookConfig, Path]:
-    repo = _repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     pdf = tmp_path / "book.pdf"
     doc = pymupdf.open()
     for text in (PROSE, TABLE, PROSE):

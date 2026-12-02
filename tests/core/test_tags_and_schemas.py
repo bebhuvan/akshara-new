@@ -144,8 +144,6 @@ def test_equal_bound_nested_tags_emit_strict_lifo_well_formed_xml(tmp_path):
     assert span_plain == "56 b.c. and a.d."
 
     # Verify legacy run importer maps legacy block types + Unicode superscripts cleanly against block_ir schema
-    import json
-
     from tests.conftest import setup_mini_repo
 
     repo = setup_mini_repo(tmp_path / "repo")

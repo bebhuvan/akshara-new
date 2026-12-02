@@ -41,7 +41,6 @@ from akshara.compiler.library_staging import compile_all_formats, stage_public_l
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
 from akshara.core.cost import CostLedger
-from akshara.core.paths import RepoPaths
 from akshara.core.tags import parse_tagged_text, strip_footnote_callouts_plain
 from akshara.extraction.line_wraps import resolve_book_line_wraps
 from akshara.extraction.pipeline import _effective_page_png
@@ -57,10 +56,6 @@ from akshara.validation.compiled_edition import validate_compiled_edition
 from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
 from akshara.validation.tables import expand_table_grid_2d, validate_tables
 from tests.conftest import setup_mini_repo
-
-
-def _setup_mini_repo(tmp_path: Path) -> RepoPaths:
-    return setup_mini_repo(tmp_path)
 
 
 def _mk_block(
@@ -113,7 +108,7 @@ def test_four_tier_provenance_and_d37_single_and_two_person_verification(tmp_pat
     from akshara.proofing.ledger import is_two_person_verified_record
     from akshara.validation import run_all_validators
 
-    repo = _setup_mini_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     cfg = BookConfig(book_id="tier-test", title="Tier Governance", authors=["Test"], collection="general-heritage")
     cfg.save(paths=repo)
     att = {"channel": "community_proposal", "proposal_sha256": "c" * 64, "proposal_file": "p.json"}
@@ -368,7 +363,7 @@ def test_table_2d_rowspan_ragged_detection_and_footnote_callout_arithmetic():
 
 
 def test_full_compile_formats_two_up_datasets_epub_webp_search_and_public_staging(tmp_path: Path):
-    repo = _setup_mini_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     # Create a real 3-page source PDF with colored illustration on p.2 so cropping & EPUB JPEG transcoding run
     pdf_path = repo.sources_dir / "audit-bench.originals.pdf"
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
@@ -601,7 +596,7 @@ def test_cost_ledger_jsonl_recovery_batch_streaming_and_gc_active_lock(tmp_path:
     assert ledger_json.is_file()
 
     # 2. Active run.lock + pending batch protection in garbage_collect_workspace
-    repo = _setup_mini_repo(tmp_path / "repo")
+    repo = setup_mini_repo(tmp_path / "repo")
     active_run = repo.run_dir("b1", "r-active", kind="canonical")
     (active_run / "ir").mkdir(parents=True, exist_ok=True)
     (active_run / "evidence" / "renders").mkdir(parents=True, exist_ok=True)

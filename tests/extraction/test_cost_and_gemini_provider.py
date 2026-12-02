@@ -312,10 +312,6 @@ def test_call_reservation_scales_with_the_model_price_and_refuses_unpriced_model
 
 
 def test_qwen4_max_pricing_and_reasoning_payload():
-    from akshara.core.pricing import estimate_cost_usd
-    from akshara.providers.base import ProviderRequest
-    from akshara.providers.openai_compat import OpenAICompatProvider
-
     qc_cost = estimate_cost_usd("qwen_cloud", "qwen4-max", 1_000_000, 100_000, 100_000, cached_input_tokens=500_000)
     or_cost = estimate_cost_usd(
         "openrouter", "qwen/qwen4-max", 1_000_000, 100_000, 100_000, cached_input_tokens=500_000

@@ -104,8 +104,12 @@ def test_committed_exam_is_complete_and_intact():
 
 
 @functools.lru_cache(maxsize=16)
-def _score_candidate_cached(slug: str) -> dict[str, Any]:
+def _score_candidate_lru(slug: str) -> dict[str, Any]:
     return score_candidate(EXAM_DIR, slug)
+
+
+def _score_candidate_cached(slug: str) -> dict[str, Any]:
+    return copy.deepcopy(_score_candidate_lru(slug))
 
 
 @pytest.mark.parametrize("baseline_path", sorted((EXAM_DIR / "baselines").glob("*.json")), ids=lambda p: p.stem)

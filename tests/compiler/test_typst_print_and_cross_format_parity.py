@@ -15,8 +15,12 @@ from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_onepage import render_onepage_html
 from akshara.compiler.render_typst import esc, render_typst_pdf
 from akshara.validation.compiled_edition import validate_compiled_edition
-from tests.compiler.reading_fixtures import reading_doc as _reading_doc
-from tests.compiler.reading_fixtures import sub_note_section as _sub_note_section
+from tests.compiler.reading_fixtures import (
+    reading_doc as _reading_doc,
+)
+from tests.compiler.reading_fixtures import (
+    sub_note_section as _sub_note_section,
+)
 
 
 def test_typst_text_escapes_everything_typst_could_read_as_markup() -> None:

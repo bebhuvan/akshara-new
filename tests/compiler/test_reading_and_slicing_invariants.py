@@ -18,13 +18,8 @@ from akshara.compiler.render_onepage import render_onepage_html
 from akshara.compiler.render_typst import render_typst_pdf
 from akshara.compiler.section_slicing import _clean_toc_display_title, _resolve_toc_anchored_specs
 from akshara.core.config import BookConfig
-from akshara.core.paths import RepoPaths
 from akshara.validation.compiled_edition import inspect_print_pdf_overlaps
 from tests.conftest import setup_mini_repo
-
-
-def _setup_mini_repo(tmp_path: Path) -> RepoPaths:
-    return setup_mini_repo(tmp_path)
 
 
 def test_unicode_midword_roman_never_links_while_legitimate_locators_link() -> None:
@@ -270,7 +265,7 @@ def test_clip_section_title_preserves_short_titles_and_trims_at_word_boundaries(
     ch2_spec = next(s for s in specs if s["start_page"] == 30)
     assert not ch2_spec["title"].endswith("163") and len(ch2_spec["title"]) <= 130
 
-    repo = _setup_mini_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     cfg = BookConfig(book_id="heading-clip-demo", title="Clip Demo", authors=["Tester"])
     cfg.save(paths=repo)
     env = {
