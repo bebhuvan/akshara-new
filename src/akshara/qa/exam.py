@@ -26,6 +26,7 @@ from typing import Any
 
 from akshara.core.tags import extract_inline_markers, parse_tagged_text
 from akshara.extraction.normalize import normalize_wire_page
+from akshara.ir.line_wraps import resolve_book_line_wraps
 from akshara.qa.exam_layouts import best_layout_scores, layout_problems
 
 EXAM_VERSION = "exam-v1"
@@ -70,6 +71,8 @@ _MARKUP_STYLES = frozenset({"italic", "bold", "small_caps", "subscript"})
 # wrap, e.g. `neces-\nsities` -> `necessities`) both compare equal, while mid-line hard hyphens
 # (`shop-tax`, `bar-ámad`) are strictly preserved and scored.
 _WRAP_JOIN = "\ue000"
+_WRAP_KEEP = "\ue001"
+_WRAP_DROP = "\ue002"
 _LINE_END_HYPHEN = re.compile(r"-[ \t]*\n[ \t]*")
 _SPACE_BEFORE_PUNCT = re.compile(r"\s+([;:!?])")
 _LEADER = re.compile(r"(?:\.\s?){3,}|…+")
@@ -829,12 +832,83 @@ def _aggregate(pages: list[dict[str, Any]], per_page: dict[str, dict[str, list[i
     return by_class
 
 
+def _label_wrap_sentinels(raw_text: str, resolved_text: str) -> str:
+    if _WRAP_JOIN not in raw_text:
+        return raw_text
+    out: list[str] = []
+    sm = difflib.SequenceMatcher(None, raw_text, resolved_text, autojunk=False)
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        r_seg, s_seg = raw_text[i1:i2], resolved_text[j1:j2]
+        if op == "equal":
+            out.append(r_seg)
+        elif r_seg == _WRAP_JOIN:
+            out.append(_WRAP_KEEP if "-" in s_seg else _WRAP_DROP)
+        else:
+            for ch in r_seg:
+                out.append((_WRAP_KEEP if "-" in s_seg else _WRAP_DROP) if ch == _WRAP_JOIN else ch)
+    return "".join(out)
+
+
+def _prepare_wrap_streams(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    norm = [
+        {
+            **b,
+            "block_id": str(b.get("block_id") or f"b{idx}"),
+            "page_number": int(b.get("page_number") or 1),
+            "type": str(b.get("type") or "body"),
+            "tagged_text": str(b.get("tagged_text") if b.get("tagged_text") is not None else b.get("text") or ""),
+        }
+        for idx, b in enumerate(blocks)
+    ]
+    resolved, _ = resolve_book_line_wraps(norm)
+    raw_prep = [_prepare(b, is_ref=False) for b in norm]
+    res_prep = [_prepare(b, is_ref=False) for b in resolved]
+    for rp, sp in zip(raw_prep, res_prep, strict=False):
+        r_m = _block_stream_masked(rp)
+        s_m = _block_stream_masked(sp)
+        rp["wrap_labeled"] = _label_wrap_sentinels(r_m.text, s_m.text)
+    return raw_prep
+
+
+def _score_line_wrap_hyphens(
+    reference_blocks: list[dict[str, Any]], candidate: list[dict[str, Any]]
+) -> tuple[int, int]:
+    """Return `(mismatches, total_wrap_sites)` comparing resolved `-` vs `""` at `-\\n` wrap sites."""
+    ref = _prepare_wrap_streams(reference_blocks)
+    cand = _prepare_wrap_streams(candidate)
+    pairs = _match_blocks(ref, cand)
+    ref_pieces, cand_pieces = _stream_pieces_paired(
+        [{**r, "masked": _MaskedText(r["wrap_labeled"]), "cells": None} for r in ref],
+        [{**c, "masked": _MaskedText(c["wrap_labeled"]), "cells": None} for c in cand],
+        pairs,
+    )
+    mismatches = total = 0
+    sentinels = (_WRAP_KEEP, _WRAP_DROP)
+    allowed = ("", "-", _WRAP_KEEP, _WRAP_DROP)
+    for name in set(ref_pieces) | set(cand_pieces):
+        r_txt = _join_masked(ref_pieces.get(name, []), " ").text
+        h_txt = _join_masked(cand_pieces.get(name, []), " ").text
+        if not any(s in r_txt or s in h_txt for s in sentinels):
+            continue
+        sm = difflib.SequenceMatcher(None, r_txt, h_txt, autojunk=False)
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            r_seg, h_seg = r_txt[i1:i2], h_txt[j1:j2]
+            if op == "equal":
+                total += sum(1 for ch in r_seg if ch in sentinels)
+            elif r_seg in allowed and h_seg in allowed and (r_seg in sentinels or h_seg in sentinels):
+                total += 1
+                if (r_seg in ("-", _WRAP_KEEP)) != (h_seg in ("-", _WRAP_KEEP)):
+                    mismatches += 1
+    return mismatches, total
+
+
 def score_candidate(exam_dir: Path, candidate: str) -> dict[str, Any]:
     """Score every exam page that has a stored output for `candidate`; list the pages that do not."""
     manifest = load_exam(exam_dir)
     out_dir = exam_dir / "outputs" / candidate
     per_page: dict[str, dict[str, list[int]]] = {}
     missing: list[str] = []
+    wrap_mismatches = wrap_total = 0
     for page in manifest["pages"]:
         out_path = out_dir / f"{page['id']}.json"
         if not out_path.is_file():
@@ -847,6 +921,9 @@ def score_candidate(exam_dir: Path, candidate: str) -> dict[str, Any]:
             page_count=int(page["scan"]["page_count"]),
         )
         per_page[page["id"]] = best_layout_scores(ref, blocks, score_page)
+        wm, wt = _score_line_wrap_hyphens(ref["blocks"], blocks)
+        wrap_mismatches += wm
+        wrap_total += wt
 
     return {
         "version": "exam-scorecard-v1",
@@ -855,6 +932,8 @@ def score_candidate(exam_dir: Path, candidate: str) -> dict[str, Any]:
         "pages_scored": len(per_page),
         "pages_without_output": missing,
         "reference_status_counts": dict(Counter(load_reference(exam_dir, p)["status"] for p in manifest["pages"])),
+        "line_wrap_hyphen_count": wrap_total,
+        "line_wrap_hyphen_mismatch_rate": round(wrap_mismatches / wrap_total, 6) if wrap_total else None,
         "by_class": _aggregate(manifest["pages"], per_page),
         "by_set": {
             name: _aggregate([p for p in manifest["pages"] if p["set"] == name], per_page) for name in EXAM_SETS

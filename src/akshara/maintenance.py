@@ -85,6 +85,12 @@ def _format_author_summary(authors: list[str] | None, *, max_len: int = 45) -> s
     return _truncate_text(joined, max_len) if joined else "—"
 
 
+def _is_benchmark_pack(repo: RepoPaths, cfg: BookConfig) -> bool:
+    if cfg.collection == "benchmarks" or cfg.book_id == "exam-v1":
+        return True
+    return bool(cfg.book_id.startswith("exam-") and (repo.root / "benchmarks" / "exam" / "exam.json").is_file())
+
+
 def _format_open_format_links(paths: dict[str, str]) -> str:
     link_specs = (
         ("web", "Web"),
@@ -272,13 +278,18 @@ def build_catalog_status(
         proof_pct = round((ver_pages * 100.0 / ext_pages), 1) if ext_pages > 0 else 0.0
         scan_audit_pct = round((scan_pages * 100.0 / ext_pages), 1) if ext_pages > 0 else 0.0
 
+        is_benchmark = _is_benchmark_pack(repo, cfg)
         rubric_score = rubric_doc.get("total_score", ed_manifest.get("rubric_score"))
         tier = ed_manifest.get("edition_tier") or (
-            "uncompiled" if canon_runs else "canary_only" if exp_runs else "registered"
+            "benchmark"
+            if is_benchmark
+            else ("uncompiled" if canon_runs else "canary_only" if exp_runs else "registered")
         )
 
         if has_uncompiled_edits:
             next_action = f"Re-run `akshara compile {cfg.book_id}` (uncompiled edits in `books/{cfg.book_id}/`)"
+        elif tier == "benchmark":
+            next_action = "Offline regression guard (`akshara benchmark --exam --check`)"
         elif tier == "registered":
             next_action = "Prepare source & run canary (`akshara triage-pdf` -> `extract --kind experiment`)"
         elif tier == "canary_only":
@@ -290,7 +301,7 @@ def build_catalog_status(
         else:
             next_action = "Ready for public library / community proofreading"
 
-        is_compiled = ast_file.is_file() and cfg.book_id != "exam-v1"
+        is_compiled = ast_file.is_file() and not is_benchmark
         src_pdf = cfg.resolve_source_pdf_path(paths=repo)
         source_pdf_present = bool(src_pdf and src_pdf.is_file())
         book_paths = _collect_book_paths(repo, cfg, b_dir, ed_root, ast_file)
@@ -340,7 +351,9 @@ def build_catalog_status(
         "portfolio": {
             "total_books": len(book_rows),
             "compiled_editions": sum(
-                1 for b in book_rows if b["edition_tier"] not in {"registered", "canary_only", "uncompiled"}
+                1
+                for b in book_rows
+                if b["edition_tier"] not in {"registered", "canary_only", "uncompiled", "benchmark"}
             ),
             "blocked_editions": sum(1 for b in book_rows if b["edition_tier"] == "blocked"),
             "community_editions": sum(1 for b in book_rows if b["edition_tier"] == "community"),
@@ -878,9 +891,9 @@ def query_books_catalog(
     if mode == "compiled":
         pool = [b for b in doc["books"] if b.get("is_compiled")]
     elif mode == "queued":
-        pool = [b for b in doc["books"] if not b.get("is_compiled") and b["book_id"] != "exam-v1"]
+        pool = [b for b in doc["books"] if not b.get("is_compiled") and b["edition_tier"] != "benchmark"]
     elif mode == "all":
-        pool = [b for b in doc["books"] if b["book_id"] != "exam-v1"]
+        pool = [b for b in doc["books"] if b["edition_tier"] != "benchmark"]
     else:
         raise ValueError(f"Unsupported books catalog query mode: {mode!r}")
 

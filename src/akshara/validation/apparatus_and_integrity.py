@@ -39,6 +39,22 @@ _ALPHA_CALLOUT_RE = re.compile(r"(?:\(\s*<i>\s*([a-z])\s*</i>\s*\)|<i>\s*\(\s*([
 _LEADING_MARGIN_CLAUSE_RE = re.compile(r"^\s*<sup>\s*(\d{1,2})\s*</sup>\s+[A-Z]")
 _LEADING_SUP_RE = re.compile(r"^\s*<sup>[^<]*</sup>")
 _BIBLIO_NOTE_PREFIX_RE = re.compile(r"^\s*notes?\b\s*[.:—–\-]", re.IGNORECASE)
+_SECTION_UNIT_HEAD_RE = re.compile(
+    r"^\s*(chapter|chap\.?|lecture|part|book|section)\s+([ivxlcdm]+|\d+)\b",
+    re.IGNORECASE,
+)
+_ENDNOTE_TARGET_HEAD_RE = re.compile(
+    r"^\s*(?:supplementary\s+)?notes?\s+(?:to|on)\s+(chapter|chap\.?|lecture|part|book|section)\s+([ivxlcdm]+|\d+)\b",
+    re.IGNORECASE,
+)
+_APPENDIX_HEAD_RE = re.compile(r"^\s*appendix(?:\s+([a-z0-9ivxlcdm]+))?\b", re.IGNORECASE)
+_BACKMATTER_BOUNDARY_HEAD_RE = re.compile(
+    r"^\s*(?:appendix|appendices|endnotes?|supplementary\s+notes|bibliography|index)\b",
+    re.IGNORECASE,
+)
+_ENDNOTE_LEAD_SUP_RE = re.compile(r"^\s*<sup>\s*(\d{1,3})\s*</sup>(?:\s|$|[.,:;—–\-)]|<)")
+_ENDNOTE_TARGET_TYPES = frozenset({"body", "heading", "list_item", "blockquote", "imprint"})
+_ROMAN_VALS = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
 _PROSE_OR_TABLE_TYPES = frozenset(
     {"body", "footnote", "table_row", "list_item", "toc_entry", "index_entry", "verse", "blockquote"}
 )
@@ -213,24 +229,157 @@ def _collect_unit_note_labels(
     return labels
 
 
+def _norm_endnote_unit(unit: str) -> str:
+    u = unit.lower().rstrip(".")
+    return "chapter" if u in {"chap", "chapter"} else u
+
+
+def _parse_endnote_ordinal(token: str) -> int | None:
+    t = token.strip().lower()
+    if not t:
+        return None
+    if t.isdigit():
+        n = int(t)
+        return n if 1 <= n <= 500 else None
+    total = 0
+    prev = 0
+    for ch in reversed(t):
+        v = _ROMAN_VALS.get(ch)
+        if v is None:
+            return None
+        total = total - v if v < prev else total + v
+        prev = v
+    return total if 1 <= total <= 500 else None
+
+
+def _resolve_book_endnote_exemptions(blocks: list[dict[str, Any]]) -> tuple[dict[str, set[str]], set[str]]:
+    """Detect D79 chapter-keyed back-of-book endnote sections (`Notes to Chapter I`, etc.).
+
+    Returns `(allowed_endnote_callouts_by_block_id, endnote_target_lead_block_ids)`.
+    """
+    source_spans: dict[tuple[str, int], list[dict[str, Any]]] = {}
+    ambiguous_units: set[tuple[str, int]] = set()
+    cur_src_key: tuple[str, int] | None = None
+
+    endnote_groups: list[tuple[tuple[str, int], dict[str, dict[str, Any]]]] = []
+    cur_end_key: tuple[str, int] | None = None
+    cur_end_targets: dict[str, dict[str, Any]] = {}
+    cur_appendix_tag: str = ""
+    end_host_appendix: str = ""
+
+    def _flush_endnotes() -> None:
+        nonlocal cur_end_key, cur_end_targets
+        if cur_end_key is not None and len(cur_end_targets) >= 2 and "1" in cur_end_targets:
+            endnote_groups.append((cur_end_key, dict(cur_end_targets)))
+        cur_end_key = None
+        cur_end_targets = {}
+
+    for blk in blocks:
+        btype = str(blk.get("type") or "")
+        if btype == "heading":
+            plain_h = str(blk.get("plain_text") or "").strip()
+            m_app = _APPENDIX_HEAD_RE.match(plain_h)
+            if m_app:
+                app_tag = (m_app.group(1) or "").strip().lower()
+                if cur_end_key is not None and app_tag and end_host_appendix and app_tag != end_host_appendix:
+                    _flush_endnotes()
+                if app_tag:
+                    cur_appendix_tag = app_tag
+                cur_src_key = None
+
+            m_end = _ENDNOTE_TARGET_HEAD_RE.match(plain_h)
+            if m_end:
+                ord_n = _parse_endnote_ordinal(m_end.group(2))
+                if ord_n is not None:
+                    _flush_endnotes()
+                    cur_src_key = None
+                    cur_end_key = (_norm_endnote_unit(m_end.group(1)), ord_n)
+                    end_host_appendix = cur_appendix_tag
+                    continue
+
+            m_src = _SECTION_UNIT_HEAD_RE.match(plain_h)
+            if m_src:
+                ord_n = _parse_endnote_ordinal(m_src.group(2))
+                if ord_n is not None:
+                    _flush_endnotes()
+                    key = (_norm_endnote_unit(m_src.group(1)), ord_n)
+                    if key in source_spans and cur_src_key != key:
+                        ambiguous_units.add(key)
+                    source_spans.setdefault(key, [])
+                    cur_src_key = key
+                    continue
+
+            if not m_app and _BACKMATTER_BOUNDARY_HEAD_RE.match(plain_h):
+                _flush_endnotes()
+                cur_src_key = None
+
+        if cur_end_key is not None and btype in _ENDNOTE_TARGET_TYPES:
+            m_lead = _ENDNOTE_LEAD_SUP_RE.match(str(blk.get("tagged_text") or ""))
+            if m_lead:
+                lbl = str(int(m_lead.group(1)))
+                cur_end_targets.setdefault(lbl, blk)
+        elif cur_src_key is not None and btype in FOOTNOTE_CALLOUT_CARRIERS:
+            source_spans[cur_src_key].append(blk)
+
+    _flush_endnotes()
+    if not endnote_groups:
+        return {}, set()
+
+    allowed_by_block: dict[str, set[str]] = {}
+    target_lead_blocks: set[str] = set()
+    for key, targets in endnote_groups:
+        if key in ambiguous_units or key not in source_spans:
+            continue
+        src_blks = source_spans[key]
+        present_nums = {
+            str(int(m))
+            for sb in src_blks
+            for m in extract_inline_markers(str(sb.get("tagged_text") or ""))
+            if m.isdigit() and len(m) <= 3
+        }
+        overlap = present_nums & set(targets.keys())
+        if len(overlap) < 2 or len(overlap) < len(targets) * 0.5:
+            continue
+        target_set = set(targets.keys())
+        for sb in src_blks:
+            allowed_by_block[str(sb["block_id"])] = target_set
+        for tb in targets.values():
+            target_lead_blocks.add(str(tb["block_id"]))
+    return allowed_by_block, target_lead_blocks
+
+
 def _collect_carrier_callouts(
     blk: dict[str, Any],
     unit_note_labels: set[str],
     scan: _UnitApparatusScan,
+    *,
+    allowed_endnote_callouts_by_block: dict[str, set[str]] | None = None,
+    endnote_target_lead_blocks: set[str] | None = None,
 ) -> None:
     btype = blk.get("type")
+    bid = str(blk["block_id"])
     blk_tt = str(blk.get("tagged_text") or "")
+    if endnote_target_lead_blocks and bid in endnote_target_lead_blocks:
+        blk_tt = _LEADING_SUP_RE.sub("", blk_tt, count=1)
     skip_leading_clause: str | None = None
     if btype == "margin_note":
         m_lead = _LEADING_MARGIN_CLAUSE_RE.match(blk_tt)
         if m_lead and m_lead.group(1) not in unit_note_labels:
             skip_leading_clause = m_lead.group(1)
+    endnote_targets = (allowed_endnote_callouts_by_block or {}).get(bid)
     for marker in extract_inline_markers(blk_tt):
         if skip_leading_clause is not None and marker == skip_leading_clause:
             skip_leading_clause = None
             continue
         if _looks_like_note_marker(marker):
-            scan.callout_carrier_by_marker.setdefault(marker, str(blk["block_id"]))
+            if (
+                endnote_targets
+                and marker.isdigit()
+                and marker not in unit_note_labels
+                and str(int(marker)) in endnote_targets
+            ):
+                continue
+            scan.callout_carrier_by_marker.setdefault(marker, bid)
             if btype == "table_row":
                 scan.table_callouts.append(marker)
             else:
@@ -281,6 +430,9 @@ def _scan_unit_apparatus(
     unit_pages: list[int],
     by_page: dict[int, list[dict[str, Any]]],
     unit_note_labels: set[str],
+    *,
+    allowed_endnote_callouts_by_block: dict[str, set[str]] | None = None,
+    endnote_target_lead_blocks: set[str] | None = None,
 ) -> _UnitApparatusScan:
     scan = _UnitApparatusScan()
     for up in unit_pages:
@@ -290,7 +442,13 @@ def _scan_unit_apparatus(
         for blk in up_blocks:
             btype = blk.get("type")
             if btype in FOOTNOTE_CALLOUT_CARRIERS:
-                _collect_carrier_callouts(blk, unit_note_labels, scan)
+                _collect_carrier_callouts(
+                    blk,
+                    unit_note_labels,
+                    scan,
+                    allowed_endnote_callouts_by_block=allowed_endnote_callouts_by_block,
+                    endnote_target_lead_blocks=endnote_target_lead_blocks,
+                )
             if btype == "footnote":
                 _classify_footnote_block(
                     blk,
@@ -367,9 +525,18 @@ def _resolve_mismatch_anchor(
 def _check_unit_apparatus_parity(
     unit_pages: list[int],
     by_page: dict[int, list[dict[str, Any]]],
+    *,
+    allowed_endnote_callouts_by_block: dict[str, set[str]] | None = None,
+    endnote_target_lead_blocks: set[str] | None = None,
 ) -> list[ReviewItem]:
     unit_note_labels = _collect_unit_note_labels(unit_pages, by_page)
-    scan = _scan_unit_apparatus(unit_pages, by_page, unit_note_labels)
+    scan = _scan_unit_apparatus(
+        unit_pages,
+        by_page,
+        unit_note_labels,
+        allowed_endnote_callouts_by_block=allowed_endnote_callouts_by_block,
+        endnote_target_lead_blocks=endnote_target_lead_blocks,
+    )
     note_labels = [
         m.strip("().")
         for n in scan.labelled_footnotes
@@ -451,6 +618,7 @@ def validate_apparatus_and_integrity(
     items: list[ReviewItem] = []
 
     upgraded_blocks = upgrade_colonial_table_blocks(blocks)
+    allowed_endnote_callouts, endnote_target_blocks = _resolve_book_endnote_exemptions(upgraded_blocks)
     spread_pairs = detect_horizontal_spread_page_pairs(upgraded_blocks)
     spread_partner: dict[int, tuple[int, int]] = {}
     for p_l, p_r in spread_pairs:
@@ -486,7 +654,14 @@ def validate_apparatus_and_integrity(
             unit_pages = [sp_pair[0], sp_pair[1]]
         else:
             unit_pages = [pnum]
-        items.extend(_check_unit_apparatus_parity(unit_pages, by_page))
+        items.extend(
+            _check_unit_apparatus_parity(
+                unit_pages,
+                by_page,
+                allowed_endnote_callouts_by_block=allowed_endnote_callouts,
+                endnote_target_lead_blocks=endnote_target_blocks,
+            )
+        )
 
     return items
 

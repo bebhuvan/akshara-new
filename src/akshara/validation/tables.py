@@ -18,13 +18,11 @@ from akshara.ir.colonial_numbers import (
     _ASCII_FRACTION_RE,
     _COMPOUND_TRIPLET_RE,
     _EMPTY_CELL_RE,
-    _try_ocr_digit_repair,
 )
 from akshara.ir.colonial_numbers import (
     parse_colonial_number as parse_colonial_number,
 )
 from akshara.ir.table_grid import (
-    MIN_DATA_ROWS,
     _clean_cell_plain_text,
     _is_rectangular_data_group,
     _normalize_group_spacer_and_ditto_cells,
@@ -65,15 +63,8 @@ from akshara.validation.table_visuals import (
     render_stitched_column_strip_crop as render_stitched_column_strip_crop,
 )
 from akshara.validation.tables_subtotals import (
-    _COMPOUND_UNIT_SCHEMES,
-    _INTENSIVE_COL_HEADER_RE,
-    _apply_2d_tomographic_pinpoints,
-    _breakdown_starts,
-    _dedupe_column_items,
-    _detect_currency_subcolumns,
-    _find_totals_index,
-    _judge_columns,
-    _validate_compound_subcolumns,
+    partition_table_arithmetic_sections,
+    validate_arithmetic_section,
 )
 
 _BLIND_DITTO_ONLY_RE = re.compile(
@@ -395,113 +386,129 @@ def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
     target_w = max(
         [len(expand_row_cells(b)) for b in body_blocks] + [len(expand_row_cells(b)) for b in hdr_blocks] + [0]
     )
-    header_rows = expand_table_grid_2d(hdr_blocks, target_width=target_w)[0] if hdr_blocks else []
-    expanded_body = expand_table_grid_2d(body_blocks, target_width=target_w)[0] if body_blocks else []
-    non_headers = list(zip(body_blocks, expanded_body, strict=False))
-    totals_idx = _find_totals_index(non_headers)
-    if totals_idx is None:
-        return items
+    for sec in partition_table_arithmetic_sections(group, target_w):
+        items.extend(validate_arithmetic_section(sec, pinpoint_fn=_apply_2d_tomographic_pinpoints))
+    return items
 
-    totals_block, totals_cells = non_headers[totals_idx]
-    data_pairs = non_headers[:totals_idx]
-    if len(data_pairs) < MIN_DATA_ROWS:
-        return items
 
-    width = len(totals_cells)
-    if any(len(cells) != width for _, cells in data_pairs):
-        return items
+_TOTAL_LABEL_RE = re.compile(r"^\s*(?:(?:grand|general)\s+|sub-?)?totals?\b", re.IGNORECASE)
+_TOTAL_HEADER_RE = re.compile(r"\b(?:grand\s+)?totals?\b", re.IGNORECASE)
 
-    # 1. Detect compound pre-decimal currency, weight, and land-area multi-column groups
-    triplet_cols = _detect_currency_subcolumns(header_rows, width)
-    covered_subcols: set[int] = set()
-    for start_c, scheme in triplet_cols:
-        comp_items, comp_ok = _validate_compound_subcolumns(data_pairs, totals_block, totals_cells, start_c, scheme)
-        items.extend(comp_items)
-        if comp_ok:
-            covered_subcols.update(range(start_c, start_c + _COMPOUND_UNIT_SCHEMES[scheme][0]))
 
-    # 2. Localize OCR digit lookalikes (`I,240`, `8o`) in numeric columns BEFORE judging column sums
-    data_rows = [list(cells) for _, cells in data_pairs]
-    for col in range(width):
-        if col in covered_subcols:
+def _fmt_num(val: float) -> str:
+    return str(round(val)) if abs(val - round(val)) < 1e-6 else f"{val:.2f}"
+
+
+def _apply_2d_tomographic_pinpoints(
+    col_items: list[ReviewItem],
+    header_rows: list[list[str]],
+    data_pairs: list[tuple[dict[str, Any], list[str]]],
+    data_rows: list[list[str]],
+    width: int,
+    *,
+    dec_comma_cols: set[int] | None = None,
+) -> list[ReviewItem]:
+    """Cross-reference vertical column residuals against horizontal `TOTAL` column residuals
+    to pinpoint the exact `(row, col)` cell and its mathematically implied value.
+    """
+    if not col_items or width < 4:
+        return col_items
+    dec_cols = dec_comma_cols or set()
+
+    domains: list[tuple[list[int], int]] = []
+    for hrow in header_rows:
+        if len(hrow) != width:
             continue
-        parsed_col = [parse_colonial_number(r[col]) for r in data_rows]
-        totals_is_num = parse_colonial_number(totals_cells[col]) is not None
-        valid_count = sum(1 for v in parsed_col if v is not None) + (1 if totals_is_num else 0)
-        if valid_count < max(2, int((len(data_rows) + 1) * 0.65)):
+        norm = [c.strip().lower().rstrip(".") for c in hrow]
+        no_cols = [c for c, h in enumerate(norm) if h in {"no", "number"}]
+        amt_cols = [c for c, h in enumerate(norm) if h in {"amount", "amonnt", "amt"}]
+        if len(no_cols) >= 3 and len(amt_cols) >= 3 and no_cols[-1] == width - 2 and amt_cols[-1] == width - 1:
+            domains.append((no_cols[:-1], no_cols[-1]))
+            domains.append((amt_cols[:-1], amt_cols[-1]))
+            break
+
+    if not domains:
+        has_right_total = any(
+            len(hrow) == width
+            and (_TOTAL_HEADER_RE.search(hrow[-1]) or (width >= 2 and _TOTAL_HEADER_RE.search(hrow[-2])))
+            for hrow in header_rows
+        )
+        if has_right_total:
+            part_cols = [
+                c
+                for c in range(1, width - 1)
+                if all(parse_colonial_number(r[c], decimal_comma=(c in dec_cols)) is not None for r in data_rows)
+            ]
+            if len(part_cols) >= 2:
+                domains.append((part_cols, width - 1))
+
+    if not domains:
+        return col_items
+
+    col_re = re.compile(r"^Column (\d+) states total [^\(]+\(difference (-?\d+(?:\.\d+)?)\)\.")
+    upgraded_items: list[ReviewItem] = []
+
+    for it in col_items:
+        m = col_re.match(it.message)
+        if not m:
+            upgraded_items.append(it)
             continue
-        for r_idx, val in enumerate(parsed_col):
-            if val is not None:
+        col_idx = int(m.group(1)) - 1
+        col_diff = float(m.group(2))
+        domain = next(((pcols, tcol) for pcols, tcol in domains if col_idx in pcols), None)
+        if domain is None:
+            upgraded_items.append(it)
+            continue
+
+        part_cols, tot_col = domain
+        matching_rows: list[tuple[int, float]] = []
+        for r_idx, row in enumerate(data_rows):
+            row_lbl = next((c.strip() for c in row if c.strip()), "")
+            if _TOTAL_LABEL_RE.match(row_lbl):
                 continue
-            repair = _try_ocr_digit_repair(data_rows[r_idx][col])
-            if repair is not None:
-                repaired_str, _ = repair
+            tot_val = parse_colonial_number(row[tot_col], decimal_comma=(tot_col in dec_cols))
+            if tot_val is None or not row[tot_col].strip() or _EMPTY_CELL_RE.match(row[tot_col]):
+                continue
+            p_vals = [parse_colonial_number(row[c], decimal_comma=(c in dec_cols)) for c in part_cols]
+            if any(v is None for v in p_vals):
+                continue
+            row_actual = sum(v for v in p_vals if v is not None)
+            row_diff = row_actual - tot_val
+            if abs(row_diff) >= 0.5 and abs(row_diff - col_diff) <= 1.0:
+                matching_rows.append((r_idx, row_diff))
+
+        if len(matching_rows) == 1:
+            r_idx, row_diff = matching_rows[0]
+            curr_val = parse_colonial_number(data_rows[r_idx][col_idx], decimal_comma=(col_idx in dec_cols))
+            if curr_val is not None:
+                implied = curr_val - col_diff
                 row_blk = data_pairs[r_idx][0]
-                items.append(
+                row_lbl = (row[0] if (row := data_rows[r_idx]) else "").strip() or f"Row {r_idx + 1}"
+                target_bid = str(row_blk["block_id"])
+                target_pnum = int(row_blk["page_number"])
+                left_w_val = row_blk.get("left_width")
+                if row_blk.get("right_block_id") and isinstance(left_w_val, int) and col_idx >= left_w_val:
+                    rbid = str(row_blk["right_block_id"])
+                    target_bid = rbid
+                    m_p = re.match(r"^p(\d{4})-", rbid)
+                    if m_p:
+                        target_pnum = int(m_p.group(1))
+                upgraded_items.append(
                     ReviewItem(
-                        page_number=int(row_blk["page_number"]),
+                        page_number=target_pnum,
                         severity="review",
-                        category="table_suspect_ocr_digit",
+                        category="table_total_mismatch",
                         message=(
-                            f"Cell {data_rows[r_idx][col]!r} in numeric column {col + 1} "
-                            f"appears to contain an OCR letter-for-digit confusion (likely {repaired_str!r})."
+                            f"2D tomographic pinpoint: Row {r_idx + 1} ({row_lbl!r}), Column {col_idx + 1} "
+                            f"reads {data_rows[r_idx][col_idx]!r}, but both vertical column sum "
+                            f"(diff {_fmt_num(col_diff)}) and horizontal row sum (diff {_fmt_num(row_diff)}) "
+                            f"imply {_fmt_num(implied)}."
                         ),
-                        expected_action="Verify glyph on source scan and correct digit.",
-                        validator="table_arithmetic",
-                        block_id=str(row_blk["block_id"]),
+                        expected_action=f"Verify cell ({row_lbl!r}, Column {col_idx + 1}) on scan; expected {_fmt_num(implied)}.",
+                        validator="table_2d_tomography",
+                        block_id=target_bid,
                     )
                 )
-                data_rows[r_idx][col] = repaired_str
-
-    # 3. Judge standard/lakh/decimal columns with subtotal-tier collapsing & breakdown reconciliation
-    intensive_cols = {
-        col
-        for col in range(width)
-        if any(len(hrow) > col and bool(_INTENSIVE_COL_HEADER_RE.search(hrow[col])) for hrow in header_rows)
-    }
-    page_num = int(totals_block["page_number"])
-    readings = [
-        _judge_columns(
-            data_rows,
-            totals_cells,
-            totals_block,
-            page_num,
-            covered_subcols,
-            "contributing cells",
-            intensive_cols=intensive_cols,
-        )
-    ]
-    for b_start in _breakdown_starts(data_rows):
-        detail = _judge_columns(
-            data_rows[:b_start],
-            totals_cells,
-            totals_block,
-            page_num,
-            covered_subcols,
-            "contributing cells",
-            intensive_cols=intensive_cols,
-        )
-        bd = _judge_columns(
-            data_rows[b_start:],
-            totals_cells,
-            totals_block,
-            page_num,
-            covered_subcols,
-            "breakdown rows",
-            collapse=False,
-            intensive_cols=intensive_cols,
-        )
-        # If the closing block is a complete breakdown summary (all rows labelled TOTAL <group>),
-        # deduplicate per-column warnings when detail and breakdown flag the exact same column.
-        merged_items = _dedupe_column_items(bd[0] + detail[0])
-        merged_score = (
-            min(detail[1], bd[1])
-            if (detail[1] < float("inf") and bd[1] < float("inf"))
-            else (bd[1] if bd[1] < float("inf") else detail[1])
-        )
-        readings.append((merged_items, merged_score))
-
-    best_items, _ = min(readings, key=lambda item: (item[1], len(item[0])))
-    best_items = _apply_2d_tomographic_pinpoints(best_items, header_rows, data_pairs, data_rows, width)
-    items.extend(best_items)
-    return items
+                continue
+        upgraded_items.append(it)
+    return upgraded_items

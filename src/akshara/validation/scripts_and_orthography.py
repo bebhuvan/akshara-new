@@ -166,17 +166,47 @@ def validate_scripts_and_orthography(
     return items
 
 
+_NON_CONTENT_DRIFT_TYPES = frozenset({"scanner_residue", "noise", "running_header", "folio", "illustration"})
+_EXEMPT_EMIT_DRIFT_TYPES = frozenset({"index_entry", "toc_entry"})
+_PAIRED_QUOTE_SPAN_RE = re.compile(
+    r"‘‘(?:(?!’’).)*’’|“[^”]*”|\"[^\"]*\"|(?:(?<=^)|(?<=[\s(\[—–\-]))‘[^’\n]+’(?=[\s.,;:!?)—–\-]|$)"
+)
+_LEADING_MULTI_PARA_QUOTE_RE = re.compile(r"^\s*(?:[\d*†‡§‖¶a-z]+\s*[.)]?\s*)?(?:‘‘|“|‘|\")\s*[A-Z]")
+_SHORT_BIBLIO_CITATION_FN_RE = re.compile(
+    r"\b(?:vol\.?|pp?\.|ibid\.?|op\.\s*cit\.?|ed\.|no\.|mem\.|ind\.\s*ant\.|ep\.\s*ind\.|j\.?\s*r\.?\s*a\.?\s*s\.?)\b",
+    re.IGNORECASE,
+)
+
+
+def _unquoted_author_tokens(blk: dict[str, Any]) -> Counter[str]:
+    btype = str(blk.get("type") or "")
+    if btype in _EXEMPT_EMIT_DRIFT_TYPES:
+        return Counter()
+    text = str(blk.get("plain_text") or "")
+    if not text:
+        return Counter()
+    if btype == "footnote":
+        stripped = text.strip()
+        if _LEADING_MULTI_PARA_QUOTE_RE.match(stripped):
+            return Counter()
+        if len(stripped) <= 140 and stripped.count(". ") <= 2 and _SHORT_BIBLIO_CITATION_FN_RE.search(stripped):
+            return Counter()
+    cleaned = _PAIRED_QUOTE_SPAN_RE.sub(" ", text)
+    return Counter(_WORD_RE.findall(cleaned))
+
+
 def detect_intra_book_orthographic_drift(blocks: list[dict[str, Any]]) -> list[ReviewItem]:
     """Catch silent LLM ASCII-folding (e.g. `Rájput` x15 across the book, `Rajput` x1 on p. 84)."""
-    # Group occurrences by ASCII-folded casefolded stem
+    # Group occurrences by ASCII-folded casefolded stem across all content blocks; emit only on authorial prose
     by_ascii_stem: dict[str, Counter[str]] = defaultdict(Counter)
     locations: dict[tuple[str, str], list[tuple[int, str]]] = defaultdict(list)
 
     for blk in blocks:
-        if blk.get("type") in {"scanner_residue", "noise", "running_header", "folio", "illustration"}:
+        if blk.get("type") in _NON_CONTENT_DRIFT_TYPES:
             continue
         pnum = int(blk["page_number"])
         bid = str(blk["block_id"])
+        author_toks = _unquoted_author_tokens(blk)
         for token in _WORD_RE.findall(str(blk.get("plain_text") or "")):
             # Focus on capitalized proper nouns / Indological terms
             if not token[0].isupper():
@@ -185,7 +215,9 @@ def detect_intra_book_orthographic_drift(blocks: list[dict[str, Any]]) -> list[R
             if len(ascii_stem) < 5:
                 continue
             by_ascii_stem[ascii_stem][token] += 1
-            locations[(ascii_stem, token)].append((pnum, bid))
+            if author_toks[token] > 0:
+                author_toks[token] -= 1
+                locations[(ascii_stem, token)].append((pnum, bid))
 
     items: list[ReviewItem] = []
     for stem, form_counts in by_ascii_stem.items():

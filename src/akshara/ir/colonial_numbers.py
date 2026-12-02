@@ -6,6 +6,9 @@ import re
 
 _EMPTY_CELL_RE = re.compile(r"^[\s.–—\-…*†‡§‖¶]*$")
 _STRIP_DECOR_RE = re.compile(r"[\s,£$₹\u09f2\u09f3*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re|xs|Zer|Pag)\.?")
+_STRIP_NON_COMMA_DECOR_RE = re.compile(r"[\s£$₹\u09f2\u09f3*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re|xs|Zer|Pag)\.?")
+_UNAMBIGUOUS_EURO_DECIMAL_RE = re.compile(r"^-?(?:0,\d+|\d+,\d{4,})$")
+_CONTEXTUAL_EURO_DECIMAL_RE = re.compile(r"^-?\d+,\d*$")
 _SEPARATE_NUMBERS_RE = re.compile(r"\d\s+\d")
 _COMMA_SPACE_NUM_RE = re.compile(r"\d,\s+\d")
 _COMMA_SPACE_EDGE_DECOR_RE = re.compile(
@@ -128,8 +131,28 @@ def _extract_vulgar_and_bengali_fractions(text: str) -> tuple[str, float]:
     return text, frac_bonus
 
 
-def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | None:
-    """Parse standard numerals, Indian lakh/crore commas, vulgar fractions, or Rs.a.p. / £.s.d. triplets."""
+def is_unambiguous_euro_decimal_cell(cell: str) -> bool:
+    """Return True when `cell` uses an unambiguous European decimal comma (`0,2144` or `32,311875`)."""
+    text = str(cell or "").strip()
+    if not text or "\n" in text or "." in text or "\u00b7" in text:
+        return False
+    text = re.sub(r"^[\u2212\u2013\u2014]\s*(?=\d)", "-", text)
+    text = re.sub(r"^-\s+(?=\d)", "-", text)
+    text = re.sub(r"^\+\s*(?=\d)", "", text)
+    text, _ = _extract_vulgar_and_bengali_fractions(text)
+    if _SEPARATE_NUMBERS_RE.search(text) or _COMMA_SPACE_NUM_RE.search(text):
+        return False
+    no_comma_decor = _STRIP_NON_COMMA_DECOR_RE.sub("", text).strip().lstrip(",").rstrip(".")
+    return bool(_UNAMBIGUOUS_EURO_DECIMAL_RE.match(no_comma_decor))
+
+
+def parse_colonial_number(
+    cell: str,
+    *,
+    currency_hint: str = "Rs",
+    decimal_comma: bool = False,
+) -> float | None:
+    """Parse standard numerals, Indian lakh/crore commas, European decimal commas, vulgar fractions, or Rs.a.p. / £.s.d. triplets."""
     text = cell.strip()
     if "<fraction" in text.lower():
         text = re.sub(r"(?<=\d)<fraction\b[^>]*>", " ", text, flags=re.IGNORECASE)
@@ -150,7 +173,9 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
     if "\n" in text:
         lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
         if len(lines) > 1:
-            line_vals = [parse_colonial_number(ln, currency_hint=currency_hint) for ln in lines]
+            line_vals = [
+                parse_colonial_number(ln, currency_hint=currency_hint, decimal_comma=decimal_comma) for ln in lines
+            ]
             if all(v is not None for v in line_vals):
                 return float(sum(v for v in line_vals if v is not None))
             return None
@@ -175,6 +200,18 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
             return None
     if _MIXED_GROUPING_SEP_RE.search(text):
         return None
+
+    # European decimal commas (`0,2144`, `32,311875`, or contextual `773,4` / `1,481` inside a `dec.` column):
+    # only single-comma tokens without periods qualify, preserving Indian lakhs (`1,05,184`, `26,35`).
+    if "." not in text:
+        no_comma_decor = _STRIP_NON_COMMA_DECOR_RE.sub("", text).strip().lstrip(",")
+        if _UNAMBIGUOUS_EURO_DECIMAL_RE.match(no_comma_decor) or (
+            decimal_comma and _CONTEXTUAL_EURO_DECIMAL_RE.match(no_comma_decor)
+        ):
+            euro_clean = no_comma_decor.rstrip(",").replace(",", ".")
+            if _NUMBER_RE.match(euro_clean):
+                val = float(euro_clean)
+                return val - frac_bonus if val < 0 else val + frac_bonus
 
     cleaned = _STRIP_DECOR_RE.sub("", text).strip().rstrip(".")
     if not cleaned:
