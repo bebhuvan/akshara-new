@@ -60,7 +60,7 @@ def test_stack_outline_contiguity_preserves_siblings_and_eliminates_skips() -> N
     for raw_lvls, expected in cases:
         nodes = [_h(lvl, f"Title {i}") for i, lvl in enumerate(raw_lvls)]
         ast_doc = {"sections": [{"kind": "chapter", "slug": "01-ch", "nodes": nodes}]}
-        assert find_heading_level_skips(ast_doc) == ([] if raw_lvls == expected else find_heading_level_skips(ast_doc))
+        assert bool(find_heading_level_skips(ast_doc)) == (raw_lvls != expected)
         reconcile_section_heading_levels(ast_doc["sections"])
         assert _levels(nodes) == expected
         assert find_heading_level_skips(ast_doc) == []

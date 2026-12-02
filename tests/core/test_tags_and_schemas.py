@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import json
+
+import jsonschema
+
+from akshara.core.paths import RepoPaths
 from akshara.core.schema import gemini_clean_schema, load_schema, validate_data
 from akshara.core.tags import (
     extract_inline_markers,
@@ -36,21 +41,34 @@ def test_unbalanced_tag_recovery_never_crashes():
     assert canonical.endswith("</i>")
 
 
-def test_all_six_json_schemas_load_and_clean_for_gemini():
-    names = [
+def test_all_committed_json_schemas_valid_and_clean_for_gemini():
+    schemas_dir = RepoPaths.from_root().schemas_dir
+    schema_files = sorted(schemas_dir.glob("*.schema.json"))
+    assert {p.name.removesuffix(".schema.json") for p in schema_files} >= {
         "page_extract_wire",
         "continuation_arbiter",
         "book_map",
         "block_ir",
         "book_ast",
         "correction_and_proof",
-    ]
-    for name in names:
-        schema = load_schema(name)
-        assert isinstance(schema, dict)
+        "human_page",
+        "post_assembly_structural_audit",
+    }
+    for path in schema_files:
+        schema = load_schema(path.name)
+        jsonschema.Draft202012Validator.check_schema(schema)
         cleaned = gemini_clean_schema(schema)
-        assert "$schema" not in cleaned
-        assert cleaned.get("type") == "object"
+        assert '"$schema"' not in json.dumps(cleaned)
+
+    nested_probe = gemini_clean_schema(
+        {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {"sub": {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "string"}},
+        }
+    )
+    assert '"$schema"' not in json.dumps(nested_probe)
+    assert nested_probe["properties"]["sub"]["type"] == "string"
 
 
 def test_outer_flyleaf_cornell_stamp_reclassified_to_scanner_residue():

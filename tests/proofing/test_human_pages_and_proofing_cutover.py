@@ -32,6 +32,7 @@ from akshara.proofing import (
     save_book_corrections,
     signoff_page_local,
 )
+from akshara.proofing.human_pages import parse_dp_metadata_header
 from akshara.proofing.ledger import compute_page_text_sha256
 
 REPO_ROOT = RepoPaths.from_root().root
@@ -236,6 +237,20 @@ def test_lossless_dp_codec_preserves_spans_pipes_stanzas_and_edits(tmp_path: Pat
     assert data_row["cells"][0]["text"] == "1765\n1766"
     assert data_row["cells"][2]["text"] == "905,000"
     assert "[**" not in data_row["tagged_text"]
+
+    # 3. Unguarded codec edges bypassing dict(orig) fast-path: trailing backslash before pipe, mid-word note collapse, trailing --- header
+    raw_cells_dp = '[@p0002-b0004 table_row role="data"]\nA\\\\|B | C\n'
+    recon_pipe, _ = dp_text_to_blocks(raw_cells_dp, [], page_number=2)
+    assert [c["text"] for c in recon_pipe[0]["cells"]] == ["A\\", "B", "C"]
+
+    hdr_only, empty_body = parse_dp_metadata_header("akshara-page: 2\nprinted_folio: 14\n---")
+    assert hdr_only == {"akshara-page": "2", "printed_folio": "14"} and empty_body == ""
+
+    note_blocks, note_list = dp_text_to_blocks(
+        "[@p0002-b0001 body]\nFoo [** check ink] bar and <i>baz</i>\n", [], page_number=2
+    )
+    assert note_list == ["[** check ink]"]
+    assert note_blocks[0]["tagged_text"] == "Foo bar and <i>baz</i>"
 
 
 def test_export_proofing_shards_iiif_zero_based_and_honest_machine_state(tmp_path: Path) -> None:

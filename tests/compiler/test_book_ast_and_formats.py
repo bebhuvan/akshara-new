@@ -4,6 +4,7 @@ EPUB 3 / Web / CSV / Cover / Proofing rendering, secret scrubbing, and 100-point
 
 from __future__ import annotations
 
+import json
 import shutil
 import xml.etree.ElementTree as ET
 import zipfile
@@ -951,9 +952,6 @@ def test_same_page_continuation_tag_coalescing_and_equation_guard() -> None:
 
 
 def test_d48_plate_apparatus_deferral_margin_seam_guards_and_apparatus_integrity(tmp_path: Path):
-    from akshara.compiler.book_ast import build_book_ast
-    from akshara.validation.compiled_edition import validate_compiled_edition
-
     repo = _setup_mini_repo(tmp_path)
     cfg = BookConfig(
         book_id="d48-check",
@@ -1302,12 +1300,10 @@ def test_d48_plate_apparatus_deferral_margin_seam_guards_and_apparatus_integrity
     cfg.source_pdf = str(pdf_path)
     cfg.save(paths=repo)
 
-    compile_all_formats("d48-check", "run-d48", paths=repo)
+    manifest = compile_all_formats("d48-check", "run-d48", paths=repo)
+    assert manifest["post_compile_validation"]["ok"] is True, manifest["post_compile_validation"]["errors"]
     ed_dir = repo.edition_dir(cfg.collection, cfg.book_id)
-    val = validate_compiled_edition(ed_dir, require_shelf_and_proofing=False)
-    assert val["ok"] is True, val["errors"]
-
-    ast_doc = build_book_ast(cfg, env, continuation_decisions=cont_decisions, paths=repo)
+    ast_doc = json.loads((ed_dir / "book_ast.json").read_text(encoding="utf-8"))
     sec = ast_doc["sections"][0]
     paras = [n["tagged_text"] for n in sec["nodes"] if n["kind"] == "paragraph"]
     # 1. Cross-plate bridge joined p.1 "Although" -> p.4 "this disquieting...", never hijacked by "(See page xi)" / "Warner sc."
