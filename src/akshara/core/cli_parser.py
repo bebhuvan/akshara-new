@@ -237,7 +237,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ab.add_argument("--model", default="gemini/gemini-4-neon")
     p_ab.add_argument("--thinking-level", default="low")
     p_ab.add_argument("--service-tier", choices=["standard", "flex", "priority"], default=None)
-    p_ab.add_argument("--batch", action="store_true", help="Use Gemini Batch API (50%% token discount)")
+    p_ab.add_argument("--batch", action="store_true", help="Use Gemini or Anthropic Batch API (50%% token discount)")
     p_ab.add_argument("--dry-run", action="store_true", help="Estimate Pass A tokens & Pass B crops with $0 spend")
     p_ab.add_argument("--recheck-canonical", action="store_true", help="Include canonical.json blocks in audit")
     p_ab.add_argument("--no-compile", action="store_true", help="Skip final library/ format rebuild")

@@ -13,6 +13,20 @@ from akshara.core.paths import RepoPaths
 from akshara.core.reader_profiles import profile_settings
 
 
+def _section_comments(toml_path: Path) -> dict[str, list[str]]:
+    if not toml_path.is_file():
+        return {}
+    by_sec: dict[str, list[str]] = {}
+    cur = ""
+    for raw_line in toml_path.read_text(encoding="utf-8").splitlines():
+        stripped = raw_line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            cur = stripped[1:-1].strip()
+        elif stripped.startswith("#"):
+            by_sec.setdefault(cur, []).append(raw_line)
+    return by_sec
+
+
 @dataclass(slots=True)
 class CollectionConfig:
     slug: str
@@ -157,8 +171,11 @@ class BookConfig:
     def save(self, paths: RepoPaths | None = None) -> Path:
         repo = paths or RepoPaths.from_root()
         target = repo.book_dir(self.book_id) / "book.toml"
+        comments = _section_comments(target)
         lines = [
+            *comments.get("", []),
             "[book]",
+            *comments.get("book", []),
             f"book_id = {json.dumps(self.book_id)}",
             f"title = {json.dumps(self.title)}",
             f"subtitle = {json.dumps(self.subtitle)}",
@@ -172,19 +189,23 @@ class BookConfig:
             *([f"active_run_id = {json.dumps(self.active_run_id)}"] if self.active_run_id else []),
             "",
             "[source]",
+            *comments.get("source", []),
             f"archive_id = {json.dumps(self.archive_id)}",
             *([f"backup_archive_ids = {json.dumps(self.backup_archive_ids)}"] if self.backup_archive_ids else []),
             f"source_pdf = {json.dumps(self.source_pdf)}",
             f"source_pdf_sha256 = {json.dumps(self.source_pdf_sha256)}",
             "",
             "[taxonomy]",
+            *comments.get("taxonomy", []),
             f"period_covered = {json.dumps(self.period_covered)}",
             f"regions = {json.dumps(self.regions)}",
             f"subjects = {json.dumps(self.subjects)}",
         ]
-        if self.extraction_overrides:
-            lines.append("")
-            lines.append("[extraction]")
+        if self.extraction_overrides or comments.get("extraction"):
+            lines.extend(["", "[extraction]", *comments.get("extraction", [])])
             for key, val in self.extraction_overrides.items():
                 lines.append(f"{key} = {json.dumps(val)}")
+        if self.original_volume_sections:
+            lines.extend(["", "[reading]", *comments.get("reading", [])])
+            lines.append(f"original_volume = {json.dumps(self.original_volume_sections)}")
         return atomic_write_text(target, "\n".join(lines) + "\n")

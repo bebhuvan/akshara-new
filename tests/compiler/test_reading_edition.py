@@ -447,3 +447,34 @@ def test_m2_r2_table_cells_preserve_dittos_feet_inches_doubt_marks_and_leaders_a
     # efi2-style repeated ellipsis lacuna has 0 offpage overflow in Typst PDF
     ov = inspect_print_pdf_overlaps(pdf_info["pdf_path"])
     assert ov["offpage_pages"] == 0, ov
+
+
+def test_book_config_save_preserves_reading_original_volume_and_comments(tmp_path: Path) -> None:
+    import shutil
+
+    from akshara.core.config import BookConfig
+    from akshara.core.paths import RepoPaths
+
+    src_root = RepoPaths.from_root().root
+    repo = RepoPaths.from_root(tmp_path)
+    (repo.books_dir / "palas-of-bengal").mkdir(parents=True)
+    shutil.copy2(src_root / "books" / "palas-of-bengal" / "book.toml", repo.book_dir("palas-of-bengal") / "book.toml")
+
+    cfg = BookConfig.load("palas-of-bengal", paths=repo)
+    assert cfg.original_volume_sections == [
+        "09-memoirs-of-the-asiatic-society-of-bengal",
+        "12-memoirs-of-the-asiatic-society-of-bengal",
+    ]
+    cfg.active_run_id = "g4-hydrogen-batch-v2"
+    cfg.save(paths=repo)
+
+    saved_raw = (repo.book_dir("palas-of-bengal") / "book.toml").read_text(encoding="utf-8")
+    reloaded = BookConfig.load("palas-of-bengal", paths=repo)
+    assert reloaded.active_run_id == "g4-hydrogen-batch-v2"
+    assert reloaded.original_volume_sections == [
+        "09-memoirs-of-the-asiatic-society-of-bengal",
+        "12-memoirs-of-the-asiatic-society-of-bengal",
+    ]
+    assert "[reading]" in saved_raw
+    assert "# Reader profile (DECISIONS.md D15):" in saved_raw
+    assert "# The Society's list of its Memoirs" in saved_raw

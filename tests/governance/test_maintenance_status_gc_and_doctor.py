@@ -550,3 +550,37 @@ def test_stale_edition_detection_tracks_book_toml_scan_checks_cover_and_scan_rec
     doc_bad = run_repo_doctor(paths=repo)
     assert doc_bad["ok"] is False
     assert any(i["severity"] == "error" and i["check"] == "proof_ledger:stale-watch" for i in doc_bad["issues"])
+
+
+def test_custom_collection_reports_respect_paths_and_doctor_checks_anthropic_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = _setup_mini_repo(tmp_path)
+    atomic_write_text(
+        repo.collections_dir / "custom-isolated-shelf.toml",
+        'slug = "custom-isolated-shelf"\ntitle = "Custom Isolated Shelf"\nsubtitle = "Test"\n',
+    )
+    pdf_path = tmp_path / "custom.pdf"
+    doc = fitz.open()
+    doc.new_page(width=595, height=842).insert_text((72, 120), "Isolated collection body text.")
+    doc.save(pdf_path)
+    doc.close()
+
+    cfg = BookConfig(
+        book_id="custom-col-book",
+        title="Custom Collection Book",
+        authors=["Author"],
+        publication_year=1905,
+        collection="custom-isolated-shelf",
+        source_pdf=str(pdf_path),
+        extraction_overrides={"primary_provider": "mock", "primary_model": "mock-v1"},
+    )
+    cfg.save(paths=repo)
+    run_dir = repo.run_dir("custom-col-book", "r1", kind="canonical")
+    run_extraction_pipeline(cfg, pdf_path, run_dir, primary_provider_override=MockProvider(), paths=repo)
+    manifest = compile_all_formats("custom-col-book", "r1", source_pdf_path=pdf_path, build_portals=False, paths=repo)
+    assert manifest["collection"] == "custom-isolated-shelf"
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-present")
+    doc_rep = run_repo_doctor(paths=repo)
+    assert doc_rep["env_keys_configured"]["ANTHROPIC_API_KEY"] is True

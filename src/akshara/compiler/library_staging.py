@@ -185,6 +185,7 @@ def compile_all_formats(
         run_dir=run_dir,
         out_dir=edition_root,
         reading_layer=reading_doc.get("reading_layer"),
+        paths=repo,
     )
 
     ed_note_txt = ""

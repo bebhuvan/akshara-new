@@ -774,6 +774,7 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
 
     env_presence = {
         "GEMINI_API_KEY": bool(os.environ.get("GEMINI_API_KEY", "").strip()),
+        "ANTHROPIC_API_KEY": bool(os.environ.get("ANTHROPIC_API_KEY", "").strip()),
         "QWEN_OR_DASHSCOPE_API_KEY": bool(
             (os.environ.get("QWEN_CLOUD_API_KEY") or os.environ.get("DASHSCOPE_API_KEY") or "").strip()
         ),

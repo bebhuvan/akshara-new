@@ -20,6 +20,7 @@ from typing import Any
 from akshara.compiler.reader_statement import describe_reader
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig
+from akshara.core.paths import RepoPaths
 from akshara.core.scripts import script_histogram
 
 _NON_ASCII_LETTER_RE = re.compile(r"[^\x00-\x7F]")
@@ -65,6 +66,7 @@ def generate_edition_reports(
     run_dir: Path,
     out_dir: Path,
     reading_layer: dict[str, Any] | None = None,
+    paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
     """Generate `EDITORIAL_NOTE.md`, `EDITION_REPORT.md`, `PROOFING_BRIEFING.md`, and `proofing_briefing.json`."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -74,6 +76,7 @@ def generate_edition_reports(
         ast_doc=ast_doc,
         rubric_report=rubric_report,
         run_dir=run_dir,
+        paths=paths,
     )
 
     ctx["reading_layer"] = reading_layer or {}
@@ -355,6 +358,7 @@ def _collect_verification_context(
     ast_doc: dict[str, Any],
     rubric_report: dict[str, Any],
     run_dir: Path,
+    paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
     pages = envelope.get("pages") or []
     blocks = envelope.get("blocks") or []
@@ -451,7 +455,7 @@ def _collect_verification_context(
         },
     }
 
-    reader_statement = describe_reader(pages, book.resolved_extraction_settings())
+    reader_statement = describe_reader(pages, book.resolved_extraction_settings(paths=paths))
     return {
         "reader_statement": reader_statement,
         "book": book,
