@@ -365,7 +365,7 @@ _TEMPLATE = r"""
   state("body").update(true)
   counter(page).update(1)
 }
-#let chapter(label, title, runhead) = {
+#let chapter(label, title, runhead, title-body: none) = {
   pagebreak(weak: true)
   v(1.5in)
   [#metadata(runhead) <chapter-open>]
@@ -374,8 +374,9 @@ _TEMPLATE = r"""
     v(0.5em)
   }
   {
+    let disp = if title-body != none { title-body } else { title }
     show heading.where(level: 1): _ => align(center, block(width: 85%, text(size: 19pt, hyphenate: false,
-      par(justify: false, leading: 0.4em, title))))
+      par(justify: false, leading: 0.4em, disp))))
     heading(level: 1, outlined: true, bookmarked: true)[#(if label != "" [#label — #title] else [#title])]
   }
   v(0.4em)

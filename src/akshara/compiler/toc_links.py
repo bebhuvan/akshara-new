@@ -227,5 +227,5 @@ def render_printed_toc_typst(
     return (
         f"{hdr}{side}#block(spacing: 0.45em, grid(columns: (auto, 1fr, auto), gutter: 0.45em, align: bottom, "
         f"[{marks}{inline_fn(parsed.label_tagged)}], repeat[.], "
-        f"#link(<page-{parsed.target_page}>)[{esc_fn(parsed.folio_display)}]))"
+        f"[#link(<page-{parsed.target_page}>)[{esc_fn(parsed.folio_display)}]]))"
     )

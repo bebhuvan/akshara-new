@@ -37,6 +37,7 @@ from akshara.compiler.inline_markers import (
     NOTE_TOKEN_RE as _NOTE_RE,
 )
 from akshara.compiler.reading_edition import with_opening_small_caps
+from akshara.compiler.toc_links import collect_toc_folio_targets, render_printed_toc_typst
 from akshara.compiler.typst_template import (
     _TEMPLATE,
     _plan_fn_table_layout,
@@ -532,6 +533,7 @@ def _render_typst_body_node(
     plates_on_disk: set[str],
     plate_widths: dict[str, int] | None,
     emitted_page_labels: set[int] | None,
+    toc_targets: dict[str, tuple[str, int]] | None = None,
     is_title_leaf: bool = False,
 ) -> str | None:
     kind = node.get("kind")
@@ -575,7 +577,14 @@ def _render_typst_body_node(
     if kind == "list_item":
         return f"{pre_side}#list-item[{marks}{in_side}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
     if kind == "toc_entry":
-        return f"{pre_side}#toc-line[{marks}{in_side}{inline(_flat_lines(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
+        return render_printed_toc_typst(
+            tagged,
+            inline_fn=lambda s: inline(s, notes, emitted_page_labels=emitted_page_labels),
+            esc_fn=esc,
+            folio_targets=toc_targets,
+            side=pre_side,
+            marks=f"{marks}{in_side}",
+        )
     if kind == "missing_page_banner":
         pnum = int(node["page_number"]) if node.get("page_number") else None
         pga = _emit_pg_anchor(pnum, emitted_page_labels)
@@ -613,6 +622,7 @@ def _section(
     *,
     emitted_page_labels: set[int] | None = None,
     folio_targets: dict[str, tuple[str, int]] | None = None,
+    toc_targets: dict[str, tuple[str, int]] | None = None,
     book_volume: int | None = None,
 ) -> str:
     notes = _Notes(list(sec.get("footnotes") or []), plates_on_disk=plates_on_disk)
@@ -620,7 +630,15 @@ def _section(
     d_label = str(sec.get("display_label") or "")
     d_title = str(sec.get("display_title") or "")
     runhead = _short_runhead(d_title or str(sec.get("title") or ""))
-    out: list[str] = [] if is_title_leaf else [f"#chapter({str_lit(d_label)}, [{esc(d_title)}], [{esc(runhead)}])"]
+    title_notes = str(sec.get("title_note_markers") or "")
+    title_body_arg = (
+        f", title-body: [{esc(d_title)}{inline(title_notes, notes, emitted_page_labels=emitted_page_labels)}]"
+        if title_notes and not is_title_leaf
+        else ""
+    )
+    out: list[str] = (
+        [] if is_title_leaf else [f"#chapter({str_lit(d_label)}, [{esc(d_title)}], [{esc(runhead)}]{title_body_arg})"]
+    )
     indent = float(sec.get("verse_indent_ch") or 0) * 0.42
     pending_folios: list[str] = []
     pending_anchors: list[str] = []
@@ -632,6 +650,8 @@ def _section(
             index_lines.clear()
 
     for node in sec.get("nodes") or []:
+        if node.get("hoisted_to_title") and title_notes:
+            continue
         kind = node.get("kind")
         tagged = str(node.get("tagged_text") or "")
         is_idx_alpha = (
@@ -692,6 +712,7 @@ def _section(
                 plates_on_disk=plates_on_disk,
                 plate_widths=plate_widths,
                 emitted_page_labels=emitted_page_labels,
+                toc_targets=toc_targets,
                 is_title_leaf=is_title_leaf,
             )
             if rendered is not None:
@@ -844,6 +865,7 @@ def render_typst_pdf(
     cover_rel, staged_cover_bytes = _resolve_typst_cover(edition_root, cover_png, cover_svg)
     sections = list(reading_doc.get("sections") or [])
     folio_targets = collect_folio_targets(sections)
+    toc_targets = collect_toc_folio_targets(sections)
     book_vol = infer_book_volume(reading_doc)
     emitted_page_labels: set[int] = set()
     sections_typ = "\n".join(
@@ -853,6 +875,7 @@ def render_typst_pdf(
             plate_widths,
             emitted_page_labels=emitted_page_labels,
             folio_targets=folio_targets,
+            toc_targets=toc_targets,
             book_volume=book_vol,
         )
         for s in sections

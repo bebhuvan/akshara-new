@@ -465,3 +465,60 @@ def test_print_surface_validator_flags_offpage_spans(tmp_path: Path) -> None:
     bad_errs: list[dict[str, Any]] = []
     check_print_surface(ed, bad_errs)
     assert any(e["code"] == "print_pdf_offpage_span" for e in bad_errs), bad_errs
+
+
+def test_typst_printed_toc_links_and_hoisted_title_notes(tmp_path: Path) -> None:
+    ed = tmp_path / "ed_toc_hoist"
+    pdir = ed / "print"
+    pdir.mkdir(parents=True)
+    master = _base_master(
+        "toc-hoist-test",
+        [
+            {
+                "slug": "01-contents",
+                "kind": "contents",
+                "title": "Contents",
+                "start_page": 5,
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 5, "printed_folio": "v"},
+                    {"kind": "toc_entry", "tagged_text": "II.1. Brahman, or the Universal Soul . . . . . 55"},
+                ],
+                "footnotes": [],
+            },
+            {
+                "slug": "02-brahman",
+                "kind": "chapter",
+                "title": "II.1. Brahman, or the Universal Soul",
+                "start_page": 63,
+                "printed_start_folio": "55",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 63, "printed_folio": "55"},
+                    {
+                        "kind": "heading",
+                        "tagged_text": "<i>BRAHMAN,[[NOTE:fn-star:1:*]] OR THE UNIVERSAL SOUL.</i>",
+                    },
+                    {"kind": "paragraph", "tagged_text": "This Universe is Brahman's Self!"},
+                ],
+                "footnotes": [
+                    {
+                        "note_id": "fn-star",
+                        "label": "*",
+                        "tagged_text": "Brahman with a short <i>a</i> means the Universal Being.",
+                    }
+                ],
+            },
+        ],
+    )
+    rd = build_reading_edition(master)
+    res = render_typst_pdf(rd, pdir)
+    typ_src = Path(res["typ_path"]).read_text(encoding="utf-8")
+    assert "#link(<page-63>)[55]" in typ_src
+    assert "title-body:" in typ_src
+    assert "BRAHMAN," not in typ_src
+    with fitz.open(res["pdf_path"]) as doc:
+        # Contents page must not duplicate the hoisted footnote, while chapter opening renders it once
+        all_txt = "\n".join(p.get_text() for p in doc)
+        assert all_txt.count("Universal Being.") == 1
+        errs: list[dict[str, Any]] = []
+        check_print_surface(ed, errs)
+        assert errs == []

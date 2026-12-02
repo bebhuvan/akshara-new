@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "economic-history-india-early-british-dutt",
+  "check_id": "scan-check-2026-12-02-p0432",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-12-02T14:23:00+00:00",
+  "method": "300-DPI crop visual verification against economic-history-india-early-british-dutt.originals.pdf page 432 (printed folio 404).",
+  "checks": [
+    {
+      "page_number": 432,
+      "block_id": "p0432-b0008",
+      "token": "Total (13,898,539 | 22,383,497 | 23,312,295)",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan crop confirmed 1902 Kegan Paul press printed 22,383,497 under 1826-27 Gross Revenue beneath Bengal 14,812,833 + Madras 5,981,681 + Bombay 2,588,983 (= 23,383,497 true sum; authentic 1,000,000 compositor addition slip preserved verbatim per D22)."
+    }
+  ]
+}
