@@ -6,6 +6,7 @@ import base64
 import io
 import itertools
 import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -730,7 +731,9 @@ def test_pipeline_runs_anthropic_batch_primary_and_respects_ceiling(tmp_path):
     assert len(ir_blocks["pages"]) == 2
 
 
-def test_batch_partial_resume_veto_dedup_and_anthropic_jsonl_cache(tmp_path) -> None:
+def test_batch_partial_resume_veto_dedup_and_anthropic_jsonl_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     from types import SimpleNamespace
 
     import pymupdf as fitz
@@ -920,7 +923,10 @@ def test_batch_partial_resume_veto_dedup_and_anthropic_jsonl_cache(tmp_path) -> 
     ]
     assert len(veto_entries) == 1
 
+    from tests.extraction.post_assembly_fixtures import stub_gate3_external_validators
+
     # 4. post_assembly_audit --batch with AnthropicProvider archives raw JSONL into evidence/batch_outputs/.
+    stub_gate3_external_validators(monkeypatch)
     compile_all_formats("claude-resume-probe", "batch-res", source_pdf_path=pdf_path, build_portals=False, paths=repo)
     audit_url = f"{BATCH_API_URL}/msgbatch_audit_1/results"
     audit_jsonl = json.dumps(
