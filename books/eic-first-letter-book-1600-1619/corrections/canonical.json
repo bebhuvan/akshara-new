@@ -2448,6 +2448,39 @@
       "reviewer": "scan-check:builder-m6b-e3a (AI)",
       "note": "E3a 300-DPI scan: prints 17th-c. Record Type macron Com̄ittees.",
       "created_at": "2026-11-26T06:55:00+00:00"
+    },
+    {
+      "correction_id": "w2-eic-p0117-b0005-dropcap-a",
+      "page_number": 117,
+      "block_id_hint": "p0117-b0005",
+      "anchor_text": "FTER my hartiest Comendacõns: where[as] this inclosed peticõn1 hath beene exhibited to the kinge matie, his highnes finding that yt was a cause meerlie appteyni",
+      "op": "set_text",
+      "replacement_tagged_text": "AFTER my hartiest Comenda<sc>c</sc>õns: where[as] this inclosed peti<sc>c</sc>õn<sup>1</sup> hath beene exhibited to the kinge ma<sup>tie</sup>, his highnes finding that yt was a cause meerlie appteyninge to the Courte of Admiraltie referred the same vnto me to take order therein accordinglie, and forasmuch",
+      "reviewer": "scan-check:w2-assembly",
+      "note": "250-DPI scan eic_p0117.png (printed p. 25): restore woodcut initial 'A' omitted before 'FTER my hartiest'.",
+      "created_at": "2026-12-02T12:00:00+00:00"
+    },
+    {
+      "correction_id": "w2-eic-p0200-b0009-dropcap-r",
+      "page_number": 200,
+      "block_id_hint": "p0200-b0009",
+      "anchor_text": "IGHT high &c: att the retourne of or subiectę from their last voyadge into yor Countries we recd from you both a łre of great kindnes & twoe Bezar stones both w",
+      "op": "set_text",
+      "replacement_tagged_text": "RIGHT high &c: att the retourne of o<sup>r</sup> subiectę from their last voyadge into yo<sup>r</sup> Countries we rec<sup>d</sup> from you both a łre of great kindnes & twoe Bezar stones both w<sup>ch</sup> we tooke verie kindlie as a testimony of yo<sup>r</sup> [desire]<sup>1</sup> to enterteyne Amitie w<sup>th</sup> vs. Especiallie we were",
+      "reviewer": "scan-check:w2-assembly",
+      "note": "250-DPI scan eic_p0200.png (printed p. 108): restore woodcut initial 'R' omitted before 'IGHT high &c:'.",
+      "created_at": "2026-12-02T12:00:00+00:00"
+    },
+    {
+      "correction_id": "w2-eic-p0549-b0008-dropcap-i",
+      "page_number": 549,
+      "block_id_hint": "p0549-b0008",
+      "anchor_text": "HAUE since my coming home ouerland proposed the Trade of Rawsilkes from Persia, the rathr because the kinge of Persia haue giuen way to yt by Cape Iasqus found ",
+      "op": "set_text",
+      "replacement_tagged_text": "I HAUE since my coming home ouerland proposed the Trade of Rawsilkes from <i>Persia</i>, the rath<sup>r</sup> because the kinge of <i>Persia</i> haue giuen way to yt by <i>Cape Iasqus</i> found out the tyme I spent in <i>Persia</i>, being a <i>Cape</i> of the mayne 30 leagues lowe of Ormus toward <i>Sinday</i>, S<sup>r</sup> <i>Robert Shirley</i> heard not of this <i>Cape</i>, vntill he had yt from my self, for at his being in Embassadg from his Maister",
+      "reviewer": "scan-check:w2-assembly",
+      "note": "250-DPI scan eic_p0549.png (printed p. 457): restore woodcut initial 'I' omitted before 'HAUE since my coming'.",
+      "created_at": "2026-12-02T12:00:00+00:00"
     }
   ]
 }

@@ -1316,6 +1316,17 @@
       "reviewer": "scan-check:builder-m6b-r2 (AI)",
       "note": "Checked 450-DPI p. 536 scan (R2 N8): footnote 4 prints plain Kadāram (no underdot on d).",
       "created_at": "2026-11-26T09:00:00+00:00"
+    },
+    {
+      "correction_id": "w2-ehi-p0401-b0008-twocol-fn",
+      "page_number": 401,
+      "block_id_hint": "p0401-b0008",
+      "anchor_text": "1 Beal, Records, ii, 193; Wat- | ling of the royal order of architecters, ii, 183. The kings of Burma | ture was erected in a day (Symes, in the eighteenth cent",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> Beal, <i>Records</i>, ii, 193; Watters, ii, 183. The kings of Burma in the eighteenth century followed the same practice. A spacious and by no means uncomfortable dwelling of the royal order of architecture was erected in a day (Symes, <i>Embassy to Ava</i>, i, 283, Constable).",
+      "reviewer": "scan-check:w2-assembly",
+      "note": "250-DPI scan c2_ehi_p0401.png (printed p. 355): unglue two-column pipe-fused reading order in footnote 1 ('Watters... dwelling... architecture...').",
+      "created_at": "2026-12-02T12:00:00+00:00"
     }
   ]
 }

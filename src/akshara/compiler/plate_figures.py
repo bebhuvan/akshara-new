@@ -182,19 +182,32 @@ def _unify_plate_geometry(
     return raw_figs, raw_caps
 
 
+def _raw_bbox_ioa(inner: Any, outer: Any) -> float:
+    if not (isinstance(inner, list) and isinstance(outer, list) and len(inner) == len(outer) == 4):
+        return 0.0
+    x0 = max(float(inner[0]), float(outer[0]))
+    y0 = max(float(inner[1]), float(outer[1]))
+    x1 = min(float(inner[2]), float(outer[2]))
+    y1 = min(float(inner[3]), float(outer[3]))
+    inter = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+    area = max(1.0, abs(float(inner[2]) - float(inner[0])) * abs(float(inner[3]) - float(inner[1])))
+    return inter / area
+
+
 def plan_plate_leaf_captions(
     active_p_blocks: list[dict[str, Any]],
     *,
     page_orientation: str | None = None,
     page_number: int = 1,
     page_count: int = 1,
+    include_plate_chrome: bool = False,
 ) -> dict[str, list[dict[str, Any]]]:
     """Geometrically pair plate-leaf captions and apparatus blocks to their owning `illustration` blocks.
 
     On a single-figure plate leaf, all apparatus blocks belong to that figure in reading order.
     On a multi-figure plate leaf, plate-wide chrome (`PLATE XIII.`, `Vol. II. p. 8.`, `Warner sc.`, imprints)
-    is withheld from stealing per-figure captions, and each figure-specific caption is paired geometrically
-    using plate-level above/below polarity and 2D proximity in a unified upright coordinate frame.
+    is withheld from stealing per-figure captions during polarity/proximity pairing, then attached onto the
+    plate group's lead or trailing figure (or overlapping figure) so zero plate text is lost.
     """
     fig_blks = [
         b
@@ -216,51 +229,73 @@ def plan_plate_leaf_captions(
         return result
 
     cap_blks = [cb for cb in app_blks if not _is_plate_wide_chrome(cb)]
-    if not cap_blks:
-        return result
+    chrome_blks = [cb for cb in app_blks if _is_plate_wide_chrome(cb)]
 
-    fig_geom, cap_geom = _unify_plate_geometry(fig_blks, cap_blks, page_orientation)
+    if cap_blks:
+        fig_geom, cap_geom = _unify_plate_geometry(fig_blks, cap_blks, page_orientation)
 
-    # Detect unanimous above-only vs below-only plate polarity from captions sitting outside the figure band.
-    has_top_cap = False
-    has_bot_cap = False
-    for cb in cap_blks:
-        cx0, cy0, cx1, cy1 = cap_geom[cb["block_id"]]
-        x_aligned = [fb for fb in fig_geom.values() if min(cx1, fb[2]) - max(cx0, fb[0]) > -60] or list(
-            fig_geom.values()
+        # Detect unanimous above-only vs below-only plate polarity from captions sitting outside the figure band.
+        has_top_cap = False
+        has_bot_cap = False
+        for cb in cap_blks:
+            cx0, cy0, cx1, cy1 = cap_geom[cb["block_id"]]
+            x_aligned = [fb for fb in fig_geom.values() if min(cx1, fb[2]) - max(cx0, fb[0]) > -60] or list(
+                fig_geom.values()
+            )
+            top_y0 = min(fb[1] for fb in x_aligned)
+            bot_y1 = max(fb[3] for fb in x_aligned)
+            if cy1 <= top_y0 + 25:
+                has_top_cap = True
+            if cy0 >= bot_y1 - 25:
+                has_bot_cap = True
+
+        polarity = (
+            "above"
+            if (has_top_cap and not has_bot_cap)
+            else ("below" if (has_bot_cap and not has_top_cap) else "mixed")
         )
-        top_y0 = min(fb[1] for fb in x_aligned)
-        bot_y1 = max(fb[3] for fb in x_aligned)
-        if cy1 <= top_y0 + 25:
-            has_top_cap = True
-        if cy0 >= bot_y1 - 25:
-            has_bot_cap = True
 
-    polarity = (
-        "above" if (has_top_cap and not has_bot_cap) else ("below" if (has_bot_cap and not has_top_cap) else "mixed")
-    )
+        for cb in cap_blks:
+            cbb = cap_geom[cb["block_id"]]
+            cy0, cy1 = cbb[1], cbb[3]
+            plain = re.sub(r"\s+", " ", str(cb.get("plain_text") or "")).strip()
+            if polarity == "above":
+                eligible = [
+                    f for f in fig_blks if fig_geom[f["block_id"]][3] > cy0 and fig_geom[f["block_id"]][1] >= cy0 - 40
+                ]
+            elif polarity == "below":
+                eligible = [
+                    f for f in fig_blks if fig_geom[f["block_id"]][1] < cy1 and fig_geom[f["block_id"]][3] <= cy1 + 40
+                ]
+            elif _SHORT_FIG_NUM_RE.match(plain):
+                eligible = [
+                    f for f in fig_blks if fig_geom[f["block_id"]][3] > cy0 and fig_geom[f["block_id"]][1] >= cy0 - 80
+                ]
+            else:
+                eligible = list(fig_blks)
+            candidates = eligible or fig_blks
+            best_fig = min(candidates, key=lambda f: _pair_distance(cbb, fig_geom[f["block_id"]]))
+            result[best_fig["block_id"]].append(cb)
 
-    for cb in cap_blks:
-        cbb = cap_geom[cb["block_id"]]
-        cy0, cy1 = cbb[1], cbb[3]
-        plain = re.sub(r"\s+", " ", str(cb.get("plain_text") or "")).strip()
-        if polarity == "above":
-            eligible = [
-                f for f in fig_blks if fig_geom[f["block_id"]][3] > cy0 and fig_geom[f["block_id"]][1] >= cy0 - 40
-            ]
-        elif polarity == "below":
-            eligible = [
-                f for f in fig_blks if fig_geom[f["block_id"]][1] < cy1 and fig_geom[f["block_id"]][3] <= cy1 + 40
-            ]
-        elif _SHORT_FIG_NUM_RE.match(plain):
-            eligible = [
-                f for f in fig_blks if fig_geom[f["block_id"]][3] > cy0 and fig_geom[f["block_id"]][1] >= cy0 - 80
-            ]
-        else:
-            eligible = list(fig_blks)
-        candidates = eligible or fig_blks
-        best_fig = min(candidates, key=lambda f: _pair_distance(cbb, fig_geom[f["block_id"]]))
-        result[best_fig["block_id"]].append(cb)
+    if include_plate_chrome and chrome_blks:
+        c_fig_geom, chrome_geom = _unify_plate_geometry(fig_blks, chrome_blks, page_orientation)
+        band_mid_y = (min(fb[1] for fb in c_fig_geom.values()) + max(fb[3] for fb in c_fig_geom.values())) * 0.5
+        lead_prefix: list[dict[str, Any]] = []
+        for cb in chrome_blks:
+            best_ov_fig = max(fig_blks, key=lambda f: _raw_bbox_ioa(cb.get("bbox"), f.get("bbox")))
+            if _raw_bbox_ioa(cb.get("bbox"), best_ov_fig.get("bbox")) >= 0.3:
+                result[best_ov_fig["block_id"]].append(cb)
+                continue
+            plain = re.sub(r"\s+", " ", str(cb.get("plain_text") or "")).strip()
+            cbb = chrome_geom[cb["block_id"]]
+            cy_mid = (cbb[1] + cbb[3]) * 0.5
+            is_credit = cb.get("type") == "imprint" or bool(_ENGRAVER_CREDIT_ONLY_RE.match(plain))
+            if not is_credit and cy_mid <= band_mid_y:
+                lead_prefix.append(cb)
+            else:
+                result[fig_blks[-1]["block_id"]].append(cb)
+        if lead_prefix:
+            result[fig_blks[0]["block_id"]] = [*lead_prefix, *result[fig_blks[0]["block_id"]]]
 
     return result
 
@@ -281,6 +316,7 @@ def prepare_plate_leaf(
         page_orientation=p_orient,
         page_number=pnum,
         page_count=page_count,
+        include_plate_chrome=True,
     )
 
 
@@ -340,7 +376,7 @@ def select_adjacent_figure_captions(
                 for b in p_blocks
                 if b["block_id"] not in consumed_caption_ids and b["block_id"] not in dropped_repeated_headers
             ]
-            adj_cap_blks = plan_plate_leaf_captions(active).get(bid, [])
+            adj_cap_blks = plan_plate_leaf_captions(active, include_plate_chrome=True).get(bid, [])
         return adj_cap_blks, select_orientation_caption(fig_blk, adj_cap_blks)
 
     top_cap_blk = (

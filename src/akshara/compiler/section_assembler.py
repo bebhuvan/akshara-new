@@ -19,13 +19,18 @@ from akshara.compiler.ast_tables import (
     collect_dropped_table_headers,
     normalize_ast_table_columns,
 )
+from akshara.compiler.dropcaps import apply_page_ornamental_dropcaps
 from akshara.compiler.footnote_containers import FootnoteContainerPlan, materialize_footnote_containers
 from akshara.compiler.index_tree import structure_section_index_tree
 from akshara.compiler.margin_notes import map_margin_notes
 from akshara.compiler.page_furniture import (
     CHAPTER_HEAD_RE,
+    build_orphan_table_paragraph,
     filter_section_furniture,
     is_bare_column_head,
+    partition_unmapped_section_margins,
+    rebalance_orphan_boundary_margins,
+    record_filtered_section_furniture,
     reorder_twocol_numbered_list_runs,
 )
 from akshara.compiler.plate_figures import (
@@ -43,7 +48,9 @@ from akshara.compiler.prose_seams import (
     is_index_entry_continuation,
     is_plate_apparatus_block,
     is_syntactic_prose_continuation,
+    merge_index_entry_continuation,
     next_prose_after_table,
+    preserve_ditto_subentry_source_ids,
     select_page_lead_block,
     should_defer_mid_sentence_table,
 )
@@ -51,7 +58,6 @@ from akshara.compiler.section_notes import finalize_section_footnotes, rewrite_s
 from akshara.compiler.spread_tables import stitch_section_horizontal_spreads
 from akshara.core.tags import parse_tagged_text, split_tagged_lines, strip_footnote_callouts_plain
 from akshara.ir.hyphen_policy import join_boundary_tagged_pair
-from akshara.ir.line_wraps import merge_hyphenated_tagged_pair
 
 _SLUG_LIGATURES = str.maketrans({"æ": "ae", "œ": "oe", "ß": "ss", "ſ": "s", "đ": "d", "ł": "l", "ø": "o", "þ": "th"})
 
@@ -121,6 +127,8 @@ class _SectionState:
 
     def flush_paragraph(self) -> None:
         if self.open_paragraph is not None:
+            self.open_paragraph.pop("_last_continues", None)
+            self.open_paragraph.pop("_last_x0", None)
             self.nodes.append(self.open_paragraph)
             self.open_paragraph = None
         if self.pending_deferred_nodes:
@@ -154,30 +162,9 @@ class _SectionState:
         apply_ast_header_colspans(tbl)
         total_table_rows = len(tbl["header_rows"]) + len(tbl["body_rows"])
         if not tbl["body_rows"] or total_table_rows < 2 or (tbl["column_count"] < 2 and len(tbl["body_rows"]) < 2):
-            orphan_rows = [*(tbl.get("header_rows") or []), *(tbl.get("body_rows") or [])]
-            orphan_parts = [
-                str(c.get("tagged_text") or "").strip()
-                for r in orphan_rows
-                for c in (r.get("cells") or [])
-                if str(c.get("plain_text") or "").strip()
-            ]
-            if tbl.get("caption_tagged"):
-                orphan_parts.insert(0, str(tbl["caption_tagged"]))
-            if orphan_parts:
-                target_list.append(
-                    {
-                        "kind": "paragraph",
-                        "block_ids": [
-                            *tbl.get("caption_block_ids", []),
-                            *(str(r["block_id"]) for r in orphan_rows if r.get("block_id")),
-                        ],
-                        "page_number": tbl["start_page"],
-                        "end_page": tbl["end_page"],
-                        "printed_folio": asm.folio_by_page.get(tbl["start_page"], str(tbl["start_page"])),
-                        "tagged_text": " — ".join(orphan_parts),
-                        "margin_notes": list(tbl.get("margin_notes") or []),
-                    }
-                )
+            orphan_node = build_orphan_table_paragraph(tbl, asm.folio_by_page)
+            if orphan_node is not None:
+                target_list.append(orphan_node)
             self.open_table = None
             return
 
@@ -237,7 +224,10 @@ class _SectionState:
         next_tbl_prose: dict[str, Any] | None,
         tagged_with_notes: str,
     ) -> None:
-        if not should_defer_mid_sentence_table(self.open_paragraph, p_blocks, b_idx, next_tbl_prose):
+        pnum = int(blk["page_number"])
+        open_end_p = int(self.open_paragraph["end_page"]) if self.open_paragraph is not None else pnum - 1
+        pjoin = (self.assembler.cont_map.get(f"{open_end_p:04d}_{pnum:04d}", {}).get("prose_join")) or {}
+        if not should_defer_mid_sentence_table(self.open_paragraph, p_blocks, b_idx, next_tbl_prose, pjoin=pjoin):
             self.flush_paragraph()
         self.flush_table()
         if is_bare_column_head(str(blk.get("plain_text") or "")):
@@ -250,7 +240,7 @@ class _SectionState:
         self.pending_titles.append(
             {
                 "block_ids": [blk["block_id"], *extra_cap_ids],
-                "page_number": int(blk["page_number"]),
+                "page_number": pnum,
                 "plain": re.sub(r"\s*\n+\s*", " ", cap_plain).strip(),
                 "tagged": re.sub(r"\s*\n+\s*", " ", tagged_with_notes).strip(),
             }
@@ -266,9 +256,11 @@ class _SectionState:
     ) -> None:
         bid, pnum = blk["block_id"], int(blk["page_number"])
         folio_label = self.assembler.folio_by_page.get(pnum, str(pnum))
+        open_end_p = int(self.open_paragraph["end_page"]) if self.open_paragraph is not None else pnum - 1
+        pjoin = (self.assembler.cont_map.get(f"{open_end_p:04d}_{pnum:04d}", {}).get("prose_join")) or {}
         defer_tbl = bool(self.open_table and self.open_table.get("_defer_after_paragraph")) or (
             self.open_table is None
-            and should_defer_mid_sentence_table(self.open_paragraph, p_blocks, b_idx, next_tbl_prose)
+            and should_defer_mid_sentence_table(self.open_paragraph, p_blocks, b_idx, next_tbl_prose, pjoin=pjoin)
         )
         if not defer_tbl:
             self.flush_paragraph()
@@ -353,16 +345,11 @@ class _SectionState:
     ) -> None:
         self.flush_paragraph()
         raw_h = str(blk.get("plain_text") or "").strip()
-        alpha_h = re.sub(r"[^A-Za-z]+", "", raw_h).upper()
-        in_toc_or_idx = spec_kind in {"contents", "index"} or any(
+        in_toc_or_idx = spec_kind in {"contents", "toc", "index"} or any(
             b.get("type") in {"toc_entry", "index_entry"} for b in p_blocks
         )
-        if (
-            in_toc_or_idx
-            and len(raw_h) <= 14
-            and not any(ch.isdigit() for ch in raw_h)
-            and alpha_h in {"PAGE", "PAGES", "FOLIO", "FOLIOS", "CHAP", "CHAPTER"}
-        ):
+        if in_toc_or_idx and not any(ch.isdigit() for ch in raw_h) and is_bare_column_head(raw_h):
+            self.discarded.append({"block_id": str(blk["block_id"]), "reason": "column_head"})
             return
         h_node: dict[str, Any] = {
             "kind": "heading",
@@ -386,6 +373,7 @@ class _SectionState:
         plate_only_open_leaf: bool,
         dropped_repeated_headers: set[str],
         plate_caption_map: dict[str, list[dict[str, Any]]] | None,
+        extra_fig_margins: list[dict[str, Any]] | None = None,
     ) -> None:
         asm = self.assembler
         bid, pnum = blk["block_id"], int(blk["page_number"])
@@ -405,6 +393,10 @@ class _SectionState:
             dropped_repeated_headers=dropped_repeated_headers,
             plate_caption_map=plate_caption_map,
         )
+        if extra_fig_margins:
+            unclaimed_m = [m for m in extra_fig_margins if m["block_id"] not in self.consumed_caption_ids]
+            if unclaimed_m:
+                adj_cap_blks = [*adj_cap_blks, *unclaimed_m]
         if is_decorative_printer_ornament(
             blk, page_number=pnum, page_count=asm.page_count, has_adjacent_caption=bool(adj_cap_blks)
         ):
@@ -459,8 +451,6 @@ class _SectionState:
             )
             return
         prev_idx = self.nodes[-1]
-        prev_idx_tt = str(prev_idx.get("tagged_text") or "").rstrip()
-        prev_idx_pt = str(prev_idx.get("plain_text") or "").rstrip()
         folio_seam = ""
         if (
             active_p_blocks
@@ -470,20 +460,9 @@ class _SectionState:
         ):
             self.assembler.emitted_page_anchors.add(pnum)
             folio_seam = f"[[FOLIO:{pnum}:{folio_label}]] "
-        nxt_clean = idx_plain.lstrip()
-        if nxt_clean.startswith(("—", "–")):
-            prev_idx["tagged_text"] = f"{prev_idx_tt}\n{folio_seam}{idx_lines_tagged.lstrip()}"
-            prev_idx["plain_text"] = f"{prev_idx_pt}\n{nxt_clean}"
-        elif re.search(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF][-‐]$", prev_idx_tt) and nxt_clean[:1].islower():
-            merged_i, did_mi = merge_hyphenated_tagged_pair(prev_idx_tt, idx_lines_tagged.lstrip())
-            prev_idx["tagged_text"] = merged_i if did_mi else f"{prev_idx_tt}{idx_lines_tagged.lstrip()}"
-            if folio_seam:
-                prev_idx["tagged_text"] = prev_idx["tagged_text"] + " " + folio_seam.strip()
-            prev_idx["plain_text"] = f"{prev_idx_pt.rstrip('-‐')}{nxt_clean}" if did_mi else f"{prev_idx_pt}{nxt_clean}"
-        else:
-            sep_i = f" {folio_seam}" if folio_seam else " "
-            prev_idx["tagged_text"] = f"{prev_idx_tt}{sep_i}{idx_lines_tagged.lstrip()}"
-            prev_idx["plain_text"] = f"{prev_idx_pt} {nxt_clean}"
+        merge_index_entry_continuation(
+            prev_idx, bid=bid, idx_plain=idx_plain, idx_lines_tagged=idx_lines_tagged, folio_seam=folio_seam
+        )
 
     def append_prose_block(
         self,
@@ -529,6 +508,7 @@ class _SectionState:
                 or is_syntactic_prose_continuation(self.open_paragraph["tagged_text"], str(blk.get("plain_text") or ""))
             )
         )
+        bb_x0 = int(blk["bbox"][0]) if isinstance(blk.get("bbox"), list) and len(blk["bbox"]) == 4 else None
         if same_page_margin_join and self.open_paragraph is not None:
             self.open_paragraph["tagged_text"] = join_boundary_tagged_pair(
                 self.open_paragraph["tagged_text"],
@@ -539,6 +519,9 @@ class _SectionState:
             )
             self.open_paragraph["block_ids"].append(bid)
             self.open_paragraph["margin_notes"].extend(attached_margins)
+            self.open_paragraph["_last_continues"] = bool(blk.get("continues_to_next"))
+            if bb_x0 is not None:
+                self.open_paragraph["_last_x0"] = bb_x0
         elif should_join and self.open_paragraph is not None:
             asm.emitted_page_anchors.add(pnum)
             self.open_paragraph["tagged_text"] = join_boundary_tagged_pair(
@@ -552,6 +535,9 @@ class _SectionState:
             self.open_paragraph["end_page"] = pnum
             self.open_paragraph["block_ids"].append(bid)
             self.open_paragraph["margin_notes"].extend(attached_margins)
+            self.open_paragraph["_last_continues"] = bool(blk.get("continues_to_next"))
+            if bb_x0 is not None:
+                self.open_paragraph["_last_x0"] = bb_x0
         else:
             self.flush_paragraph()
             node_kind = btype if btype in {"blockquote", "imprint", "list_item"} else "paragraph"
@@ -563,6 +549,8 @@ class _SectionState:
                 "printed_folio": folio_label,
                 "tagged_text": tagged_with_notes,
                 "margin_notes": list(attached_margins),
+                "_last_continues": bool(blk.get("continues_to_next")),
+                **({"_last_x0": bb_x0} if bb_x0 is not None else {}),
             }
 
 
@@ -610,7 +598,10 @@ class BookSectionAssembler:
                 start_p, end_p = ordered_pages[0], ordered_pages[-1]
             present_set = set(ordered_pages)
         elif "start_block_idx" in spec and "end_block_idx" in spec:
-            sec_blocks = list(self.clean_blocks[int(spec["start_block_idx"]) : int(spec["end_block_idx"])])
+            si, ei = rebalance_orphan_boundary_margins(
+                self.clean_blocks, int(spec["start_block_idx"]), int(spec["end_block_idx"]), sec_idx, section_specs
+            )
+            sec_blocks = list(self.clean_blocks[si:ei])
             present_pages = sorted({int(b["page_number"]) for b in sec_blocks})
             if present_pages:
                 start_p = present_pages[0]
@@ -695,7 +686,7 @@ class BookSectionAssembler:
         )
         open_end = int(st.open_paragraph["end_page"]) if st.open_paragraph is not None else pnum - 1
         pjoin_top = (self.cont_map.get(f"{open_end:04d}_{pnum:04d}", {}).get("prose_join")) or {}
-        first_blk = select_page_lead_block(active_p_blocks, st.open_paragraph)
+        first_blk = select_page_lead_block(active_p_blocks, st.open_paragraph, pjoin=pjoin_top)
         page_lead_id = first_blk["block_id"]
         intervening_clean = intervening_clean_for_open(st.open_paragraph, pnum, blocks_by_page, self.pages_by_num)
         logical_adj = bool(
@@ -756,7 +747,9 @@ class BookSectionAssembler:
         if self.fn_container_plan.absorbed_block_ids:
             sec_blocks = [b for b in sec_blocks if b["block_id"] not in self.fn_container_plan.absorbed_block_ids]
 
+        pre_spread_blocks = sec_blocks
         sec_blocks = stitch_section_horizontal_spreads(sec_blocks, all_corrected_blocks=self.corrected_blocks)
+        post_spread_blocks = sec_blocks
         sec_blocks = filter_section_furniture(sec_blocks, spec=spec, rh_context=self.rh_context)
 
         dropped_repeated_headers = collect_dropped_table_headers(self.cont_map)
@@ -768,6 +761,8 @@ class BookSectionAssembler:
                 blocks_by_page.setdefault(int(b["page_number"]), []).append(b)
 
         st = _SectionState(assembler=self, sec_id=sec_id, slug=slug)
+        record_filtered_section_furniture(pre_spread_blocks, post_spread_blocks, sec_blocks, st.discarded)
+        fig_margins_by_page = partition_unmapped_section_margins(sec_blocks, margin_by_target, st.discarded)
         prev_sec_page: int | None = None
 
         for cur_sec_idx, pnum in enumerate(sec_pages):
@@ -791,7 +786,10 @@ class BookSectionAssembler:
                 prev_sec_page = pnum
                 continue
 
-            p_blocks = reorder_twocol_numbered_list_runs(blocks_by_page.get(pnum, []))
+            p_blocks = apply_page_ornamental_dropcaps(
+                reorder_twocol_numbered_list_runs(blocks_by_page.get(pnum, [])), st.discarded
+            )
+            blocks_by_page[pnum] = p_blocks
             active_p_blocks = [
                 b
                 for b in p_blocks
@@ -817,7 +815,7 @@ class BookSectionAssembler:
                 if bid in dropped_repeated_headers:
                     if st.open_table is not None and blk.get("type") == "table_row":
                         st.reconcile_hdr(blk)
-                    if blk.get("type") in {"table_row", "table_caption"}:
+                    if blk.get("type") in {"table_row", "table_caption", "heading"}:
                         st.discarded.append({"block_id": bid, "reason": "repeated_table_header"})
                     continue
 
@@ -852,7 +850,13 @@ class BookSectionAssembler:
                     continue
                 elif btype == "illustration":
                     st.append_illustration_block(
-                        blk, p_blocks, b_idx, plate_only_open_leaf, dropped_repeated_headers, plate_caption_map
+                        blk,
+                        p_blocks,
+                        b_idx,
+                        plate_only_open_leaf,
+                        dropped_repeated_headers,
+                        plate_caption_map,
+                        fig_margins_by_page.get(pnum),
                     )
                 elif btype in {"verse", "epigraph"}:
                     st.flush_paragraph()
@@ -867,15 +871,18 @@ class BookSectionAssembler:
                     )
                 elif btype == "toc_entry":
                     st.flush_paragraph()
-                    st.nodes.append(
-                        {
-                            "kind": "toc_entry",
-                            "block_id": bid,
-                            "page_number": pnum,
-                            "tagged_text": tagged_with_notes,
-                            "plain_text": blk["plain_text"],
-                        }
-                    )
+                    if is_bare_column_head(str(blk.get("plain_text") or "")):
+                        st.discarded.append({"block_id": bid, "reason": "column_head"})
+                    else:
+                        st.nodes.append(
+                            {
+                                "kind": "toc_entry",
+                                "block_id": bid,
+                                "page_number": pnum,
+                                "tagged_text": tagged_with_notes,
+                                "plain_text": blk["plain_text"],
+                            }
+                        )
                 elif btype == "index_entry":
                     st.append_index_entry_block(blk, tagged_with_notes, active_p_blocks)
                 else:
@@ -895,6 +902,7 @@ class BookSectionAssembler:
             section_claimed_temp_nids=st.section_claimed_temp_nids,
             sec_footnote_block_ids=sec_footnote_block_ids,
             claimed_global_notes=self.claimed_global_notes,
+            discarded_blocks=st.discarded,
         )
         self.table_counter, self.figure_counter = materialize_footnote_containers(
             sec_footnotes,
@@ -915,6 +923,7 @@ class BookSectionAssembler:
             figure_counter=self.figure_counter,
         )
         nodes = structure_section_index_tree(st.nodes)
+        preserve_ditto_subentry_source_ids(st.nodes, nodes)
         if id_remap:
             rewrite_section_note_ids(nodes, sec_footnotes, id_remap)
 

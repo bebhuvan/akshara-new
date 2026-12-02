@@ -10,13 +10,21 @@ import re
 from typing import Any
 
 from akshara.core.tags import parse_tagged_text
+from akshara.ir.ast_shapes import iter_index_subentries
+from akshara.ir.line_wraps import merge_hyphenated_tagged_pair
 
 _TRAILING_CLOSERS_RE = re.compile(r"[\)\]\"'”’\}]+$")
 _COLON_DASH_INTRO_RE = re.compile(r"[:;]\s*[-–—]{1,4}\s*$")
 _DANGLING_FUNCTION_WORD_RE = re.compile(
     r"\b(?:the|a|an|of|and|or|that|which|whose|by|from|into|upon|under|with|for|in|at|on|"
-    r"between|among|against|towards?)\s*$",
+    r"between|among|against|towards?|called|named|styled|termed|entitled)\s*$",
     re.IGNORECASE,
+)
+_DANGLING_COMPOUND_PROPER_MOD_RE = re.compile(
+    r"\b(?:of|in|from|into|for|under|throughout|across|all)\s+British\s*$",
+)
+_COMPOUND_PROPER_HEAD_RE = re.compile(
+    r"^(?:India|Burma|Baluchistan|Guiana|Malaya|North|East|West|South|Territory|Territories|Dominions|Rule|Crown|Empire|Isles)\b",
 )
 _NEW_SENTENCE_CAP_START_RE = re.compile(
     r"^(?:The|This|These|Those|It|There|Here|However|Moreover|Furthermore|Nevertheless|"
@@ -110,15 +118,37 @@ def ends_mid_sentence_for_table_deferral(prev_tagged: str) -> bool:
     return not (not core or core[-1] in ":;—–" or _COLON_DASH_INTRO_RE.search(core))
 
 
+def _allows_table_deferral_resume(
+    prev_tagged: str,
+    cand: dict[str, Any],
+    pjoin: dict[str, Any] | None = None,
+) -> bool:
+    cand_plain = str(cand.get("plain_text") or "")
+    if is_syntactic_prose_continuation(prev_tagged, cand_plain):
+        return True
+    if (
+        pjoin
+        and pjoin.get("verdict") == "join_same_paragraph"
+        and pjoin.get("right_block_id") in {None, cand.get("block_id")}
+    ):
+        _, prev_plain, _ = parse_tagged_text(re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]+\]\]", "", prev_tagged or ""))
+        prev_clean = prev_plain.rstrip()
+        if prev_clean and not prev_clean.endswith(",") and not prev_clean[-1].isdigit():
+            return True
+    return False
+
+
 def select_page_lead_block(
     active_p_blocks: list[dict[str, Any]],
     open_paragraph: dict[str, Any] | None,
+    *,
+    pjoin: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Choose the lead block for cross-page paragraph join checks, skipping leading figures (D53.3) or
     floating box tables that interrupt an unfinished sentence (`B9`).
     """
     first_blk = active_p_blocks[0]
-    if open_paragraph is None or open_paragraph.get("kind") not in {"paragraph", "blockquote"}:
+    if open_paragraph is None or open_paragraph.get("kind", "paragraph") not in {"paragraph", "blockquote"}:
         return first_blk
     prev_tagged = str(open_paragraph.get("tagged_text") or "")
     if not ends_incomplete_prose(prev_tagged):
@@ -136,7 +166,7 @@ def select_page_lead_block(
         if (
             cand is not None
             and cand.get("type") in {"body", "blockquote"}
-            and is_syntactic_prose_continuation(prev_tagged, str(cand.get("plain_text") or ""))
+            and _allows_table_deferral_resume(prev_tagged, cand, pjoin)
         ):
             return cand
     return lead
@@ -215,6 +245,8 @@ def should_defer_mid_sentence_table(
     p_blocks: list[dict[str, Any]],
     b_idx: int,
     next_page_prose: dict[str, Any] | None = None,
+    *,
+    pjoin: dict[str, Any] | None = None,
 ) -> bool:
     """Return True when a floating table starting at `p_blocks[b_idx]` splits `open_paragraph` mid-sentence
     and resuming prose follows the table on the same page or after intervening table leaves (`B9`).
@@ -231,7 +263,7 @@ def should_defer_mid_sentence_table(
     cand = after_tbl if after_tbl is not None else next_page_prose
     if cand is None or cand.get("type") not in {"body", "blockquote"}:
         return False
-    return is_syntactic_prose_continuation(prev_tagged, str(cand.get("plain_text") or ""))
+    return _allows_table_deferral_resume(prev_tagged, cand, pjoin if after_tbl is not None else None)
 
 
 def intervening_leaves_prose_free(
@@ -306,6 +338,50 @@ def is_index_entry_continuation(prev_node: dict[str, Any], next_plain: str) -> b
     )
 
 
+def merge_index_entry_continuation(
+    prev_idx: dict[str, Any],
+    *,
+    bid: str,
+    idx_plain: str,
+    idx_lines_tagged: str,
+    folio_seam: str,
+) -> None:
+    """Merge a wrapped/continued `index_entry` block into `prev_idx`, conserving `bid` in `source_block_ids`."""
+    prev_idx.setdefault("source_block_ids", []).append(str(bid))
+    prev_idx_tt = str(prev_idx.get("tagged_text") or "").rstrip()
+    prev_idx_pt = str(prev_idx.get("plain_text") or "").rstrip()
+    nxt_clean = idx_plain.lstrip()
+    if nxt_clean.startswith(("—", "–")):
+        prev_idx["tagged_text"] = f"{prev_idx_tt}\n{folio_seam}{idx_lines_tagged.lstrip()}"
+        prev_idx["plain_text"] = f"{prev_idx_pt}\n{nxt_clean}"
+    elif re.search(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF][-‐]$", prev_idx_tt) and nxt_clean[:1].islower():
+        merged_i, did_mi = merge_hyphenated_tagged_pair(prev_idx_tt, idx_lines_tagged.lstrip())
+        prev_idx["tagged_text"] = merged_i if did_mi else f"{prev_idx_tt}{idx_lines_tagged.lstrip()}"
+        if folio_seam:
+            prev_idx["tagged_text"] = prev_idx["tagged_text"] + " " + folio_seam.strip()
+        prev_idx["plain_text"] = f"{prev_idx_pt.rstrip('-‐')}{nxt_clean}" if did_mi else f"{prev_idx_pt}{nxt_clean}"
+    else:
+        sep_i = f" {folio_seam}" if folio_seam else " "
+        prev_idx["tagged_text"] = f"{prev_idx_tt}{sep_i}{idx_lines_tagged.lstrip()}"
+        prev_idx["plain_text"] = f"{prev_idx_pt} {nxt_clean}"
+
+
+def preserve_ditto_subentry_source_ids(raw_nodes: list[dict[str, Any]], structured_nodes: list[dict[str, Any]]) -> None:
+    """Preserve `source_block_ids` when ditto `index_entry` nodes fold into `IndexSubentry` children."""
+    idx_src_by_bid = {
+        str(n["block_id"]): list(n["source_block_ids"])
+        for n in raw_nodes
+        if n.get("kind") == "index_entry" and n.get("source_block_ids")
+    }
+    if not idx_src_by_bid:
+        return
+    for n in structured_nodes:
+        for sub in iter_index_subentries(n):
+            sbid = str(sub.get("block_id") or "")
+            if sbid in idx_src_by_bid and not sub.get("source_block_ids"):
+                sub["source_block_ids"] = idx_src_by_bid[sbid]
+
+
 def can_join_open_paragraph(
     open_paragraph: dict[str, Any] | None,
     next_blk: dict[str, Any],
@@ -325,7 +401,7 @@ def can_join_open_paragraph(
         logical_adjacent or open_end == pnum - 1 or (open_end < pnum and open_end >= pnum - 7 and intervening_clean)
     ):
         return False
-    if open_paragraph.get("kind") not in {"paragraph", "blockquote", "list_item"}:
+    if open_paragraph.get("kind", "paragraph") not in {"paragraph", "blockquote", "list_item"}:
         return False
     btype = next_blk.get("type")
     if btype not in {"body", "blockquote"}:
@@ -334,10 +410,11 @@ def can_join_open_paragraph(
     explicit_join = (
         pjoin.get("verdict") == "join_same_paragraph" and pjoin.get("right_block_id") in {None, bid}
     ) or bool(next_blk.get("continues_from_prev"))
+    open_kind = open_paragraph.get("kind", "paragraph")
     kind_compatible = (
-        open_paragraph["kind"] == ("blockquote" if btype == "blockquote" else "paragraph")
-        or open_paragraph["kind"] == "blockquote"
-        or (open_paragraph["kind"] == "list_item" and btype == "body")
+        open_kind == ("blockquote" if btype == "blockquote" else "paragraph")
+        or open_kind == "blockquote"
+        or (open_kind == "list_item" and btype == "body")
         or explicit_join
     )
     if not kind_compatible:
@@ -346,13 +423,28 @@ def can_join_open_paragraph(
         return False
     if explicit_join:
         return True
+    next_plain = str(next_blk.get("plain_text") or "")
     arbiter_blocked = pjoin.get("verdict") == "keep_separate" and pjoin.get("rationale") != "deterministic_syntax_check"
+    if arbiter_blocked and open_end == pnum - 1 and open_kind == "paragraph" and btype == "body":
+        _, prev_p, _ = parse_tagged_text(
+            re.sub(r"\[\[NOTE:[^\]]+\]\]", "", str(open_paragraph.get("tagged_text") or ""))
+        )
+        prev_c = prev_p.rstrip()
+        nb_bb = next_blk.get("bbox")
+        last_x0 = open_paragraph.get("_last_x0")
+        unindented = not (
+            last_x0 is not None and isinstance(nb_bb, list) and len(nb_bb) == 4 and int(nb_bb[0]) > int(last_x0) + 25
+        )
+        if (
+            bool(open_paragraph.get("_last_continues"))
+            and unindented
+            and bool(_DANGLING_FUNCTION_WORD_RE.search(prev_c))
+            and is_syntactic_prose_continuation(open_paragraph["tagged_text"], next_plain)
+        ):
+            arbiter_blocked = False
     if logical_adjacent and open_end != pnum - 1:
         return bool(not arbiter_blocked and ends_incomplete_prose(open_paragraph["tagged_text"]))
-    return bool(
-        not arbiter_blocked
-        and is_syntactic_prose_continuation(open_paragraph["tagged_text"], str(next_blk.get("plain_text") or ""))
-    )
+    return bool(not arbiter_blocked and is_syntactic_prose_continuation(open_paragraph["tagged_text"], next_plain))
 
 
 def is_syntactic_prose_continuation(prev_tagged: str, next_plain: str) -> bool:
@@ -366,6 +458,9 @@ def is_syntactic_prose_continuation(prev_tagged: str, next_plain: str) -> bool:
         return False
     if next_clean[0].islower():
         return not re.match(r"^[a-z]\s*[=+\-×÷]", next_clean)
-    if next_clean[0].isupper() and _DANGLING_FUNCTION_WORD_RE.search(prev_clean):
-        return not bool(_NEW_SENTENCE_CAP_START_RE.match(next_clean))
+    if next_clean[0].isupper():
+        if _DANGLING_FUNCTION_WORD_RE.search(prev_clean):
+            return not bool(_NEW_SENTENCE_CAP_START_RE.match(next_clean))
+        if _DANGLING_COMPOUND_PROPER_MOD_RE.search(prev_clean) and _COMPOUND_PROPER_HEAD_RE.match(next_clean):
+            return True
     return False

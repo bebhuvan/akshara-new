@@ -84,6 +84,9 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "suspected_footnote_spills_into_body",
     "suspected_severed_paragraphs",
     "suspected_prose_below_footnotes",
+    "suspected_page_turn_catchwords",
+    "suspected_headless_dropcaps",
+    "suspected_running_quote_tears",
     "ast_escaped_pseudo_tags",
     "ast_duplicate_adjacent_callouts",
     "typst_duplicate_same_page_footnotes",
@@ -268,6 +271,9 @@ def _empty_corpus_counts() -> dict[str, int]:
         "suspected_footnote_spills_into_body": 0,
         "suspected_severed_paragraphs": 0,
         "suspected_prose_below_footnotes": 0,
+        "suspected_page_turn_catchwords": 0,
+        "suspected_headless_dropcaps": 0,
+        "suspected_running_quote_tears": 0,
         "ast_escaped_pseudo_tags": 0,
         "ast_duplicate_adjacent_callouts": 0,
         "typst_duplicate_same_page_footnotes": 0,
@@ -306,6 +312,8 @@ def _replay_ast_and_print_surfaces(
     counts["ast_prompt_text_leaks"] += assembly_integrity.count_prompt_text_leaks(ast_doc, prompt_phrases)
     counts["suspected_glued_words"] += len(assembly_integrity.find_glued_words(ast_doc))
     counts["suspected_severed_paragraphs"] += len(assembly_integrity.find_severed_paragraphs(ast_doc))
+    counts["suspected_headless_dropcaps"] += len(assembly_integrity.find_headless_dropcaps(ast_doc))
+    counts["suspected_running_quote_tears"] += len(assembly_integrity.find_running_quote_tears(ast_doc))
     counts["ast_notes_starting_with_own_label"] += len(assembly_integrity.find_notes_starting_with_own_label(ast_doc))
     counts["suspected_paragraphs_split_by_table"] += len(assembly_integrity.find_paragraphs_split_by_table(ast_doc))
     counts["false_unlinked_note_stamps"] += count_false_unlinked_note_stamps(ast_doc, ed_dir)
@@ -370,7 +378,10 @@ def _replay_active_run_ir(
     counts["suspected_footnote_spills_into_body"] += len(
         assembly_integrity.find_footnote_spills_into_body(ast_doc, corrected)
     )
-    counts["suspected_prose_below_footnotes"] += len(assembly_integrity.find_prose_below_footnotes(corrected))
+    counts["suspected_prose_below_footnotes"] += len(
+        assembly_integrity.find_prose_below_footnotes(corrected, ast_doc=ast_doc)
+    )
+    counts["suspected_page_turn_catchwords"] += len(assembly_integrity.find_page_turn_catchwords(corrected))
     counts["ast_figure_orientation_conflicts"] += len(
         assembly_integrity.find_figure_orientation_parity_conflicts(pages, corrected)
     )

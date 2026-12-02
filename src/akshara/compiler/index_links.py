@@ -10,23 +10,29 @@ from typing import Any
 
 _ANY_FOLIO_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 _STRIP_HTML_TAGS_RE = re.compile(r"<[^>]+>")
+_SUFFIX_QUAL_PAT = r"(?:\s*\([2-9]\)|\s+(?:ff\.?|f\.|nn\.?|n\.|et\s+seq\.?|sqq\.?|sq\.)(?!\w))*"
 _INDEX_LOCATOR_NUM_RE = re.compile(
-    r"(?:(?<=,\s)|(?<=;\s)|(?<=:\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)(?!\w)|\s*$))"
+    rf"(?:(?<=,\s)|(?<=;\s)|(?<=:\s)|(?<=\.\s)|(?<=[–—-]))(\d{{1,4}}|[ivxlcdm]{{1,7}})(?={_SUFFIX_QUAL_PAT}(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)(?!\w)|\s*$))"
     r"|(?-i:(?<![\w.\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f])([ivx]{1,5})(?=\.(?:\s+\d|\s*$)))",
     re.IGNORECASE,
 )
 _INDEX_VOL_MARKER_END_RE = re.compile(r"(?:^|[\s(,;:])([ivx]{1,5})\.$")
 _INDEX_LEADING_LOCATOR_RE = re.compile(
-    r"^(\s*)(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)(?!\w)|\s*$))",
+    rf"^(\s*)(\d{{1,4}}|[ivxlcdm]{{1,7}})(?={_SUFFIX_QUAL_PAT}(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)(?!\w)|\s*$))",
     re.IGNORECASE,
 )
 _MIDWORD_ROMAN_HYPHEN_RE = re.compile(r"[^\W\d_][\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]*-$")
+_RANGE_LEFT_ROMAN_RE = re.compile(r"(?:^|[\s,;:.(\[])([ivxlcdm]{1,7})\s*[–—-]\s*$", re.IGNORECASE)
+_PROSE_DATE_RANGE_BEFORE_RE = re.compile(
+    r"\b(?:in|of|from|between|during|since|until|till|dated|anno|year|years|reign|famine|war)\s+\d{1,4}\s*[–—-]\s*$",
+    re.IGNORECASE,
+)
 _THOUSANDS_ZERO_TAIL_RE = re.compile(r"^,\s*0\d{2}(?!\d)")
 _MULTI_GROUP_NUM_TAIL_RE = re.compile(r"^,\d{2,3},\d{3}(?!\d)")
 _CURRENCY_BEFORE_RE = re.compile(r"(?:£|Rs\.?|₹|\$|rupees?|pounds?|dollars?)\s*$", re.IGNORECASE)
 _CURRENCY_GROUP_BEFORE_RE = re.compile(r"(?:£|Rs\.?|₹|\$|rupees?|pounds?|dollars?)\s*\d[\d,]*,$", re.IGNORECASE)
 _UNIT_OR_PENCE_AFTER_RE = re.compile(
-    r"^\s*(?:[ds]\.(?!\w)|(?:st|nd|rd|th|oz\.?|lbs?\.?|cwts?\.?|ft\.?|per\s+cent|%)\b)",
+    r"^\s*(?:[ds]\.(?!\w)|in\.(?!\w)|(?:st|nd|rd|th|oz\.?|lbs?\.?|cwts?\.?|tons?|mds?\.?|seers?|ft\.?|per\s+cent|%)\b)",
     re.IGNORECASE,
 )
 _INDEX_ABBREV_DOT_END_RE = re.compile(
@@ -42,7 +48,7 @@ _INDEX_ERA_AFTER_RE = re.compile(
     re.IGNORECASE,
 )
 _INDEX_STRUCT_PREFIX_RE = re.compile(
-    r"(?:^|[\s(,;])(?:ch(?:ap(?:ter)?)?|app(?:x|endix)?|vol(?:ume)?s?|bk|book|pt|part|sec(?:tion)?|sect|art(?:icle)?|ser|series|fasc|no|nos|fig|pl|plate|tab(?:le)?)\.?\s*$",
+    r"(?:^|[\s(,;])(?:ch(?:ap(?:ter)?s?)?|app(?:x|endix)?|vol(?:ume)?s?|bks?|books?|pts?|parts?|sec(?:tion)?s?|sects?|art(?:icle)?s?|ser|series|fasc|no|nos|figs?|fig(?:ure)?s?|pls?|plates?|tab(?:le)?s?)\.?\s*$",
     re.IGNORECASE,
 )
 _INDEX_QV_BEFORE_RE = re.compile(r"(?:^|[\s(,;])(?:q{1,2}|s)\.\s*$", re.IGNORECASE)
@@ -165,6 +171,21 @@ def index_line_continues_locators(prev_plain: str) -> bool:
     return False
 
 
+def _is_midword_roman_hyphen(tok: str, *, before_seg: str, before_txt: str, after_txt: str) -> bool:
+    if not _MIDWORD_ROMAN_HYPHEN_RE.search(before_txt):
+        return False
+    if after_txt.startswith("-"):
+        return True
+    m_r = _RANGE_LEFT_ROMAN_RE.search(before_seg) or _RANGE_LEFT_ROMAN_RE.search(before_txt)
+    if not m_r:
+        return True
+    left_rom = m_r.group(1)
+    if left_rom.islower() != tok.islower() or _roman_to_int(left_rom) is None:
+        return True
+    prefix_before_left = before_txt[: len(before_txt) - len(m_r.group(0))]
+    return bool(_INDEX_STRUCT_PREFIX_RE.search(prefix_before_left))
+
+
 def _is_non_locator_token_context(
     tok: str,
     *,
@@ -177,7 +198,7 @@ def _is_non_locator_token_context(
         return True
     if not tok.isdigit() and (
         (before_txt and unicodedata.category(before_txt[-1])[0] in {"L", "M", "N"})
-        or _MIDWORD_ROMAN_HYPHEN_RE.search(before_txt)
+        or _is_midword_roman_hyphen(tok, before_seg=before_seg, before_txt=before_txt, after_txt=after_txt)
     ):
         return True
     if tok.isdigit():
@@ -186,6 +207,7 @@ def _is_non_locator_token_context(
             or _MULTI_GROUP_NUM_TAIL_RE.match(after_txt)
             or _CURRENCY_BEFORE_RE.search(before_txt)
             or _UNIT_OR_PENCE_AFTER_RE.match(after_txt)
+            or _PROSE_DATE_RANGE_BEFORE_RE.search(before_txt)
         ):
             return True
         if re.search(r"\d,$", before_seg) and (tok.startswith("0") or _CURRENCY_GROUP_BEFORE_RE.search(before_txt)):
@@ -193,15 +215,35 @@ def _is_non_locator_token_context(
     return False
 
 
-def _expand_range_locator(tok: str, before_seg: str) -> str | None:
-    m_rng = _RANGE_LEFT_NUM_RE.search(before_seg)
-    if not m_rng or not tok.isdigit():
+def _expand_range_locator(tok: str, before_seg: str, before_txt: str = "") -> str | None:
+    if tok.isdigit():
+        m_rng = _RANGE_LEFT_NUM_RE.search(before_seg)
+        if not m_rng:
+            return tok
+        left_num = m_rng.group(1)
+        if len(tok) < len(left_num):
+            expanded = left_num[: len(left_num) - len(tok)] + tok
+            return expanded if int(expanded) > int(left_num) else None
+        return tok if int(tok) > int(left_num) else None
+
+    m_rom = _RANGE_LEFT_ROMAN_RE.search(before_seg) or _RANGE_LEFT_ROMAN_RE.search(before_txt)
+    if not m_rom:
         return tok
-    left_num = m_rng.group(1)
-    if len(tok) < len(left_num):
-        expanded = left_num[: len(left_num) - len(tok)] + tok
-        return expanded if int(expanded) > int(left_num) else None
-    return tok if int(tok) > int(left_num) else None
+    left_rom = m_rom.group(1)
+    lv = _roman_to_int(left_rom)
+    rv = _roman_to_int(tok)
+    if lv is None or rv is None or left_rom.islower() != tok.islower():
+        return tok
+    if rv > lv:
+        return tok
+    if re.match(r"^(?:ix|iv|v?i{1,3})$", tok, re.IGNORECASE):
+        prefix = re.sub(r"(?:ix|iv|v?i{0,3})$", "", left_rom, flags=re.IGNORECASE)
+        if prefix:
+            cand = prefix + tok
+            cv = _roman_to_int(cand)
+            if cv is not None and cv > lv:
+                return cand
+    return None
 
 
 def _replace_index_locator_token(
@@ -265,7 +307,7 @@ def _replace_index_locator_token(
     if book_volume is not None and cur_vol[0] is not None and cur_vol[0] != book_volume:
         return tok
 
-    lookup_tok = _expand_range_locator(tok, before_seg)
+    lookup_tok = _expand_range_locator(tok, before_seg, before_txt)
     if lookup_tok is None:
         return tok
 

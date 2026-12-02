@@ -54,6 +54,79 @@ def filter_section_furniture(
     ]
 
 
+def record_filtered_section_furniture(
+    pre_spread_blocks: list[dict[str, Any]],
+    post_spread_blocks: list[dict[str, Any]],
+    post_furn_blocks: list[dict[str, Any]],
+    discarded: list[dict[str, str]],
+) -> None:
+    """Log blocks intentionally suppressed by horizontal spread stitching or `filter_section_furniture`."""
+    kept_spread = {
+        str(v)
+        for b in post_spread_blocks
+        for k in ("block_id", "right_block_id")
+        for v in ([b.get(k)] if b.get(k) else [])
+    } | {str(v) for b in post_spread_blocks for v in (b.get("right_block_ids") or []) if v}
+    for b in pre_spread_blocks:
+        bid = str(b["block_id"])
+        if bid not in kept_spread:
+            discarded.append({"block_id": bid, "reason": "repeated_section_furniture"})
+
+    kept_furn = {str(b["block_id"]) for b in post_furn_blocks}
+    for b in post_spread_blocks:
+        bid = str(b["block_id"])
+        if bid not in kept_furn:
+            discarded.append({"block_id": bid, "reason": "repeated_section_furniture"})
+
+
+def build_orphan_table_paragraph(tbl: dict[str, Any], folio_by_page: dict[int, str]) -> dict[str, Any] | None:
+    """Convert a degenerate 1-row / 0-body-row table candidate into a paragraph node conserving all block IDs."""
+    orphan_rows = [*(tbl.get("header_rows") or []), *(tbl.get("body_rows") or [])]
+    orphan_parts = [
+        str(c.get("tagged_text") or "").strip()
+        for r in orphan_rows
+        for c in (r.get("cells") or [])
+        if str(c.get("plain_text") or "").strip()
+    ]
+    if tbl.get("caption_tagged"):
+        orphan_parts.insert(0, str(tbl["caption_tagged"]))
+    if not orphan_parts:
+        return None
+    sp = int(tbl["start_page"])
+    return {
+        "kind": "paragraph",
+        "block_ids": [
+            *tbl.get("caption_block_ids", []),
+            *(str(r["block_id"]) for r in orphan_rows if r.get("block_id")),
+        ],
+        "page_number": sp,
+        "end_page": int(tbl["end_page"]),
+        "printed_folio": folio_by_page.get(sp, str(sp)),
+        "tagged_text": " — ".join(orphan_parts),
+        "margin_notes": list(tbl.get("margin_notes") or []),
+    }
+
+
+def partition_unmapped_section_margins(
+    sec_blocks: list[dict[str, Any]],
+    margin_by_target: dict[str, list[dict[str, Any]]],
+    discarded: list[dict[str, str]],
+) -> dict[int, list[dict[str, Any]]]:
+    """Route unmapped `margin_note` blocks: bare column heads go to `discarded`; figure-page locators attach to figures."""
+    mapped_ids = {str(m["block_id"]) for ms in margin_by_target.values() for m in ms}
+    illus_pages = {int(b["page_number"]) for b in sec_blocks if b.get("type") == "illustration"}
+    fig_margins_by_page: dict[int, list[dict[str, Any]]] = {}
+    for b in sec_blocks:
+        if b.get("type") != "margin_note" or str(b["block_id"]) in mapped_ids:
+            continue
+        bid = str(b["block_id"])
+        if is_bare_column_head(str(b.get("plain_text") or "")):
+            discarded.append({"block_id": bid, "reason": "column_head"})
+        elif int(b["page_number"]) in illus_pages:
+            fig_margins_by_page.setdefault(int(b["page_number"]), []).append(b)
+    return fig_margins_by_page
+
+
 def is_repeated_section_furniture(
     blk: dict[str, Any],
     *,
@@ -148,9 +221,21 @@ _NUMBERED_LIST_ITEM_RE = re.compile(r"^\s*(\d{1,2})\.\s+")
 
 
 def is_bare_column_head(text: str) -> bool:
-    """A digitless "PAGE" / "CHAPTER PAGE" column head over a contents or index list: furniture, not a title (D47)."""
-    words = re.sub(r"<[^>]+>", "", text).replace(".", " ").upper().split()
-    return bool(words) and len(" ".join(words)) <= 14 and all(w in _COLUMN_HEAD_WORDS for w in words)
+    """A digitless "PAGE" / "CHAPTER PAGE" / "A. D. Page" column head over a contents or index list: furniture, not a title (D47)."""
+    cleaned = re.sub(r"<[^>]+>", "", text)
+    cleaned = re.sub(r"[.\-–—,:;]+", " ", cleaned).upper()
+    words = cleaned.split()
+    if not words or len(" ".join(words)) > 14:
+        return False
+    idx = 0
+    while idx < len(words):
+        if words[idx] == "A" and idx + 1 < len(words) and words[idx + 1] == "D":
+            idx += 2
+            continue
+        if words[idx] not in _COLUMN_HEAD_WORDS:
+            return False
+        idx += 1
+    return True
 
 
 _EPIGRAPH_LEAF_TYPES = frozenset({"epigraph", "blockquote", "verse"})
@@ -169,9 +254,9 @@ def pull_back_preceding_part_divider(
     chosen_idx: int,
     cursor_idx: int,
 ) -> int:
-    """Pull a section start back to include a same-page level-1 heading or an immediately preceding
-    standalone Part/Book half-title divider leaf (up to 2 pages back across a blank verso, or across
-    a standalone epigraph/quotation leaf sitting between the Part divider and the chapter opening).
+    """Pull a section start back to include a same-page level-1 heading, same-page chapter-opening margin notes,
+    or an immediately preceding standalone Part/Book half-title divider leaf (up to 2 pages back across a blank verso,
+    or across a standalone epigraph/quotation leaf sitting between the Part divider and the chapter opening).
     """
     if chosen_idx <= cursor_idx:
         return chosen_idx
@@ -183,6 +268,11 @@ def pull_back_preceding_part_divider(
         and int(above_b.get("heading_level") or 2) == 1
     ):
         chosen_idx -= 1
+    first_same_p = chosen_idx
+    while first_same_p > cursor_idx and int(clean_blocks[first_same_p - 1]["page_number"]) == actual_p:
+        first_same_p -= 1
+    if first_same_p < chosen_idx and all(b.get("type") == "margin_note" for b in clean_blocks[first_same_p:chosen_idx]):
+        chosen_idx = first_same_p
     if chosen_idx <= cursor_idx:
         return chosen_idx
     prev_blk = clean_blocks[chosen_idx - 1]
@@ -208,6 +298,38 @@ def pull_back_preceding_part_divider(
             if _is_standalone_part_divider_leaf(clean_blocks[first_prev2:first_prev]):
                 return first_prev2
     return chosen_idx
+
+
+def rebalance_orphan_boundary_margins(
+    clean_blocks: list[dict[str, Any]],
+    si: int,
+    ei: int,
+    sec_idx: int,
+    section_specs: list[dict[str, Any]],
+) -> tuple[int, int]:
+    """Transfer chapter-opening `margin_note` blocks stranded at the prose-less tail of a preceding section
+    onto the opening section on that same page, preserving an exact non-overlapping `[si, ei)` partition.
+    """
+    if sec_idx > 1 and 0 < si < len(clean_blocks):
+        prev_spec = section_specs[sec_idx - 2]
+        if "block_segments" not in prev_spec and int(prev_spec.get("end_block_idx", -1)) == si:
+            prev_si = int(prev_spec.get("start_block_idx", 0))
+            open_p = int(clean_blocks[si]["page_number"])
+            k = si
+            while k > prev_si and int(clean_blocks[k - 1]["page_number"]) == open_p:
+                k -= 1
+            if k < si and all(b.get("type") == "margin_note" for b in clean_blocks[k:si]):
+                si = k
+    if sec_idx < len(section_specs) and 0 < ei < len(clean_blocks):
+        nxt_spec = section_specs[sec_idx]
+        if "block_segments" not in nxt_spec and int(nxt_spec.get("start_block_idx", -1)) == ei:
+            next_open_p = int(clean_blocks[ei]["page_number"])
+            k = ei
+            while k > si and int(clean_blocks[k - 1]["page_number"]) == next_open_p:
+                k -= 1
+            if k < ei and all(b.get("type") == "margin_note" for b in clean_blocks[k:ei]):
+                ei = k
+    return si, ei
 
 
 def reorder_twocol_numbered_list_runs(p_blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:

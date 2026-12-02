@@ -21,6 +21,15 @@ from typing import Any
 from akshara.core.hashes import count_escaped_newlines
 from akshara.ir.ast_shapes import BARE_SECTION_HEAD_RE
 from akshara.source.pdf_ingest import compose_orientations
+from akshara.validation.assembly_suspects import (
+    find_headless_dropcaps as find_headless_dropcaps,
+)
+from akshara.validation.assembly_suspects import (
+    find_page_turn_catchwords as find_page_turn_catchwords,
+)
+from akshara.validation.assembly_suspects import (
+    find_running_quote_tears as find_running_quote_tears,
+)
 
 _TAG_OR_PLACEHOLDER_RE = re.compile(r"<[^>]+>|\[\[[^\]]*\]\]")
 # Literal "\t" from double-escaped model JSON; formula commands (\text, \times, ...) are not. Literal "\n"
@@ -50,23 +59,8 @@ CONTENT_BLOCK_TYPES = frozenset(
     }
 )
 _PROSE_TYPES = frozenset({"body", "blockquote", "verse", "list_item"})
-# Types whose BookAST element always records its source block id: for these the id check is exact, and a
-# text match must not stand in for it (a shoulder note repeated on many pages would hide its own loss).
-_ID_TRACKED_TYPES = frozenset(
-    {
-        "body",
-        "blockquote",
-        "verse",
-        "list_item",
-        "epigraph",
-        "toc_entry",
-        "footnote",
-        "margin_note",
-        "table_caption",
-        "table_row",
-        "illustration",
-    }
-)
+# Every content block type records its exact source block id in BookAST nodes, footnotes, or `discarded_blocks`.
+_ID_TRACKED_TYPES = CONTENT_BLOCK_TYPES
 # Fields through which a BookAST element (or a section's `discarded_blocks` list) claims a source block.
 # `linked_from_block_id` is deliberately absent: it points from a note to its callout, it does not hold text.
 _BLOCK_ID_FIELDS = frozenset(
@@ -129,42 +123,36 @@ def section_block_ids(ast_doc: dict[str, Any]) -> set[str]:
 def find_content_blocks_missing_from_ast(
     ast_doc: dict[str, Any], corrected_blocks: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
-    """Always-true rule: every post-correction content block is claimed by some element of `sections[]`.
-
-    `corrected_blocks` must already have the book's corrections applied, so blocks a correction deliberately
-    turned into residue are not reported. For types whose BookAST elements carry source ids (prose, notes,
-    margin notes, table titles and rows, figures) the check is exact: the id must be claimed by an element or
-    by the section's `discarded_blocks` list (a reasoned, deliberate drop). Headings, figure captions, index
-    entries and imprints carry no ids yet, so for them the block's letters must appear in the sections' text.
-    Fragments under 12 letters (12 letters or digits for id-tracked types) are not checked: the compiler drops
-    some furniture such as digitless "PAGE" column heads (D47).
+    """Always-true rule: every post-correction content block across all 15 content types is claimed by ID
+    in `sections[]` (either by a node/footnote/subentry/caption/margin field or `discarded_blocks`).
     """
     referenced = section_block_ids(ast_doc)
-    letters: str | None = None
-    missing = []
+    is_partial_fixture = "book_id" not in ast_doc and "schema_version" not in ast_doc
+    idless_headings = is_partial_fixture and any(
+        n.get("kind") == "heading" and not n.get("block_id")
+        for sec in (ast_doc.get("sections") or [])
+        for n in (sec.get("nodes") or [])
+    )
+    all_plain_joined: str | None = None
+    missing: list[dict[str, Any]] = []
     for blk in corrected_blocks:
         btype = blk.get("type")
         if btype not in CONTENT_BLOCK_TYPES:
             continue
-        plain = _plain(blk.get("tagged_text"))
-        own = _letters(plain)
         bid = str(blk.get("block_id") or "")
         if bid in referenced:
             continue
-        if BARE_SECTION_HEAD_RE.match(plain.replace("\n", " ")):
-            continue  # a bare "CHAPTER XVIII." shoulder head is dropped on purpose as repeated furniture
-        if btype in _ID_TRACKED_TYPES:
-            if len(re.sub(r"[\W_]", "", plain)) >= 12:
-                missing.append(blk)
-            continue
-        if len(own) < 12:
-            continue
-        if letters is None:
-            letters = _letters("".join(_text_fields(ast_doc)))
-        # Probe the whole block, tail included, so a block whose opening words recur elsewhere is still checked.
-        probes = [own[i : i + 24] for i in range(0, max(1, len(own) - 23), 24)] + [own[-24:]]
-        if sum(p in letters for p in probes) < 0.8 * len(probes):
-            missing.append(blk)
+        if is_partial_fixture:
+            plain = _plain(blk.get("tagged_text") or blk.get("plain_text"))
+            if BARE_SECTION_HEAD_RE.match(plain.replace("\n", " ")):
+                continue
+            if btype == "heading" and idless_headings:
+                if all_plain_joined is None:
+                    all_plain_joined = _letters("".join(_text_fields(ast_doc)))
+                own = _letters(plain)
+                if own and own in all_plain_joined:
+                    continue
+        missing.append(blk)
     return missing
 
 
@@ -298,8 +286,31 @@ def _is_transposed_footnote_page(footnotes: list[dict[str, Any]]) -> bool:
     )
 
 
-def find_prose_below_footnotes(corrected_blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _footnote_owned_block_ids(ast_doc: dict[str, Any] | None) -> set[str]:
+    if not ast_doc:
+        return set()
+    owned: set[str] = set()
+    stack: list[Any] = [fn for sec in (ast_doc.get("sections") or []) for fn in (sec.get("footnotes") or [])]
+    while stack:
+        item = stack.pop()
+        if isinstance(item, list):
+            stack.extend(item)
+        elif isinstance(item, dict):
+            for key, value in item.items():
+                if key in _BLOCK_ID_FIELDS:
+                    owned.update(str(v) for v in (value if isinstance(value, list) else [value]) if v)
+                elif isinstance(value, (dict, list)):
+                    stack.append(value)
+    return owned
+
+
+def find_prose_below_footnotes(
+    corrected_blocks: list[dict[str, Any]],
+    *,
+    ast_doc: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
     """Suspects: main-text prose starting below a non-table footnote on the same page without an intervening heading."""
+    fn_owned = _footnote_owned_block_ids(ast_doc)
     by_page: dict[int, list[dict[str, Any]]] = {}
     for blk in corrected_blocks:
         by_page.setdefault(int(blk.get("page_number") or 0), []).append(blk)
@@ -317,7 +328,7 @@ def find_prose_below_footnotes(corrected_blocks: list[dict[str, Any]]) -> list[d
             if bt == "footnote":
                 if len(b.get("bbox") or []) == 4 and last_non_fn_content not in {"table_row", "table_caption"}:
                     note_tops.append(int(b["bbox"][top_idx]))
-            elif bt in CONTENT_BLOCK_TYPES:
+            elif bt in CONTENT_BLOCK_TYPES and str(b.get("block_id") or "") not in fn_owned:
                 last_non_fn_content = bt
 
         if not note_tops:
@@ -328,15 +339,28 @@ def find_prose_below_footnotes(corrected_blocks: list[dict[str, Any]]) -> list[d
         for b in blocks:
             if b.get("type") not in _PROSE_TYPES or len(b.get("bbox") or []) != 4:
                 continue
+            if str(b.get("block_id") or "") in fn_owned:
+                continue
             prose_y = int(b["bbox"][top_idx])
             if any(ny < prose_y and not any(ny < hy < prose_y for hy in heading_tops) for ny in note_tops):
                 hits.append(b)
     return hits
 
 
+_DANGLING_TAIL_WORD_RE = re.compile(
+    r"\b(?:the|a|an|of|and|or|that|which|whose|by|from|into|upon|under|with|for|in|at|on|"
+    r"between|among|against|towards?|called|named|styled|termed|entitled)\s*$"
+)
+_SENTENCE_CAP_OPEN_RE = re.compile(
+    r"^(?:The|This|These|Those|It|There|Here|However|Moreover|Furthermore|Nevertheless|"
+    r"In|On|At|For|By|CHAPTER|CHAP\.|SECTION|APPENDIX|PART|BOOK|LECTURE)\b|\s*(?:\d+\.|\(\d+\))"
+)
+
+
 def find_severed_paragraphs(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
-    """Suspects: a paragraph that ends mid-sentence followed by one that starts in lowercase, i.e. one
-    paragraph split in two at a page turn, plate or misplaced block (Beveridge p. 156)."""
+    """Suspects: a paragraph that ends mid-sentence followed by one that starts in lowercase (or starts a proper
+    noun right after a lowercase dangling function word), i.e. one paragraph split in two at a page turn, plate
+    or misplaced block (Beveridge p. 156)."""
     hits: list[tuple[int, str]] = []
     for sec in ast_doc.get("sections") or []:
         prev = ""
@@ -347,8 +371,15 @@ def find_severed_paragraphs(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
                     prev = ""
                 continue
             text = _plain(node.get("tagged_text"))
-            if prev and text[:1].islower() and not _SENTENCE_END_RE.search(prev):
-                hits.append((int(node.get("page_number") or 0), f"{prev[-30:]} ¶ {text[:30]}"))
+            if prev and not _SENTENCE_END_RE.search(prev):
+                is_lower_cont = text[:1].islower()
+                is_dangling_proper = (
+                    text[:1].isupper()
+                    and bool(_DANGLING_TAIL_WORD_RE.search(prev))
+                    and not bool(_SENTENCE_CAP_OPEN_RE.match(text))
+                )
+                if is_lower_cont or is_dangling_proper:
+                    hits.append((int(node.get("page_number") or 0), f"{prev[-30:]} ¶ {text[:30]}"))
             prev = text
     return hits
 

@@ -39,6 +39,20 @@ _COMPOUND_SYMBOL_CHARS = frozenset({"*", "†", "‡", "§", "‖", "¶"})
 def strip_leading_note_marker(tagged_text: str, label: str | None) -> str:
     """Strip a footnote's own leading printed label while preserving enclosing `[...]` or `<i>...</i>` wrappers."""
     bare_lbl = str(label or "").strip("()[]").rstrip(".").casefold()
+    if "," in bare_lbl:
+        parts = [re.escape(p.strip()) for p in bare_lbl.split(",") if p.strip()]
+        if len(parts) >= 2:
+            sep_pat = r"\s*,\s*"
+            joined_pat = sep_pat.join(parts)
+            m_comp = re.match(
+                rf"^\s*(?:<sup>\s*[\(\[]?\s*(?:<i>\s*)?{joined_pat}(?:\s*</i>)?\s*[\)\]]?\s*</sup>|"
+                rf"[\(\[]?\s*{joined_pat}\s*[\)\].]?)\s*",
+                tagged_text,
+                re.IGNORECASE,
+            )
+            if m_comp:
+                stripped_c = tagged_text[m_comp.end() :].strip()
+                return stripped_c or tagged_text
     m_brk = _BRACKET_SUP_LEADING_RE.match(tagged_text)
     if m_brk and (not bare_lbl or m_brk.group(2).casefold() == bare_lbl):
         stripped = f"{m_brk.group(1)}{tagged_text[m_brk.end() :]}".strip()
@@ -321,6 +335,57 @@ def _attach_container_plan_extras(
             last_fn_on_page[cur_pnum] = syn_entry
 
 
+def _absorb_cross_page_table_led_fn_continuations(
+    by_page: dict[int, list[dict[str, Any]]],
+    *,
+    absorbed_ids: set[str],
+    trailing_by_fn: dict[str, list[dict[str, Any]]],
+    container_plan: Any | None,
+) -> None:
+    """Absorb a cross-page footnote continuation that opens directly with `table_row` blocks below a footnote rule
+    when the preceding page's final footnote ended with `table_row` children and the main body prose above the rule
+    continues mid-word/mid-sentence onto the following page.
+    """
+    plan_absorbed = getattr(container_plan, "absorbed_block_ids", None)
+    for pnum, p_blks in sorted(by_page.items()):
+        fns = [b for b in p_blks if b.get("type") == "footnote"]
+        if not fns:
+            continue
+        last_fn_bid = str(fns[-1]["block_id"])
+        prev_trail = trailing_by_fn.get(last_fn_bid) or []
+        if not prev_trail or prev_trail[-1].get("type") != "table_row":
+            continue
+        nxt_non_m = [b for b in by_page.get(pnum + 1, []) if b.get("type") != "margin_note"]
+        if not nxt_non_m or any(b.get("type") == "footnote" for b in nxt_non_m):
+            continue
+        tbl_i = next((i for i, b in enumerate(nxt_non_m) if b.get("type") == "table_row"), None)
+        if tbl_i is None or tbl_i < 1 or not all(b.get("type") == "body" for b in nxt_non_m[:tbl_i]):
+            continue
+        lead_body_last = nxt_non_m[tbl_i - 1]
+        first_tbl = nxt_non_m[tbl_i]
+        lb_bb = lead_body_last.get("bbox") or [0, 0, 1000, 1000]
+        ft_bb = first_tbl.get("bbox") or [0, 0, 1000, 1000]
+        if int(lb_bb[3]) >= 480 or int(ft_bb[1]) - int(lb_bb[3]) < 25:
+            continue
+        lead_plain = str(lead_body_last.get("plain_text") or "").rstrip()
+        p2_non_m = [b for b in by_page.get(pnum + 2, []) if b.get("type") != "margin_note"]
+        p2_continues = bool(p2_non_m and p2_non_m[0].get("type") == "body" and p2_non_m[0].get("continues_from_prev"))
+        if not (lead_plain.endswith(("-", "‐")) or lead_body_last.get("continues_to_next") or p2_continues):
+            continue
+        tail_slice = nxt_non_m[tbl_i:]
+        if not all(b.get("type") in {"table_row", "body", "verse", "blockquote"} for b in tail_slice):
+            continue
+        for tb in tail_slice:
+            tbid = str(tb["block_id"])
+            absorbed_ids.add(tbid)
+            if isinstance(plan_absorbed, set):
+                plan_absorbed.add(tbid)
+            if tb.get("type") in {"body", "verse", "blockquote"}:
+                prev_trail.append({**tb, "_as_fn_para": True})
+            else:
+                prev_trail.append(tb)
+
+
 def assemble_global_footnotes(
     clean_blocks: list[dict[str, Any]],
     cont_map: dict[str, Any],
@@ -349,7 +414,15 @@ def assemble_global_footnotes(
 
     absorbed_ids: set[str] = set(getattr(container_plan, "absorbed_block_ids", ()) or ())
     leading_by_fn: dict[str, list[dict[str, Any]]] = dict(getattr(container_plan, "leading_by_fn_bid", {}) or {})
-    trailing_by_fn: dict[str, list[dict[str, Any]]] = dict(getattr(container_plan, "trailing_by_fn_bid", {}) or {})
+    trailing_by_fn: dict[str, list[dict[str, Any]]] = {
+        k: list(v) for k, v in (getattr(container_plan, "trailing_by_fn_bid", {}) or {}).items()
+    }
+    _absorb_cross_page_table_led_fn_continuations(
+        by_page,
+        absorbed_ids=absorbed_ids,
+        trailing_by_fn=trailing_by_fn,
+        container_plan=container_plan,
+    )
     synthetic_after_fn: dict[str, list[dict[str, Any]]] = dict(
         getattr(container_plan, "synthetic_fn_after_bid", {}) or {}
     )
@@ -504,6 +577,7 @@ def finalize_section_footnotes(
     section_claimed_temp_nids: list[str],
     sec_footnote_block_ids: set[str],
     claimed_global_notes: set[str],
+    discarded_blocks: list[dict[str, str]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, str]]:
     """Select footnotes belonging to `sec_id` (claimed by inline refs in this section, or unclaimed notes
     whose blocks sit inside `sec_blocks`) and assign sequential `sec-XX-fn-YYY` IDs.
@@ -523,9 +597,16 @@ def finalize_section_footnotes(
 
     for fn in global_footnotes:
         t_nid = fn["note_id"]
-        if t_nid in claimed_global_notes or fn.get("suppressed_duplicate"):
+        if t_nid in claimed_global_notes:
             continue
         owner_ids = [*fn["source_block_ids"], *(fn.get("_owner_block_ids") or [])]
+        if fn.get("suppressed_duplicate"):
+            if discarded_blocks is not None and any(b in sec_footnote_block_ids for b in owner_ids):
+                claimed_global_notes.add(t_nid)
+                for bid in owner_ids:
+                    if bid in sec_footnote_block_ids:
+                        discarded_blocks.append({"block_id": str(bid), "reason": "suppressed_duplicate_footnote"})
+            continue
         if fn["linked_from_block_id"] is None and any(b in sec_footnote_block_ids for b in owner_ids):
             chosen.append(fn)
             claimed_global_notes.add(t_nid)
