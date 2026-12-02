@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-import shutil
 from pathlib import Path
 
 import pymupdf
@@ -19,6 +18,7 @@ from akshara.extraction.reader_profiles import READER_PROFILES, profile_settings
 from akshara.extraction.spelling_note import derive_spelling_note
 from akshara.providers.base import MockProvider
 from akshara.validation.rare_characters import validate_rare_characters
+from tests.conftest import setup_mini_repo
 
 ROOT = RepoPaths.from_root().root
 PROSE = "The Rájput chiefs of the old country paid their tribute every year to the court at Delhi."
@@ -26,9 +26,7 @@ TABLE = "Year 1905-06 Acreage 613,996 Chests 48,750 Year 1906-07 Acreage 564,585
 
 
 def _repo(tmp_path: Path) -> RepoPaths:
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(ROOT / sub, tmp_path / sub)
-    return RepoPaths.from_root(tmp_path)
+    return setup_mini_repo(tmp_path)
 
 
 def _blk(page: int, kind: str, text: str) -> dict:

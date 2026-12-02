@@ -10,20 +10,13 @@ import pytest
 from akshara.cli import main as cli_main
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
-from akshara.core.paths import RepoPaths
-
-
-def _seed_cli_repo(tmp_path: Path) -> RepoPaths:
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        (tmp_path / sub).symlink_to(src_root / sub)
-    return RepoPaths.from_root(tmp_path)
+from tests.conftest import setup_mini_repo
 
 
 def test_cli_diff_runs_ignores_scanner_noise_and_tracks_diacritics(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    repo = _seed_cli_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     BookConfig(book_id="cli-diff-vol", title="CLI Diff", authors=["Test"], collection="indian-economic-history").save(
         paths=repo
     )
@@ -67,7 +60,7 @@ def test_cli_validate_edition_discovery_batch_failure_attribution_and_exit_code(
 ) -> None:
     import akshara.cli as cli_mod
 
-    repo = _seed_cli_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     with pytest.raises(ValueError, match="validate-edition"):
         cli_main(["--root", str(tmp_path), "validate-edition"])
 

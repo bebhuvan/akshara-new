@@ -16,15 +16,31 @@ sprints, dates, or ad-hoc audits). Zero loose ``test_*.py`` files are permitted 
 from __future__ import annotations
 
 import shutil
+from collections.abc import Iterable
 from pathlib import Path
 
 from akshara.core.paths import RepoPaths
 
 REPO_ROOT = RepoPaths.from_root().root
+_REFERENCE_DIRS = frozenset({"collections", "schemas", "config", "prompts"})
 
 
-def setup_mini_repo(tmp_path: Path) -> RepoPaths:
-    """Create an isolated mini-Akshara workspace seeded with canonical config and schemas."""
+def setup_mini_repo(tmp_path: Path, *, writable_dirs: Iterable[str] = ()) -> RepoPaths:
+    """Create an isolated mini-Akshara workspace seeded with canonical config and schemas.
+
+    Reference directories are symlinked by default so tests avoid repeatedly copying
+    1+ MB of schemas/config unless explicitly listed in ``writable_dirs``.
+    """
+    writable = set(writable_dirs)
+    unknown = writable - _REFERENCE_DIRS
+    if unknown:
+        raise ValueError(f"Unknown writable_dirs: {sorted(unknown)}")
+    tmp_path.mkdir(parents=True, exist_ok=True)
     for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(REPO_ROOT / sub, tmp_path / sub)
+        dst = tmp_path / sub
+        src = REPO_ROOT / sub
+        if sub in writable:
+            shutil.copytree(src, dst)
+        elif not dst.exists() and not dst.is_symlink():
+            dst.symlink_to(src)
     return RepoPaths.from_root(tmp_path)

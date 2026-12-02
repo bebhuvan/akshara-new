@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -12,7 +11,6 @@ import pymupdf as fitz
 
 from akshara.compiler.library_staging import compile_all_formats
 from akshara.core.config import BookConfig
-from akshara.core.paths import RepoPaths
 from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
 from akshara.extraction.line_wraps import resolve_book_line_wraps
 from akshara.extraction.normalize import (
@@ -386,10 +384,9 @@ def test_gemini_batch_jsonl_media_resolution_box2d_and_35_flash_lite_pricing(tmp
 
 
 def test_toc_multisection_leaf_tidy_datapackage_zero_storage_proofing_and_pro_adjudicator(tmp_path: Path):
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    from tests.conftest import setup_mini_repo
+
+    repo = setup_mini_repo(tmp_path)
 
     pdf_path = tmp_path / "colonial.pdf"
     doc = fitz.open()

@@ -424,18 +424,13 @@ def test_registry_builds_the_claude_reader():
 
 
 def test_pipeline_reads_a_page_with_the_claude_reader(tmp_path):
-    import shutil
-
     import pymupdf as fitz
 
     from akshara.core.config import BookConfig
-    from akshara.core.paths import RepoPaths
     from akshara.extraction.pipeline import run_extraction_pipeline
+    from tests.conftest import setup_mini_repo
 
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     line = "The Rajput zamindars shew it plainly in the revenue returns of the district."
     pdf_path = tmp_path / "one_page.pdf"
     doc = fitz.open()
@@ -617,19 +612,14 @@ def test_anthropic_batch_wait_and_collect_results_and_discount(tmp_path):
 
 
 def test_pipeline_runs_anthropic_batch_primary_and_respects_ceiling(tmp_path):
-    import shutil
-
     import pymupdf as fitz
 
     from akshara.core.config import BookConfig
-    from akshara.core.paths import RepoPaths
     from akshara.extraction.pipeline import run_extraction_pipeline
     from akshara.providers.anthropic import BATCH_API_URL
+    from tests.conftest import setup_mini_repo
 
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
 
     pdf_path = tmp_path / "two_pages.pdf"
     doc = fitz.open()
@@ -741,7 +731,6 @@ def test_pipeline_runs_anthropic_batch_primary_and_respects_ceiling(tmp_path):
 
 
 def test_batch_partial_resume_veto_dedup_and_anthropic_jsonl_cache(tmp_path) -> None:
-    import shutil
     from types import SimpleNamespace
 
     import pymupdf as fitz
@@ -749,16 +738,13 @@ def test_batch_partial_resume_veto_dedup_and_anthropic_jsonl_cache(tmp_path) -> 
     from akshara.compiler.library_staging import compile_all_formats
     from akshara.core.config import BookConfig
     from akshara.core.cost import CostLedger
-    from akshara.core.paths import RepoPaths
     from akshara.extraction.batch_runner import run_gemini_batch_primary
     from akshara.extraction.pipeline import run_extraction_pipeline
     from akshara.extraction.post_assembly_audit import run_post_assembly_audit
     from akshara.providers.anthropic import BATCH_API_URL
+    from tests.conftest import setup_mini_repo
 
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
 
     # 1. Anthropic wait_and_collect_batch reads cached <job>.jsonl from raw_output_dir without HTTP calls.
     cache_dir = tmp_path / "cached_batches"

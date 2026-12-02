@@ -303,12 +303,9 @@ def test_wrapped_hanging_indent_index_entries_stay_flat_and_double_dittos_stay_s
 
 
 def test_ditto_entry_with_three_sublevels_stays_within_closed_book_ast_schema(tmp_path: Path) -> None:
-    import shutil
+    from tests.conftest import setup_mini_repo
 
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     cfg = BookConfig(
         book_id="ditto-sublevels",
         title="Ditto Sublevels",

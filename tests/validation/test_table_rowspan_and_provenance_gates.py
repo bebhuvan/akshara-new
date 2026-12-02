@@ -56,13 +56,11 @@ from akshara.validation.apparatus_and_integrity import evaluate_edition_readines
 from akshara.validation.compiled_edition import validate_compiled_edition
 from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
 from akshara.validation.tables import expand_table_grid_2d, validate_tables
+from tests.conftest import setup_mini_repo
 
 
 def _setup_mini_repo(tmp_path: Path) -> RepoPaths:
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    return RepoPaths.from_root(tmp_path)
+    return setup_mini_repo(tmp_path)
 
 
 def _mk_block(

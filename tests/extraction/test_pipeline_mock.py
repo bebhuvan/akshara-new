@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import contextlib
 import json
-import shutil
 from pathlib import Path
 
 import pymupdf as fitz
@@ -25,13 +24,11 @@ from akshara.providers.base import (
     ProviderErrorKind,
     ProviderRequest,
 )
+from tests.conftest import setup_mini_repo
 
 
 def test_full_extraction_pipeline_with_mock_provider(tmp_path: Path):
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
 
     # Create a 4-page synthetic PDF:
     # Page 1: Prose + split footnote continuing to page 2
@@ -365,10 +362,7 @@ def test_run_lock_preserves_inode_and_prevents_dual_holders(tmp_path: Path):
 
     import pytest
 
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
 
     pdf_path = tmp_path / "one_page.pdf"
     doc = fitz.open()
@@ -458,10 +452,7 @@ def _setup_multipage_mock_repo(
     page_count: int,
     extraction_overrides: dict[str, object] | None = None,
 ) -> tuple[RepoPaths, BookConfig, Path]:
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
 
     pdf_path = tmp_path / "synthetic_book.pdf"
     doc = fitz.open()

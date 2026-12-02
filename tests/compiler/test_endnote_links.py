@@ -190,16 +190,13 @@ def test_back_of_book_endnote_linking_and_all_renderers(tmp_path: Path) -> None:
 
 
 def test_endnotes_in_table_and_list_items_pass_hugo_link_validation(tmp_path: Path) -> None:
-    import shutil
     from collections import Counter
 
     from akshara.extraction.normalize import normalize_wire_page
     from akshara.validation.compiled_edition_surfaces import check_hugo_surface
+    from tests.conftest import setup_mini_repo
 
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     cfg = BookConfig(
         book_id="table-list-endnotes",
         title="Table & List Endnotes",

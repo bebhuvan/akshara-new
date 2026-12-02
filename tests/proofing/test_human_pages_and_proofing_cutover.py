@@ -5,7 +5,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 from typing import Any
 
@@ -34,14 +33,11 @@ from akshara.proofing import (
 )
 from akshara.proofing.human_pages import parse_dp_metadata_header
 from akshara.proofing.ledger import compute_page_text_sha256
-
-REPO_ROOT = RepoPaths.from_root().root
+from tests.conftest import setup_mini_repo
 
 
 def _setup_synthetic_book(tmp_path: Path) -> tuple[RepoPaths, dict]:
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(REPO_ROOT / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     BookConfig(
         book_id="dutt-sample",
         title="Economic History Sample",

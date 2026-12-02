@@ -4,7 +4,6 @@ Typst `<unclear>` editorial rendering, and word-boundary section-title clipping.
 
 from __future__ import annotations
 
-import shutil
 import zipfile
 from pathlib import Path
 
@@ -21,13 +20,11 @@ from akshara.compiler.section_slicing import _clean_toc_display_title, _resolve_
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.validation.compiled_edition import inspect_print_pdf_overlaps
+from tests.conftest import setup_mini_repo
 
 
 def _setup_mini_repo(tmp_path: Path) -> RepoPaths:
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    return RepoPaths.from_root(tmp_path)
+    return setup_mini_repo(tmp_path)
 
 
 def test_unicode_midword_roman_never_links_while_legitimate_locators_link() -> None:

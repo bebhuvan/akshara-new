@@ -7,7 +7,6 @@ and the pipeline silently fell back to a real gemini-3.6-flash call ($0.0144).
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 from typing import Any
 
@@ -18,13 +17,11 @@ from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.extraction import pipeline
 from akshara.providers.base import MockProvider
+from tests.conftest import setup_mini_repo
 
 
 def _repo_with_text_page(tmp_path: Path, extraction: dict) -> tuple[RepoPaths, BookConfig, Path]:
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     pdf = tmp_path / "one.pdf"
     doc = pymupdf.open()
     page = doc.new_page(width=595, height=842)

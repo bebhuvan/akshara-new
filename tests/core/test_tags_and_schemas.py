@@ -124,7 +124,6 @@ def test_line_wrap_dehyphenation_preserves_compound_proper_nouns():
 def test_equal_bound_nested_tags_emit_strict_lifo_well_formed_xml(tmp_path):
     import xml.etree.ElementTree as ET
 
-    from akshara.core.paths import RepoPaths
     from akshara.extraction.legacy_import import import_legacy_run
 
     raw = "<b><i>Bold Italic Title</i></b> and <i><sc>Small Caps Italic</sc></i>"
@@ -146,13 +145,10 @@ def test_equal_bound_nested_tags_emit_strict_lifo_well_formed_xml(tmp_path):
 
     # Verify legacy run importer maps legacy block types + Unicode superscripts cleanly against block_ir schema
     import json
-    import shutil
 
-    pkg_root = RepoPaths.from_root().root
-    repo_dir = tmp_path / "repo"
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(pkg_root / sub, repo_dir / sub)
-    repo = RepoPaths.from_root(repo_dir)
+    from tests.conftest import setup_mini_repo
+
+    repo = setup_mini_repo(tmp_path / "repo")
 
     legacy_dir = tmp_path / "legacy_run"
     (legacy_dir / "ir").mkdir(parents=True)

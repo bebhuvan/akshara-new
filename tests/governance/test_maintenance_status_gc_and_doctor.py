@@ -6,7 +6,6 @@ workspace garbage collection (`akshara gc`), and repository health checks (`aksh
 from __future__ import annotations
 
 import json
-import shutil
 import time
 from pathlib import Path
 from typing import Any
@@ -18,7 +17,6 @@ from akshara.cli import main as cli_main
 from akshara.compiler.library_staging import compile_all_formats, stage_public_library_bundle
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig
-from akshara.core.paths import RepoPaths
 from akshara.extraction.pipeline import run_extraction_pipeline
 from akshara.maintenance import (
     build_catalog_status,
@@ -27,17 +25,11 @@ from akshara.maintenance import (
 )
 from akshara.proofing import export_proofing_shards
 from akshara.providers.base import MockProvider
-
-
-def _setup_mini_repo(tmp_path: Path) -> RepoPaths:
-    src_root = RepoPaths.from_root().root
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(src_root / sub, tmp_path / sub)
-    return RepoPaths.from_root(tmp_path)
+from tests.conftest import setup_mini_repo
 
 
 def test_run_logger_and_run_summary_emitted_during_extraction(tmp_path: Path):
-    repo = _setup_mini_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     pdf_path = tmp_path / "mini.pdf"
     doc = fitz.open()
     p1 = doc.new_page(width=595, height=842)
@@ -98,7 +90,7 @@ def test_run_logger_and_run_summary_emitted_during_extraction(tmp_path: Path):
 
 
 def test_reports_verification_context_experiment_isolation_and_missions_dialog(tmp_path: Path):
-    repo = _setup_mini_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     cfg = BookConfig(
         book_id="dutt-verify",
         title="Famines in Madras",
@@ -338,7 +330,7 @@ def test_reports_verification_context_experiment_isolation_and_missions_dialog(t
 
 
 def test_catalog_status_stale_edits_gc_safety_doctor_and_cli_commands(tmp_path: Path):
-    repo = _setup_mini_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     assert (
         cli_main(
             [
@@ -477,7 +469,7 @@ def test_stale_edition_detection_tracks_book_toml_scan_checks_cover_and_scan_rec
 
     from akshara.proofing.ledger import record_scan_checks
 
-    repo = _setup_mini_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     cfg = BookConfig(
         book_id="stale-watch",
         title="Stale Watch Test",
@@ -555,7 +547,7 @@ def test_stale_edition_detection_tracks_book_toml_scan_checks_cover_and_scan_rec
 def test_custom_collection_reports_respect_paths_and_doctor_checks_anthropic_key(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    repo = _setup_mini_repo(tmp_path)
+    repo = setup_mini_repo(tmp_path, writable_dirs=("collections",))
     atomic_write_text(
         repo.collections_dir / "custom-isolated-shelf.toml",
         'slug = "custom-isolated-shelf"\ntitle = "Custom Isolated Shelf"\nsubtitle = "Test"\n',

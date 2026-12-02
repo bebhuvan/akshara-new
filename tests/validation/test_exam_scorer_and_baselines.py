@@ -6,6 +6,7 @@ All offline: stored model outputs are re-normalized with today's code and scored
 from __future__ import annotations
 
 import copy
+import functools
 import hashlib
 import json
 from pathlib import Path
@@ -102,10 +103,15 @@ def test_committed_exam_is_complete_and_intact():
             assert ref.get("adjudicated_by") and ref.get("notes"), page["id"]
 
 
+@functools.lru_cache(maxsize=16)
+def _score_candidate_cached(slug: str) -> dict[str, Any]:
+    return score_candidate(EXAM_DIR, slug)
+
+
 @pytest.mark.parametrize("baseline_path", sorted((EXAM_DIR / "baselines").glob("*.json")), ids=lambda p: p.stem)
 def test_no_class_is_worse_than_the_committed_baseline(baseline_path: Path):
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
-    card = score_candidate(EXAM_DIR, baseline_path.stem)
+    card = _score_candidate_cached(baseline_path.stem)
     problems = find_regressions(card, baseline)
     assert not problems, "\n".join(problems)
 
@@ -260,13 +266,13 @@ def _held_out_special(card: dict, ids: set[str]) -> tuple[int, int]:
 def test_adopted_reader_choices_still_win_on_held_out_pages():
     """DECISIONS.md D15 adopted Hydrogen for accent-heavy books and the spelling note for Flash prose pages
     because they won on held-out pages. If a scorer or normalizer change ever reverses that, fail loudly."""
-    flash = score_candidate(EXAM_DIR, "g38-flash-exam-v1")
-    hydrogen = score_candidate(EXAM_DIR, "g4-hydrogen-exam-v1")
+    flash = _score_candidate_cached("g38-flash-exam-v1")
+    hydrogen = _score_candidate_cached("g4-hydrogen-exam-v1")
     common = set(flash["by_page"]) & set(hydrogen["by_page"])
     assert _held_out_special(hydrogen, common)[0] < _held_out_special(flash, common)[0]
 
-    note = score_candidate(EXAM_DIR, "flash-conventions")
-    repeat = score_candidate(EXAM_DIR, "flash-repeat")
+    note = _score_candidate_cached("flash-conventions")
+    repeat = _score_candidate_cached("flash-repeat")
     common = set(note["by_page"]) & set(repeat["by_page"])
     n_note, pages = _held_out_special(note, common)
     n_repeat, _ = _held_out_special(repeat, common)

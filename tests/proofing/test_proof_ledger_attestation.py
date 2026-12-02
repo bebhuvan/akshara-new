@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import shutil
 from pathlib import Path
 from typing import Any, cast
 
@@ -27,14 +26,13 @@ from akshara.proofing import (
 )
 from akshara.validation import run_all_validators
 from akshara.validation.apparatus_and_integrity import evaluate_edition_readiness
+from tests.conftest import setup_mini_repo
 
 REPO_ROOT = RepoPaths.from_root().root
 
 
 def _mini_repo(tmp_path: Path) -> RepoPaths:
-    for sub in ("collections", "schemas", "config", "prompts"):
-        shutil.copytree(REPO_ROOT / sub, tmp_path / sub)
-    repo = RepoPaths.from_root(tmp_path)
+    repo = setup_mini_repo(tmp_path)
     BookConfig(book_id="bk", title="T", authors=["A"], collection="general-heritage").save(paths=repo)
     return repo
 

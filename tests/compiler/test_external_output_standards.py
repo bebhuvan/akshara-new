@@ -32,6 +32,15 @@ from akshara.qa.corpus_replay import evaluate_corpus_evidence
 from akshara.validation.compiled_edition import validate_compiled_edition, validate_tei_relaxng
 
 
+def _build_notes_verse_fixture_ast() -> dict:
+    ast_doc = _build_standards_fixture_ast()
+    ast_doc["sections"][1]["footnotes"][0]["tagged_text"] = (
+        "Or consider :\n\n“Gieb regen und gieb sonnenschein\nFür Reuss und Schleuss und Lobenstein ;”\n\n"
+        "My colleague, <i>Professor Gildersleeve</i>, proposes the following."
+    )
+    return ast_doc
+
+
 def _build_standards_fixture_ast(*, archive_id: str = "sample_ia_1900") -> dict:
     return {
         "version": "book-ast-v2",
@@ -372,29 +381,11 @@ def test_tei_p5_structure_reading_order_facsimile_and_xmllint_relaxng(tmp_path: 
     tree_local = ET.parse(tei_local).getroot()
     assert len(tree_local.findall("tei:facsimile/tei:surface", ns)) == 4
 
-    # Validate with `/usr/bin/xmllint --relaxng` against `tei_all.rng` if cached, PLUS a self-contained minimal RNG so CI always exercises xmllint!
-    minimal_rng = tmp_path / "minimal_tei_check.rng"
-    minimal_rng.write_text(
-        """<?xml version="1.0" encoding="UTF-8"?>
-<grammar xmlns="http://relaxng.org/ns/structure/1.0" ns="http://www.tei-c.org/ns/1.0">
-  <start><ref name="anyTei"/></start>
-  <define name="anyTei">
-    <element>
-      <anyName/>
-      <zeroOrMore><attribute><anyName/></attribute></zeroOrMore>
-      <zeroOrMore><choice><text/><ref name="anyTei"/></choice></zeroOrMore>
-    </element>
-  </define>
-</grammar>
-""",
-        encoding="utf-8",
-    )
-    res_min = validate_tei_relaxng([tei_ia, tei_local], minimal_rng)
-    assert res_min["ok"] is True, res_min
-
+    # Validate all TEI P5 variants (IA facs, local facsimile, D72 multi-paragraph/verse notes) in one xmllint process.
+    tei_notes = render_tei_xml(_build_notes_verse_fixture_ast(), tmp_path / "notes.tei.xml")
     full_rng = repo.schemas_dir / "tei_all.rng"
     assert full_rng.is_file(), "Vendored TEI P5 RelaxNG schema must exist at schemas/tei_all.rng"
-    res_full = validate_tei_relaxng([tei_ia, tei_local], full_rng)
+    res_full = validate_tei_relaxng([tei_ia, tei_local, tei_notes], full_rng)
     assert res_full["ok"] is True, res_full["error_lines"]
 
 
@@ -497,12 +488,7 @@ def test_corpus_evidence_has_zero_external_standards_defects_on_synthetic_editio
 
 def test_a_notes_printed_paragraphs_and_verse_lines_survive_in_every_format(tmp_path: Path) -> None:
     # D72: religion-of-the-veda p. 213, note 2 is "Or consider :", a German verse, a sentence, an English verse.
-    ast_doc = _build_standards_fixture_ast()
-    note = ast_doc["sections"][1]["footnotes"][0]
-    note["tagged_text"] = (
-        "Or consider :\n\n“Gieb regen und gieb sonnenschein\nFür Reuss und Schleuss und Lobenstein ;”\n\n"
-        "My colleague, <i>Professor Gildersleeve</i>, proposes the following."
-    )
+    ast_doc = _build_notes_verse_fixture_ast()
     web_root = tmp_path / "web"
     render_web_edition(ast_doc, web_root, has_pdf=False, has_datasets=False, has_tei=True)
     web = (web_root / "chapters" / "02-chapter-i.html").read_text(encoding="utf-8")
@@ -519,9 +505,8 @@ def test_a_notes_printed_paragraphs_and_verse_lines_survive_in_every_format(tmp_
 
     tei = render_tei_xml(ast_doc, tmp_path / "f.tei.xml")
     tei_txt = tei.read_text(encoding="utf-8")
+    ET.fromstring(tei_txt)
     assert 'Or consider :<lb type="paragraph"/>“Gieb regen und gieb sonnenschein<lb/>Für Reuss' in tei_txt
-    res = validate_tei_relaxng([tei], RepoPaths.from_root().schemas_dir / "tei_all.rng")
-    assert res["ok"] is True, res["error_lines"]
 
     reading = build_reading_edition(ast_doc)
     render_onepage_html(reading, tmp_path / "one.html")
