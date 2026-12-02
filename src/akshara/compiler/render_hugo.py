@@ -42,7 +42,8 @@ from akshara.compiler.inline_markers import (
 from akshara.compiler.inline_markers import (
     NOTE_PLACEHOLDER_SUP_RE as _NOTE_PLACEHOLDER_HTML_RE,
 )
-from akshara.compiler.reading_edition import verse_inner_html
+from akshara.compiler.reading_edition import split_display_title, verse_inner_html, with_opening_small_caps
+from akshara.compiler.toc_links import collect_toc_folio_targets, render_printed_toc_html
 from akshara.compiler.web_helpers import (
     DEFAULT_PROOFING_APP_URL as DEFAULT_PROOFING_APP_URL,
 )
@@ -54,6 +55,17 @@ from akshara.core.tags import note_breaks_html, render_tagged_to_html, split_tag
 
 _SECRET_OR_LOCAL_PATH_RE = re.compile(r"(?:AIza[0-9A-Za-z\-_]{30,}|sk-[0-9A-Za-z\-_]{20,}|/home/[A-Za-z0-9._\-]+/)")
 _HONORIFIC_RE = re.compile(r"^(?:sir|dr\.?|prof\.?|rev\.?)\s+", re.IGNORECASE)
+
+HUGO_EDITORIAL_CSS = """/* Fine-press inline & apparatus typography tokens for Hugo bundles */
+.sc { font-variant-caps: small-caps; letter-spacing: 0.04em; }
+.sca { font-variant-caps: all-small-caps; letter-spacing: 0.03em; }
+.prose-p.prose-opening { text-indent: 0; }
+.glossary-entry { padding-left: 1.4em; text-indent: -1.4em; margin: 0 0 0.4rem; break-inside: avoid; }
+.printed-toc-linked { display: flex; align-items: baseline; gap: 0.45em; padding-left: 0; text-indent: 0; }
+.printed-toc-linked .toc-leader { flex: 1 1 1.5em; border-bottom: 1px dotted currentColor; opacity: 0.35; margin: 0 0.2em; transform: translateY(-0.22em); }
+.printed-toc-linked .toc-pg { flex: none; font-variant-numeric: lining-nums tabular-nums; text-decoration: none; }
+.fn-multiback { margin-left: 0.35em; font-size: 0.8em; white-space: nowrap; }
+"""
 
 
 def scrub_local_paths(text: str) -> str:
@@ -79,6 +91,7 @@ def _resolve_inline_markers_html(
     *,
     archive_id: str | None,
     emitted_ref_ids: dict[str, str],
+    emitted_ref_lists: dict[str, list[str]] | None = None,
     seen_page_ids: set[int],
     book_id: str = "",
     slug_to_file_slug: dict[str, str] | None = None,
@@ -100,6 +113,8 @@ def _resolve_inline_markers_html(
                 nxt += 1
             emitted_ref_ids[seq_key] = str(nxt)
             raw_ref = f"ref-{raw_nid}-{nxt}"
+        if emitted_ref_lists is not None:
+            emitted_ref_lists.setdefault(raw_nid, []).append(raw_ref)
         ref_id = html.escape(raw_ref)
         marker_esc = html.escape(html.unescape(m.group(3)))
         return (
@@ -225,10 +240,12 @@ class _HugoSectionCtx:
     archive_id: Any
     cur_file_slug: str
     folio_targets: dict[str, tuple[str, int]]
+    toc_folio_targets: dict[str, tuple[str, int]]
     table_csv_map: dict[str, tuple[str, str]]
     proof_base_url: str
     slug_to_file_slug: dict[str, str] | None
     emitted_ref_ids: dict[str, str] = field(default_factory=dict)
+    emitted_ref_lists: dict[str, list[str]] = field(default_factory=dict)
     seen_page_ids: set[int] = field(default_factory=set)
     table_count: int = 0
 
@@ -237,6 +254,7 @@ class _HugoSectionCtx:
             text,
             archive_id=self.archive_id,
             emitted_ref_ids=self.emitted_ref_ids,
+            emitted_ref_lists=self.emitted_ref_lists,
             seen_page_ids=self.seen_page_ids,
             book_id=self.book_id,
             slug_to_file_slug=self.slug_to_file_slug,
@@ -384,13 +402,25 @@ class _HugoSectionCtx:
             en_id, en_back = self.en_target_attrs(node)
             h_el = f'<{tag}{en_id} class="sec-h{lvl}">{inner}{en_back}</{tag}>'
             return f'<div class="prose-unit">{sidenotes_html}{h_el}</div>' if sidenotes_html else h_el
-        if kind in {"paragraph", "blockquote", "imprint"}:
+        if node.get("glossary_entry"):
             sidenotes_html = self.margins(node.get("margin_notes") or [])
             inner = self.inline(str(node.get("tagged_text") or ""))
             en_id, en_back = self.en_target_attrs(node)
+            return (
+                f'<div class="prose-unit">{sidenotes_html}<p{en_id} class="glossary-entry">{inner}{en_back}</p></div>'
+            )
+        if kind in {"paragraph", "blockquote", "imprint"}:
+            sidenotes_html = self.margins(node.get("margin_notes") or [])
+            raw_tagged = str(node.get("tagged_text") or "")
+            if node.get("opening"):
+                raw_tagged = with_opening_small_caps(raw_tagged)
+            inner = self.inline(raw_tagged)
+            en_id, en_back = self.en_target_attrs(node)
             if kind == "blockquote":
                 return f'<div class="prose-unit">{sidenotes_html}<blockquote{en_id}><p>{inner}{en_back}</p></blockquote></div>'
-            cls = "imprint-line" if kind == "imprint" else "prose-p"
+            cls = (
+                "imprint-line" if kind == "imprint" else ("prose-p prose-opening" if node.get("opening") else "prose-p")
+            )
             return f'<div class="prose-unit">{sidenotes_html}<p{en_id} class="{cls}">{inner}{en_back}</p></div>'
         if kind in {"verse", "epigraph"}:
             sidenotes_html = self.margins(node.get("margin_notes") or [])
@@ -403,7 +433,18 @@ class _HugoSectionCtx:
             v_html = verse_inner_html(line_htmls, stanza_label=node.get("stanza_label"))
             return f'<div class="prose-unit">{sidenotes_html}<div class="verse-stanza">{v_html}</div></div>'
         if kind == "toc_entry":
-            return f'<p class="printed-toc-line">{self.inline(str(node.get("tagged_text") or ""))}</p>'
+            return render_printed_toc_html(
+                str(node.get("tagged_text") or ""),
+                inline_fn=self.inline,
+                folio_targets=self.toc_folio_targets,
+                build_href=lambda t_slug, t_pnum: (
+                    f"#page-{t_pnum}"
+                    if t_slug == self.cur_file_slug
+                    else f"/books/{self.book_id}/chapters/{t_slug}/#page-{t_pnum}"
+                ),
+                row_class="printed-toc-line printed-toc-linked",
+                plain_class="printed-toc-line",
+            )
         if kind == "index_entry":
             return render_index_entry_html(
                 node,
@@ -459,9 +500,19 @@ class _HugoSectionCtx:
             lbl = html.escape(str(fn.get("label") or "*"))
             fol_esc = html.escape(str(fn.get("printed_folio") or fn.get("page_number") or ""))
             lbl_disp = lbl if str(fn.get("label") or "").startswith("[") else f"{lbl}."
-            if raw_nid in self.emitted_ref_ids:
-                target_ref = html.escape(self.emitted_ref_ids[raw_nid])
+            refs = self.emitted_ref_lists.get(raw_nid) or (
+                [self.emitted_ref_ids[raw_nid]] if raw_nid in self.emitted_ref_ids else []
+            )
+            multi_back_html = ""
+            if refs:
+                target_ref = html.escape(refs[0])
                 back_html = f'<a class="fn-backlink" href="#{target_ref}" aria-label="Return to text">{lbl_disp}</a>'
+                if len(refs) > 1:
+                    multi_links = " ".join(
+                        f'<a href="#{html.escape(rid)}" role="doc-backlink" aria-label="Back to reference {b_i}">↑{b_i}</a>'
+                        for b_i, rid in enumerate(refs, start=1)
+                    )
+                    multi_back_html = f' <span class="fn-multiback">{multi_links}</span>'
             elif fn.get("is_unlinked"):
                 lbl_prefix = f"{lbl} · " if fn.get("label") not in {"Unmarked", "Note"} else ""
                 back_html = (
@@ -482,7 +533,7 @@ class _HugoSectionCtx:
             fn_child_parts = [p for cn in (fn.get("nodes") or []) if (p := self.render_fn_child_node(cn))]
             fn_children_wrap = f'<div class="fn-children">{"".join(fn_child_parts)}</div>' if fn_child_parts else ""
             fn_items.append(
-                f'<li id="{nid}" class="apparatus-item" role="doc-endnote">{fn_side_html}{back_html}{fn_body_span}{fn_children_wrap}</li>'
+                f'<li id="{nid}" class="apparatus-item" role="doc-endnote">{fn_side_html}{back_html}{fn_body_span}{multi_back_html}{fn_children_wrap}</li>'
             )
         return (
             '<section class="apparatus-zone" aria-label="Footnotes">'
@@ -497,6 +548,7 @@ def _render_hugo_section_body_html(
     *,
     cur_file_slug: str,
     folio_targets: dict[str, tuple[str, int]],
+    toc_folio_targets: dict[str, tuple[str, int]] | None = None,
     table_csv_map: dict[str, tuple[str, str]],
     proof_base_url: str,
     slug_to_file_slug: dict[str, str] | None = None,
@@ -507,19 +559,26 @@ def _render_hugo_section_body_html(
         archive_id=(ast_doc.get("metadata") or {}).get("archive_id"),
         cur_file_slug=cur_file_slug,
         folio_targets=folio_targets,
+        toc_folio_targets=toc_folio_targets if toc_folio_targets is not None else folio_targets,
         table_csv_map=table_csv_map,
         proof_base_url=proof_base_url,
         slug_to_file_slug=slug_to_file_slug,
     )
     body_parts: list[str] = []
-    sec_nodes = list(sec.get("nodes") or [])
+    if sec.get("title_note_markers"):
+        body_parts.append(f'<p class="sec-title-note">{ctx.inline(str(sec["title_note_markers"]))}</p>')
+    sec_nodes = [n for n in (sec.get("nodes") or []) if not n.get("hoisted_to_title")]
     n_idx = 0
     while n_idx < len(sec_nodes):
         node = sec_nodes[n_idx]
-        if node.get("kind") == "list_item":
+        if node.get("kind") == "list_item" and not node.get("glossary_entry"):
             li_html: list[str] = []
             list_margins: list[dict[str, Any]] = []
-            while n_idx < len(sec_nodes) and sec_nodes[n_idx].get("kind") == "list_item":
+            while (
+                n_idx < len(sec_nodes)
+                and sec_nodes[n_idx].get("kind") == "list_item"
+                and not sec_nodes[n_idx].get("glossary_entry")
+            ):
                 lnode = sec_nodes[n_idx]
                 list_margins.extend(lnode.get("margin_notes") or [])
                 li_html.append(f"<li>{ctx.inline(str(lnode.get('tagged_text') or ''))}</li>")
@@ -606,6 +665,8 @@ def render_hugo_edition(
 
     sections = list(ast_doc.get("sections") or [])
     folio_targets = _collect_folio_targets(sections)
+    toc_folio_targets = collect_toc_folio_targets(sections, slug_fn=_section_file_slug)
+    atomic_write_text(hugo_root / "editorial.css", HUGO_EDITORIAL_CSS)
     file_slugs = [_section_file_slug(sec, idx) for idx, sec in enumerate(sections)]
     slug_to_file_slug = {str(sec["slug"]): fs for sec, fs in zip(sections, file_slugs, strict=False)}
     archive_id = str(meta.get("archive_id") or "")
@@ -621,6 +682,7 @@ def render_hugo_edition(
             sec,
             cur_file_slug=fslug,
             folio_targets=folio_targets,
+            toc_folio_targets=toc_folio_targets,
             table_csv_map=table_csv_map,
             proof_base_url=proof_base,
             slug_to_file_slug=slug_to_file_slug,
@@ -630,8 +692,15 @@ def render_hugo_edition(
         total_words += plain_words
         read_mins = max(1, round(plain_words / 220))
         start_p = int(sec.get("start_page") or 1)
+        fm_title = str(
+            sec.get("nav_title")
+            or sec.get("display_title")
+            or split_display_title(str(sec.get("title") or ""))[1]
+            or sec.get("title")
+            or f"Section {idx + 1}"
+        )
         chap_fm: dict[str, Any] = {
-            "title": str(sec.get("title") or f"Section {idx + 1}"),
+            "title": fm_title,
             "chapter_number": _format_section_badge(sec, idx),
             "section_kind": str(sec.get("kind") or "chapter"),
             "weight": idx + 1,

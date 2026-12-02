@@ -27,6 +27,7 @@ from akshara.compiler.inline_markers import (
     NOTE_TOKEN_RE as _NOTE_RE,
 )
 from akshara.compiler.reading_edition import verse_inner_html, with_opening_small_caps
+from akshara.compiler.toc_links import render_printed_toc_html
 from akshara.core.tags import split_tagged_lines
 
 _TOKEN_RE = re.compile(r"(\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
@@ -74,6 +75,7 @@ class Chapter:
         xhtml: bool,
         emitted_page_nums: set[int] | None = None,
         folio_targets: dict[str, tuple[str, int]] | None = None,
+        toc_folio_targets: dict[str, tuple[str, int]] | None = None,
         book_volume: int | None = None,
         build_index_href: Callable[[str, int], str] | None = None,
     ):
@@ -87,6 +89,7 @@ class Chapter:
         self.seen_pages: set[str] = set()
         self.emitted_page_nums: set[int] = emitted_page_nums if emitted_page_nums is not None else set()
         self.folio_targets = folio_targets
+        self.toc_folio_targets = toc_folio_targets if toc_folio_targets is not None else folio_targets
         self.book_volume = book_volume
         self.build_index_href = build_index_href
         # While a note's own text is rendered, a sub-note it cites is listed right after it (D71).
@@ -114,7 +117,11 @@ class Chapter:
     def inline(self, tagged: str) -> str:
         tagged = re.sub(
             r"<sc>([^<]*)</sc>",
-            lambda m: f"<scall>{m.group(1)}</scall>" if m.group(1).upper() == m.group(1) else m.group(0),
+            lambda m: (
+                f"<scall>{m.group(1)}</scall>"
+                if any(c.isalpha() for c in m.group(1)) and all(c.isupper() for c in m.group(1) if c.isalpha())
+                else m.group(0)
+            ),
             tagged,
         )
         out: list[str] = []
@@ -249,6 +256,102 @@ _EPUB_TYPES = {
 }
 
 
+def _chapter_open_html(ch: Chapter, sec: dict[str, Any], *, xhtml: bool) -> tuple[str, list[str]]:
+    is_title_leaf = bool(sec.get("is_title_leaf_frontmatter"))
+    label = str(sec.get("display_label") or "")
+    title = (
+        str(sec.get("nav_title") or "Original Title Leaf")
+        if is_title_leaf
+        else str(sec.get("display_title") or sec.get("title") or "")
+    )
+    etype, role = _EPUB_TYPES.get(str(sec.get("kind") or ""), ("chapter", "doc-chapter"))
+    epub_attrs = f' epub:type="{etype}"' + (f' role="{role}"' if role else "") if xhtml else ""
+    sec_cls = "chapter"
+    if is_title_leaf:
+        sec_cls += " frontmatter-monument"
+    if sec.get("is_glossary"):
+        sec_cls += " glossary-section"
+    if is_title_leaf:
+        return title, [f'<section class="{sec_cls}" id="{ch.sid}" aria-label="{esc(title)}"{epub_attrs}>']
+    title_html = ch.inline(str(sec["title_tagged"])) if sec.get("title_tagged") else esc(title)
+    hr = '<hr class="orn"/>' if xhtml else '<hr class="orn">'
+    out = [f'<section class="{sec_cls}" id="{ch.sid}" aria-labelledby="{ch.sid}-h"{epub_attrs}>', "<header>"]
+    if label:
+        out.append(f'<p class="label">{esc(label)}</p>')
+    out.append(f'<h2 id="{ch.sid}-h">{title_html}</h2></header>')
+    out.append(hr)
+    return title, out
+
+
+def _render_non_index_node_html(
+    ch: Chapter,
+    node: dict[str, Any],
+    *,
+    marks: str,
+    side: str,
+    en_id_attr: str,
+    en_back: str,
+    indent: float,
+    figure_src: Callable[[str], str | None],
+    default_href: Callable[[str, int], str],
+) -> str | None:
+    kind = node.get("kind")
+    tagged = str(node.get("tagged_text") or "")
+    if kind == "heading":
+        return f"{side}<h3{en_id_attr}>{marks}{ch.inline(tagged)}{en_back}</h3>"
+    if node.get("glossary_entry"):
+        return f'{side}<p{en_id_attr} class="glossary-entry">{marks}{ch.inline(tagged)}{en_back}</p>'
+    if kind in ("paragraph", "imprint"):
+        cls = ' class="first"' if node.get("opening") else ' class="imprint"' if kind == "imprint" else ""
+        text = with_opening_small_caps(tagged) if node.get("opening") else tagged
+        return f"{side}<p{en_id_attr}{cls}>{marks}{ch.inline(text)}{en_back}</p>"
+    if kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
+        joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
+        cls_epi = ' class="epi"' if kind == "epigraph" else ""
+        return f"{side}<blockquote{en_id_attr}{cls_epi}><p>{marks}{ch.inline(joined)}{en_back}</p></blockquote>"
+    if kind in ("verse", "epigraph"):
+        lines = [ln for ln in split_tagged_lines(tagged) if ln.strip()]
+        body = verse_inner_html(
+            [ch.inline(ln) for ln in lines],
+            stanza_label=node.get("stanza_label"),
+            xhtml=ch.xhtml,
+            label_class="sn",
+            line_class="l",
+        )
+        style = f' style="--vi:{indent:.1f}ch"' if indent and not ch.xhtml else ""
+        return f'{side}<p class="stanza"{style}>{marks}{body}</p>'
+    if kind == "figure":
+        src = figure_src(str(node["image_src"])) if node.get("image_src") else None
+        cap = ch.inline(str(node.get("caption_tagged") or ""))
+        if src:
+            img = f'<img src="{esc(src)}" alt="{esc(str(node.get("alt_text") or ""))}"'
+            img += "/>" if ch.xhtml else ' loading="lazy">'
+            return f"{side}<figure>{marks}{img}" + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>"
+        cap_html = f' <span class="cap">{cap}</span>' if cap else ""
+        return f'{side}<p class="missing">{marks}{esc(str(node.get("placeholder_label") or ""))}{cap_html}</p>'
+    if kind == "table":
+        return f"{marks}{side}{_table(ch, node)}"
+    if kind == "list_item":
+        return f'{side}<p class="li">{marks}{ch.inline(tagged)}</p>'
+    if kind == "toc_entry":
+        toc_row = render_printed_toc_html(
+            tagged,
+            inline_fn=ch.inline,
+            folio_targets=ch.toc_folio_targets,
+            build_href=default_href,
+            prefix_html=marks,
+            xhtml=ch.xhtml,
+        )
+        return f"{side}{toc_row}"
+    if kind == "missing_page_banner":
+        pnum = int(node["page_number"]) if node.get("page_number") else None
+        pga = ch.page_id_anchor(pnum)
+        return f'{side}<p class="missing">{pga}{marks}{esc(str(node.get("message") or "A page here could not be read."))}</p>'
+    if tagged or side or marks:
+        return f"{side}<p>{marks}{ch.inline(tagged)}</p>"
+    return None
+
+
 def chapter_html(
     sec: dict[str, Any],
     *,
@@ -256,36 +359,35 @@ def chapter_html(
     figure_src: Callable[[str], str | None],
     emitted_page_nums: set[int] | None = None,
     folio_targets: dict[str, tuple[str, int]] | None = None,
+    toc_folio_targets: dict[str, tuple[str, int]] | None = None,
     book_volume: int | None = None,
     build_index_href: Callable[[str, int], str] | None = None,
 ) -> tuple[str, str, str]:
-    """One section as an HTML <section>. Returns (id, display title, html).
-
-    `figure_src` maps a plate's `image_src` to the address this form uses for it (None: not available).
-    """
+    """One section as an HTML <section>. Returns (id, display title, html)."""
     ch = Chapter(
         sec,
         xhtml=xhtml,
         emitted_page_nums=emitted_page_nums,
         folio_targets=folio_targets,
+        toc_folio_targets=toc_folio_targets,
         book_volume=book_volume,
         build_index_href=build_index_href,
     )
-    label = str(sec.get("display_label") or "")
-    title = str(sec.get("display_title") or sec.get("title") or "")
-    hr = "<hr/>" if xhtml else "<hr>"
-    etype, role = _EPUB_TYPES.get(str(sec.get("kind") or ""), ("chapter", "doc-chapter"))
-    epub_attrs = f' epub:type="{etype}"' + (f' role="{role}"' if role else "") if xhtml else ""
-    out = [f'<section class="chapter" id="{ch.sid}" aria-labelledby="{ch.sid}-h"{epub_attrs}>', "<header>"]
-    if label:
-        out.append(f'<p class="label">{esc(label)}</p>')
-    out.append(f'<h2 id="{ch.sid}-h">{esc(title)}</h2></header>')
-    out.append(hr.replace("<hr", '<hr class="orn"'))
+    title, out = _chapter_open_html(ch, sec, xhtml=xhtml)
+    sec_anchor_idx = len(out)
     indent = float(sec.get("verse_indent_ch") or 0)
     pending = ""
     index_open = False
+    sec_slug = str(sec.get("slug") or "")
+    default_href = ch.build_index_href or (
+        (lambda t_slug, pnum: f"#page-{pnum}" if t_slug == sec_slug else f"{t_slug}.xhtml#page-{pnum}")
+        if xhtml
+        else (lambda _slug, pnum: f"#page-{pnum}")
+    )
 
     for node in sec.get("nodes") or []:
+        if node.get("hoisted_to_title"):
+            continue
         kind = node.get("kind")
         tagged = str(node.get("tagged_text") or "")
         is_idx_alpha = (
@@ -319,49 +421,6 @@ def chapter_html(
                 out.append('<ul class="index">')
                 index_open = True
             out.append(f'<li class="index-alpha">{side}{marks}{ch.inline(tagged)}</li>')
-        elif kind == "heading":
-            out.append(f"{side}<h3{en_id_attr}>{marks}{ch.inline(tagged)}{en_back}</h3>")
-        elif kind in ("paragraph", "imprint"):
-            cls = ' class="first"' if node.get("opening") else ' class="imprint"' if kind == "imprint" else ""
-            text = with_opening_small_caps(tagged) if node.get("opening") else tagged
-            out.append(f"{side}<p{en_id_attr}{cls}>{marks}{ch.inline(text)}{en_back}</p>")
-        elif kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
-            joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
-            cls_epi = ' class="epi"' if kind == "epigraph" else ""
-            out.append(
-                f"{side}<blockquote{en_id_attr}{cls_epi}><p>{marks}{ch.inline(joined)}{en_back}</p></blockquote>"
-            )
-        elif kind in ("verse", "epigraph"):
-            lines = [ln for ln in split_tagged_lines(tagged) if ln.strip()]
-            body = verse_inner_html(
-                [ch.inline(ln) for ln in lines],
-                stanza_label=node.get("stanza_label"),
-                xhtml=ch.xhtml,
-                label_class="sn",
-                line_class="l",
-            )
-            style = f' style="--vi:{indent:.1f}ch"' if indent and not xhtml else ""
-            out.append(f'{side}<p class="stanza"{style}>{marks}{body}</p>')
-        elif kind == "figure":
-            src = figure_src(str(node["image_src"])) if node.get("image_src") else None
-            cap = ch.inline(str(node.get("caption_tagged") or ""))
-            if src:
-                img = f'<img src="{esc(src)}" alt="{esc(str(node.get("alt_text") or ""))}"'
-                img += "/>" if xhtml else ' loading="lazy">'
-                out.append(
-                    f"{side}<figure>{marks}{img}" + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>"
-                )
-            else:
-                cap_html = f' <span class="cap">{cap}</span>' if cap else ""
-                out.append(
-                    f'{side}<p class="missing">{marks}{esc(str(node.get("placeholder_label") or ""))}{cap_html}</p>'
-                )
-        elif kind == "table":
-            out.append(f"{marks}{side}{_table(ch, node)}")
-        elif kind == "list_item":
-            out.append(f'{side}<p class="li">{marks}{ch.inline(tagged)}</p>')
-        elif kind == "toc_entry":
-            out.append(f'{side}<p class="toc">{marks}{ch.inline(_flat_lines(tagged))}</p>')
         elif kind == "index_entry":
             if not index_open:
                 out.append('<ul class="index">')
@@ -377,14 +436,20 @@ def chapter_html(
                     prefix_html=f"{side}{marks}",
                 )
             )
-        elif kind == "missing_page_banner":
-            pnum = int(node["page_number"]) if node.get("page_number") else None
-            pga = ch.page_id_anchor(pnum)
-            out.append(
-                f'{side}<p class="missing">{pga}{marks}{esc(str(node.get("message") or "A page here could not be read."))}</p>'
+        else:
+            rendered = _render_non_index_node_html(
+                ch,
+                node,
+                marks=marks,
+                side=side,
+                en_id_attr=en_id_attr,
+                en_back=en_back,
+                indent=indent,
+                figure_src=figure_src,
+                default_href=default_href,
             )
-        elif tagged or side or marks:
-            out.append(f"{side}<p>{marks}{ch.inline(tagged)}</p>")
+            if rendered is not None:
+                out.append(rendered)
     if index_open:
         out.append("</ul>")
     if pending:
@@ -392,7 +457,7 @@ def chapter_html(
 
     sec_start = int(sec.get("start_page") or 0)
     if sec_start > 0 and sec_start not in ch.emitted_page_nums:
-        out.insert(3, ch.page_id_anchor(sec_start))
+        out.insert(sec_anchor_idx, ch.page_id_anchor(sec_start))
 
     if ch.refs or len(ch.used) < len(ch.notes):
         out.append(_notes_html(ch, figure_src=figure_src))

@@ -22,7 +22,14 @@ import re
 from typing import Any
 
 from akshara.compiler.heading_levels import rebase_section_heading_levels
+from akshara.compiler.reading_quotes import (
+    curl_straight_quotes as curl_straight_quotes,
+)
+from akshara.compiler.reading_quotes import (
+    heal_running_quotes,
+)
 from akshara.core import licence
+from akshara.core.tags import serialize_tagged_text
 
 READING_LAYER_VERSION = "reading-layer-v1"
 
@@ -42,128 +49,10 @@ _SPACE_BEFORE_CLOSE_QUOTE_RE = re.compile(r"(?<=[^\s“‘])[ \u00a0\u2009\u202f
 _TERMINAL_LINE_END_RE = re.compile(r"[.!?][\s”’\"')\]]*$")
 _FOLIO_TOKEN_RE = re.compile(r"\[\[(?:FN)?FOLIO:[^\]]*\]\]")
 _INLINE_STANZA_START_RE = re.compile(r"^\s*\(?(?:\d{1,3}|[IVXLC]{1,7}|[ivxlc]{1,7})[.)](?:\s|$)")
-_LAT_MIN_PRIME_RE = re.compile(r"\d°\s*\d+(?:\.\d+)?$")
-_LAT_SEC_PRIME_RE = re.compile(r"\d°\s*\d+(?:\.\d+)?['’]\s*\d+(?:\.\d+)?$")
-_CLOSING_QUOTE_AFTER = set(".,;:!?)]}—–")
 _THREE_DOT_ELLIPSIS_RE = re.compile(r"(?<!\.)\.{3}(?!\.)")
 _LEADER_NODE_KINDS = frozenset({"table", "toc_entry", "index_entry", "list_item"})
-
-
-# Words that begin with an apostrophe because letters were left out, not because a quotation opens.
-_ELISIONS = frozenset(
-    {
-        "tis",
-        "twas",
-        "twere",
-        "twill",
-        "twould",
-        "em",
-        "neath",
-        "gainst",
-        "mid",
-        "midst",
-        "tween",
-        "twixt",
-        "ere",
-        "cause",
-        "bout",
-        "round",
-        "n",
-        "s",
-        "st",
-    }
-)
-_OPENING_CONTEXT = set(" \t\n([{—–‘“/") | {""}
-
-
-def curl_straight_quotes(tagged_text: str) -> tuple[str, int]:
-    """Turn the straight ' and " a reader sometimes emits into the printer's curly marks."""
-    if not tagged_text or ("'" not in tagged_text and '"' not in tagged_text):
-        return tagged_text, 0
-    parts = _PROTECTED_RE.split(tagged_text)
-    out: list[str] = []
-    prev = ""
-    plain_before = ""
-    double_stack: list[bool] = [False]
-    single_stack: list[bool] = [False]
-    changes = 0
-    for idx, part in enumerate(parts):
-        if idx % 2 == 1:
-            out.append(part)
-            continue
-        rest_after_part = "".join(p for k, p in enumerate(parts[idx + 1 :], start=idx + 1) if k % 2 == 0)
-        chars = list(part)
-        for i, ch in enumerate(chars):
-            before = chars[i - 1] if i else prev
-            if ch == "[":
-                double_stack.append(False)
-                single_stack.append(False)
-            elif ch == "]" and len(double_stack) > 1:
-                double_stack.pop()
-                single_stack.pop()
-            if ch in ("'", '"'):
-                tail = "".join(chars[i + 1 :]) + rest_after_part
-                tail_stripped = tail.lstrip(" \t\n")
-                next_ns = tail_stripped[:1]
-                after = tail[:1]
-                if ch == "'":
-                    if _LAT_MIN_PRIME_RE.search(plain_before):
-                        plain_before += ch
-                        continue
-                    if before in _OPENING_CONTEXT:
-                        word = re.match(r"[A-Za-z]+|\d+", tail)
-                        tok = word.group(0) if word else ""
-                        after_tok = tail[len(tok) :] if tok else ""
-                        elided = (
-                            bool(tok)
-                            and not after_tok.startswith("'")
-                            and ((tok.isdigit() and len(tok) >= 2) or tok.lower() in _ELISIONS)
-                        )
-                        is_spaced_close = (
-                            not elided
-                            and before in " \t\n"
-                            and (
-                                after == ""
-                                or next_ns in _CLOSING_QUOTE_AFTER
-                                or (after in " \t\n" and single_stack[-1])
-                            )
-                        )
-                        if elided:
-                            chars[i] = "’"
-                        elif is_spaced_close:
-                            chars[i] = "’"
-                            single_stack[-1] = False
-                        else:
-                            chars[i] = "‘"
-                            single_stack[-1] = True
-                    else:
-                        chars[i] = "’"
-                        single_stack[-1] = False
-                    changes += 1
-                else:
-                    if _LAT_SEC_PRIME_RE.search(plain_before):
-                        plain_before += ch
-                        continue
-                    if before not in _OPENING_CONTEXT:
-                        chars[i] = "”"
-                        double_stack[-1] = False
-                    else:
-                        is_spaced_close = before in " \t\n" and (
-                            after == "" or next_ns in _CLOSING_QUOTE_AFTER or (after in " \t\n" and double_stack[-1])
-                        )
-                        if is_spaced_close:
-                            chars[i] = "”"
-                            double_stack[-1] = False
-                        else:
-                            chars[i] = "“"
-                            double_stack[-1] = True
-                    changes += 1
-            plain_before += chars[i]
-        new = "".join(chars)
-        out.append(new)
-        if new:
-            prev = new[-1]
-    return "".join(out), changes
+_QUOTE_HEAL_SKIP_KINDS = frozenset({"table", "toc_entry", "index_entry", "verse"})
+_HEADING_NOTE_TOKEN_RE = re.compile(r"(?:<sup>)?\[\[NOTE:[^\]]+\]\](?:</sup>)?")
 
 
 def normalize_ellipses(tagged_text: str) -> tuple[str, int]:
@@ -391,7 +280,9 @@ def join_split_stanzas(nodes: list[dict[str, Any]]) -> tuple[list[dict[str, Any]
 _TEXT_FIELDS = ("tagged_text", "caption_tagged")
 
 
-def _close_node_spacing(node: dict[str, Any], quotes: list[int], *, parent_kind: str = "") -> int:
+def _close_node_spacing(
+    node: dict[str, Any], quotes: list[int], healed: list[int] | None = None, *, parent_kind: str = ""
+) -> int:
     changes = 0
     kind = str(node.get("kind") or parent_kind)
     for field in _TEXT_FIELDS:
@@ -399,6 +290,10 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int], *, parent_kind:
         if isinstance(val, str) and val:
             node[field], q = curl_straight_quotes(val)
             node[field], n = close_printer_spacing(node[field])
+            if field == "tagged_text" and kind not in _QUOTE_HEAL_SKIP_KINDS:
+                node[field], h = heal_running_quotes(node[field])
+                if healed is not None:
+                    healed[0] += h
             if field == "caption_tagged" or kind not in _LEADER_NODE_KINDS:
                 node[field], _ = normalize_ellipses(node[field])
             changes += n
@@ -420,7 +315,7 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int], *, parent_kind:
                     changes += n
     for child in list(node.get("nodes") or []) + list(node.get("subentries") or []):
         if isinstance(child, dict):
-            changes += _close_node_spacing(child, quotes, parent_kind=kind)
+            changes += _close_node_spacing(child, quotes, healed, parent_kind=kind)
     return changes
 
 
@@ -467,7 +362,7 @@ def _format_title_token(tok: str, *, is_first: bool, prev_word: str = "") -> str
     prev_core = re.sub(r"[^A-Za-z]", "", prev_word).upper()
     if len(core) == 1 and core.isalpha() and prev_core in _DESIGNATOR_PREFIX_WORDS:
         return f"{lead}{core.upper()}{trail}"
-    if _ROMAN_PART_RE.fullmatch(core.upper()):
+    if _ROMAN_PART_RE.fullmatch(core.upper()) or re.fullmatch(r"[IVXLCDM]+(?:\.\d+)+", core.upper()):
         return f"{lead}{core.upper()}{trail}"
     if trail.startswith(".") and _ABBREV_DOT_RE.fullmatch(f"{core}."):
         parts = [p.upper() if len(p) <= 2 else p[:1].upper() + p[1:].lower() for p in core.split("-")]
@@ -501,7 +396,7 @@ def split_display_title(title: str) -> tuple[str, str]:
     for pattern in _TITLE_LABEL_RES:
         m = pattern.match(raw)
         if m and m.group(2).lstrip(".,:—– \t").strip():
-            label = m.group(1).rstrip(".:")
+            label = _title_case_capitals(m.group(1).rstrip(".:"))
             rest = _strip_title_end_punct(m.group(2).lstrip(".,:—– \t").strip())
             return label, _title_case_capitals(rest)
     return "", _title_case_capitals(_strip_title_end_punct(raw))
@@ -511,8 +406,41 @@ def _letters(text: str) -> str:
     return re.sub(r"[^a-z]", "", re.sub(r"\[\[[^\]]*\]\]|<[^>]+>", "", text).lower())
 
 
-def drop_repeated_headings(nodes: list[dict[str, Any]], title: str) -> tuple[list[dict[str, Any]], int]:
-    """Drop the printer's own heading at the top of a section when it only repeats the section title."""
+def _matches_section_heading(raw_tagged: str, *, want: str, want_body: str, label_cf: str) -> bool:
+    plain_clean = re.sub(r"\[\[[^\]]*\]\]|<[^>]+>", "", raw_tagged).strip().rstrip(".:—–").strip()
+    got = _letters(plain_clean)
+    return bool(
+        got
+        and want
+        and (
+            got == want
+            or (len(want_body) >= 4 and got == want_body)
+            or (
+                len(plain_clean) >= 3
+                and label_cf
+                and plain_clean.casefold() == label_cf
+                and (
+                    bool(_EXPLICIT_STRUCTURAL_HEADING_RE.match(plain_clean))
+                    or any(ch in label_cf for ch in ".0123456789–-")
+                )
+            )
+        )
+    )
+
+
+def drop_repeated_headings(
+    nodes: list[dict[str, Any]],
+    title: str,
+    *,
+    hoisted_note_tokens: list[str] | None = None,
+) -> tuple[list[dict[str, Any]], int]:
+    """Drop the printer's own heading at the top of a section when it only repeats the section title.
+
+    When `hoisted_note_tokens` is passed and a matched repeated heading carries `[[NOTE:...]]` callouts
+    (e.g. `lays-of-ancient-india` p. 64), those callouts are collected for `sec["title_tagged"]` and the
+    heading is marked `hoisted_to_title=True` so HTML/EPUB/Web/Hugo suppress the duplicate heading while
+    Typst retains 100% note conservation even if rendering from `display_title` alone.
+    """
     want = _letters(title)
     label_part, body_part = split_display_title(title)
     want_body = _letters(body_part)
@@ -524,34 +452,21 @@ def drop_repeated_headings(nodes: list[dict[str, Any]], title: str) -> tuple[lis
         kind = node.get("kind")
         if kind == "heading" and not seen_text and dropped < 2:
             raw_tagged = str(node.get("tagged_text") or "")
-            plain_clean = re.sub(r"\[\[[^\]]*\]\]|<[^>]+>", "", raw_tagged).strip().rstrip(".:—–").strip()
-            got = _letters(plain_clean)
-            matched = bool(
-                got
-                and want
-                and (
-                    got == want
-                    or (len(want_body) >= 4 and got == want_body)
-                    or (
-                        len(plain_clean) >= 3
-                        and label_cf
-                        and plain_clean.casefold() == label_cf
-                        and (
-                            bool(_EXPLICIT_STRUCTURAL_HEADING_RE.match(plain_clean))
-                            or any(ch in label_cf for ch in ".0123456789–-")
-                        )
-                    )
-                )
-            )
-            if (
-                matched
-                and not node.get("margin_notes")
-                and not node.get("endnote_id")
-                and "[[NOTE" not in raw_tagged
-                and "[[FOLIO" not in raw_tagged
-            ):
-                dropped += 1
-                continue
+            matched = _matches_section_heading(raw_tagged, want=want, want_body=want_body, label_cf=label_cf)
+            if matched and not node.get("margin_notes") and not node.get("endnote_id") and "[[FOLIO" not in raw_tagged:
+                if "[[NOTE" not in raw_tagged:
+                    dropped += 1
+                    continue
+                if hoisted_note_tokens is not None:
+                    notes_found = _HEADING_NOTE_TOKEN_RE.findall(raw_tagged)
+                    if notes_found:
+                        for tok in notes_found:
+                            hoisted_note_tokens.append(tok if tok.startswith("<sup>") else f"<sup>{tok}</sup>")
+                        marked = dict(node)
+                        marked["hoisted_to_title"] = True
+                        out.append(marked)
+                        dropped += 1
+                        continue
         if kind not in ("page_anchor", "heading"):
             seen_text = True
         out.append(node)
@@ -593,8 +508,37 @@ def with_opening_small_caps(tagged: str) -> str:
     return _OPENING_WORDS_RE.sub(_wrap, tagged, count=1)
 
 
+_NO_OPENING_SECTION_KINDS = frozenset({"glossary", "index", "contents", "frontmatter"})
+
+
+def _is_glossary_section(sec: dict[str, Any]) -> bool:
+    sk = str(sec.get("kind") or "").strip().lower()
+    st = str(sec.get("title") or "").strip().lower()
+    return sk == "glossary" or st.startswith("glossary")
+
+
+def _classify_frontmatter_section(sec: dict[str, Any], nodes: list[dict[str, Any]]) -> str | None:
+    """Return `'title_leaf'` when a `"Frontmatter"` / `"Title Page"` section holds only short title/imprint/plate
+    lines (`<= 350` plain chars, no tables/lists/TOC), `'prefatory'` when it holds substantive prose/lists,
+    or `None` for normal named sections.
+    """
+    raw_title = str(sec.get("title") or "").strip()
+    if raw_title not in {"Frontmatter", "Title Page"}:
+        return None
+    if any(n.get("kind") in {"table", "list_item", "toc_entry"} for n in nodes):
+        return "prefatory"
+    for n in nodes:
+        if n.get("kind") == "paragraph":
+            plain = re.sub(r"\[\[[^\]]*\]\]|<[^>]+>", "", str(n.get("tagged_text") or "")).strip()
+            if len(plain) > 350:
+                return "prefatory"
+    return "title_leaf"
+
+
 def _mark_opening(nodes: list[dict[str, Any]]) -> None:
     for node in nodes:
+        if node.get("hoisted_to_title"):
+            continue
         if node.get("kind") == "paragraph":
             node["opening"] = True
             return
@@ -628,27 +572,60 @@ def build_reading_edition(
         "stanza_joins": 0,
         "spacing_closed": 0,
         "quotes_curled": 0,
+        "quotes_healed": 0,
         "original_volume_sections": len(wanted),
     }
     quotes = [0]
+    healed = [0]
     for sec in sections:
+        sec_title = str(sec.get("title") or "")
+        sec_kind = str(sec.get("kind") or "").strip().lower()
         nodes, folded = fold_stanza_labels(list(sec.get("nodes") or []))
         nodes, joined = join_split_stanzas(nodes)
-        nodes, _ = drop_repeated_headings(nodes, str(sec.get("title") or ""))
-        rebase_section_heading_levels(nodes)
+        hoisted_notes: list[str] = []
+        nodes, _ = drop_repeated_headings(nodes, sec_title, hoisted_note_tokens=hoisted_notes)
+        rebase_section_heading_levels([n for n in nodes if not n.get("hoisted_to_title")])
         for node in nodes:
             if node.get("kind") == "epigraph":
                 node["prose"] = is_prose_epigraph(node)
-        _mark_opening(nodes)
-        sec["display_label"], sec["display_title"] = split_display_title(str(sec.get("title") or ""))
+
+        is_gloss = _is_glossary_section(sec)
+        fm_mode = _classify_frontmatter_section(sec, nodes)
+        if is_gloss:
+            sec["is_glossary"] = True
+            for node in nodes:
+                if node.get("kind") in {"paragraph", "list_item"}:
+                    node["glossary_entry"] = True
+        elif fm_mode is None and sec_kind not in _NO_OPENING_SECTION_KINDS:
+            _mark_opening(nodes)
+
+        if fm_mode == "title_leaf":
+            sec["is_title_leaf_frontmatter"] = True
+            sec["display_label"] = ""
+            sec["display_title"] = ""
+            sec["nav_title"] = "Original Title Leaf"
+        elif fm_mode == "prefatory":
+            sec["is_title_leaf_frontmatter"] = False
+            sec["display_label"] = ""
+            sec["display_title"] = "Prefatory Matter"
+            sec["nav_title"] = "Prefatory Matter"
+        else:
+            sec["display_label"], sec["display_title"] = split_display_title(sec_title)
+
+        if hoisted_notes:
+            note_suffix = "".join(hoisted_notes)
+            sec["title_note_markers"] = note_suffix
+            base_title_tagged = serialize_tagged_text(str(sec.get("display_title") or sec_title), [])
+            sec["title_tagged"] = f"{base_title_tagged}{note_suffix}"
+
         sec["verse_indent_ch"] = verse_indent_ch(nodes)
         stats["stanza_labels"] += folded
         stats["stanza_joins"] += joined
         for node in nodes:
-            stats["spacing_closed"] += _close_node_spacing(node, quotes)
+            stats["spacing_closed"] += _close_node_spacing(node, quotes, healed)
         sec["nodes"] = nodes
         for fn in sec.get("footnotes") or []:
-            stats["spacing_closed"] += _close_node_spacing(fn, quotes)
+            stats["spacing_closed"] += _close_node_spacing(fn, quotes, healed)
 
     if wanted:
         moved = [s for s in sections if s.get("slug") in wanted]
@@ -658,6 +635,7 @@ def build_reading_edition(
             s["reading_group"] = "original_volume"
         sections = kept + moved
     stats["quotes_curled"] = quotes[0]
+    stats["quotes_healed"] = healed[0]
     doc["sections"] = sections
     doc["reading_layer"] = {"version": READING_LAYER_VERSION, **stats}
     doc["front"] = front_pages(doc, front or {})

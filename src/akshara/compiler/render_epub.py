@@ -22,9 +22,16 @@ from typing import Any
 from PIL import Image, ImageStat
 
 from akshara.compiler.covers import rasterize_cover_svg_to_png
-from akshara.compiler.house_type import FONT_STACK, font_face_css, subset_woff2
+from akshara.compiler.house_type import (
+    FONT_STACK,
+    aux_font_face_css,
+    font_face_css,
+    subset_aux_woff2,
+    subset_woff2,
+)
 from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
 from akshara.compiler.reading_html import chapter_html, runs_html
+from akshara.compiler.toc_links import collect_toc_folio_targets
 from akshara.core import licence
 from akshara.core.paths import RepoPaths
 
@@ -172,15 +179,15 @@ def render_epub3(
 
     page_anchors_global: list[tuple[str, str, str]] = []
     emitted_by_slug: dict[str, set[int]] = {}
-    index_secs: list[tuple[dict[str, Any], str]] = []
+    link_secs: list[tuple[dict[str, Any], str]] = []
     for s_idx, sec in enumerate(ast_doc["sections"], start=1):
         item_id = f"chap-{s_idx:03d}"
         href = f"text/{sec['slug']}.xhtml"
         emitted_here: set[int] = set()
         _, title, body = chapter_html(sec, xhtml=True, figure_src=figure_src, emitted_page_nums=emitted_here)
         emitted_by_slug[str(sec["slug"])] = emitted_here
-        if any(n.get("kind") == "index_entry" for n in sec.get("nodes") or []):
-            index_secs.append((sec, href))
+        if any(n.get("kind") in {"index_entry", "toc_entry"} for n in sec.get("nodes") or []):
+            link_secs.append((sec, href))
         chap_xhtml = _xhtml_page(title, body, lang, None)
         # Every spine document must be well-formed XML before it is packaged.
         ET.fromstring(chap_xhtml.encode("utf-8"))
@@ -192,12 +199,13 @@ def render_epub3(
         ):
             page_anchors_global.append((href, pid, html.unescape(folio)))
 
-    if index_secs:
+    if link_secs:
         raw_targets = collect_folio_targets(ast_doc["sections"])
         filtered_targets = {k: v for k, v in raw_targets.items() if v[1] in emitted_by_slug.get(v[0], set())}
-        if filtered_targets:
+        toc_targets = collect_toc_folio_targets(ast_doc["sections"], allowed_pages_by_slug=emitted_by_slug)
+        if filtered_targets or toc_targets:
             book_vol = infer_book_volume(ast_doc)
-            for sec, href in index_secs:
+            for sec, href in link_secs:
                 cur_slug = str(sec["slug"])
                 _, title, body = chapter_html(
                     sec,
@@ -205,6 +213,7 @@ def render_epub3(
                     figure_src=figure_src,
                     emitted_page_nums=set(),
                     folio_targets=filtered_targets,
+                    toc_folio_targets=toc_targets,
                     book_volume=book_vol,
                     build_index_href=lambda t_slug, pnum, cs=cur_slug: (
                         f"#page-{pnum}" if t_slug == cs else f"{t_slug}.xhtml#page-{pnum}"
@@ -220,7 +229,7 @@ def render_epub3(
     xhtml_payloads["nav.xhtml"] = nav_xhtml
 
     section_chrome = "".join(
-        f"{s.get('display_label') or ''}{s.get('display_title') or ''}{s.get('title') or ''}"
+        f"{s.get('display_label') or ''}{s.get('display_title') or ''}{s.get('nav_title') or ''}{s.get('title') or ''}"
         for s in ast_doc.get("sections") or []
     )
     data_n_chars = "".join(folio for _, _, folio in page_anchors_global)
@@ -237,7 +246,19 @@ def render_epub3(
         binary_payloads[name] = data
         manifest_items.append((f"font-{style}", name, "font/woff2", ""))
         font_urls[style] = f"../{name}"
-    epub_css = font_face_css(font_urls) + "\n" + EPUB_CSS.replace("__FONT_STACK__", FONT_STACK)
+    aux_urls: dict[str, str] = {}
+    for slug, data in subset_aux_woff2(visible).items():
+        name = f"fonts/{slug}.woff2"
+        binary_payloads[name] = data
+        manifest_items.append((f"font-{slug}", name, "font/woff2", ""))
+        aux_urls[slug] = f"../{name}"
+    aux_css = aux_font_face_css(aux_urls)
+    epub_css = (
+        font_face_css(font_urls)
+        + (f"\n{aux_css}" if aux_css else "")
+        + "\n"
+        + EPUB_CSS.replace("__FONT_STACK__", FONT_STACK)
+    )
 
     opf_xml = _build_package_opf(
         book_uuid=book_uuid,
@@ -318,8 +339,10 @@ def _build_cover_xhtml(title: str, *, cover_img_rel: str = "../images/cover.png"
 
 
 def _nav_section_label(s: dict[str, Any]) -> str:
+    if s.get("is_title_leaf_frontmatter"):
+        return str(s.get("nav_title") or "Original Title Leaf")
     lbl = str(s.get("display_label") or "").strip()
-    ttl = str(s.get("display_title") or s["title"])
+    ttl = str(s.get("nav_title") or s.get("display_title") or s["title"])
     return f"{lbl} — {ttl}" if lbl else ttl
 
 
@@ -523,7 +546,7 @@ p.imprint { text-align: center; }
 h2 { font-weight: normal; font-size: 1.6em; line-height: 1.15; text-align: center; margin: 0; hyphens: none; -epub-hyphens: none; }
 hr.orn { border: 0; border-top: 1px solid currentColor; opacity: 0.4; width: 1.6em; margin: 1em auto 2em; }
 h3 { font-weight: normal; font-size: 1em; text-align: center; letter-spacing: 0.06em; margin: 2em 0 1em; }
-.sc { font-variant: small-caps; } .sca { font-variant-caps: all-small-caps; }
+.sc { font-variant: small-caps; } .sca { font-variant-caps: all-small-caps; letter-spacing: 0.03em; }
 .unclear { border-bottom: 1px dashed rgba(110, 36, 43, 0.75); background: rgba(110, 36, 43, 0.06); }
 b, strong { font-weight: 700; }
 blockquote { margin: 1em 0 1em 1.4em; font-size: 0.95em; } blockquote p { text-indent: 0; }
@@ -533,7 +556,14 @@ blockquote.epi { margin: 0 0 1.6em; opacity: 0.85; }
 .stanza .l { display: block; padding-left: 1.5em; text-indent: -1.5em; }
 .stanza .sn { display: block; font-size: 0.78em; opacity: 0.6; margin-bottom: 0.3em; }
 p.li { padding-left: 1.4em; text-indent: -1.4em; margin: 0.3em 0; }
+p.glossary-entry { padding-left: 1.4em; text-indent: -1.4em; margin: 0.22em 0; }
+.frontmatter-monument { margin-top: 2em; text-align: center; }
+.frontmatter-monument p, .frontmatter-monument h3 { text-align: center; text-indent: 0; margin: 0.45em 0; }
 p.toc { padding-left: 1.5em; text-indent: -1.5em; font-size: 0.92em; }
+p.toc-linked { display: flex; align-items: baseline; gap: 0.35em; padding-left: 0; text-indent: 0; font-size: 0.92em; margin: 0.2em 0; }
+p.toc-linked .toc-leader { flex: 1 1 1.2em; border-bottom: 1px dotted currentColor; opacity: 0.38; margin: 0 0.15em; }
+p.toc-linked .toc-pg { flex: none; font-variant-numeric: lining-nums tabular-nums; text-decoration: none; }
+p.toc-col-head { text-align: right; font-size: 0.76em; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; padding-left: 0; text-indent: 0; }
 ul.index { list-style: none; padding: 0; margin: 0; font-size: 0.9em; }
 ul.index li { padding-left: 1.2em; text-indent: -1.2em; margin: 0 0 0.15em; }
 ul.index-sub { list-style: none; padding: 0 0 0 1.1em; margin: 0.08em 0 0.12em; text-indent: 0; }

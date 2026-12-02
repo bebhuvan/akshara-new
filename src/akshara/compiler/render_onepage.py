@@ -14,9 +14,16 @@ import re
 from pathlib import Path
 from typing import Any
 
-from akshara.compiler.house_type import FONT_STACK, font_face_css, subset_woff2
+from akshara.compiler.house_type import (
+    FONT_STACK,
+    aux_font_face_css,
+    font_face_css,
+    subset_aux_woff2,
+    subset_woff2,
+)
 from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
 from akshara.compiler.reading_html import chapter_html, esc, runs_html
+from akshara.compiler.toc_links import collect_toc_folio_targets
 
 SITE = "https://akshara.ink"
 
@@ -53,7 +60,7 @@ h3{font-weight:400;font-size:1em;text-align:center;letter-spacing:.06em;margin:2
 main p{margin:0;text-align:left}
 main p+p{text-indent:1.15em}
 p.imprint{text-align:center;text-indent:0!important}
-.sc{font-variant-caps:small-caps;letter-spacing:.02em}.sca{font-variant-caps:all-small-caps;letter-spacing:.05em}
+.sc{font-variant-caps:small-caps;letter-spacing:.02em}.sca{font-variant-caps:all-small-caps;letter-spacing:.03em}
 .unclear{border-bottom:1px dashed var(--accent);background:rgba(110,36,43,.06)}
 b,strong{font-weight:700}
 blockquote{margin:1em 0 1em 1.4em;font-size:.95em}
@@ -65,7 +72,15 @@ blockquote.epi{margin:0 0 2em;color:var(--ink2)}
 .stanza .sn{display:block;font-size:.78em;color:var(--ink3);margin-bottom:.35em;letter-spacing:.04em}
 .stanza+p,h3+p,blockquote+p,.table-wrap+p,figure+p{text-indent:0!important}
 p.li{padding-left:1.4em;text-indent:-1.4em!important;margin:.3em 0}
+p.glossary-entry{padding-left:1.4em;text-indent:-1.4em!important;margin:.22em 0;break-inside:avoid}
+.frontmatter-monument{padding-top:1.5em;text-align:center}
+.frontmatter-monument p,.frontmatter-monument h3{text-align:center;text-indent:0!important;margin:.45em 0}
 p.toc{padding-left:1.5em;text-indent:-1.5em!important;font-size:.92em;margin:.15em 0}
+p.toc-linked{display:flex;align-items:baseline;gap:.4em;padding-left:0;text-indent:0!important;font-size:.92em;margin:.2em 0}
+p.toc-linked .toc-leader{flex:1 1 1.4em;border-bottom:1px dotted var(--rule);margin:0 .15em;transform:translateY(-.2em)}
+p.toc-linked .toc-pg{flex:none;font-variant-numeric:lining-nums tabular-nums;text-decoration:none}
+p.toc-linked .toc-pg:hover{text-decoration:underline}
+p.toc-col-head{text-align:right;font-size:.76em;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding-left:0;text-indent:0!important}
 ul.index{list-style:none;padding:0;margin:0;font-size:.9em;columns:2 14em;column-gap:2em}
 ul.index li{padding-left:1.2em;text-indent:-1.2em;margin:0 0 .15em;break-inside:avoid}
 ul.index-sub{list-style:none;padding:0 0 0 1.1em;margin:.08em 0 .12em;text-indent:0}
@@ -122,10 +137,10 @@ def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> di
     sections = list(reading_doc.get("sections") or [])
     book_emitted_pages: set[int] = set()
     chapters: list[tuple[str, str, str]] = []
-    index_chapter_snaps: list[tuple[int, dict[str, Any], set[int]]] = []
+    link_chapter_snaps: list[tuple[int, dict[str, Any], set[int]]] = []
     for idx, sec in enumerate(sections):
-        has_idx = any(n.get("kind") == "index_entry" for n in sec.get("nodes") or [])
-        before_snap = set(book_emitted_pages) if has_idx else set()
+        has_links = any(n.get("kind") in {"index_entry", "toc_entry"} for n in sec.get("nodes") or [])
+        before_snap = set(book_emitted_pages) if has_links else set()
         chapters.append(
             chapter_html(
                 sec,
@@ -134,20 +149,23 @@ def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> di
                 emitted_page_nums=book_emitted_pages,
             )
         )
-        if has_idx:
-            index_chapter_snaps.append((idx, sec, before_snap))
-    if index_chapter_snaps:
+        if has_links:
+            link_chapter_snaps.append((idx, sec, before_snap))
+    if link_chapter_snaps:
         raw_targets = collect_folio_targets(sections)
         filtered_targets = {k: v for k, v in raw_targets.items() if v[1] in book_emitted_pages}
-        if filtered_targets:
+        raw_toc_targets = collect_toc_folio_targets(sections)
+        filtered_toc_targets = {k: v for k, v in raw_toc_targets.items() if v[1] in book_emitted_pages}
+        if filtered_targets or filtered_toc_targets:
             book_vol = infer_book_volume(reading_doc)
-            for idx, sec, before_snap in index_chapter_snaps:
+            for idx, sec, before_snap in link_chapter_snaps:
                 chapters[idx] = chapter_html(
                     sec,
                     xhtml=False,
                     figure_src=lambda src: f"{figure_url}/{src.split('/')[-1]}",
                     emitted_page_nums=set(before_snap),
                     folio_targets=filtered_targets,
+                    toc_folio_targets=filtered_toc_targets,
                     book_volume=book_vol,
                     build_index_href=lambda _slug, pnum: f"#page-{pnum}",
                 )
@@ -182,6 +200,14 @@ def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> di
             for style, data in subset_woff2(visible).items()
         }
     )
+    aux_fonts = aux_font_face_css(
+        {
+            slug: "data:font/woff2;base64," + base64.b64encode(data).decode("ascii")
+            for slug, data in subset_aux_woff2(visible).items()
+        }
+    )
+    if aux_fonts:
+        fonts = f"{fonts}\n{aux_fonts}"
     year = esc(front["year"])
     title_au = f" — {esc(authors)}" if authors else ""
     au_block = f'<p class="by">BY</p>\n<p class="au">{esc(authors)}</p>\n' if authors else ""

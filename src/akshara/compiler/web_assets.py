@@ -5,7 +5,9 @@ Split out of `render_web.py` under the DECISIONS.md D52 size ratchet.
 
 from __future__ import annotations
 
-EDITORIAL_CSS = """/* Akshara High-End Editorial & Architectural Grid Stylesheet */
+from akshara.compiler.house_type import FONT_STACK
+
+_EDITORIAL_CSS_TEMPLATE = """/* Akshara High-End Editorial & Architectural Grid Stylesheet */
 :root {
   --surface-paper: #F7F4EC;
   --surface-elevated: rgba(247, 244, 236, 0.84);
@@ -14,8 +16,21 @@ EDITORIAL_CSS = """/* Akshara High-End Editorial & Architectural Grid Stylesheet
   --ink-muted: #857C72;
   --accent-burgundy: #6E242B;
   --rule-hairline: rgba(23, 21, 19, 0.14);
-  --font-serif: "EB Garamond", "Source Serif 4", Georgia, serif;
+  --font-serif: __FONT_STACK__;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-paper: #161513;
+    --surface-elevated: rgba(22, 21, 19, 0.88);
+    --ink-primary: #EAE4D9;
+    --ink-secondary: #B5ADA0;
+    --ink-muted: #8B8276;
+    --accent-burgundy: #DC9E9E;
+    --rule-hairline: rgba(234, 228, 217, 0.14);
+  }
 }
 
 * { box-sizing: border-box; }
@@ -170,6 +185,23 @@ body.editorial-shell {
   background: rgba(110, 36, 43, 0.04);
 }
 .tax-archival { color: var(--ink-secondary); }
+@media (prefers-color-scheme: dark) {
+  .tax-pill { background: rgba(234, 228, 217, 0.04); }
+  .tax-provenance { color: #9CC0E4; border-color: rgba(156, 192, 228, 0.3); background: rgba(156, 192, 228, 0.08); }
+  .tax-diplomatic { border-color: rgba(220, 158, 158, 0.3); background: rgba(220, 158, 158, 0.07); }
+}
+
+.edition-colophon {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-hairline);
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+.edition-colophon p { margin: 0 0 0.7rem; overflow-wrap: anywhere; }
+.edition-colophon a { color: var(--ink-primary); text-decoration-color: var(--rule-hairline); text-underline-offset: 0.18em; }
+.edition-colophon a:hover { color: var(--accent-burgundy); text-decoration-color: var(--accent-burgundy); }
 
 .download-shelf { margin-top: 2.4rem; }
 .shelf-grid {
@@ -260,6 +292,29 @@ body.editorial-shell {
 }
 
 .prose-p, .imprint-line { margin: 0 0 1.15rem; grid-column: 1; text-align: justify; hyphens: auto; }
+.prose-p.prose-opening { text-indent: 0; }
+.imprint-line { text-align: center; hyphens: none; }
+.frontmatter-monument { max-width: 65ch; padding-top: 1.5rem; text-align: center; }
+.frontmatter-monument .prose-unit { grid-template-columns: 1fr; }
+.frontmatter-monument .prose-p, .frontmatter-monument .imprint-line, .frontmatter-monument h2, .frontmatter-monument h3, .frontmatter-monument h4 {
+  text-align: center;
+  hyphens: none;
+}
+.glossary-entry {
+  margin: 0 0 0.42rem;
+  padding-left: 1.4em;
+  text-indent: -1.4em;
+  grid-column: 1;
+  text-align: justify;
+  hyphens: auto;
+  break-inside: avoid;
+}
+.printed-toc-line { max-width: 65ch; margin: 0.22rem 0; padding-left: 1.5em; text-indent: -1.5em; font-size: 1.04rem; line-height: 1.5; }
+.printed-toc-linked { display: flex; align-items: baseline; gap: 0.45em; padding-left: 0; text-indent: 0; }
+.printed-toc-linked .toc-leader { flex: 1 1 1.5em; border-bottom: 1px dotted var(--rule-hairline); margin: 0 0.2em; transform: translateY(-0.22em); }
+.printed-toc-linked .toc-pg { flex: none; color: var(--accent-burgundy); font-variant-numeric: lining-nums tabular-nums; text-decoration: none; }
+.printed-toc-linked .toc-pg:hover { text-decoration: underline; }
+.toc-col-head { text-align: right; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); padding-left: 0; text-indent: 0; }
 .prose-unit > blockquote, .prose-unit > .verse-stanza { margin: 0 0 1.15rem 1.4rem; grid-column: 1; }
 .verse-stanza br { display: none; }
 .verse-stanza .line { display: block; padding-left: 1.5em; text-indent: -1.5em; }
@@ -290,7 +345,11 @@ body.editorial-shell {
 }
 
 .sc { font-variant-caps: small-caps; letter-spacing: 0.04em; }
+.sca { font-variant-caps: all-small-caps; letter-spacing: 0.03em; }
 .unclear { border-bottom: 1px dashed var(--accent-burgundy); background: rgba(110, 36, 43, 0.06); }
+@media (prefers-color-scheme: dark) {
+  .unclear { background: rgba(220, 158, 158, 0.1); }
+}
 .folio-turn, .folio-trigger {
   font-family: var(--font-sans);
   font-size: 0.74rem;
@@ -345,6 +404,9 @@ body.editorial-shell {
 /* Apparatus & Plates */
 .archival-plate { margin: 2.5rem 0; max-width: 65ch; }
 .archival-plate img { max-width: 100%; height: auto; display: block; border: 1px solid var(--rule-hairline); }
+@media (prefers-color-scheme: dark) {
+  .archival-plate img { background: #EBE6DC; padding: 0.35rem; border-radius: 2px; filter: brightness(0.92); }
+}
 .archival-plate figcaption { font-size: 0.92rem; color: var(--ink-secondary); margin-top: 0.6rem; }
 .figure-placeholder {
   padding: 0.9rem 1.15rem;
@@ -380,6 +442,9 @@ body.editorial-shell {
   color: var(--ink-muted);
 }
 .fn-ref a { color: var(--accent-burgundy); text-decoration: none; padding: 0 0.12em; }  .fn-body br.fn-para { display: block; content: ""; margin-top: 0.45em; }
+.fn-multiback { margin-left: 0.35em; font-family: var(--font-sans); font-size: 0.78rem; white-space: nowrap; }
+.fn-multiback a { color: var(--ink-muted); text-decoration: none; margin-right: 0.25em; }
+.fn-multiback a:hover { color: var(--accent-burgundy); text-decoration: underline; }
 .fn-sidenote { font-size: 0.86rem; font-style: italic; color: var(--ink-secondary); margin: 0.3rem 0 0.2rem; }
 .fn-children { margin: 0.45rem 0 0.25rem; }
 .fn-children .ledger-table-wrap { margin: 0.75rem 0; }
@@ -411,7 +476,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
   padding: 0;
   border: 0;
   border-left: 1px solid var(--rule-hairline);
-  background: rgba(247, 244, 236, 0.88);
+  background: var(--surface-elevated);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   color: var(--ink-primary);
@@ -490,6 +555,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 }
 .SearchDialog-snippet { font-size: 0.96rem; color: var(--ink-secondary); line-height: 1.45; }
 """
+EDITORIAL_CSS = _EDITORIAL_CSS_TEMPLATE.replace("__FONT_STACK__", FONT_STACK)
 
 _SEARCH_MODAL_HTML = """  <dialog class="SearchDialog" id="book-search-dialog" closedby="any" aria-label="Search inside this volume">
     <div class="SearchDialog-bar">

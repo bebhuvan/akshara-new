@@ -36,9 +36,9 @@ from tests.compiler.reading_fixtures import (
     [
         ("I.1. Indra, the Rain-Giver", "I.1", "Indra, the Rain-Giver"),
         ("1583–91. RALPH FITCH", "1583–91", "Ralph Fitch"),
-        ("CHAPTER III: THE STRUGGLE WITH THE PRATĪHĀRAS.", "CHAPTER III", "The Struggle with the Pratīhāras"),
+        ("CHAPTER III: THE STRUGGLE WITH THE PRATĪHĀRAS.", "Chapter III", "The Struggle with the Pratīhāras"),
         ("Book I, Chapter I — Ancient India", "Book I", "Chapter I — Ancient India"),
-        ("PART II, Section 3", "PART II", "Section 3"),
+        ("PART II, Section 3", "Part II", "Section 3"),
         ("Preface", "", "Preface"),
     ],
 )
@@ -224,7 +224,7 @@ def test_onepage_and_epub_and_validator_edge_fixes(tmp_path: Path) -> None:
     with zipfile.ZipFile(epub_p) as zf:
         nav = zf.read("EPUB/nav.xhtml").decode()
         ttl = zf.read("EPUB/text/title.xhtml").decode()
-        assert "CHAPTER I" in nav
+        assert "Chapter I" in nav
         assert '<p class="tp-by">BY</p>' not in ttl
         # Tamper nav.xhtml to introduce a duplicate #{sid}-p{folio} page-list link and assert validator catches it
         bad_epub = tmp_path / "bad.epub"

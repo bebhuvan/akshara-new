@@ -114,6 +114,11 @@ _FUSED_ABBREV_CALLOUT_SUP_RE = re.compile(
 )
 _MARKUP_ANGLE_ENT_RE = re.compile(r"&(?:lt|gt|#0*60|#0*62|#x0*3c|#x0*3e);", re.IGNORECASE)
 _LITERAL_TAG_LOOKALIKE_RE = re.compile(r"<(?=[a-zA-Z/!?])")
+_INLINE_PLACEHOLDER_TOKEN_RE = re.compile(r"(\[\[[A-Z]+:[^\]]*\]\])")
+_RTL_RUN_RE = re.compile(
+    r"[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF]"
+    r"(?:[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF\u0300-\u036F\s\-]*[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF])?"
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -406,18 +411,54 @@ def serialize_tagged_text(plain_text: str, spans: list[dict[str, Any]]) -> str:
     return "".join(out)
 
 
+def _escape_html_with_bidi(segment: str) -> str:
+    """Escape HTML text while isolating Perso-Arabic and Hebrew runs in `<bdi dir="rtl">` (D76),
+    never touching internal `[[TOKEN:...]]` placeholders needed by downstream Web/Hugo resolvers.
+    """
+    if not segment:
+        return ""
+    if not _RTL_RUN_RE.search(segment):
+        return html.escape(segment, quote=False)
+    out: list[str] = []
+    for idx, part in enumerate(_INLINE_PLACEHOLDER_TOKEN_RE.split(segment)):
+        if not part:
+            continue
+        if idx % 2 == 1:
+            out.append(html.escape(part, quote=False))
+            continue
+        pos = 0
+        for m in _RTL_RUN_RE.finditer(part):
+            if m.start() > pos:
+                out.append(html.escape(part[pos : m.start()], quote=False))
+            out.append(f'<bdi dir="rtl">{html.escape(m.group(0), quote=False)}</bdi>')
+            pos = m.end()
+        if pos < len(part):
+            out.append(html.escape(part[pos:], quote=False))
+    return "".join(out)
+
+
+def _is_all_caps_small_caps_segment(seg: str) -> bool:
+    clean = _INLINE_PLACEHOLDER_TOKEN_RE.sub("", seg)
+    alphas = [ch for ch in clean if ch.isalpha()]
+    return bool(alphas) and all(ch.isupper() for ch in alphas)
+
+
 def render_tagged_to_html(tagged_text: str, *, xhtml: bool = False) -> str:
-    """Render canonical tagged text to safe, escaped HTML/XHTML."""
+    """Render canonical tagged text to safe, escaped HTML/XHTML with all-small-caps & RTL bidi parity."""
+    _ = xhtml
     _, plain, spans = parse_tagged_text(tagged_text)
     if not spans:
-        return html.escape(plain, quote=False)
+        return _escape_html_with_bidi(plain)
 
     opens: dict[int, list[tuple[int, int, str]]] = {}
     closes: dict[int, list[tuple[int, int, str]]] = {}
     for span in spans:
         rank = _STYLE_RANK.get(span.style, 99)
-        opens.setdefault(span.start, []).append((-(span.end - span.start), rank, span.style))
-        closes.setdefault(span.end, []).append(((span.end - span.start), -rank, span.style))
+        eff_style = span.style
+        if span.style == "small_caps" and _is_all_caps_small_caps_segment(plain[span.start : span.end]):
+            eff_style = "small_caps_all"
+        opens.setdefault(span.start, []).append((-(span.end - span.start), rank, eff_style))
+        closes.setdefault(span.end, []).append(((span.end - span.start), -rank, eff_style))
 
     def _open_html(style: str) -> str:
         if style == "italic":
@@ -426,6 +467,8 @@ def render_tagged_to_html(tagged_text: str, *, xhtml: bool = False) -> str:
             return "<strong>"
         if style == "small_caps":
             return '<span class="sc">'
+        if style == "small_caps_all":
+            return '<span class="sca">'
         if style == "superscript":
             return "<sup>"
         if style == "subscript":
@@ -439,7 +482,7 @@ def render_tagged_to_html(tagged_text: str, *, xhtml: bool = False) -> str:
             return "</em>"
         if style == "bold":
             return "</strong>"
-        if style in {"small_caps", "unclear"}:
+        if style in {"small_caps", "small_caps_all", "unclear"}:
             return "</span>"
         if style == "superscript":
             return "</sup>"
@@ -447,16 +490,19 @@ def render_tagged_to_html(tagged_text: str, *, xhtml: bool = False) -> str:
             return "</sub>"
         return ""
 
+    boundaries = sorted({0, len(plain), *opens.keys(), *closes.keys()})
     out: list[str] = []
-    for pos in range(len(plain) + 1):
+    for b_idx, pos in enumerate(boundaries):
         if pos in closes:
             for _, _, style in sorted(closes[pos]):
                 out.append(_close_html(style))
         if pos in opens:
             for _, _, style in sorted(opens[pos]):
                 out.append(_open_html(style))
-        if pos < len(plain):
-            out.append(html.escape(plain[pos], quote=False))
+        if b_idx + 1 < len(boundaries):
+            nxt_pos = boundaries[b_idx + 1]
+            if nxt_pos > pos:
+                out.append(_escape_html_with_bidi(plain[pos:nxt_pos]))
     return "".join(out)
 
 

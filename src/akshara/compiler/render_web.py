@@ -14,6 +14,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.house_type import (
+    aux_font_face_css,
+    font_face_css,
+    subset_aux_woff2,
+    subset_woff2,
+)
 from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
 from akshara.compiler.index_tree import render_index_entry_html
 from akshara.compiler.inline_markers import (
@@ -34,7 +40,13 @@ from akshara.compiler.inline_markers import (
 from akshara.compiler.inline_markers import (
     NOTE_PLACEHOLDER_SUP_RE as NOTE_PLACEHOLDER_HTML_RE,
 )
-from akshara.compiler.reading_edition import verse_inner_html
+from akshara.compiler.reading_edition import (
+    front_pages,
+    split_display_title,
+    verse_inner_html,
+    with_opening_small_caps,
+)
+from akshara.compiler.toc_links import collect_toc_folio_targets, render_printed_toc_html
 from akshara.compiler.web_assets import _SEARCH_MODAL_HTML, EDITORIAL_CSS, READER_JS
 from akshara.compiler.web_helpers import (
     DEFAULT_PROOFING_APP_URL,
@@ -66,6 +78,54 @@ def _scan_urls_for_page(page_number: int, *, archive_id: str | None, scans_rel_p
     return local_url, ""
 
 
+def _runs_html(paragraph: list[tuple[str, str | None]]) -> str:
+    return "".join(
+        f'<a href="{html.escape(url, quote=True)}">{html.escape(text)}</a>' if url else html.escape(text)
+        for text, url in paragraph
+    )
+
+
+def _resolve_section_display(sec: dict[str, Any]) -> tuple[str, str, str, bool]:
+    """Return `(display_label, display_title, nav_title, is_title_leaf)` for both ReadingAST and raw BookAST."""
+    if sec.get("is_title_leaf_frontmatter"):
+        nav = str(sec.get("nav_title") or "Original Title Leaf")
+        return "", "", nav, True
+    if "display_title" in sec:
+        lbl = str(sec.get("display_label") or "")
+        ttl = str(sec.get("display_title") or sec.get("title") or "")
+        nav = str(sec.get("nav_title") or (f"{lbl} — {ttl}" if lbl else ttl))
+        return lbl, ttl, nav, False
+    lbl, ttl = split_display_title(str(sec.get("title") or ""))
+    nav = f"{lbl} — {ttl}" if lbl else ttl
+    return lbl, ttl, nav, False
+
+
+def _write_web_fonts_and_css(ast_doc: dict[str, Any], out: Path, html_pages: list[str]) -> None:
+    """Subset EB Garamond + any needed auxiliary Noto fallback faces into `web/assets/fonts/` and write `editorial.css`."""
+    fonts_dir = out / "assets" / "fonts"
+    shutil.rmtree(fonts_dir, ignore_errors=True)
+    fonts_dir.mkdir(parents=True, exist_ok=True)
+    meta = ast_doc.get("metadata") or {}
+    visible = (
+        "".join(html.unescape(re.sub(r"<[^>]+>", "", p)) for p in html_pages)
+        + str(meta.get("title") or "").upper()
+        + "AKSHARA Search Proofread Critical Apparatus Architectural Contents"
+    )
+    house_urls: dict[str, str] = {}
+    for style, raw_bytes in subset_woff2(visible).items():
+        fname = f"garamond-{style}.woff2"
+        (fonts_dir / fname).write_bytes(raw_bytes)
+        house_urls[style] = f"assets/fonts/{fname}"
+    aux_urls: dict[str, str] = {}
+    for slug, raw_bytes in subset_aux_woff2(visible).items():
+        fname = f"{slug}.woff2"
+        (fonts_dir / fname).write_bytes(raw_bytes)
+        aux_urls[slug] = f"assets/fonts/{fname}"
+    aux_css = aux_font_face_css(aux_urls)
+    full_css = font_face_css(house_urls) + (f"\n{aux_css}" if aux_css else "") + "\n" + EDITORIAL_CSS
+    atomic_write_text(out / "editorial.css", full_css)
+
+
 def render_web_edition(
     ast_doc: dict[str, Any],
     out_dir: str | Path,
@@ -83,11 +143,11 @@ def render_web_edition(
     shutil.rmtree(chapters_dir, ignore_errors=True)
     chapters_dir.mkdir(parents=True, exist_ok=True)
 
-    atomic_write_text(out / "editorial.css", EDITORIAL_CSS)
     atomic_write_text(out / "reader.js", READER_JS)
 
     sections = ast_doc["sections"]
     folio_targets = _collect_emitted_folio_targets(sections)
+    toc_folio_targets = collect_toc_folio_targets(sections)
     search_records = _build_book_search_records(sections)
     atomic_write_json(out / "search_index.json", {"book_id": ast_doc["book_id"], "entries": search_records})
 
@@ -98,6 +158,7 @@ def render_web_edition(
         else ""
     )
 
+    rendered_pages: list[str] = []
     for idx, sec in enumerate(sections):
         prev_sec = sections[idx - 1] if idx > 0 else None
         next_sec = sections[idx + 1] if idx + 1 < len(sections) else None
@@ -109,8 +170,10 @@ def render_web_edition(
             proof_base_url=proof_base_url,
             scans_rel_prefix=effective_scans_prefix,
             folio_targets=folio_targets,
+            toc_folio_targets=toc_folio_targets,
         )
         atomic_write_text(chapters_dir / f"{sec['slug']}.html", chap_html)
+        rendered_pages.append(chap_html)
 
     book_id = str(ast_doc["book_id"])
     resolved_has_pdf = has_pdf if has_pdf is not None else (out.parent / "print" / f"{book_id}.pdf").is_file()
@@ -130,6 +193,8 @@ def render_web_edition(
         has_ast_json=has_ast_json,
     )
     atomic_write_text(out / "index.html", index_html)
+    rendered_pages.append(index_html)
+    _write_web_fonts_and_css(ast_doc, out, rendered_pages)
     return {
         "web_index": str(out / "index.html"),
         "chapter_count": len(sections),
@@ -149,6 +214,7 @@ def _resolve_note_links_html(
     scans_rel_prefix: str = "../proofing/scans",
     archive_id: str | None = None,
     emitted_ref_ids: dict[str, str] | None = None,
+    emitted_ref_lists: dict[str, list[str]] | None = None,
     seen_page_ids: set[int] | None = None,
 ) -> str:
     rendered = render_tagged_to_html(tagged_text)
@@ -169,6 +235,8 @@ def _resolve_note_links_html(
                     nxt += 1
                 emitted_ref_ids[seq_key] = str(nxt)
                 raw_ref = f"ref-{raw_nid}-{nxt}"
+        if emitted_ref_lists is not None:
+            emitted_ref_lists.setdefault(raw_nid, []).append(raw_ref)
         ref_id = html.escape(raw_ref)
         marker_esc = html.escape(html.unescape(m.group(3)))
         return f'<sup class="fn-ref"><a id="{ref_id}" href="#{nid_esc}" role="doc-noteref">{marker_esc}</a></sup>'
@@ -242,10 +310,13 @@ def _render_book_landing_html(
     for sec in ast_doc["sections"]:
         fol_str = str(sec.get("printed_start_folio") or sec["start_page"])
         fol_disp = fol_str if fol_str.lower().startswith("leaf ") else f"p. {fol_str}"
+        d_lbl, d_ttl, nav_ttl, is_leaf = _resolve_section_display(sec)
+        kind_disp = d_lbl if d_lbl else str(sec["kind"])
+        link_disp = nav_ttl if is_leaf else (d_ttl or str(sec["title"]))
         toc_rows.append(
             f'<li class="toc-row">'
-            f'<span class="toc-kind">{html.escape(sec["kind"])}</span>'
-            f'<a class="toc-link" href="chapters/{html.escape(sec["slug"])}.html">{html.escape(sec["title"])}</a>'
+            f'<span class="toc-kind">{html.escape(kind_disp)}</span>'
+            f'<a class="toc-link" href="chapters/{html.escape(sec["slug"])}.html">{html.escape(link_disp)}</a>'
             f'<span class="toc-folio">{html.escape(fol_disp)}</span>'
             f"</li>"
         )
@@ -283,6 +354,16 @@ def _render_book_landing_html(
         f'<span class="shelf-desc">{html.escape(desc)}</span>'
         f"</a>"
         for href, fmt, desc in download_items
+    )
+
+    front = ast_doc.get("front") or front_pages(ast_doc, {})
+    colophon_paras = "".join(f"<p>{_runs_html(p)}</p>" for p in [*front.get("about", []), *front.get("source", [])])
+    colophon_html = (
+        f'<div class="edition-colophon" aria-labelledby="edition-colophon-heading">'
+        f'<h2 id="edition-colophon-heading" class="ledger-heading">About Akshara &amp; Archival Witness</h2>'
+        f"{colophon_paras}</div>"
+        if colophon_paras
+        else ""
     )
 
     return f"""<!DOCTYPE html>
@@ -327,6 +408,7 @@ def _render_book_landing_html(
           {shelf_links_html}
         </div>
       </div>
+      {colophon_html}
     </section>
 
     <section class="contents-ledger" aria-labelledby="contents-heading">
@@ -349,6 +431,7 @@ def _render_sidenote_stack_html(
     scans_rel_prefix: str,
     archive_id: str | None,
     emitted_ref_ids: dict[str, str],
+    emitted_ref_lists: dict[str, list[str]],
     seen_page_ids: set[int],
 ) -> str:
     if not m_notes:
@@ -361,6 +444,7 @@ def _render_sidenote_stack_html(
             scans_rel_prefix=scans_rel_prefix,
             archive_id=archive_id,
             emitted_ref_ids=emitted_ref_ids,
+            emitted_ref_lists=emitted_ref_lists,
             seen_page_ids=seen_page_ids,
         )
         items.append(f'<aside class="{cls}">{inner_m}</aside>')
@@ -376,7 +460,9 @@ class _WebSectionCtx:
     proof_base_url: str
     scans_rel_prefix: str
     folio_targets: dict[str, tuple[str, int]] | None
+    toc_folio_targets: dict[str, tuple[str, int]] | None = None
     emitted_ref_ids: dict[str, str] = field(default_factory=dict)
+    emitted_ref_lists: dict[str, list[str]] = field(default_factory=dict)
     seen_page_ids: set[int] = field(default_factory=set)
 
     def inline(self, text: str) -> str:
@@ -385,6 +471,7 @@ class _WebSectionCtx:
             scans_rel_prefix=self.scans_rel_prefix,
             archive_id=self.archive_id,
             emitted_ref_ids=self.emitted_ref_ids,
+            emitted_ref_lists=self.emitted_ref_lists,
             seen_page_ids=self.seen_page_ids,
         )
 
@@ -394,6 +481,7 @@ class _WebSectionCtx:
             scans_rel_prefix=self.scans_rel_prefix,
             archive_id=self.archive_id,
             emitted_ref_ids=self.emitted_ref_ids,
+            emitted_ref_lists=self.emitted_ref_lists,
             seen_page_ids=self.seen_page_ids,
         )
 
@@ -450,13 +538,23 @@ class _WebSectionCtx:
             tag = f"h{lvl + 1}"
             en_id, en_back = self.en_attrs(node)
             return f'<{tag}{en_id} class="sec-h{lvl}">{self.inline(node["tagged_text"])}{en_back}</{tag}>'
-        if kind in {"paragraph", "blockquote", "imprint"}:
+        if node.get("glossary_entry"):
             sidenotes_html = self.sidenotes(node.get("margin_notes") or [])
             inner = self.inline(node["tagged_text"])
             en_id, en_back = self.en_attrs(node)
+            return (
+                f'<div class="prose-unit">{sidenotes_html}<p{en_id} class="glossary-entry">{inner}{en_back}</p></div>'
+            )
+        if kind in {"paragraph", "blockquote", "imprint"}:
+            sidenotes_html = self.sidenotes(node.get("margin_notes") or [])
+            raw_tagged = with_opening_small_caps(node["tagged_text"]) if node.get("opening") else node["tagged_text"]
+            inner = self.inline(raw_tagged)
+            en_id, en_back = self.en_attrs(node)
             if kind == "blockquote":
                 return f'<div class="prose-unit">{sidenotes_html}<blockquote{en_id}><p>{inner}{en_back}</p></blockquote></div>'
-            cls = "imprint-line" if kind == "imprint" else "prose-p"
+            cls = (
+                "imprint-line" if kind == "imprint" else ("prose-p prose-opening" if node.get("opening") else "prose-p")
+            )
             return f'<div class="prose-unit">{sidenotes_html}<p{en_id} class="{cls}">{inner}{en_back}</p></div>'
         if kind == "verse":
             sidenotes_html = self.sidenotes(node.get("margin_notes") or [])
@@ -472,7 +570,16 @@ class _WebSectionCtx:
             )
             return f'<div class="prose-unit">{sidenotes_html}<blockquote class="epigraph-block"><p>{elines_html}</p></blockquote></div>'
         if kind == "toc_entry":
-            return f'<p class="printed-toc-line">{self.inline(node["tagged_text"])}</p>'
+            return render_printed_toc_html(
+                str(node["tagged_text"]),
+                inline_fn=self.inline,
+                folio_targets=self.toc_folio_targets or self.folio_targets,
+                build_href=lambda t_slug, t_pnum: (
+                    f"#page-{t_pnum}" if t_slug == self.cur_slug else f"{t_slug}.html#page-{t_pnum}"
+                ),
+                row_class="printed-toc-line printed-toc-linked",
+                plain_class="printed-toc-line",
+            )
         if kind == "index_entry":
             return render_index_entry_html(
                 node,
@@ -504,6 +611,7 @@ class _WebSectionCtx:
                 scans_rel_prefix=self.scans_rel_prefix,
                 archive_id=self.archive_id,
                 emitted_ref_ids=self.emitted_ref_ids,
+                emitted_ref_lists=self.emitted_ref_lists,
                 seen_page_ids=self.seen_page_ids,
             )
             return f'<div class="prose-unit">{sidenotes_html}{tbl_html}</div>' if sidenotes_html else tbl_html
@@ -517,6 +625,7 @@ class _WebSectionCtx:
                 scans_rel_prefix=self.scans_rel_prefix,
                 archive_id=self.archive_id,
                 emitted_ref_ids=self.emitted_ref_ids,
+                emitted_ref_lists=self.emitted_ref_lists,
                 seen_page_ids=self.seen_page_ids,
             )
         if ck == "figure":
@@ -553,8 +662,20 @@ class _WebSectionCtx:
             nid, lbl = html.escape(raw_nid), html.escape(fn["label"])
             fol_esc = html.escape(str(fn.get("printed_folio") or fn.get("page_number") or ""))
             lbl_disp = lbl if str(fn["label"]).startswith("[") else f"{lbl}."
-            if raw_nid in self.emitted_ref_ids:
-                back_html = f'<a class="fn-backlink" href="#{html.escape(self.emitted_ref_ids[raw_nid])}" aria-label="Return to text">{lbl_disp}</a>'
+            refs = self.emitted_ref_lists.get(raw_nid) or (
+                [self.emitted_ref_ids[raw_nid]] if raw_nid in self.emitted_ref_ids else []
+            )
+            multi_back_html = ""
+            if refs:
+                back_html = (
+                    f'<a class="fn-backlink" href="#{html.escape(refs[0])}" aria-label="Return to text">{lbl_disp}</a>'
+                )
+                if len(refs) > 1:
+                    multi_links = " ".join(
+                        f'<a href="#{html.escape(rid)}" role="doc-backlink" aria-label="Back to reference {b_i}">↑{b_i}</a>'
+                        for b_i, rid in enumerate(refs, start=1)
+                    )
+                    multi_back_html = f' <span class="fn-multiback">{multi_links}</span>'
             elif fn.get("is_unlinked"):
                 lbl_prefix = f"{lbl} · " if fn["label"] not in {"Unmarked", "Note"} else ""
                 back_html = (
@@ -575,7 +696,7 @@ class _WebSectionCtx:
             fn_child_parts = [p for cn in (fn.get("nodes") or []) if (p := self.render_fn_child_node(cn))]
             fn_children_wrap = f'<div class="fn-children">{"".join(fn_child_parts)}</div>' if fn_child_parts else ""
             fn_items.append(
-                f'<li id="{nid}" class="apparatus-item" role="doc-endnote">{fn_side_html}{back_html}{fn_lead_html}{fn_children_wrap}</li>'
+                f'<li id="{nid}" class="apparatus-item" role="doc-endnote">{fn_side_html}{back_html}{fn_lead_html}{multi_back_html}{fn_children_wrap}</li>'
             )
         return (
             '<section class="apparatus-zone" aria-label="Footnotes">'
@@ -593,6 +714,7 @@ def _render_section_html(
     proof_base_url: str,
     scans_rel_prefix: str,
     folio_targets: dict[str, tuple[str, int]] | None = None,
+    toc_folio_targets: dict[str, tuple[str, int]] | None = None,
 ) -> str:
     meta = ast_doc["metadata"]
     ctx = _WebSectionCtx(
@@ -603,16 +725,40 @@ def _render_section_html(
         proof_base_url=proof_base_url,
         scans_rel_prefix=scans_rel_prefix,
         folio_targets=folio_targets,
+        toc_folio_targets=toc_folio_targets,
     )
+    d_label, d_title, nav_title, is_title_leaf = _resolve_section_display(sec)
+    header_title_html = ctx.inline(str(sec["title_tagged"])) if sec.get("title_tagged") else html.escape(d_title)
+
     body_parts: list[str] = []
-    sec_nodes = list(sec["nodes"])
+    sec_nodes = [n for n in sec["nodes"] if not n.get("hoisted_to_title")]
+    # When raw BookAST is passed directly without `build_reading_edition`, mark chapter opening cleanly.
+    raw_kind = str(sec.get("kind") or "").strip().lower()
+    raw_title = str(sec.get("title") or "").strip().lower()
+    raw_mark_open = (
+        "display_title" not in sec
+        and not is_title_leaf
+        and raw_kind not in {"glossary", "index", "contents", "frontmatter"}
+        and not raw_title.startswith("glossary")
+    )
+    marked_first = False
     n_idx = 0
     while n_idx < len(sec_nodes):
         node = sec_nodes[n_idx]
-        if node["kind"] == "list_item":
+        if raw_mark_open and not marked_first:
+            if node["kind"] == "paragraph":
+                node = {**node, "opening": True}
+                marked_first = True
+            elif node["kind"] in {"verse", "table", "figure", "list_item", "toc_entry", "index_entry"}:
+                marked_first = True
+        if node["kind"] == "list_item" and not node.get("glossary_entry"):
             li_html: list[str] = []
             list_margins: list[dict[str, Any]] = []
-            while n_idx < len(sec_nodes) and sec_nodes[n_idx]["kind"] == "list_item":
+            while (
+                n_idx < len(sec_nodes)
+                and sec_nodes[n_idx]["kind"] == "list_item"
+                and not sec_nodes[n_idx].get("glossary_entry")
+            ):
                 lnode = sec_nodes[n_idx]
                 list_margins.extend(lnode.get("margin_notes") or [])
                 li_html.append(f"<li>{ctx.inline(lnode['tagged_text'])}</li>")
@@ -634,12 +780,12 @@ def _render_section_html(
     footnotes_html = ctx.render_footnotes_zone(sec.get("footnotes") or [])
 
     prev_link = (
-        f'<a href="{html.escape(prev_sec["slug"])}.html">← {html.escape(prev_sec["title"])}</a>'
+        f'<a href="{html.escape(prev_sec["slug"])}.html">← {html.escape(_resolve_section_display(prev_sec)[2])}</a>'
         if prev_sec
         else "<span></span>"
     )
     next_link = (
-        f'<a href="{html.escape(next_sec["slug"])}.html">{html.escape(next_sec["title"])} →</a>'
+        f'<a href="{html.escape(next_sec["slug"])}.html">{html.escape(_resolve_section_display(next_sec)[2])} →</a>'
         if next_sec
         else "<span></span>"
     )
@@ -647,13 +793,25 @@ def _render_section_html(
     start_fol = str(sec.get("printed_start_folio") or sec["start_page"])
     end_fol = str(sec.get("printed_end_folio") or sec["end_page"])
     folio_span = f"P. {start_fol}" if start_fol == end_fol else f"PP. {start_fol}–{end_fol}"
+    kicker_lead = f"{d_label} · " if d_label else f"{str(sec['kind']).upper()} · "
+    header_block = (
+        ""
+        if is_title_leaf
+        else (
+            f'    <header class="chapter-monument">\n'
+            f'      <p class="imprint-kicker">{html.escape(kicker_lead)}{html.escape(folio_span)}</p>\n'
+            f'      <h1 class="chapter-display-title">{header_title_html}</h1>\n'
+            f"    </header>"
+        )
+    )
+    stream_cls = "chapter-stream frontmatter-monument" if is_title_leaf else "chapter-stream"
 
     return f"""<!DOCTYPE html>
 <html lang="{html.escape(meta.get("language") or "en")}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(sec["title"])} — {html.escape(meta["title"])}</title>
+  <title>{html.escape(nav_title)} — {html.escape(meta["title"])}</title>
   <link rel="stylesheet" href="../editorial.css">
 </head>
 <body class="editorial-shell" data-search-index="../search_index.json" data-chapters-prefix="">
@@ -666,12 +824,9 @@ def _render_section_html(
   </header>
 
   <article class="reading-grid">
-    <header class="chapter-monument">
-      <p class="imprint-kicker">{html.escape(sec["kind"].upper())} · {html.escape(folio_span)}</p>
-      <h1 class="chapter-display-title">{html.escape(sec["title"])}</h1>
-    </header>
+{header_block}
 
-    <div class="chapter-stream">
+    <div class="{stream_cls}">
       {"".join(body_parts)}
     </div>
 
@@ -711,6 +866,7 @@ def _render_html_table(
     scans_rel_prefix: str = "../proofing/scans",
     archive_id: str | None = None,
     emitted_ref_ids: dict[str, str] | None = None,
+    emitted_ref_lists: dict[str, list[str]] | None = None,
     seen_page_ids: set[int] | None = None,
 ) -> str:
     if table_node.get("caption_tagged"):
@@ -719,6 +875,7 @@ def _render_html_table(
             scans_rel_prefix=scans_rel_prefix,
             archive_id=archive_id,
             emitted_ref_ids=emitted_ref_ids,
+            emitted_ref_lists=emitted_ref_lists,
             seen_page_ids=seen_page_ids,
         )
         cap = f"<caption>{cap_inner}</caption>"
@@ -735,7 +892,7 @@ def _render_html_table(
                 cs = f' colspan="{c["colspan"]}"' if int(c.get("colspan") or 1) > 1 else ""
                 rs = f' rowspan="{c["rowspan"]}"' if int(c.get("rowspan") or 1) > 1 else ""
                 ths.append(
-                    f'<th scope="col"{cs}{rs}>{_resolve_note_links_html(c["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</th>'
+                    f'<th scope="col"{cs}{rs}>{_resolve_note_links_html(c["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, emitted_ref_lists=emitted_ref_lists, seen_page_ids=seen_page_ids)}</th>'
                 )
             h_rows.append(f"<tr>{''.join(ths)}</tr>")
         thead_html = f"<thead>{''.join(h_rows)}</thead>"
@@ -749,7 +906,7 @@ def _render_html_table(
             rs = f' rowspan="{c["rowspan"]}"' if int(c.get("rowspan") or 1) > 1 else ""
             al = ' class="num"' if c.get("align") == "right" else ""
             tds.append(
-                f"<td{al}{cs}{rs}>{_resolve_note_links_html(c['tagged_text'], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</td>"
+                f"<td{al}{cs}{rs}>{_resolve_note_links_html(c['tagged_text'], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, emitted_ref_lists=emitted_ref_lists, seen_page_ids=seen_page_ids)}</td>"
             )
         b_rows.append(f"<tr{role_cls}>{''.join(tds)}</tr>")
 

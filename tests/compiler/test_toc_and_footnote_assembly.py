@@ -166,7 +166,7 @@ def test_cap_height_footnotes_grouped_symbols_orphan_provenance_and_plate_marker
     assert expected_marker in onepage_html
 
     # 2. Ellipsis `* * * *` and `§ 12` untouched, while `districts,*` and `intervals, †` both linked to fn-001!
-    assert "cattle * * * *" in web_html
+    assert "cattle</span> * * * *" in web_html
     assert "§ 12" in web_html
     assert 'href="#sec-01-fn-001"' in web_html or 'href="#sec-02-fn-001"' in web_html
 

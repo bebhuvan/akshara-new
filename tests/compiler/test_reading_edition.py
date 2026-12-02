@@ -280,10 +280,10 @@ def test_join_split_stanzas_skips_inline_stanza_numbers() -> None:
 
 
 def test_split_display_title_em_dash_roman_numerals_and_quotes() -> None:
-    assert split_display_title("CHAPTER II.—THE GUPTAS") == ("CHAPTER II", "The Guptas")
-    assert split_display_title("PART II. AKBAR II AND THE DECCAN") == ("PART II", "Akbar II and the Deccan")
+    assert split_display_title("CHAPTER II.—THE GUPTAS") == ("Chapter II", "The Guptas")
+    assert split_display_title("PART II. AKBAR II AND THE DECCAN") == ("Part II", "Akbar II and the Deccan")
     assert split_display_title("“LEGISLATION” IN N.-W. P.") == ("", "“Legislation” in N.-W. P.")
-    assert split_display_title("BOOK VIII: REIGN OF III AND IV") == ("BOOK VIII", "Reign of III and IV")
+    assert split_display_title("BOOK VIII: REIGN OF III AND IV") == ("Book VIII", "Reign of III and IV")
     assert split_display_title("APPENDIX A: LIST OF FAMINES") == ("", "Appendix A: List of Famines")
     assert split_display_title("PART A: GENERAL RETURNS") == ("", "Part A: General Returns")
     assert split_display_title("SECTION A. REVENUE") == ("", "Section A. Revenue")

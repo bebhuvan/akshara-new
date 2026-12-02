@@ -139,7 +139,7 @@ def test_typst_handles_literal_angles_empty_verse_rowspan_overflow_wide_tables_t
     assert "rowspan: 5" not in typ
     with fitz.open(res["pdf_path"]) as pdf:
         toc = pdf.get_toc()
-        assert any("PART I" in entry[1] for entry in toc)
+        assert any("Part I" in entry[1] for entry in toc)
         all_txt = " ".join(p.get_text() for p in pdf)
         assert "< 5" in all_txt and "</ 5 rest" in all_txt
         assert "Burma." in all_txt and "Extra2" in all_txt
