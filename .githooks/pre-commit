@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Refuse any staged .env file (except .env.example) or common secret/key filenames.
+staged_files=$(git diff --cached --name-only --diff-filter=ACMR)
+if [[ -z "${staged_files}" ]]; then
+  exit 0
+fi
+
+while IFS= read -r path; do
+  base=$(basename "${path}")
+  if [[ "${base}" == ".env" || ( "${base}" == .env.* && "${base}" != ".env.example" ) ]]; then
+    echo "BLOCKED: refusing to commit environment file '${path}'." >&2
+    exit 1
+  fi
+  if [[ "${base}" == *.pem || "${base}" == *.key || "${base}" == *credentials*.json ]]; then
+    echo "BLOCKED: refusing to commit credential file '${path}'." >&2
+    exit 1
+  fi
+done <<< "${staged_files}"
+
+# Scan staged added lines for common API key prefixes.
+secret_regex='(AIza[0-9A-Za-z_-]{35}|sk-ant-[A-Za-z0-9_-]{20,}|sk-or-v1-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16})'
+if git diff --cached -U0 -- . ':(exclude).githooks/pre-commit' | grep -E "^\+" | grep -Ev "^\+\+\+" | grep -Eq "${secret_regex}"; then
+  echo "BLOCKED: staged diff contains a high-confidence API key / secret pattern." >&2
+  exit 1
+fi

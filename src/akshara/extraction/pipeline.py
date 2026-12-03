@@ -110,6 +110,7 @@ from akshara.extraction.wire_vetoes import (
 from akshara.extraction.wire_vetoes import (
     _wire_has_raw_control_chars as _wire_has_raw_control_chars,
 )
+from akshara.extraction.zone_b_routing import run_zone_b_post_primary_levers
 from akshara.providers import (
     AnthropicProvider,
     GeminiProvider,
@@ -243,6 +244,10 @@ def _resolve_pipeline_providers(
             priced_routes.append(("gemini", arbiter_model))
         if tert_model:
             priced_routes.append((tert_prov_name, tert_model))
+        if settings.get("enable_crop_span_check", False):
+            cs_prov = str(settings.get("crop_span_provider") or primary_prov_name)
+            cs_model = str(settings.get("crop_span_model") or primary_model or "gemini-4-hydrogen")
+            priced_routes.append((cs_prov, cs_model))
         ensure_priced_routes(priced_routes, root=str(repo.root))
 
     primary_provider = primary_provider_override or build_provider(primary_prov_name, primary_model)
@@ -536,6 +541,26 @@ def _run_post_primary_stages(
         )
         if backup_swaps:
             atomic_write_json(ev_dir / "backup_witness_swaps.json", {"swaps": backup_swaps})
+
+    run_zone_b_post_primary_levers(
+        settings=settings,
+        ev_dir=ev_dir,
+        target_pages=target_pages,
+        total_pdf_pages=total_pdf_pages,
+        primary_provider=primary_provider,
+        primary_provider_override=primary_provider_override,
+        complex_rescue_override=complex_rescue_override,
+        complex_route=complex_route,
+        rotated_pages=rotated_pages,
+        preflights=preflights,
+        page_records=page_records,
+        blocks_by_page=blocks_by_page,
+        system_prompt=system_prompt,
+        extract_prompt=extract_prompt,
+        ledger=ledger,
+        use_batch=use_batch,
+        logger=logger,
+    )
 
     adjudications: list[dict[str, Any]] = []
     complex_prov_name, complex_model = complex_route

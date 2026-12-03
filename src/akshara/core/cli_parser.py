@@ -102,6 +102,21 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_ext.add_argument("--batch", action="store_true", help="Use Batch API (Gemini or Anthropic, 50%% discount)")
     p_ext.add_argument("--book-map", action="store_true", help="Run global PDF BookMap survey via Gemini Files API")
+    p_ext.add_argument(
+        "--route-neon",
+        action="store_true",
+        help="Escalate non-Latin/diacritic-dense pages to complex_rescue_model via TRIGGER_NEON_V1 (D96)",
+    )
+    p_ext.add_argument(
+        "--crop-span-check",
+        action="store_true",
+        help="Run 1:1 native-pixel minimal span-level crop verification via CROP_SPAN_CHECK_V1 (D96)",
+    )
+    p_ext.add_argument(
+        "--crop-span-model",
+        default=None,
+        help="Optional model override for --crop-span-check (e.g. gemini-4-hydrogen or gemini-4-neon)",
+    )
     p_ext.add_argument("--max-workers", type=int, default=None)
     p_ext.add_argument("--cost-ceiling-usd", type=float, default=None)
     p_ext.add_argument("--set-active", action="store_true", help="Pin this canonical run as active_run_id in book.toml")

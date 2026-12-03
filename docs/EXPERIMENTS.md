@@ -279,9 +279,8 @@ Isolated 12-page Modern English panel across 6 volumes (`1891–1925`, `~3,627` 
    pages where Hydrogen and Flash disagree most.
 2. Tables: no lever helped. Hydrogen leads on the exam but not on 20 real table pages (E5); Flash's remaining
    weakness is merging section-head rows into data rows. Next: a prompt or check aimed at that, measured.
-3. A zoomed re-read limited to non-Latin blocks (both crop levers helped those pages) — test alone, confirm on
-   held-out.
-4. Hydrogen at thinking "medium" (only low and high were tried).
+3. A zoomed re-read limited to non-Latin blocks (both crop levers helped those pages) — **tested & promoted as `CROP_SPAN_CHECK_V1` in `E13`/`D96`** (`95–97%` `TP/(TP+FP)`, `86%` strict on locked held-out using minimal anchored span edits instead of whole-block overwrites).
+4. Hydrogen at thinking "medium" (only low and high were tried) — **tested & permanently rejected in `E13`/`D96`** (`+23` added-mark hypercorrection regressions, worse `S0` `+2/-5`, only `+17` net substantive fixes on tuning).
 5. A hyphenation metric, so wrong joins are scored again.
 8. Answer-key audit (D19, free): (a) numbered inscription/manuscript lines are keyed `verse` on Palas pp. 48, 51,
    66, 79 but `list_item` on p. 81, and readers split between `blockquote`, `body`, `list_item`; the prompt has no
@@ -312,3 +311,4 @@ Isolated 12-page Modern English panel across 6 volumes (`1891–1925`, `~3,627` 
 - 2026-11-19: E10 Gemini 4 Neon full 54-page exam ($5.24) and Gemini Decision 1 probe ($0.015) recorded (§6.8); D36.
 - 2026-11-29: E11 32-page Flash (`low`/`medium`/prompt) vs Hydrogen vs Flash+Hydrogen Diff-Audit vs NVIDIA OCR/VL stress bake-off ($2.44) recorded (§6.9); 3-bucket `reader_profile` routing (`english_prose`, `english_prose_audited`, `historic_print`) codified in D89.
 - 2026-11-29: E12 12-page Claude single-page Modern English Books bake-off ($1.77) recorded (§6.10); 0 omissions in single-page mode, Opus `low` led fidelity (91.7% ZDEP, $0.0229/p Batch), default Flash routing kept.
+- 2026-12-03: E13 6-book unseen 48-page Zone B bake-off (`_zone_b_hard_unseen_20261203`, `$9.6429` total; D74 `PASS_WITH_CAVEATS`, `9/10` visual spot-check): rejected `g4-hydrogen medium` (`23` added-mark hypercorrections) and full-page Claude diff-audits (`21%`/`58%` prec); confirmed & promoted opt-in `TRIGGER_NEON_V1` (`+102` net on locked held-out at `45.8%` pages, `$0.0080/net` post-A) and `CROP_SPAN_CHECK_V1` (`95.0–96.9%` `TP/(TP+FP)` / `86%` strict on `69` native 1:1 held-out crops) in `D96`.

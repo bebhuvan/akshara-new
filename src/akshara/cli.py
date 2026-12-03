@@ -196,6 +196,14 @@ def _cmd_extract(args: argparse.Namespace, repo: RepoPaths) -> int:
         run_book.extraction_overrides["thinking_level"] = args.thinking_level.strip().lower()
     if args.service_tier:
         run_book.extraction_overrides["service_tier"] = args.service_tier.strip().lower()
+    if getattr(args, "route_neon", False):
+        run_book.extraction_overrides["enable_neon_routing"] = True
+    if getattr(args, "crop_span_check", False):
+        run_book.extraction_overrides["enable_crop_span_check"] = True
+    if getattr(args, "crop_span_model", None):
+        cs_prov, cs_name = _split_provider_model(args.crop_span_model)
+        run_book.extraction_overrides["crop_span_provider"] = cs_prov
+        run_book.extraction_overrides["crop_span_model"] = cs_name
     run_dir = repo.run_dir(args.book_id, args.run_id, kind=args.kind)
     run_extraction_pipeline(
         run_book,

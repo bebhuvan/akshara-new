@@ -8,6 +8,18 @@
 
 ---
 
+## 2026-12-03 — Zone B Hard Unseen 6-Book Bake-Off (`_zone_b_hard_unseen_20261203`, 48 pp., `$9.6429` total; D74 `PASS_WITH_CAVEATS`)
+- **Question**: On 6 genuinely unseen, `_jp2.zip`-verified hard books (`epig1894`, `john1852`, `grier1885`, `trade1913`, `fran1782`, `halh1776`; 24 tuning / 24 locked held-out), which Zone B levers (`g4-hydrogen medium`, routed `g4-neon`, Claude Sonnet/Opus 5.5 diff-audits, 1:1 native-pixel span-level crop checks) beat `g4-hydrogen (low, Batch)` on blind-adjudicated `S0–S2` errors eliminated per dollar?
+- **Stage 1 Tuning (`24` pp., `794/794` blind items, `$5.7827`: `$4.9229` Gemini + `$0.8598` Anthropic)**:
+  - **Rejected**: `arm_b` (`g4-hydrogen medium`, `$1.0418`, `1.58×`): only `+17` net substantive (`+80/-63`, raw `+76` incl. table leader-dots), worse `S0` (`+2/-5`), **`23` added-mark hypercorrection regressions**; `arm_d1` (`claude-sonnet-5-5` full-page audit, `$0.2111`): `21.2%` prec (`7 TP / 26 FP`); `arm_d2` (`claude-opus-5-5` full-page audit, `$0.3873`): `57.7%` prec (`15 TP / 11 FP`, `$0.0968/net`); `arm_e2` (`claude-opus-5-5` 1:1 crops, `$0.2614`): `77.3%` `TP/(TP+FP)` (`60.7%` strict, `+12` net, beaten by Gemini crops).
+  - **Frozen (`stage1_freeze.json` before `held_out`)**: `TRIGGER_NEON_V1` (`non_latin >= 20 OR non_long_s_diacritic_share >= 1.5%`) routed `12/24` pages (`+141` net `+151/-10`, `$0.0057/net` post-A; unrouted `-39` raw / `+3` excl. leader-dots); `CROP_SPAN_CHECK_V1` (`62` 1:1 crops, minimal `{"old","new"}` edits) hit `89.7%`/`70.3%` (`arm_e0`, `+23` net, `$0.3108`) and `91.5%`/`75.0%` (`arm_e1`, `+49` net, `0` added-mark FP, `$0.7637`).
+- **Stage 2 Locked Held-Out (`24` pp., `478/478` blind items, `$3.8602` Gemini; D74 `9/10` visual agreement, `0` leakage)**:
+  - `TRIGGER_NEON_V1` routed `11/24` (`45.8%`) pages -> **`+102` net (`+110/-8`, `S0 +4/-0`, `0` added-mark regressions, `$0.0080/net` post-A / `$0.0046/net` replace)**, beating unrouted `arm_c` (`+59` net, `+$1.0603`) on both quality and cost by avoiding Neon's 50-row `S0` column-pipe split on `trade1913_l0040` (`unrouted: -43` raw, `+6` excl. that split).
+  - `CROP_SPAN_CHECK_V1` (`69` native 1:1 crops, `0` downscaled): `arm_e0` (`$0.2938`, `$0.0043/c`) **`95.0%`** `TP/(TP+FP)` (`86.4%` strict, `+18` net); `arm_e1` (`$0.6711`, `$0.0097/c`) **`96.9%`** `TP/(TP+FP)` (`86.1%` strict, `+30` net, `0` added-mark FP), incl. `3 TP / 0 FP` table digit fixes.
+- **Decision**: Keep `g4-hydrogen (low, Batch)` default; permanently reject `g4-hydrogen medium` and full-page Claude diff-audits; recommend promoting `TRIGGER_NEON_V1` page-level escalation and `CROP_SPAN_CHECK_V1` minimal span-level 1:1 crop verification (full report & D74 caveats in `workspace/experiments/_zone_b_hard_unseen_20261203/REPORT.md`).
+
+---
+
 ## 2026-11-30 — 4-Book `gemini-4-hydrogen --batch` Re-Run (`g4-hydrogen-batch-v1`, 1,002 Extracted pp., `$14.8352` Gemini)
 - **Question**: After verifying all 4 Archive.org JP2 `.originals.pdf` witnesses (`triage-pdf` clean, `C2`, `400.0–500.9` DPI, `0` MRC derivatives, `0` missing leaves) and catching silent Sonnet folio/digit slips, how do clean `gemini-4-hydrogen --batch` (`low`) canonical runs compare against `sonnet55-batch-v1`?
 - **Setup & Run ID (`g4-hydrogen-batch-v1`, `--set-active`)**: `0` failures, `0` fallbacks (`100%` `gemini-4-hydrogen`), `0` blind-totals disagreements on Gokhale/Morison/Visvesvaraya (`1` on Lees-Smith), `validate-edition --all --strict-shelf` `76/76` OK, `akshara doctor` `ok: true`:
