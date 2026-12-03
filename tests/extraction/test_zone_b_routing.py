@@ -356,3 +356,57 @@ def test_zone_b_routing_enforces_cost_ceiling_and_records_billed_errors(tmp_path
     )
     assert res_err["escalated_errors"] == 1
     assert roomy_ledger.total_spent_usd == 0.06
+
+
+def test_crop_span_check_blocks_margin_deletions_toc_duplicates_and_high_rewrites() -> None:
+    blocks = [
+        _prose_block("p0016-b0036", "XLVIII. THE ADVENTURES OF ALPHÛ AND SHARPHÛ . 274"),
+        _prose_block("p0016-b0037", "XLIX. OF THE SON WHO REPROVED HIS FATHER . 300"),
+        _prose_block("p0118-b0012", "<sup>1</sup> That is, <i>The Cave of Gandghar</i>.", btype="footnote"),
+        _prose_block("p0258-b0009", "He pierced his ears and put the <i>mundrâ</i> (stone earrings) in them."),
+    ]
+    edits = [
+        # 1. Blank-margin bbox drift tries to delete whole footnote -> must reject
+        {
+            "old": "<sup>1</sup> That is, <i>The Cave of Gandghar</i>.",
+            "new": "",
+            "category": "hallucination",
+            "reason": "crop image is completely blank",
+        },
+        # 2. 1-line TOC bbox shift tries to overwrite XLVIII with adjacent XLIX -> must reject
+        {
+            "old": "XLVIII. THE ADVENTURES OF ALPHÛ AND SHARPHÛ . 274",
+            "new": "XLIX. OF THE SON WHO REPROVED HIS FATHER . 300",
+            "category": "word_sub",
+            "reason": "shifted crop shows next TOC line",
+        },
+        # 3. High-rewrite (>35% char change covering >=60% of block) -> must reject
+        {
+            "old": "XLVIII. THE ADVENTURES OF ALPHÛ AND SHARPHÛ . 274",
+            "new": "L. ENTIRELY DIFFERENT CHAPTER TITLE HERE . 999",
+            "category": "word_sub",
+            "reason": "mismatched crop",
+        },
+        # 4. Legitimate surgical diacritic edit -> must apply
+        {
+            "old": "<i>mundrâ</i>",
+            "new": "<i>muṇdrâ</i>",
+            "category": "diacritic",
+            "reason": "underdot under n",
+        },
+    ]
+    updated, log = apply_anchored_span_edits(
+        blocks,
+        ("p0016-b0036", "p0118-b0012", "p0258-b0009"),
+        edits,
+    )
+    assert [e["status"] for e in log] == [
+        "skipped_empty_replacement",
+        "skipped_adjacent_duplicate",
+        "skipped_high_rewrite",
+        "applied",
+    ]
+    assert updated[0]["plain_text"] == "XLVIII. THE ADVENTURES OF ALPHÛ AND SHARPHÛ . 274"
+    assert "Cave of Gandghar" in updated[2]["plain_text"]
+    assert "muṇdrâ" in updated[3]["plain_text"]
+

@@ -8,6 +8,16 @@
 
 ---
 
+## 2026-12-03 — Swynnerton 1908 First Full-Book `D96` Production Run (`$11.4980`) & `CROP_SPAN_CHECK_V1` Guardrail Hardening (`$0.00`)
+- **Question**: How do `TRIGGER_NEON_V1` (`--route-neon`) and `CROP_SPAN_CHECK_V1` (`--crop-span-check`) behave on a full 512-page unseen archival book (*Romantic Tales from the Panjab, with Indian Nights' Entertainment*, 1908, `romantictalesfro00swyniala` 400 PPI + `romantictalesfro00char` backup)?
+- **Run (`g4-hydrogen-d96-batch-v1`, `$11.4980` <= `$14.00` cap)**: `508` extracted (`466` Hydrogen + `42` Neon), `4` blank, `0` failed, `5,695` blocks (`page_extract_batch` `$8.9821`, `neon_routing` `$1.6127`, `crop_span_check` `$0.8581`, `continuation_arbiter_batch` `$0.0329`, `primary_quality_retry` `$0.0122`).
+- **Audit Findings**:
+  - `TRIGGER_NEON_V1` (`42/42` pages): clean win, `0` regressions.
+  - `CROP_SPAN_CHECK_V1` (`311` crops via `gemini-4-hydrogen`, `17` edits applied): caught genuine ink (`muṇdrâ`, `õn`, punctuation) **but produced `9/17` false positives** — `2` whole-block deletions (`p0118` footnote, `p0148` paragraph) from blank-margin `bbox_2d` drift, `2` TOC row overwrites (`p0016` XLVIII→XLIX, `p0017` LXXV→LXXVI) from 1-line `bbox_2d` shift, and `5` Hydrogen diacritic-strip FPs (`CANÎSARA`, `Khîr`, `Îsara`, `Panjáb`, `bhángh`). All 9 reverted via `corrections/canonical.json`; `6` authentic 1908 print variants/errata (incl. p. 430 printer-omitted `¹` on `BUSSANT`) logged in `scan_checks/2026-12-03.json` -> **`97.0 / 100`**, `validate-edition` PASS (`TEI RelaxNG` + `EPUBCheck` `0` errors), `doctor` clean (`77` compiled books).
+- **Hardening Landed (`$0.00`)**: Added `skipped_empty_replacement`, `skipped_block_emptied`, `skipped_adjacent_duplicate`, and `skipped_high_rewrite` (`>=60%` coverage & `<0.65` similarity) guards in `src/akshara/extraction/zone_b_routing.py`, defaulted `--crop-span-model` to `gemini-4-neon` (from `complex_route`) in `zone_b_routing.py` & `pipeline.py`, and added regression tests (`tests/extraction/test_zone_b_routing.py`, `20/20` passing, `ruff`/`ty`/`size-budget`/`exam` guard green).
+
+---
+
 ## 2026-12-03 — Zone B Hard Unseen 6-Book Bake-Off (`_zone_b_hard_unseen_20261203`, 48 pp., `$9.6429` total; D74 `PASS_WITH_CAVEATS`)
 - **Question**: On 6 genuinely unseen, `_jp2.zip`-verified hard books (`epig1894`, `john1852`, `grier1885`, `trade1913`, `fran1782`, `halh1776`; 24 tuning / 24 locked held-out), which Zone B levers (`g4-hydrogen medium`, routed `g4-neon`, Claude Sonnet/Opus 5.5 diff-audits, 1:1 native-pixel span-level crop checks) beat `g4-hydrogen (low, Batch)` on blind-adjudicated `S0–S2` errors eliminated per dollar?
 - **Stage 1 Tuning (`24` pp., `794/794` blind items, `$5.7827`: `$4.9229` Gemini + `$0.8598` Anthropic)**:

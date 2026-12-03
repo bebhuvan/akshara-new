@@ -1,0 +1,148 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "romantic-tales-panjab-swynnerton-1908",
+  "pages": {
+    "121": {
+      "page_number": 121,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d86684fda33edf6a7f2c98af768abc1cda5371579f467e902d887f9bed7408ad",
+      "page_text_sha256": "7283e1c62f562f7ab9d83f687b09872ddeeb9e6e3ec5fc2c7fd05d4d1b331011",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-12-03T11:30:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-12-03",
+        "base_run_id": "g4-hydrogen-d96-batch-v1",
+        "verifications_sha256": "5bdf2060f7ec232bb6e4d323dcca027d9e2c8957392d5305b5effc9771fd7e5f",
+        "reread_block_ids": [
+          "p0121-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0121-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "156": {
+      "page_number": 156,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a13fabd5c371d0ccd6dffdaf239f10233a3b68fb68f7d63743e81f55f2a57d9e",
+      "page_text_sha256": "95f615ed65b66f559b6aa9ea1a54e20ab45fa1f63d371cb5bda33dd9242d8012",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-12-03T11:30:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-12-03",
+        "base_run_id": "g4-hydrogen-d96-batch-v1",
+        "verifications_sha256": "5bdf2060f7ec232bb6e4d323dcca027d9e2c8957392d5305b5effc9771fd7e5f",
+        "reread_block_ids": [
+          "p0156-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0156-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "171": {
+      "page_number": 171,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "87e8317d8e610307e5d5134f1713fe828525b1c12c504b94f8784c3fd5354255",
+      "page_text_sha256": "20925f8315e10bac57a972a99c04abfee6ff0fd478121990f5892dcdb81a9273",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-12-03T11:30:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-12-03",
+        "base_run_id": "g4-hydrogen-d96-batch-v1",
+        "verifications_sha256": "5bdf2060f7ec232bb6e4d323dcca027d9e2c8957392d5305b5effc9771fd7e5f",
+        "reread_block_ids": [
+          "p0171-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0171-b0010"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "195": {
+      "page_number": 195,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "2505752ce9db8b7be92b457deccde596b5c0ecf8f0ec1b924e525484f2ac2725",
+      "page_text_sha256": "0f84dab05423079e5336c50dd8c98bf190407aed785b460dbfd43be4d99a0c9d",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-12-03T11:30:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-12-03",
+        "base_run_id": "g4-hydrogen-d96-batch-v1",
+        "verifications_sha256": "5bdf2060f7ec232bb6e4d323dcca027d9e2c8957392d5305b5effc9771fd7e5f",
+        "reread_block_ids": [
+          "p0195-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0195-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "293": {
+      "page_number": 293,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "827736a7b004c323359d62bd1ad8944b46db8e4ea3dc287d5a835f2f12525ceb",
+      "page_text_sha256": "5277cde8ea3e4c75ab15434ceb7107204058e05f881ae3734bf7f3ac09eb3595",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-12-03T11:30:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-12-03",
+        "base_run_id": "g4-hydrogen-d96-batch-v1",
+        "verifications_sha256": "5bdf2060f7ec232bb6e4d323dcca027d9e2c8957392d5305b5effc9771fd7e5f",
+        "reread_block_ids": [
+          "p0293-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0293-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "430": {
+      "page_number": 430,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "bf80b974b1c0ada06ae91c137d1fd6c3f77b4e1c006aaccfd058ae8a0e1969cf",
+      "page_text_sha256": "73ed7ea36ccb7e2f1de818fd0dcc6bcb8cedec2c4fbeddcd49691c36e074252d",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-12-03T11:30:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-12-03",
+        "base_run_id": "g4-hydrogen-d96-batch-v1",
+        "verifications_sha256": "5bdf2060f7ec232bb6e4d323dcca027d9e2c8957392d5305b5effc9771fd7e5f",
+        "reread_block_ids": [
+          "p0430-b0010"
+        ],
+        "confirmed_block_ids": [],
+        "verdicts": [
+          "printed_erratum"
+        ]
+      }
+    }
+  }
+}

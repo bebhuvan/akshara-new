@@ -1,0 +1,26 @@
+[book]
+book_id = "romantic-tales-panjab-swynnerton-1908"
+title = "Romantic Tales from the Panjab, with Indian Nights' Entertainment"
+subtitle = ""
+authors = ["Charles Swynnerton"]
+publication_year = 1908
+imprint = "London: Archibald Constable and Company Ltd"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-d96-batch-v1"
+
+[source]
+archive_id = "romantictalesfro00swyniala"
+backup_archive_ids = ["romantictalesfro00char"]
+source_pdf = "sources/romantic-tales-panjab-swynnerton-1908.originals.pdf"
+source_pdf_sha256 = "7e4efb8611a606be2498b0779ec6b3d1ca9bfebe2ab4f4f5d340ab21a7acc7af"
+
+[taxonomy]
+period_covered = "Traditional Panjabi folklore (collected late 19th century)"
+regions = ["Punjab", "North-West Frontier", "Northern India"]
+subjects = ["folklore", "punjab", "oral_tradition", "folktales", "indian_literature"]
+
+[extraction]
+# Circumflex transliteration (Sâhibôh, Mîrza Khân, tâlî, sîsam) across prose, verse, and footnotes.
+reader_profile = "transliteration"

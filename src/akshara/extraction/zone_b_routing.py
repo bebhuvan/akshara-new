@@ -11,6 +11,7 @@ Backed by the 6-book unseen 48-page bake-off (E13 / D96):
 
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import unicodedata
@@ -296,7 +297,13 @@ def _has_balanced_inline_tags(text: str) -> bool:
     return not stack
 
 
-def _apply_edit_to_prose_block(blk: dict[str, Any], old_s: str, new_s: str) -> tuple[dict[str, Any] | None, str]:
+def _apply_edit_to_prose_block(
+    blk: dict[str, Any],
+    old_s: str,
+    new_s: str,
+    *,
+    peer_plains: set[str] | None = None,
+) -> tuple[dict[str, Any] | None, str]:
     tagged = str(blk.get("tagged_text") or blk.get("plain_text") or "")
     hits = tagged.count(old_s)
     if hits == 0:
@@ -307,6 +314,20 @@ def _apply_edit_to_prose_block(blk: dict[str, Any], old_s: str, new_s: str) -> t
     if not _has_balanced_inline_tags(updated_raw):
         return None, "skipped_invalid_tags"
     canonical, plain, spans = parse_tagged_text(updated_raw)
+    if not plain.strip():
+        return None, "skipped_block_emptied"
+    _, old_plain, _ = parse_tagged_text(old_s)
+    _, new_plain, _ = parse_tagged_text(new_s)
+    orig_plain = str(blk.get("plain_text") or "").strip()
+    if peer_plains and len(plain.strip()) >= 12 and plain.strip() in peer_plains:
+        return None, "skipped_adjacent_duplicate"
+    if (
+        len(old_plain.strip()) >= 12
+        and orig_plain
+        and (len(old_plain.strip()) / max(1, len(orig_plain))) >= 0.60
+        and difflib.SequenceMatcher(None, old_plain.strip(), new_plain.strip()).ratio() < 0.65
+    ):
+        return None, "skipped_high_rewrite"
     return {
         **blk,
         "tagged_text": canonical,
@@ -333,6 +354,8 @@ def _apply_edit_to_table_row(blk: dict[str, Any], old_s: str, new_s: str) -> tup
     if not _has_balanced_inline_tags(updated_cell):
         return None, "skipped_invalid_tags"
     canonical, plain, _ = parse_tagged_text(updated_cell)
+    if not plain.strip():
+        return None, "skipped_block_emptied"
     cells[target_idx]["text"] = canonical.strip()
     cells[target_idx]["plain_text"] = plain.strip()
     row_tagged = " | ".join(str(c.get("text") or "") for c in cells)
@@ -364,6 +387,17 @@ def apply_anchored_span_edits(
         if not old_s or old_s == new_s:
             audit_log.append({"old": old_s, "new": new_s, "category": cat, "status": "skipped_noop"})
             continue
+        if not new_s:
+            audit_log.append(
+                {
+                    "old": old_s,
+                    "new": new_s,
+                    "category": cat,
+                    "reason": reason,
+                    "status": "skipped_empty_replacement",
+                }
+            )
+            continue
 
         # Count occurrences across all target blocks to guarantee global uniqueness in crop
         candidate_indices: list[int] = []
@@ -388,7 +422,12 @@ def apply_anchored_span_edits(
         if blk.get("type") == "table_row":
             new_blk, status = _apply_edit_to_table_row(blk, old_s, new_s)
         else:
-            new_blk, status = _apply_edit_to_prose_block(blk, old_s, new_s)
+            peer_plains = {
+                str(other.get("plain_text") or "").strip()
+                for j, other in enumerate(updated)
+                if j != b_idx and str(other.get("plain_text") or "").strip()
+            }
+            new_blk, status = _apply_edit_to_prose_block(blk, old_s, new_s, peer_plains=peer_plains)
         if new_blk is not None and status == "applied":
             updated[b_idx] = new_blk
         audit_log.append(
@@ -784,12 +823,17 @@ def run_zone_b_post_primary_levers(
             )
 
     if settings.get("enable_crop_span_check", False) and not ledger.cancelled_event.is_set():
-        crop_prov_name = str(settings.get("crop_span_provider") or getattr(primary_provider, "name", "") or "gemini")
-        crop_model_name = str(settings.get("crop_span_model") or primary_model or "gemini-4-hydrogen")
+        c_prov, c_model = complex_route
+        crop_prov_name = str(settings.get("crop_span_provider") or c_prov or "gemini")
+        crop_model_name = str(settings.get("crop_span_model") or c_model or "gemini-4-neon")
         crop_provider = (
-            primary_provider
-            if primary_provider_override is not None or crop_model_name == primary_model
-            else build_provider(crop_prov_name, crop_model_name)
+            complex_rescue_override
+            if complex_rescue_override is not None and not settings.get("crop_span_model")
+            else (
+                primary_provider
+                if primary_provider_override is not None or crop_model_name == primary_model
+                else build_provider(crop_prov_name, crop_model_name)
+            )
         )
         crop_summary = run_crop_span_check(
             crop_provider=crop_provider,

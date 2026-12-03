@@ -1,0 +1,53 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "romantic-tales-panjab-swynnerton-1908",
+  "check_id": "scan-check-2026-12-03",
+  "base_run_id": "g4-hydrogen-d96-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-12-03T11:30:00+00:00",
+  "method": "Full-page 300-DPI and review-sheet 400-DPI crop visual verification against romantictalesfro00swyniala originals PDF.",
+  "checks": [
+    {
+      "page_number": 121,
+      "block_id": "p0121-b0003",
+      "token": "TILYAR",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0004.webp confirms all-caps heading prints unaccented 'TILYAR'."
+    },
+    {
+      "page_number": 156,
+      "block_id": "p0156-b0011",
+      "token": "KOKLA",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0006.webp confirms all-caps heading prints unaccented 'KOKLA'."
+    },
+    {
+      "page_number": 171,
+      "block_id": "p0171-b0010",
+      "token": "Rawal",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0007.webp confirms italic provenance note prints unaccented 'Rawal Pindi District'."
+    },
+    {
+      "page_number": 195,
+      "block_id": "p0195-b0004",
+      "token": "BANEYR",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0008.webp confirms all-caps heading prints unaccented 'BANEYR'."
+    },
+    {
+      "page_number": 293,
+      "block_id": "p0293-b0004",
+      "token": "BANEYRWAL",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0014.webp confirms all-caps heading prints unaccented 'BANEYRWAL'."
+    },
+    {
+      "page_number": 430,
+      "block_id": "p0430-b0010",
+      "token": "footnote_marker_mismatch:1",
+      "verdict": "printed_erratum",
+      "note": "Full-page 300-DPI render page_0430.png confirms original 1908 Constable printer omitted superscript 1 on 'BUSSANT' in the chapter heading while printing footnote 1 ('The accent in \"Bussant\" is on the second syllable (pronounce Bussùnt).') at bottom."
+    }
+  ]
+}

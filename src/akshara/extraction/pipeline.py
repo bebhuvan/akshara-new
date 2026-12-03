@@ -245,8 +245,8 @@ def _resolve_pipeline_providers(
         if tert_model:
             priced_routes.append((tert_prov_name, tert_model))
         if settings.get("enable_crop_span_check", False):
-            cs_prov = str(settings.get("crop_span_provider") or primary_prov_name)
-            cs_model = str(settings.get("crop_span_model") or primary_model or "gemini-4-hydrogen")
+            cs_prov = str(settings.get("crop_span_provider") or complex_prov_name)
+            cs_model = str(settings.get("crop_span_model") or complex_model or "gemini-4-neon")
             priced_routes.append((cs_prov, cs_model))
         ensure_priced_routes(priced_routes, root=str(repo.root))
 

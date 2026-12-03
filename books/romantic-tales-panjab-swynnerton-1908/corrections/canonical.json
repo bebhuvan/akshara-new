@@ -1,0 +1,94 @@
+{
+  "version": "correction-v2",
+  "book_id": "romantic-tales-panjab-swynnerton-1908",
+  "corrections": [
+    {
+      "correction_id": "manual-p0016-b0020-canisara",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0020",
+      "anchor_text": "XXXII. THE ADVENTURES OF ÎSARA AND CANISARA . 221",
+      "op": "set_text",
+      "replacement_tagged_text": "XXXII. THE ADVENTURES OF ÎSARA AND CANÎSARA . 221",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page 300-DPI render page_0016.png confirms printed 'CANÎSARA' with circumflex; reverts CROP_SPAN_CHECK_V1 hydrogen false-positive diacritic strip.",
+      "created_at": "2026-12-03T11:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0016-b0036-toc-xlviii",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0036",
+      "anchor_text": "XLIX. OF THE SON WHO REPROVED HIS FATHER . 300",
+      "op": "set_text",
+      "replacement_tagged_text": "XLVIII. THE ADVENTURES OF ALPHÛ AND SHARPHÛ . 274",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page 300-DPI render page_0016.png confirms TOC line XLVIII; reverts CROP_SPAN_CHECK_V1 1-line bbox shift overwrite.",
+      "created_at": "2026-12-03T11:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0017-b0027-toc-lxxv",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0027",
+      "anchor_text": "LXXVI. STORY OF THE WEAVER AND THE PRIEST . 401",
+      "op": "set_text",
+      "replacement_tagged_text": "LXXV. OF THE WILD DOG OF PÎHÛR . . . 400",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page 300-DPI render page_0017.png confirms TOC line LXXV; reverts CROP_SPAN_CHECK_V1 1-line bbox shift overwrite.",
+      "created_at": "2026-12-03T11:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0118-b0012-restore-fn",
+      "page_number": 118,
+      "block_id_hint": "p0118-b0012",
+      "anchor_text": "",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> That is, <i>The Cave of Gandghar</i>.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page 300-DPI render page_0118.png confirms printed footnote 1 at bottom of p. 98; reverts CROP_SPAN_CHECK_V1 blank-margin bbox deletion.",
+      "created_at": "2026-12-03T11:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0148-b0010-restore-para",
+      "page_number": 148,
+      "block_id_hint": "p0148-b0010",
+      "anchor_text": "",
+      "op": "set_text",
+      "replacement_tagged_text": "As soon as Laddan perceived Râja Hôdi, he ran deliberately in front of him and led his pursuer in the direction of Khêrimûrti, all the time feigning a lameness",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page 300-DPI render page_0148.png confirms printed final 3-line paragraph on p. 128; reverts CROP_SPAN_CHECK_V1 blank-margin bbox deletion.",
+      "created_at": "2026-12-03T11:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0225-b0014-khir",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0014",
+      "anchor_text": "1 Khir—rice boiled in milk, and sweetened with sugar, a favourite dish, especially at weddings. Here a proverb—The deed is done, the die is cast !",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> <i>Khîr</i>—rice boiled in milk, and sweetened with sugar, a favourite dish, especially at <i>weddings.</i> Here a proverb—The deed is done, the die is cast !",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page 300-DPI render page_0225.png confirms printed 'Khîr' with circumflex; reverts CROP_SPAN_CHECK_V1 hydrogen false-positive diacritic strip.",
+      "created_at": "2026-12-03T11:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0244-b0006-isara",
+      "page_number": 244,
+      "block_id_hint": "p0244-b0006",
+      "anchor_text": "“O Bâhnûshâh,” cried Isara, “thou model of honour and probity, hear and answer! Are you indebted in the sum of forty thousand rupees to the house of Îsara and Canîsara, or are you not?”",
+      "op": "set_text",
+      "replacement_tagged_text": "“O Bâhnûshâh,” cried Îsara, “thou model of honour and probity, hear and answer! Are you indebted in the sum of forty thousand rupees to the house of Îsara and Canîsara, or are you not?”",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0011.webp confirms printed 'cried Îsara,' with circumflex; reverts CROP_SPAN_CHECK_V1 hydrogen false-positive diacritic strip.",
+      "created_at": "2026-12-03T11:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0322-b0013-panjab-bhangh",
+      "page_number": 322,
+      "block_id_hint": "p0322-b0013",
+      "anchor_text": "1 The Mussalman cry to prayers in the Panjab is called the bhangh, and so is the crow of a cock.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> The Mussalman cry to prayers in the Panjáb is called the bhángh, and so is the crow of a cock.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0016.webp confirms printed 'Panjáb' and 'bhángh,' with acute accents; reverts CROP_SPAN_CHECK_V1 hydrogen false-positive diacritic strip.",
+      "created_at": "2026-12-03T11:30:00+00:00"
+    }
+  ]
+}
