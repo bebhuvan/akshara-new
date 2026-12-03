@@ -8,7 +8,7 @@ description: Run Loop 1 book digitization from discovery and source ingest throu
 Operating rules live in `AGENTS.md` §§B–E and `DECISIONS.md` (`D28`–`D30`, `D46`, `D61`, `D83`, `D89`–`D91`). Read live defaults from `AGENTS.md` §D7 and `CATALOG_STATUS.md` rather than assuming static model names.
 
 ## Strict Loop 1 Firewall (`AGENTS.md` §D5, `D83`)
-Touch only `books/<book_id>/` (`book.toml`, `scan_record.json`, `corrections/`, `human_pages/`, `scan_checks/`, `chapter_map.json`, `dossier.md`, `proof_ledger.json`) and `docs/LAB_NOTEBOOK.md` — never `src/akshara/`, `prompts/`, or `schemas/`. If a systemic pipeline defect blocks a book, verdict it `QUARANTINE_FOR_LOOP_2` and hand evidence to `akshara-change`.
+Touch only `books/<book_id>/` (`book.toml`, `scan_record.json`, `corrections/`, `human_pages/`, `scan_checks/`, `chapter_map.json`, `dossier.md`, `proof_ledger.json`) and `docs/LAB_NOTEBOOK.md` — never `src/akshara/`, `prompts/`, or `schemas/`. Preserve **100% diplomatic fidelity (`D4`, `D60`)**: never modernize authentic spelling or printer errata (log confirmed scan errata in `scan_checks/`, never write human `page_signoffs` by machine). If a systemic pipeline defect blocks a book, verdict it `QUARANTINE_FOR_LOOP_2` and hand evidence to `akshara-change`.
 
 ## 1. Rights, Registration & Source Fetch (`$0.00`)
 1. Confirm worldwide public-domain status and continuous-tone `_jp2.zip` + `_scandata.xml` availability in `../akshara_radar/CATALOG_MASTER.md` or `../akshara_radar/data/akshara_catalog.json` (avoid bitonal DLI/Google scans unless approved with a `D23` figures canary).

@@ -7,7 +7,8 @@ description: Audit Akshara's published editions for defects, output-first and ag
 
 Rules live in `AGENTS.md` §§A and C; schemas live in `schemas/book_ast.schema.json` and `schemas/page_extract_wire.schema.json`. Read current repo facts from `AGENTS.md`, `docs/HARD_WON_LESSONS.md`, the newest brief in `reviews/`, and `grep '^## D' DECISIONS.md` so you do not re-propose rejected ideas.
 
-## 1. Output-First, Scan-Backed Evidence
+## 1. Output-First, Scan-Backed Evidence (100% Diplomatic Fidelity)
+- **Preserve the historical print (`D4`, `D60`):** Never flag authentic archaic spelling (`shew`, `connexion`), long-`ſ`/ligatures (`æ`, `œ`), diacritics, or genuine printer/compositor typos and arithmetic errata as defects to "fix." If the scan literally prints it, it is faithful—recommend recording it in `scan_checks/`, never modernizing or correcting the historical source.
 - **Audit what readers actually see, not what code "should" do:** inspect `library/<collection>/<book_id>/book_ast.json` and rendered outputs (Typst PDF pages as PNGs, Web HTML, EPUB 3, One-Page HTML, `akshara passport`, `akshara review-plates`).
 - **Trap:** always read `run_id` from `book_ast.json` to locate `workspace/runs/<book_id>/<run_id>/ir/blocks.json` — never assume the newest run directory is active. Check `akshara doctor` and `git log` vs. edition timestamps to know whether `library/` matches current code/inputs.
 - **Never trust automated scores or block `type` alone:** a `100.0` rubric score with `0%` human proofing only means zero open flags; a detector that trusts block `type` misses mistyped text; no automated detector catches a figure caption attached to the wrong image.

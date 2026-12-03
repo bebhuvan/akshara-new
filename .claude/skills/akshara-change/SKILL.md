@@ -7,8 +7,10 @@ description: Land a fix, compiler/validator change, or Zone B prompt/model exper
 
 Rules live in `AGENTS.md` §§B–C, `DECISIONS.md` (`D38`, `D74`, `D92`), and `docs/EXPERIMENTS.md` §2. Read those files directly rather than relying on memory.
 
-## 1. Choose the Right Home (`AGENTS.md` §B2)
-Start only from a scan-confirmed finding (exact `book_id`, page, block, published vs. scan, and shelf count).
+## 1. Inviolable Guardrails & Choosing the Right Home (`AGENTS.md` §B2)
+- **100% diplomatic fidelity (`D4`, `D60`):** Never modernize spelling, smooth archaic typography (`ſ`, `æ`, `œ`, diacritics), "correct" historical printer errata/arithmetic, or drop text in `BookAST`, TEI, Markdown, or CSV. Reading-only conveniences (e.g., quote healing) belong strictly in `reading_edition.py`.
+- **Never corrupt provenance or trust:** Never forge/overwrite human `page_signoffs` in `proof_ledger.json`, never let `--kind experiment` overwrite `library/`, and never `git push`, merge to `main`, or delete `sources/`/`raw_pages/`/`ir/blocks.json` unattended.
+- Start only from a scan-confirmed finding (exact `book_id`, page, block, published vs. scan, and shelf count):
 - **Book correction (`< 3` books or page-specific extraction slip):** anchored op in `books/<book_id>/corrections/canonical.json` (`anchor_text >= 12` chars, character-conserving unless scan proves wrong ink).
 - **Always-true invariant (`AGENTS.md` §C2):** add/tighten validation + counter, then fix the cause.
 - **Heuristic (`>= 3` independent books):** state positive targets, negative leave-alone cases, and a sunset condition. No `book_id` branches, no content-word regex hacks, no Zone A -> Zone B imports.
