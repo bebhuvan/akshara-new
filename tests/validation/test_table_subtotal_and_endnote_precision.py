@@ -508,3 +508,187 @@ def test_benchmark_pack_tier_and_exam_line_wrap_hyphen_diagnostic(tmp_path: Path
     legacy_baseline.pop("line_wrap_hyphen_count", None)
     legacy_baseline.pop("line_wrap_hyphen_mismatch_rate", None)
     assert find_regressions(good_card, legacy_baseline) == []
+
+
+def test_all_causes_additive_vs_mean_and_per_col_average_subheaders() -> None:
+    # 1. Additive "All causes" sum row (imperial-gazetteer-of-india-vol-01-descriptive p. 560)
+    # must NOT be exempted as a mean summary, whereas "All ages" (p. 553) and intensive
+    # "All four districts" excess percentage (india-at-the-death-of-akbar p. 149) stay exempt.
+    p560 = [
+        _trow(
+            "p0560-b0006", "header", ["Cause of death.", "Bengal.", "Assam.", "Bombay.", "All India."], pnum=560, ro=1
+        ),
+        _trow("p0560-b0007", "data", ["Cholera", "2·9", "3·7", "1·5", "2·0"], pnum=560, ro=2),
+        _trow("p0560-b0008", "data", ["Small-pox", "0·2", "0·7", "0·2", "0·3"], pnum=560, ro=3),
+        _trow("p0560-b0009", "data", ["Fevers", "23·3", "18·0", "21·5", "20·3"], pnum=560, ro=4),
+        _trow("p0560-b0010", "data", ["Dysentery and diarrhoea", "5·0", "3·1", "1·8", "1·1"], pnum=560, ro=5),
+        _trow("p0560-b0011", "data", ["All other causes", "0·7", "5·9", "5·4", "6·4"], pnum=560, ro=6),
+        _trow("p0560-b0012", "total", ["All causes", "32·1", "31·4", "30·4", "30·1"], pnum=560, ro=7),
+    ]
+    assert validate_tables(p560) == []
+    corrupt_p560 = [
+        b
+        if b["block_id"] != "p0560-b0012"
+        else _trow("p0560-b0012", "total", ["All causes", "20·0", "31·4", "30·4", "30·1"], pnum=560, ro=7)
+        for b in p560
+    ]
+    assert any(
+        e.category == "table_total_mismatch" and e.block_id == "p0560-b0012" for e in validate_tables(corrupt_p560)
+    )
+
+    p553_mean = [
+        _trow("p0553-h1", "header", ["Age.", "India M.", "India F.", "England M."], pnum=553, ro=1),
+        _trow("p0553-d1", "data", ["Under 5", "128.8", "112.3", "61.5"], pnum=553, ro=2),
+        _trow("p0553-d2", "data", ["5—", "18.5", "18.9", "5.3"], pnum=553, ro=3),
+        _trow("p0553-d3", "data", ["10—", "11.1", "14.0", "2.9"], pnum=553, ro=4),
+        _trow("p0553-tot", "total", ["All ages . .", "40.6", "38.6", "18.0"], pnum=553, ro=5),
+    ]
+    assert not any(e.category == "table_total_mismatch" for e in validate_tables(p553_mean))
+
+    akbar_pct = [
+        _trow("ak-h1", "header", ["District.", "Excess percentage of Akbar's Revenue."], pnum=149, ro=1),
+        _trow("ak-d1", "data", ["Saharanpur", "112"], pnum=149, ro=2),
+        _trow("ak-d2", "data", ["Muzaffarnagar", "99"], pnum=149, ro=3),
+        _trow("ak-d3", "data", ["Meerut", "88"], pnum=149, ro=4),
+        _trow("ak-d4", "data", ["Bulandshahr", "86"], pnum=149, ro=5),
+        _trow("ak-tot", "total", ["All four districts", "96"], pnum=149, ro=6),
+    ]
+    assert validate_tables(akbar_pct) == []
+
+    # 2. Per-column "Average." subheader (naoroji-1887 p. 439): only cols {2, 4} are averages;
+    # sum cols {1, 3, 5} MUST remain strictly verified! Plus "Rough average." (p. 196) & negative wilson-1910 p. 53.
+    p439 = [
+        _trow(
+            "p0439-b0003",
+            "header",
+            ["Districts.", "Acres.", "Per Acre.", "Total quantity.", "Price per Re. 1.", "Total value."],
+            pnum=439,
+            ro=1,
+        ),
+        _trow("p0439-b0005", "data", ["1", "57,500", "645", "37,087,500", "72", "515,104"], pnum=439, ro=2),
+        _trow("p0439-b0006", "data", ["2", "101,184", "* 620", "62,734,080", "71·65", "875,562"], pnum=439, ro=3),
+        _trow("p0439-b0007", "data", ["3", "119,935", "* 680", "81,555,800", "72·34", "11,27,395"], pnum=439, ro=4),
+        _trow("p0439-b0037", "subheader", ["", "", "Average.", "", "Average.", ""], pnum=439, ro=5),
+        _trow(
+            "p0439-b0038",
+            "total",
+            ["Total......", "278,619", "645", "181,377,380", "72·00", "25,18,061"],
+            pnum=439,
+            ro=6,
+        ),
+    ]
+    assert validate_tables(p439) == []
+    bad_p439_variants: tuple[list[str | tuple[str, int, int]], ...] = (
+        ["Total......", "100,000", "645", "181,377,380", "72·00", "25,18,061"],
+        ["Total......", "278,619", "645", "80,000,000", "72·00", "25,18,061"],
+        ["Total......", "278,619", "645", "181,377,380", "72·00", "9,00,000"],
+    )
+    for bad_col_cells in bad_p439_variants:
+        corrupt = [
+            b if b["block_id"] != "p0439-b0038" else _trow("p0439-b0038", "total", bad_col_cells, pnum=439, ro=6)
+            for b in p439
+        ]
+        assert any(
+            e.category == "table_total_mismatch" and e.block_id == "p0439-b0038" for e in validate_tables(corrupt)
+        )
+
+    p196 = [
+        _trow("p0196-b0003", "header", ["No.", "Districts.", "Bajri.", "Sathi.", "Kupas."], pnum=196, ro=1),
+        _trow("p0196-b0005", "data", ["X.", "Prant of Husore", "", "1,020", ""], pnum=196, ro=2),
+        _trow("p0196-b0006", "data", ["", "Morassa", "680", "", ""], pnum=196, ro=3),
+        _trow("p0196-b0007", "data", ["106", "Dushkroee", "1,700", "1,360", "410"], pnum=196, ro=4),
+        _trow("p0196-b0008", "data", ["XI.", "Dholka", "270", "410", "200"], pnum=196, ro=5),
+        _trow("p0196-b0009", "total", ["", "Rough average.", "924", "912", "305"], pnum=196, ro=6),
+    ]
+    assert validate_tables(p196) == []
+
+    wilson_p53 = [
+        _trow("w-h", "header", ["Year ending 31st Dec.", "Wheat.", "Bajra.", "Gram.", "Jawar."], pnum=53, ro=1),
+        _trow("w-sh", "subheader", ["Averages.", "", "", "", ""], pnum=53, ro=2),
+        _trow("w-d1", "data", ["Eight years ending 1880", "2·09", "1·82", "1·72", "1·73"], pnum=53, ro=3),
+        _trow("w-d2", "data", ["Ten years ending 1890", "2·09", "1·86", "1·59", "1·61"], pnum=53, ro=4),
+        _trow("w-d3", "data", ["Ten years ending 1900", "2·73", "2·56", "2·27", "2·25"], pnum=53, ro=5),
+        _trow("w-tot", "total", ["Thirty-seven years ending 1909", "2·46", "2·18", "1·99", "1·93"], pnum=53, ro=6),
+    ]
+    assert validate_tables(wilson_p53) == []
+
+    # 3. Compound GBP_s_d mean summary (poverty-and-un-british-rule p. 85)
+    pov_p85 = [
+        _trow(
+            "p0085-b0013",
+            "header",
+            ["Years.", "£", "s.", "d.", "Years.", "£", "s.", "d.", "Years.", "£", "s.", "d."],
+            pnum=85,
+            ro=1,
+        ),
+        _trow(
+            "p0085-b0014",
+            "data",
+            ["1855", "3", "3", "0", "1860", "3", "18", "2", "1865", "3", "16", "2"],
+            pnum=85,
+            ro=2,
+        ),
+        _trow(
+            "p0085-b0015",
+            "data",
+            ["1856", "3", "11", "8", "1861", "3", "16", "2", "1866", "3", "16", "4"],
+            pnum=85,
+            ro=3,
+        ),
+        _trow(
+            "p0085-b0016",
+            "data",
+            ["1857", "3", "15", "3", "1862", "3", "18", "8", "1867", "3", "19", "1"],
+            pnum=85,
+            ro=4,
+        ),
+        _trow(
+            "p0085-b0017", "data", ["1858", "3", "11", "7", "1863", "4", "0", "6", "1868", "3", "6", "1"], pnum=85, ro=5
+        ),
+        _trow(
+            "p0085-b0018",
+            "data",
+            ["1859", "3", "13", "6", "1864", "3", "9", "8", "1869", "3", "7", "11"],
+            pnum=85,
+            ro=6,
+        ),
+        _trow("p0085-b0019", "data", ["", "", "", "", "", "", "", "", "1870", "3", "6", "6"], pnum=85, ro=7),
+        _trow(
+            "p0085-b0020",
+            "total",
+            ["Average.", "3", "11", "0", "Average.", "3", "16", "7", "Average.", "3", "12", "0"],
+            pnum=85,
+            ro=8,
+        ),
+    ]
+    assert validate_tables(pov_p85) == []
+    pov_out_of_range = [
+        b
+        if b["block_id"] != "p0085-b0020"
+        else _trow(
+            "p0085-b0020",
+            "total",
+            ["Average.", "99", "0", "0", "Average.", "3", "16", "7", "Average.", "3", "12", "0"],
+            pnum=85,
+            ro=8,
+        )
+        for b in pov_p85
+    ]
+    assert any(
+        e.category == "table_total_mismatch" and e.block_id == "p0085-b0020" for e in validate_tables(pov_out_of_range)
+    )
+    pov_as_total = [
+        b
+        if b["block_id"] != "p0085-b0020"
+        else _trow(
+            "p0085-b0020",
+            "total",
+            ["Total.", "3", "11", "0", "Total.", "3", "16", "7", "Total.", "3", "12", "0"],
+            pnum=85,
+            ro=8,
+        )
+        for b in pov_p85
+    ]
+    assert any(
+        e.category == "table_total_mismatch" and e.block_id == "p0085-b0020" for e in validate_tables(pov_as_total)
+    )

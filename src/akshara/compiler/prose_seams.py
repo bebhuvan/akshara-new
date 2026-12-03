@@ -406,6 +406,8 @@ def can_join_open_paragraph(
     btype = next_blk.get("type")
     if btype not in {"body", "blockquote"}:
         return False
+    if next_blk.get("_starts_ornamental_dropcap"):
+        return False
     bid = next_blk.get("block_id")
     explicit_join = (
         pjoin.get("verdict") == "join_same_paragraph" and pjoin.get("right_block_id") in {None, bid}

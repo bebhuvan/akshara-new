@@ -259,6 +259,14 @@ def plan_plate_leaf_captions(
             cbb = cap_geom[cb["block_id"]]
             cy0, cy1 = cbb[1], cbb[3]
             plain = re.sub(r"\s+", " ", str(cb.get("plain_text") or "")).strip()
+            ioas = sorted(
+                ((f, _raw_bbox_ioa(list(cbb), list(fig_geom[f["block_id"]]))) for f in fig_blks),
+                key=lambda item: item[1],
+                reverse=True,
+            )
+            if ioas and ioas[0][1] >= 0.30 and (len(ioas) == 1 or ioas[0][1] >= ioas[1][1] * 2.0):
+                result[ioas[0][0]["block_id"]].append(cb)
+                continue
             if polarity == "above":
                 eligible = [
                     f for f in fig_blks if fig_geom[f["block_id"]][3] > cy0 and fig_geom[f["block_id"]][1] >= cy0 - 40

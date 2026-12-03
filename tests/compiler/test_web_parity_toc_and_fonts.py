@@ -25,6 +25,7 @@ from akshara.compiler.house_type import (
 )
 from akshara.compiler.reading_edition import build_reading_edition, split_display_title
 from akshara.compiler.reading_html import chapter_html
+from akshara.compiler.reading_quotes import heal_running_quotes
 from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_hugo import render_hugo_edition
 from akshara.compiler.render_markdown import render_scholarly_markdown
@@ -843,3 +844,72 @@ def test_d74_toc_links_regressions_and_title_leaf_note_guard(tmp_path: Path) -> 
 
     val = validate_compiled_edition(ed_root, check_datasets=False)
     assert val["ok"], val["errors"]
+
+
+def test_heal_running_quotes_mid_sentence_emdash_caps_and_nested_guards() -> None:
+    # 1. Em-dash before lowercase running quote (history-of-british-india-mill-vol-1 p. 340)
+    mill_p340 = (
+        "Sir Francis Macnaghten says, “I have given,” he says, “some of "
+        "“the leading texts which relate to the law of contracts, and dependent upon ethics alone— "
+        "“upon principles which are universally admitted.”"
+    )
+    mill_healed, mill_n = heal_running_quotes(mill_p340)
+    assert "ethics alone— upon principles" in mill_healed, mill_healed
+    assert mill_n >= 2
+
+    # 2. Mid-sentence capitalized running quote without closing mark before next open (naoroji-1887 p. 267)
+    naoroji_p267 = (
+        "“Now, I well remember that in the debates in this House in 1853, "
+        "“when the renewal of the charter was under the consideration of Lord "
+        "“Aberdeen’s Government, my late noble friend Lord Monteagle com- "
+        "“plained that we practically excluded natives from "
+        "“the Civil Service of India.”"
+    )
+    naoroji_healed, naoroji_n = heal_running_quotes(naoroji_p267)
+    assert naoroji_healed.startswith("“Now,")
+    assert "of Lord Aberdeen’s Government" in naoroji_healed, naoroji_healed
+    assert "when the renewal" in naoroji_healed
+    assert naoroji_n == 4
+
+    # 3. Smaller deficit quotes in Court Minutes (eic-first-letter-book-1600-1619: oq=4, cq=1 & oq=6, cq=2)
+    eic_fn_small = (
+        "At a Court held on the 15th December, 1607, the governor and others “were "
+        "“intreated to Consider what Comissions and lres aswell from his ma<sup>tie</sup>: as from the "
+        "“Companie wilbe now convenient to be sent, And therevpon to cause the same, to be "
+        "“drawne and made readie” (<i>Court Minutes</i>)."
+    )
+    eic_h1, n1 = heal_running_quotes(eic_fn_small)
+    assert "“were intreated to Consider" in eic_h1
+    assert n1 == 3
+
+    eic_fn_six = (
+        "For the providing of bread “there is appointed to “goe to Dartmowthe w<sup>th</sup> "
+        "“capteine Iohn Davies ffor providing all things there.” Later we find committees appointed "
+        "“to make suyte to the Lord treasurer “for a lycence to transport provisions in the "
+        "“west countrey according to letters.”"
+    )
+    eic_h2, n2 = heal_running_quotes(eic_fn_six)
+    assert "“there is appointed to goe to Dartmowthe" in eic_h2
+    assert "Lord treasurer for a lycence" in eic_h2
+    assert n2 == 3
+
+    # 4. Negative leave-alone guards: genuine closed nested quotes MUST stay untouched!
+    island_voyage = (
+        "Sir Edward Michelborne appears to have served under the Earl of Essex in the “Island Voyage” "
+        "of 1597. The merchants expressed their desire to employ rather “men of note” for the “First Voyage” "
+        "than Court followers “whose employment was urged.”"
+    )
+    iv_healed, iv_n = heal_running_quotes(island_voyage)
+    assert "“Island Voyage”" in iv_healed
+    assert "“First Voyage”" in iv_healed
+    assert iv_n == 0
+
+    nested_titles = (
+        "Foxe recorded the decree in his “Book of Martyrs” and Strype repeated the phrase in “Annals” "
+        "when describing the realm called “India” by ancient geographers."
+    )
+    nt_healed, nt_n = heal_running_quotes(nested_titles)
+    assert "“Book of Martyrs”" in nt_healed
+    assert "“Annals”" in nt_healed
+    assert "“India”" in nt_healed
+    assert nt_n == 0

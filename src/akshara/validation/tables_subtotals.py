@@ -41,7 +41,7 @@ _INTENSIVE_COL_HEADER_RE = re.compile(
     re.IGNORECASE,
 )
 _MEAN_SUMMARY_LABEL_RE = re.compile(
-    r"^\s*(?:average|mean|all\s+[a-z0-9][a-z0-9\s\-]*)\b",
+    r"^\s*(?:average|rough\s+average|mean|all\s+ages)\b",
     re.IGNORECASE,
 )
 _CARRIED_OVER_LABEL_RE = re.compile(r"\b(?:carried\s+(?:over|forward)|carry\s+forward)\b", re.IGNORECASE)
@@ -91,6 +91,7 @@ class _ArithmeticSection:
     totals_block: dict[str, Any]
     totals_cells: list[str]
     force_mean_summary: bool = False
+    force_mean_cols: frozenset[int] = frozenset()
     has_continued_lead: bool = False
     single_subheader_start: int | None = None
 
@@ -147,6 +148,7 @@ def _split_chunk_sections(
         prior = slice_rows[:tot_pos]
         data_pairs: list[tuple[dict[str, Any], list[str]]] = []
         in_avg = False
+        avg_cols: set[int] = set()
         has_cont = False
         subhdr_positions: list[int] = []
         for idx, (blk, cells) in enumerate(prior):
@@ -154,10 +156,16 @@ def _split_chunk_sections(
                 sh_lbl = _first_label(cells)
                 if idx == 0 and _CONT_SUBHEADER_RE.search(sh_lbl):
                     has_cont = True
-                if _AVERAGES_SUBHEADER_RE.match(sh_lbl):
+                col_avgs = {c for c, val in enumerate(cells) if _AVERAGES_SUBHEADER_RE.match(val.strip())}
+                if cells and _AVERAGES_SUBHEADER_RE.match(cells[0].strip()) and not any(v.strip() for v in cells[1:]):
                     in_avg = True
+                    avg_cols.clear()
+                elif col_avgs:
+                    in_avg = False
+                    avg_cols.update(col_avgs)
                 elif sh_lbl:
                     in_avg = False
+                    avg_cols.clear()
                 subhdr_positions.append(len(data_pairs))
                 continue
             data_pairs.append((blk, cells))
@@ -177,6 +185,7 @@ def _split_chunk_sections(
             totals_block=tot_blk,
             totals_cells=tot_cells,
             force_mean_summary=in_avg,
+            force_mean_cols=frozenset(avg_cols),
             has_continued_lead=has_cont,
             single_subheader_start=single_sh,
         )
@@ -338,8 +347,21 @@ def validate_arithmetic_section(
     # 1. Detect compound pre-decimal currency, weight, and land-area multi-column groups
     triplet_cols = _detect_currency_subcolumns(header_rows, width, data_pairs=data_pairs, totals_cells=totals_cells)
     covered_subcols: set[int] = set()
+    row_is_mean = sec.force_mean_summary or bool(_MEAN_SUMMARY_LABEL_RE.match(_first_label(totals_cells)))
     for start_c, scheme in triplet_cols:
-        comp_items, comp_ok = _validate_compound_subcolumns(data_pairs, totals_block, totals_cells, start_c, scheme)
+        col_is_mean = (
+            row_is_mean
+            or (start_c in sec.force_mean_cols)
+            or (start_c > 0 and bool(_MEAN_SUMMARY_LABEL_RE.match(totals_cells[start_c - 1].strip())))
+        )
+        comp_items, comp_ok = _validate_compound_subcolumns(
+            data_pairs,
+            totals_block,
+            totals_cells,
+            start_c,
+            scheme,
+            is_mean_summary=col_is_mean,
+        )
         items.extend(comp_items)
         if comp_ok:
             covered_subcols.update(range(start_c, start_c + _COMPOUND_UNIT_SCHEMES[scheme][0]))
@@ -400,6 +422,7 @@ def validate_arithmetic_section(
             intensive_cols=intensive_cols,
             dec_comma_cols=dec_comma_cols,
             force_mean_summary=sec.force_mean_summary,
+            force_mean_cols=sec.force_mean_cols,
         )
     ]
 
@@ -414,6 +437,7 @@ def validate_arithmetic_section(
             intensive_cols=intensive_cols,
             dec_comma_cols=dec_comma_cols,
             force_mean_summary=sec.force_mean_summary,
+            force_mean_cols=sec.force_mean_cols,
         )
         if sub_only[1] == 0.0:
             readings.append(sub_only)
@@ -432,6 +456,7 @@ def validate_arithmetic_section(
             intensive_cols=intensive_cols,
             dec_comma_cols=dec_comma_cols,
             force_mean_summary=sec.force_mean_summary,
+            force_mean_cols=sec.force_mean_cols,
         )
         if outlay_only[1] == 0.0:
             readings.append(outlay_only)
@@ -447,6 +472,7 @@ def validate_arithmetic_section(
             intensive_cols=intensive_cols,
             dec_comma_cols=dec_comma_cols,
             force_mean_summary=sec.force_mean_summary,
+            force_mean_cols=sec.force_mean_cols,
         )
         bd = _judge_columns(
             data_rows[b_start:],
@@ -459,6 +485,7 @@ def validate_arithmetic_section(
             intensive_cols=intensive_cols,
             dec_comma_cols=dec_comma_cols,
             force_mean_summary=sec.force_mean_summary,
+            force_mean_cols=sec.force_mean_cols,
         )
         # When `b_start` closes a `--contd.` carry-over block followed by another detail+subtotal section,
         # `data_rows[:b_start]` is only a cross-page tail rather than an independent full-table sum.
@@ -597,6 +624,8 @@ def _validate_compound_subcolumns(
     totals_cells: list[str],
     start_col: int,
     scheme: str,
+    *,
+    is_mean_summary: bool = False,
 ) -> tuple[list[ReviewItem], bool]:
     span, bases, label = _COMPOUND_UNIT_SCHEMES[scheme]
 
@@ -653,6 +682,11 @@ def _validate_compound_subcolumns(
         nz = [row_minors[i] for i in contributing if abs(row_minors[i]) > 1e-6]
         if len(nz) == 2 and abs(abs(abs(nz[0]) - abs(nz[1])) - abs(stated_minor)) <= 1.0 + 1e-6:
             return [], True
+    if is_mean_summary and len(contributing) >= MIN_DATA_ROWS:
+        c_vals = [row_minors[i] for i in contributing]
+        c_min, c_max = min(c_vals), max(c_vals)
+        if c_max > 0 and actual_minor > c_max + 1.0 and (c_min - 1.0) <= stated_minor <= (c_max + 1.0):
+            return [], True
 
     def _fmt_minor(total_m: float) -> str:
         sign = "-" if total_m < 0 else ""
@@ -697,6 +731,7 @@ def _judge_columns(
     intensive_cols: set[int] | None = None,
     dec_comma_cols: set[int] | None = None,
     force_mean_summary: bool = False,
+    force_mean_cols: frozenset[int] = frozenset(),
 ) -> tuple[list[ReviewItem], float]:
     if len(data_rows) < MIN_DATA_ROWS:
         return [], float("inf")
@@ -771,9 +806,8 @@ def _judge_columns(
             nz_vals = [vals[i] for i in contributing if abs(vals[i]) > 1e-6]
             if len(nz_vals) == 2 and abs(abs(abs(nz_vals[0]) - abs(nz_vals[1])) - abs(stated)) < 0.5:
                 continue
-        if (col in eff_intensive or is_mean_summary_row or is_base_100_index_table) and len(
-            contributing
-        ) >= MIN_DATA_ROWS:
+        is_mean_col = is_mean_summary_row or col in force_mean_cols
+        if (col in eff_intensive or is_mean_col or is_base_100_index_table) and len(contributing) >= MIN_DATA_ROWS:
             c_vals = [vals[i] for i in contributing]
             c_min, c_max = min(c_vals), max(c_vals)
             if c_max > 0 and actual > c_max + 1.0 and (c_min - 0.5) <= stated <= (c_max + 0.5):

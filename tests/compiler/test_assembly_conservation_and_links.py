@@ -5,12 +5,14 @@ from __future__ import annotations
 from typing import Any
 
 from akshara.compiler.book_ast import BookAssemblyInputs, compile_book_ast
+from akshara.compiler.dropcaps import apply_page_ornamental_dropcaps
 from akshara.compiler.index_links import linkify_index_entry_lines, linkify_index_folios_html
 from akshara.compiler.page_furniture import (
     is_bare_column_head,
     pull_back_preceding_part_divider,
     rebalance_orphan_boundary_margins,
 )
+from akshara.compiler.plate_figures import plan_plate_leaf_captions
 from akshara.compiler.prose_seams import (
     can_join_open_paragraph,
     is_syntactic_prose_continuation,
@@ -725,3 +727,155 @@ def test_assembly_suspect_detectors() -> None:
         ]
     }
     assert len(find_severed_paragraphs(sev_ast)) == 1
+
+
+def test_plate_leaf_captions_overlap_precedence_and_dropcap_seam_break() -> None:
+    # 1. journey-from-madras-vol-ii p. 399 (Plate XX): captions inside fig-003 bbox (IoA=1.0)
+    # must bind to fig-003 rather than leaking to the lower diagram under inferred "below" polarity.
+    plate_xx = [
+        _blk(
+            "p0399-b0001",
+            399,
+            1,
+            "caption",
+            "Vol. II. p. 376.",
+            bbox=[55, 72, 152, 87],
+            tagged_text="<i>Vol. II. p. 376.</i>",
+        ),
+        _blk("p0399-b0002", 399, 2, "caption", "PLATE XX.", bbox=[848, 107, 954, 120], tagged_text="<i>PLATE XX.</i>"),
+        _blk("p0399-b0003", 399, 3, "illustration", "Engraving of crossed implements.", bbox=[85, 92, 891, 428]),
+        _blk("p0399-b0004", 399, 4, "caption", "Fig 50.", bbox=[175, 217, 224, 232], tagged_text="<i>Fig 50.</i>"),
+        _blk(
+            "p0399-b0005",
+            399,
+            5,
+            "caption",
+            "Chavita Maram of Malabar.",
+            bbox=[221, 267, 409, 281],
+            tagged_text="<i>Chavita Maram of Malabar.</i>",
+        ),
+        _blk("p0399-b0006", 399, 6, "caption", "Fig 49.", bbox=[644, 259, 691, 274], tagged_text="<i>Fig 49.</i>"),
+        _blk(
+            "p0399-b0007",
+            399,
+            7,
+            "caption",
+            "Varundy Maram of Malabar.",
+            bbox=[474, 304, 670, 319],
+            tagged_text="<i>Varundy Maram of Malabar.</i>",
+        ),
+        _blk(
+            "p0399-b0008",
+            399,
+            8,
+            "caption",
+            "Chakram of Chowgaut.",
+            bbox=[171, 434, 355, 452],
+            tagged_text="<i>Chakram of Chowgaut.</i>",
+        ),
+        _blk("p0399-b0009", 399, 9, "illustration", "Engraving of water-wheel.", bbox=[55, 417, 841, 944]),
+        _blk("p0399-b0010", 399, 10, "caption", "Fig 51.", bbox=[624, 637, 670, 651], tagged_text="<i>Fig 51.</i>"),
+    ]
+    paired_xx = plan_plate_leaf_captions(plate_xx, page_number=399, page_count=450)
+    top_ids = {b["block_id"] for b in paired_xx["p0399-b0003"]}
+    bot_ids = {b["block_id"] for b in paired_xx["p0399-b0009"]}
+    assert {"p0399-b0004", "p0399-b0005", "p0399-b0006", "p0399-b0007"} <= top_ids
+    assert {"p0399-b0008", "p0399-b0010"} <= bot_ids
+
+    # journey-from-madras-vol-i p. 153 (Plate V): interior caption overlapping goat bbox stays on goat.
+    plate_v = [
+        _blk("p0153-b0003", 153, 3, "caption", "Cart of Mysore.", bbox=[284, 145, 395, 159]),
+        _blk("p0153-b0004", 153, 4, "caption", "Fig 11.", bbox=[345, 180, 382, 192]),
+        _blk("p0153-b0005", 153, 5, "illustration", "Engraving of cart.", bbox=[87, 127, 801, 442]),
+        _blk(
+            "p0153-b0006",
+            153,
+            6,
+            "caption",
+            "The long legged goat called Maykay\nin Karnata.",
+            bbox=[315, 480, 587, 515],
+        ),
+        _blk("p0153-b0007", 153, 7, "caption", "Fig 10.", bbox=[393, 535, 432, 548]),
+        _blk("p0153-b0008", 153, 8, "illustration", "Engraving of goat.", bbox=[182, 500, 744, 858]),
+        _blk("p0153-b0009", 153, 9, "caption", "Height at the shoulder 3 feet 5 inches.", bbox=[237, 865, 617, 898]),
+    ]
+    paired_v = plan_plate_leaf_captions(plate_v, page_number=153, page_count=450)
+    assert {b["block_id"] for b in paired_v["p0153-b0005"]} == {"p0153-b0003", "p0153-b0004"}
+    assert {b["block_id"] for b in paired_v["p0153-b0008"]} == {"p0153-b0006", "p0153-b0007", "p0153-b0009"}
+
+    # Negative leave-alone check: modern-religious-movements-india Plate IV 2x2 portraits
+    plate_iv = [
+        _blk("p0103-b0001", 103, 1, "caption", "PLATE IV", bbox=[416, 95, 545, 111]),
+        _blk("p0103-b0002", 103, 2, "illustration", "Ranade", bbox=[93, 125, 449, 517]),
+        _blk("p0103-b0003", 103, 3, "caption", "Mr. Justice Ranade", bbox=[149, 526, 383, 541]),
+        _blk("p0103-b0004", 103, 4, "illustration", "Chandavarkar", bbox=[517, 127, 872, 519]),
+        _blk("p0103-b0005", 103, 5, "caption", "Sir N. G. Chandavarkar", bbox=[550, 526, 838, 539]),
+        _blk("p0103-b0006", 103, 6, "illustration", "Bhandarkar", bbox=[91, 559, 449, 882]),
+        _blk("p0103-b0007", 103, 7, "caption", "Sir R. G. Bhandarkar", bbox=[134, 892, 396, 905]),
+        _blk("p0103-b0008", 103, 8, "illustration", "Cama", bbox=[517, 558, 869, 883]),
+        _blk("p0103-b0009", 103, 9, "caption", "Kharshedji Rustamji Cama", bbox=[539, 892, 850, 905]),
+    ]
+    paired_iv = plan_plate_leaf_captions(plate_iv, page_number=103, page_count=450)
+    assert [b["block_id"] for b in paired_iv["p0103-b0002"]] == ["p0103-b0003"]
+    assert [b["block_id"] for b in paired_iv["p0103-b0004"]] == ["p0103-b0005"]
+    assert [b["block_id"] for b in paired_iv["p0103-b0006"]] == ["p0103-b0007"]
+    assert [b["block_id"] for b in paired_iv["p0103-b0008"]] == ["p0103-b0009"]
+
+    # 2. eic-first-letter-book-1600-1619 p. 238 -> p. 239: ornamental dropcap "T" starts a fresh bond
+    # even when the body block already starts with "<sc>the condicon..." (changed=False).
+    discarded: list[dict[str, str]] = []
+    dc_page = apply_page_ornamental_dropcaps(
+        [
+            _blk(
+                "p0239-b0003",
+                239,
+                3,
+                "illustration",
+                "Decorated initial letter T with floral patterns.",
+                bbox=[50, 126, 150, 190],
+            ),
+            _blk(
+                "p0239-b0007",
+                239,
+                7,
+                "body",
+                "<sc>the condicon &c: That</sc> wheareas the aboue bounde A B.",
+                bbox=[45, 128, 807, 634],
+            ),
+        ],
+        discarded,
+    )
+    assert dc_page[0].get("_starts_ornamental_dropcap") is True
+    assert discarded == [{"block_id": "p0239-b0003", "reason": "ornamental_dropcap_initial"}]
+
+    eic_blocks = [
+        _blk("p0238-b0003", 1, 1, "heading", "146. BOND WITHOUT SURETIES.", bbox=[182, 90, 953, 115]),
+        _blk(
+            "p0238-b0006",
+            1,
+            2,
+            "body",
+            "THE CONDICON &c: That wheareas the aboue bound Hippon is hired to be of force then &c:",
+            bbox=[183, 411, 956, 712],
+        ),
+        _blk(
+            "p0239-b0003",
+            2,
+            3,
+            "illustration",
+            "Decorated initial letter T with floral and leaf patterns.",
+            bbox=[50, 126, 150, 190],
+        ),
+        _blk(
+            "p0239-b0007",
+            2,
+            7,
+            "body",
+            "<sc>the condicon &c: That</sc> wheareas the aboue bounde <sc>A B.</sc> is hired.",
+            bbox=[45, 128, 807, 634],
+        ),
+    ]
+    eic_ast = _compile_blocks(eic_blocks, page_count=2)
+    paras = [n["tagged_text"] for n in eic_ast["sections"][0]["nodes"] if n["kind"] == "paragraph"]
+    assert len(paras) == 2, f"Dropcap bond should start fresh paragraph, got {paras}"
+    assert "condicon &c: That" in paras[1]

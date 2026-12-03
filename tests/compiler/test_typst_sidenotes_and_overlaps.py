@@ -522,3 +522,66 @@ def test_typst_printed_toc_links_and_hoisted_title_notes(tmp_path: Path) -> None
         errs: list[dict[str, Any]] = []
         check_print_surface(ed, errs)
         assert errs == []
+
+
+def test_typst_dense_bottom_sidenote_stack_does_not_overflow_footer(tmp_path: Path) -> None:
+    ed = tmp_path / "ed_bottom_sidenotes"
+    ed.mkdir(parents=True)
+    # Mirror comprehensive-history-india-v2 p. 426: prose fills upper ~80% of page 2 and anchors a
+    # #pm locus + multi-note #side-note stack near the lower margin (footer folio sits at ~594.4pt).
+    nodes: list[dict[str, Any]] = [
+        {"kind": "page_anchor", "page_number": 425, "printed_folio": "417"},
+        {"kind": "paragraph", "tagged_text": "word " * 380},
+        {"kind": "page_anchor", "page_number": 426, "printed_folio": "418"},
+        {"kind": "paragraph", "tagged_text": "alpha " * 290},
+        {
+            "kind": "paragraph",
+            "tagged_text": "He felt [[FOLIO:427:289]] galled beyond measure at the control exercised over his movements.",
+            "margin_notes": [
+                {"role": "locus", "tagged_text": "A.D. 1767."},
+                {"role": "gloss", "tagged_text": "Ambitious schemes of Mahomed Ali."},
+                {"role": "gloss", "tagged_text": "Intrigue with the ministry."},
+                {"role": "locus", "tagged_text": "A.D. 1770."},
+                {"role": "gloss", "tagged_text": "Mr. Macpherson’s intrigue on behalf of Mahomed Ali."},
+            ],
+        },
+        {
+            "kind": "paragraph",
+            "tagged_text": "Final closing clause on this same page.",
+            "margin_notes": [{"role": "gloss", "tagged_text": "Sir John Lindsay a crown plenipotentiary."}],
+        },
+    ]
+    master = _base_master(
+        "dense-bottom-sidenotes",
+        [
+            {
+                "slug": "01-ch",
+                "kind": "chapter",
+                "title": "Chapter IV",
+                "start_page": 417,
+                "printed_start_folio": "417",
+                "nodes": nodes,
+                "footnotes": [],
+            }
+        ],
+    )
+    rd = build_reading_edition(master)
+    res = render_typst_pdf(rd, ed / "print")
+    pdf_path = Path(res["pdf_path"])
+    errs: list[dict[str, Any]] = []
+    check_print_surface(ed, errs)
+    assert errs == [], errs
+
+    with fitz.open(pdf_path) as doc:
+        margin_ys: list[tuple[int, float, str]] = []
+        for pno, pg in enumerate(doc, 1):
+            w = float(pg.rect.width)
+            for blk in pg.get_text("dict")["blocks"]:
+                for ln in blk.get("lines", []):
+                    for sp in ln.get("spans", []):
+                        x0, y0, x1, y1 = sp["bbox"]
+                        if (x0 >= w - 95.0 or x1 <= 95.0) and sp["text"].strip() and y0 > 80.0:
+                            margin_ys.append((pno, y1, sp["text"].strip()))
+        assert margin_ys
+        offenders = [m for m in margin_ys if m[1] > 592.0]
+        assert not offenders, f"Margin sidenotes overflowed footer zone: {offenders}"

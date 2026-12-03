@@ -288,22 +288,56 @@ _TEMPLATE = r"""
   (y: y, bot: y + item-h)
 }
 
-#let _margin-prev-bottom(loc, pg-num, safe-top) = {
-  let chs = query(selector(<chapter-open>).before(loc))
-  let sel = if chs.len() > 0 {
-    selector(<margin-mark>).after(chs.last().location()).before(loc)
-  } else {
-    selector(<margin-mark>).before(loc)
-  }
-  let prev = query(sel).filter(m => m.location().page() == pg-num)
+#let _margin-layout-page(marks, safe-top) = {
+  let ys = ()
   let cur-bot = safe-top - 7pt
-  for m in prev {
-    let mp = m.location().position()
-    let mv = m.value
-    let st = _margin-step(cur-bot, mp.y + mv.shift, mv.h, safe-top, mv.lim)
-    cur-bot = st.bot
+  for m in marks {
+    let min-y = calc.max(safe-top, cur-bot + 6.5pt)
+    let y = calc.max(min-y, m.want)
+    ys.push(y)
+    cur-bot = y + m.h
   }
-  (bot: cur-bot, prev: prev)
+  let n = marks.len()
+  if n > 0 {
+    let i = n - 1
+    while i >= 0 {
+      let m = marks.at(i)
+      let cap-bot = if i == n - 1 { m.lim } else { calc.min(m.lim, ys.at(i + 1) - 6.5pt) }
+      ys.at(i) = calc.max(safe-top, calc.min(ys.at(i), cap-bot - m.h))
+      i -= 1
+    }
+    let floor-y = safe-top
+    for j in range(n) {
+      let y = calc.max(floor-y, ys.at(j))
+      ys.at(j) = y
+      floor-y = y + marks.at(j).h + 6.5pt
+    }
+  }
+  ys
+}
+
+#let _margin-slot(loc, pg-num, want-y, item-h, bot-lim, safe-top) = {
+  let chs = query(selector(<chapter-open>).before(loc))
+  let base-sel = if chs.len() > 0 {
+    selector(<margin-mark>).after(chs.last().location())
+  } else {
+    selector(<margin-mark>)
+  }
+  let prev = query(base-sel.before(loc)).filter(m => m.location().page() == pg-num)
+  let page-all = query(base-sel).filter(m => m.location().page() == pg-num)
+  let idx = prev.len()
+  let y = if idx < page-all.len() {
+    let marks = page-all.map(m => (want: m.value.want, h: m.value.h, lim: m.value.lim))
+    _margin-layout-page(marks, safe-top).at(idx)
+  } else {
+    let cur-bot = safe-top - 7pt
+    for m in prev {
+      let st = _margin-step(cur-bot, m.value.want, m.value.h, safe-top, m.value.lim)
+      cur-bot = st.bot
+    }
+    _margin-step(cur-bot, want-y, item-h, safe-top, bot-lim).y
+  }
+  (y: y, prev: prev)
 }
 
 // The printed page turns here: its number in the outer margin and, mid-text, a hairline at the place.
@@ -317,7 +351,7 @@ _TEMPLATE = r"""
     let out-m = if wide-pg { 0.6in } else { 1.02in }
     let gap = if wide-pg { 0.06in } else { 0.16in }
     let safe-top = if wide-pg { 0.56in } else { 0.86in }
-    let bot-lim = page.height - (if wide-pg { 0.32in } else { 0.36in })
+    let bot-lim = page.height - (if wide-pg { 0.36in } else { 0.85in })
     let shift-pt = (-0.66em).to-absolute()
     let pm-box = if wide-pg {
       box(width: 0.46in, align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n)))
@@ -325,12 +359,12 @@ _TEMPLATE = r"""
       box(width: 0.55in, align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n)))
     }
     let sz = measure(pm-box)
-    let st-prev = _margin-prev-bottom(loc, pos.page, safe-top)
-    let st = _margin-step(st-prev.bot, pos.y + shift-pt, sz.height, safe-top, bot-lim)
+    let want-y = pos.y + shift-pt
+    let slot = _margin-slot(loc, pos.page, want-y, sz.height, bot-lim, safe-top)
     let pm-w = if wide-pg { 0.46in } else { 0.55in }
     let x = if recto { page.width - out-m + gap - pos.x } else { out-m - gap - pm-w - pos.x }
-    place(dx: x, dy: st.y - pos.y, pm-box)
-    [#metadata((h: sz.height, shift: shift-pt, lim: bot-lim, locus: "")) <margin-mark>]
+    place(dx: x, dy: slot.y - pos.y, pm-box)
+    [#metadata((want: want-y, h: sz.height, lim: bot-lim, locus: "")) <margin-mark>]
   }
 })
 
@@ -406,30 +440,30 @@ _TEMPLATE = r"""
       let pos = loc.position()
       let wide-pg = page.width > 6.5in
       let safe-top = if wide-pg { 0.56in } else { 0.86in }
-      let bot-lim = page.height - (if wide-pg { 0.36in } else { 0.52in })
-      let st-prev = _margin-prev-bottom(loc, pos.page, safe-top)
-      if role == "locus" and key != "" and st-prev.prev.any(m => m.value.locus == key) {
+      let bot-lim = page.height - (if wide-pg { 0.36in } else { 0.85in })
+      let recto = calc.odd(pos.page)
+      let out-m = if wide-pg { 0.6in } else { 1.02in }
+      let gap = if wide-pg { 0.06in } else { 0.14in }
+      let box-w = if wide-pg { 0.46in } else { 0.76in }
+      let shift-pt = (-0.58em).to-absolute()
+      let note-face = if role == "locus" {
+        text(size: 6.8pt, style: "normal", tracking: 0.04em, fill: luma(85), number-type: "lining", hyphenate: true, smallcaps(body))
+      } else {
+        text(size: 7.0pt, style: "italic", fill: luma(65), hyphenate: true, body)
+      }
+      let note-par = align(if recto { left } else { right }, {
+        set par(leading: 0.42em, spacing: 0.58em, first-line-indent: 0pt, hanging-indent: 0pt, justify: false)
+        note-face
+      })
+      let sz = measure(width: box-w, note-par)
+      let want-y = pos.y + shift-pt
+      let slot = _margin-slot(loc, pos.page, want-y, sz.height, bot-lim, safe-top)
+      if role == "locus" and key != "" and slot.prev.any(m => m.value.locus == key) {
         []
       } else {
-        let recto = calc.odd(pos.page)
-        let out-m = if wide-pg { 0.6in } else { 1.02in }
-        let gap = if wide-pg { 0.06in } else { 0.14in }
-        let box-w = if wide-pg { 0.46in } else { 0.76in }
-        let shift-pt = (-0.58em).to-absolute()
-        let note-face = if role == "locus" {
-          text(size: 6.8pt, style: "normal", tracking: 0.04em, fill: luma(85), number-type: "lining", hyphenate: true, smallcaps(body))
-        } else {
-          text(size: 7.0pt, style: "italic", fill: luma(65), hyphenate: true, body)
-        }
-        let note-par = align(if recto { left } else { right }, {
-          set par(leading: 0.42em, spacing: 0.58em, first-line-indent: 0pt, hanging-indent: 0pt, justify: false)
-          note-face
-        })
-        let sz = measure(width: box-w, note-par)
-        let st = _margin-step(st-prev.bot, pos.y + shift-pt, sz.height, safe-top, bot-lim)
         let x = if recto { page.width - out-m + gap - pos.x } else { out-m - gap - box-w - pos.x }
-        place(dx: x, dy: st.y - pos.y, box(width: box-w, note-par))
-        [#metadata((h: sz.height, shift: shift-pt, lim: bot-lim, locus: key)) <margin-mark>]
+        place(dx: x, dy: slot.y - pos.y, box(width: box-w, note-par))
+        [#metadata((want: want-y, h: sz.height, lim: bot-lim, locus: key)) <margin-mark>]
       }
     })
   }

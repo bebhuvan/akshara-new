@@ -183,7 +183,8 @@ def apply_page_ornamental_dropcaps(
         discarded.append({"block_id": str(ill_blk["block_id"]), "reason": "ornamental_dropcap_initial"})
         body_blk = updated[body_idx]
         new_tt, new_pt, changed = restore_missing_dropcap_initial(str(body_blk.get("tagged_text") or ""), letter)
-        if changed:
-            updated[body_idx] = {**body_blk, "tagged_text": new_tt, "plain_text": new_pt}
+        merged_blk = {**body_blk, "tagged_text": new_tt, "plain_text": new_pt} if changed else dict(body_blk)
+        merged_blk["_starts_ornamental_dropcap"] = True
+        updated[body_idx] = merged_blk
 
     return [b for i, b in enumerate(updated) if i not in dropcap_indices]

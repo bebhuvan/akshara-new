@@ -149,7 +149,11 @@ def heal_running_quotes(tagged_text: str) -> tuple[str, int]:
 
     out = _MARGIN_QUOTE_TEAR_RE.sub(_heal_tear, tagged_text)
 
-    if (orig_open_q - orig_close_q) >= 5 and orig_open_q >= orig_close_q * 3:
+    if (
+        (orig_open_q - orig_close_q) >= 2
+        and orig_open_q >= 3
+        and (orig_open_q >= orig_close_q * 2 or (orig_open_q - orig_close_q) >= 5)
+    ):
         chars_out: list[str] = []
         in_quote = False
         for i, ch in enumerate(out):
@@ -164,13 +168,22 @@ def heal_running_quotes(tagged_text: str) -> tuple[str, int]:
                     continue
                 before_vis = _TRAILING_TAGS_OR_TOKENS_RE.sub("", "".join(chars_out[-96:]))
                 after_vis = _LEADING_INLINE_OPEN_TAG_RE.sub("", out[i + 1 : i + 24])
-                if (
-                    re.search(r"[a-zà-ɏḁ-ỿſ,;][ \t]+$", before_vis)
-                    and after_vis
-                    and re.match(r"^[a-zà-ɏḁ-ỿſ]", after_vis)
-                ):
-                    changes += 1
-                    continue
+                if after_vis:
+                    is_lower_cont = bool(
+                        re.search(r"[a-zà-ɏḁ-ỿſ,;—][ \t]+$", before_vis) and re.match(r"^[a-zà-ɏḁ-ỿſ]", after_vis)
+                    )
+                    rest_tail = out[i + 1 :]
+                    next_open = rest_tail.find("“")
+                    next_close = rest_tail.find("”")
+                    has_unclosed_next_open = next_open != -1 and (next_close == -1 or next_open < next_close)
+                    is_cap_cont = bool(
+                        has_unclosed_next_open
+                        and re.search(r"[a-zà-ɏḁ-ỿſ][ \t]+$", before_vis)
+                        and re.match(r"^[A-ZÀ-Ÿ]", after_vis)
+                    )
+                    if is_lower_cont or is_cap_cont:
+                        changes += 1
+                        continue
             chars_out.append(ch)
         out = "".join(chars_out)
 
